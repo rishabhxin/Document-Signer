@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#056CB8" />
+  <title>Free Quotation Generator – Create Professional Quotes Online | Open Sign</title>
+  <meta name="description" content="Create professional quotations online for free with Open Sign. Add products, services, GST, discounts, company details, and download customized quotation PDFs instantly." />
+  <link rel="canonical" href="https://www.opensign.in/tools/quotation-generator/" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Open Sign" />
+  <meta property="og:title" content="Free Quotation Generator – Create Professional Quotes Online | Open Sign" />
+  <meta property="og:description" content="Create, customize, preview, and download professional PDF quotations locally in your browser with GST (CGST/SGST/IGST), discounts, amount in words, and 3 templates." />
+  <meta property="og:url" content="https://www.opensign.in/tools/quotation-generator/" />
+  <meta property="og:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <!-- Twitter / X Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Quotation Generator – Create Professional Quotes Online | Open Sign" />
+  <meta name="twitter:description" content="Free browser-based Quotation Generator with automatic GST, discounts, 3 templates, local history, and multi-page A4 PDF export." />
+  <meta name="twitter:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <!-- Ensure trailing slash on HTTP origins so relative asset paths resolve cleanly -->
+  <script>
+    if (/^https?:$/.test(location.protocol) && /\/tools\/quotation-generator$/.test(location.pathname)) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../contact.css" />
+  <link rel="stylesheet" href="../../signature-generator.css" />
+  <link rel="stylesheet" href="quotation-generator.css" />
+  <link rel="shortcut icon" href="../../assets/fav.png" type="image/x-icon" />
+
+  <!-- Client-side jsPDF + AutoTable for Multi-Page A4 PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Structured Data (WebApplication & BreadcrumbList) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Open Sign Online Quotation Generator",
+        "url": "https://www.opensign.in/tools/quotation-generator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "description": "Free browser-based Quotation Generator for businesses, freelancers, and agencies with automatic GST (CGST/SGST/IGST), discounts, 3 customizable templates, and multi-page A4 PDF export."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.opensign.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Business", "item": "https://www.opensign.in/tools/quotation-generator/" },
+          { "@type": "ListItem", "position": 3, "name": "Quotation Generator", "item": "https://www.opensign.in/tools/quotation-generator/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-view="quotation-generator">
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="Open Sign home">
+      <img class="brand-logo" src="../../assets/open sign logo.png" alt="Open Sign logo" width="164" height="34" />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Home</a>
+      <a class="nav-link" href="../../about.html">About Us</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>E-Signature</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../index.html" role="menuitem"><span>Sign PDF Online</span></a>
+          <a class="nav-drop-item" href="../../index.html#features" role="menuitem"><span>Smart Sign Auto-Detect</span></a>
+          <a class="nav-drop-item" href="../../signature-generator.html" role="menuitem"><span>Signature Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>PDF &amp; Document</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../pdf-editor/index.html" role="menuitem"><span>PDF Editor</span></a>
+          <a class="nav-drop-item" href="../pdf-merger/index.html" role="menuitem"><span>PDF Merger</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-compressor/index.html" role="menuitem"><span>PDF Compressor</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-splitter/index.html" role="menuitem"><span>PDF Splitter</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-to-jpg/index.html" role="menuitem"><span>PDF to JPG Converter</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JPG to PDF Converter</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Watermark Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Page Number Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Metadata Editor</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Human Resource</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu is-hr-mega" role="menu" aria-label="Human Resource suite">
+          <div class="hr-mega-head">
+            <span class="hr-mega-title">Human Resource Suite</span>
+            <span class="hr-mega-rec">Recommended</span>
+          </div>
+          <div class="hr-mega-grid">
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Salary &amp; Payroll</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>CTC Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <a class="nav-drop-item" href="../../payslip-generator.html" role="menuitem"><span>Payslip Generator</span></a>
+              <a class="nav-drop-item" href="../../tools/bulk-payslip-generator/index.html" role="menuitem"><span>Bulk Payslip Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PF &amp; ESI</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Gratuity</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>F&amp;F Settlement</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Increment Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 12h8M8 16h6"/></svg><span>HR Documents</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Offer Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appointment Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Experience Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Relieving Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Resignation Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Termination Letter</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Attendance &amp; Leave</span></p>
+              <a class="nav-drop-item" href="../../tools/attendance-sheet-generator/index.html" role="menuitem"><span>Attendance Sheet Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Working Days</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Encashment</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Notice Period</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg><span>Recruitment &amp; Employees</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JD Generator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Interview Questions</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Onboarding Checklist</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee ID Card</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Org Chart</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Performance &amp; Management</span></p>
+              <a class="nav-drop-item" href="../../tools/kpi-kra-calculator/index.html" role="menuitem"><span>KPI &amp; KRA Calculator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appraisal Form</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Attrition Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee Cost Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn is-current" aria-expanded="false" aria-haspopup="true">
+          <span>Business</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../invoice-generator.html" role="menuitem"><span>Invoice Generator</span></a>
+          <a class="nav-drop-item" href="./" aria-current="page" role="menuitem"><span>Quotation Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>SEO &amp; Marketing</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Sitemap Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <a class="nav-drop-item" href="../../tools/robots-txt-generator/index.html" role="menuitem"><span>Robots.txt Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/meta-tag-generator/index.html" role="menuitem"><span>Meta Tag Generator</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Open Graph Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <a class="nav-drop-item" href="../../tools/schema-markup-generator/index.html" role="menuitem"><span>Schema Markup Generator</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>UTM Link Builder</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Developer &amp; Utility</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JSON &amp; XML Formatter</span><span class="nav-soon-badge">Soon</span></span>
+          <a class="nav-drop-item" href="../../tools/qr-code-generator/index.html" role="menuitem"><span>QR Code Generator</span></a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="../../contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn primary nav-cta" href="../../index.html">Sign a PDF</a>
+
+      <button class="menu-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sideNav">
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE & TABLET SIDE NAVIGATION DRAWER ============ -->
+  <div class="side-nav-backdrop" id="sideNavBackdrop" hidden></div>
+  <aside class="side-nav" id="sideNav" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+    <div class="side-nav-head">
+      <a class="brand" href="../../index.html" aria-label="Open Sign home">
+        <img class="brand-logo" src="../../assets/open sign logo.png" alt="Open Sign logo" width="146" height="30" />
+      </a>
+      <button class="side-nav-close" id="sideNavClose" type="button" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="side-nav-body">
+      <div class="side-nav-group">
+        <p class="side-nav-label">E-Signature</p>
+        <nav class="side-nav-list" aria-label="Mobile E-Signature navigation">
+          <a class="side-nav-link" href="../pdf-editor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>PDF Editor</span>
+          </a>
+          <a class="side-nav-link" href="../../index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l4-1 11-11a2 2 0 0 0-3-3L5 16l-1 4Z" />
+              <path d="M14 7l3 3" />
+            </svg>
+            <span>Home / Sign PDF</span>
+          </a>
+          <a class="side-nav-link" href="../../signature-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17c2.5-5 4.2-7 5.5-5.8 1.4 1.3-1.8 6.3.4 6.3 2 0 2.7-4.2 4.4-4.2 1.4 0 1.4 2.5 3.7 1" />
+              <path d="M4 20h16" />
+            </svg>
+            <span>Signature Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">PDF &amp; Document</p>
+        <nav class="side-nav-list" aria-label="Mobile PDF tools navigation">
+          <a class="side-nav-link" href="../pdf-merger/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M9 15h6M12 12v6" />
+            </svg>
+            <span>PDF Merger</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/pdf-compressor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+            </svg>
+            <span>PDF Compressor</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/pdf-splitter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5M8 3H3v5M21 3l-7 7v11M3 3l7 7" />
+            </svg>
+            <span>PDF Splitter</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/pdf-to-jpg/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>PDF to JPG Converter</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>JPG to PDF Converter</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Watermark Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Page Number Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Metadata Editor</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Human Resource</p>
+        <details class="side-hr-acc" open>
+          <summary><span>Salary &amp; Payroll</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>CTC Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <a class="side-nav-link" href="../../payslip-generator.html">
+                <span>Payslip Generator</span>
+              </a>
+              <a class="side-nav-link" href="../../tools/bulk-payslip-generator/index.html">
+                <span>Bulk Payslip Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>PF &amp; ESI</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Gratuity</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>F&amp;F Settlement</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Increment Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>HR Documents</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Offer Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appointment Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Experience Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Relieving Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Resignation Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Termination Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc" open>
+          <summary><span>Attendance &amp; Leave</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../../tools/attendance-sheet-generator/index.html">
+                <span>Attendance Sheet Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Working Days</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Encashment</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Notice Period</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Recruitment &amp; Employees</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>JD Generator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Interview Questions</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Onboarding Checklist</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee ID Card</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Org Chart</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Performance &amp; Management</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../../tools/kpi-kra-calculator/index.html">
+                <span>KPI &amp; KRA Calculator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appraisal Form</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Attrition Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee Cost Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Business</p>
+        <nav class="side-nav-list" aria-label="Mobile Business navigation">
+          <a class="side-nav-link" href="../../invoice-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5M8 9h2" />
+            </svg>
+            <span>Invoice Generator</span>
+          </a>
+          <a class="side-nav-link" href="./" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h6M8 9h3" />
+            </svg>
+            <span>Quotation Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">SEO &amp; Marketing</p>
+        <nav class="side-nav-list" aria-label="Mobile SEO &amp; Marketing navigation">
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>Sitemap Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <a class="side-nav-link" href="../../tools/robots-txt-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="12" rx="2" />
+              <path d="M9 11h.01M15 11h.01M9 15h6M12 2v4" />
+            </svg>
+            <span>Robots.txt Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/meta-tag-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>Meta Tag Generator</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>Open Graph Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <a class="side-nav-link" href="../../tools/schema-markup-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            <span>Schema Markup Generator</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>UTM Link Builder</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Developer &amp; Utility</p>
+        <nav class="side-nav-list" aria-label="Mobile developer &amp; utility navigation">
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>JSON &amp; XML Formatter</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <a class="side-nav-link" href="../../tools/qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" />
+            </svg>
+            <span>QR Code Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Company</p>
+        <nav class="side-nav-list" aria-label="Mobile company navigation">
+          <a class="side-nav-link" href="../../about.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 10v6M12 7h.01" />
+            </svg>
+            <span>About Us</span>
+          </a>
+          <a class="side-nav-link" href="../../contact.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <span>Contact Us</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="side-nav-foot">
+      <a class="btn primary full-w" href="../../index.html">Upload &amp; Sign PDF</a>
+      <p class="side-nav-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
+          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+        </svg>
+        Zero-retention local processing
+      </p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="view qg-page enter">
+      <!-- ============ HERO & 5-STEP QUOTATION WORKSPACE ============ -->
+      <section class="qg-hero-band" aria-labelledby="qgHeroTitle">
+        <div class="qg-container">
+          <nav class="qg-breadcrumb" aria-label="Breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span class="qg-bc-sep" aria-hidden="true">/</span>
+            <span>Business</span>
+            <span class="qg-bc-sep" aria-hidden="true">/</span>
+            <span aria-current="page">Quotation Generator</span>
+          </nav>
+
+          <div class="qg-hero-head">
+            <h1 class="qg-title" id="qgHeroTitle">Free Online Quotation Generator</h1>
+            <p class="qg-sub">
+              Create, customize, preview, and download professional PDF quotations directly in your browser. Add products or services, percentage or fixed discounts, Indian GST (CGST/SGST or IGST), additional charges, and terms, 100% free with zero sign-up.
+            </p>
+          </div>
+
+          <!-- 5-Step Navigation Strip -->
+          <nav class="qg-stepper" aria-label="Quotation workflow steps">
+            <a class="qg-step-pill" href="#step1"><span class="qg-step-num">1</span><span>Business Details</span></a>
+            <a class="qg-step-pill" href="#step2"><span class="qg-step-num">2</span><span>Customer &amp; Quote</span></a>
+            <a class="qg-step-pill" href="#step3"><span class="qg-step-num">3</span><span>Items &amp; Taxes</span></a>
+            <a class="qg-step-pill" href="#step4"><span class="qg-step-num">4</span><span>Terms &amp; Design</span></a>
+            <a class="qg-step-pill" href="#step5"><span class="qg-step-num">5</span><span>Preview &amp; Export</span></a>
+          </nav>
+
+          <!-- Top Quick Actions -->
+          <div class="qg-topbar" role="toolbar" aria-label="Quotation actions">
+            <div class="qg-topbar-group">
+              <button type="button" class="qg-mini-btn primary" id="qgDownloadPdfBtn">Download PDF</button>
+              <button type="button" class="qg-mini-btn blue" id="qgSaveBtn">Save Quotation</button>
+              <button type="button" class="qg-mini-btn" id="qgJumpPreviewBtn">Preview Quotation</button>
+              <button type="button" class="qg-mini-btn" id="qgPrintBtn">Print</button>
+            </div>
+            <div class="qg-topbar-group">
+              <button type="button" class="qg-mini-btn" id="qgNewBtn">New Quotation</button>
+              <button type="button" class="qg-mini-btn" id="qgDupBtn">Duplicate</button>
+              <button type="button" class="qg-mini-btn danger" id="qgResetBtn">Reset Form</button>
+            </div>
+          </div>
+
+          <!-- Main Two-Column Editor + Sticky Summary -->
+          <div class="qg-workspace">
+            <!-- ============ LEFT / MAIN EDITOR COLUMN ============ -->
+            <div class="qg-left-col">
+              <!-- STEP 1: BUSINESS DETAILS -->
+              <section class="qg-card" id="step1" aria-labelledby="qgStep1Head">
+                <div class="qg-card-head">
+                  <h2 id="qgStep1Head"><span class="qg-badge-num">1</span> Business Details</h2>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px">
+                    <button type="button" class="qg-mini-btn" id="qgSaveCoBtn" style="min-height:30px;font-size:12px">Save Company Info</button>
+                    <button type="button" class="qg-mini-btn danger" id="qgClearCoBtn" style="min-height:30px;font-size:12px">Clear Saved</button>
+                  </div>
+                </div>
+
+                <div class="qg-logo-row">
+                  <label class="qg-logo-drop" for="qgLogoInput">
+                    <img id="qgLogoThumb" class="qg-logo-thumb" alt="Company logo preview" hidden />
+                    <span>Upload Company Logo (PNG / JPG / JPEG / WebP)</span>
+                    <input type="file" id="qgLogoInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
+                  </label>
+                  <button type="button" class="qg-mini-btn danger" id="qgRemoveLogoBtn" hidden>Remove Logo</button>
+                </div>
+
+                <div class="qg-grid-2">
+                  <div class="qg-field"><label for="qgCoName">Company Name *</label><input type="text" id="qgCoName" class="qg-input" required /></div>
+                  <div class="qg-field"><label for="qgCoAuth">Authorized Person Name</label><input type="text" id="qgCoAuth" class="qg-input" /></div>
+                </div>
+
+                <div class="qg-field"><label for="qgCoAddress">Business Address</label><input type="text" id="qgCoAddress" class="qg-input" /></div>
+
+                <div class="qg-grid-3">
+                  <div class="qg-field"><label for="qgCoEmail">Email Address</label><input type="email" id="qgCoEmail" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgCoPhone">Phone Number</label><input type="text" id="qgCoPhone" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgCoWebsite">Website</label><input type="url" id="qgCoWebsite" class="qg-input" /></div>
+                </div>
+
+                <div class="qg-grid-3">
+                  <div class="qg-field"><label for="qgCoGstin">GSTIN (Optional)</label><input type="text" id="qgCoGstin" class="qg-input" placeholder="27AABCU9603R1ZM" /></div>
+                  <div class="qg-field"><label for="qgCoPan">PAN Number (Optional)</label><input type="text" id="qgCoPan" class="qg-input" placeholder="AABCU9603R" /></div>
+                  <div class="qg-field"><label for="qgCoState">State</label><select id="qgCoState" class="qg-select"></select></div>
+                </div>
+
+                <label class="qg-toggle-label">
+                  <input type="checkbox" id="qgCoConsent" />
+                  <span style="font-size:12px;color:var(--muted)">I consent to saving my company details locally in this browser (IndexedDB) for future quotations.</span>
+                </label>
+              </section>
+
+              <!-- STEP 2: CUSTOMER & QUOTATION DETAILS -->
+              <section class="qg-card" id="step2" aria-labelledby="qgStep2Head">
+                <div class="qg-card-head">
+                  <h2 id="qgStep2Head"><span class="qg-badge-num">2</span> Customer &amp; Quotation Details</h2>
+                  <div class="qg-segmented" role="group" aria-label="Customer type">
+                    <button type="button" class="qg-seg-btn active" data-cust-type="business">Business</button>
+                    <button type="button" class="qg-seg-btn" data-cust-type="individual">Individual</button>
+                  </div>
+                </div>
+
+                <div class="qg-field">
+                  <select id="qgCopyCustSelect" class="qg-select" aria-label="Copy customer from saved quotation" disabled>
+                    <option value="">Copy customer from saved quotation...</option>
+                  </select>
+                </div>
+
+                <div class="qg-grid-2">
+                  <div class="qg-field"><label for="qgCustName">Customer Name *</label><input type="text" id="qgCustName" class="qg-input" required /></div>
+                  <div class="qg-field" id="qgCustCoWrap"><label for="qgCustCo">Customer Company Name (Optional)</label><input type="text" id="qgCustCo" class="qg-input" /></div>
+                </div>
+
+                <div class="qg-field"><label for="qgCustAddress">Billing Address</label><input type="text" id="qgCustAddress" class="qg-input" /></div>
+
+                <div class="qg-grid-3">
+                  <div class="qg-field"><label for="qgCustEmail">Email Address</label><input type="email" id="qgCustEmail" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgCustPhone">Phone Number</label><input type="text" id="qgCustPhone" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgCustGstin">Customer GSTIN (Optional)</label><input type="text" id="qgCustGstin" class="qg-input" /></div>
+                </div>
+
+                <div class="qg-grid-2">
+                  <div class="qg-field"><label for="qgCustState">Customer State</label><select id="qgCustState" class="qg-select"></select></div>
+                  <div class="qg-field"><label for="qgCustPos">Place of Supply (Optional)</label><select id="qgCustPos" class="qg-select"></select></div>
+                </div>
+
+                <hr style="border:0;border-top:1px solid var(--line);margin:4px 0" />
+
+                <div class="qg-grid-3">
+                  <div class="qg-field"><label for="qgNumber">Quotation Number *</label><input type="text" id="qgNumber" class="qg-input" placeholder="OS/QUO/2026/001" /></div>
+                  <div class="qg-field"><label for="qgDate">Quotation Date *</label><input type="date" id="qgDate" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgValidUntil">Valid Until *</label><input type="date" id="qgValidUntil" class="qg-input" /></div>
+                </div>
+
+                <div class="qg-grid-3">
+                  <div class="qg-field"><label for="qgCurrency">Currency</label>
+                    <select id="qgCurrency" class="qg-select">
+                      <option value="INR">INR (₹)</option>
+                      <option value="USD">USD ($)</option>
+                      <option value="EUR">EUR (€)</option>
+                      <option value="GBP">GBP (£)</option>
+                      <option value="AED">AED (د.إ)</option>
+                      <option value="SGD">SGD (S$)</option>
+                    </select>
+                  </div>
+                  <div class="qg-field"><label for="qgStatus">Quotation Status (Manual)</label>
+                    <select id="qgStatus" class="qg-select">
+                      <option value="Draft">Draft</option>
+                      <option value="Sent">Sent</option>
+                      <option value="Accepted">Accepted</option>
+                      <option value="Rejected">Rejected</option>
+                      <option value="Expired">Expired</option>
+                    </select>
+                  </div>
+                  <div class="qg-field"><label for="qgRefNo">Reference Number (Optional)</label><input type="text" id="qgRefNo" class="qg-input" /></div>
+                </div>
+
+                <div class="qg-grid-3">
+                  <div class="qg-field"><label for="qgProject">Project Name (Optional)</label><input type="text" id="qgProject" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgSubject">Subject</label><input type="text" id="qgSubject" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgPreparedBy">Prepared By</label><input type="text" id="qgPreparedBy" class="qg-input" /></div>
+                </div>
+              </section>
+
+              <!-- STEP 3: PRODUCTS / SERVICES, GST, CHARGES & GLOBAL DISCOUNT -->
+              <section class="qg-card" id="step3" aria-labelledby="qgStep3Head">
+                <div class="qg-card-head">
+                  <h2 id="qgStep3Head"><span class="qg-badge-num">3</span> Products, Services &amp; Tax Settings</h2>
+                  <button type="button" class="qg-mini-btn blue" id="qgAddItemBtn">+ Add Line Item</button>
+                </div>
+
+                <div class="qg-grid-3">
+                  <div class="qg-field"><label for="qgTaxMode">Tax Configuration</label>
+                    <select id="qgTaxMode" class="qg-select">
+                      <option value="gst">GST (India: 0/5/12/18/28% / Custom)</option>
+                      <option value="custom">Custom Tax</option>
+                      <option value="none">No Tax</option>
+                    </select>
+                  </div>
+                  <div class="qg-field" id="qgGstTypeWrap"><label for="qgGstType">GST Transaction Type</label>
+                    <select id="qgGstType" class="qg-select">
+                      <option value="intra">Intra-State (CGST + SGST)</option>
+                      <option value="inter">Inter-State (IGST)</option>
+                    </select>
+                  </div>
+                  <div class="qg-field" id="qgCustomTaxWrap" hidden><label for="qgCustomTaxLbl">Custom Tax Label</label><input type="text" id="qgCustomTaxLbl" class="qg-input" value="Tax" /></div>
+                </div>
+
+                <p class="qg-hint">
+                  <strong>Tax Disclaimer:</strong> This calculator provides arithmetic assistance only and does not independently determine GST registration, HSN eligibility, or legal tax compliance.
+                </p>
+
+                <!-- Dynamic Line Items -->
+                <div class="qg-items-list" id="qgItemsList"></div>
+
+                <!-- Additional Charges -->
+                <div style="padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:10px">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                    <strong style="font-size:13.5px;color:var(--ink)">Additional Charges (Shipping, Delivery, Packaging, Installation)</strong>
+                    <button type="button" class="qg-mini-btn" id="qgAddChargeBtn" style="min-height:30px;font-size:12px">+ Add Charge</button>
+                  </div>
+                  <div class="qg-sub-list" id="qgChargesList"></div>
+                </div>
+
+                <!-- Global Discount, Round Off & Advance -->
+                <div style="padding-top:10px;border-top:1px dashed var(--line)" class="qg-grid-3">
+                  <div class="qg-field">
+                    <label for="qgDocDiscVal">Additional Document Discount</label>
+                    <div class="qg-disc-combo">
+                      <input type="number" id="qgDocDiscVal" class="qg-input" min="0" step="any" value="0" />
+                      <select id="qgDocDiscType" class="qg-select" aria-label="Document discount type">
+                        <option value="pct">%</option>
+                        <option value="fixed">Amt</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="qg-field">
+                    <label for="qgAdvance">Advance Amount (Optional)</label>
+                    <input type="number" id="qgAdvance" class="qg-input" min="0" step="any" value="0" />
+                  </div>
+                  <div class="qg-field" style="justify-content:flex-end">
+                    <label class="qg-toggle-label"><input type="checkbox" id="qgRoundOff" /><span>Round Off Grand Total</span></label>
+                  </div>
+                </div>
+              </section>
+
+              <!-- STEP 4: TERMS, NOTES, BANK DETAILS & TEMPLATE CUSTOMIZATION -->
+              <section class="qg-card" id="step4" aria-labelledby="qgStep4Head">
+                <div class="qg-card-head">
+                  <h2 id="qgStep4Head"><span class="qg-badge-num">4</span> Terms, Notes &amp; Quotation Design</h2>
+                  <button type="button" class="qg-mini-btn" id="qgAddTermBtn" style="min-height:30px;font-size:12px">+ Add Term</button>
+                </div>
+
+                <div class="qg-sub-list" id="qgTermsList"></div>
+
+                <div class="qg-field">
+                  <label for="qgPayInstr">Payment Instructions (Optional)</label>
+                  <input type="text" id="qgPayInstr" class="qg-input" />
+                </div>
+
+                <label class="qg-toggle-label">
+                  <input type="checkbox" id="qgIncludeBank" />
+                  <span>Include Bank / UPI Payment Details on Quotation (Optional)</span>
+                </label>
+
+                <div class="qg-grid-3" id="qgBankFields" hidden>
+                  <div class="qg-field"><label for="qgBankAccName">Account Name</label><input type="text" id="qgBankAccName" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgBankName">Bank Name</label><input type="text" id="qgBankName" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgBankAccNo">Account Number</label><input type="text" id="qgBankAccNo" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgBankIfsc">IFSC / SWIFT</label><input type="text" id="qgBankIfsc" class="qg-input" /></div>
+                  <div class="qg-field"><label for="qgBankUpi">UPI ID (Optional)</label><input type="text" id="qgBankUpi" class="qg-input" /></div>
+                </div>
+
+                <details class="qg-accordion">
+                  <summary><span>Additional Notes, Scope, Delivery &amp; Warranty</span><span style="font-size:12px;color:var(--muted)">Optional</span></summary>
+                  <div class="qg-acc-body">
+                    <div class="qg-grid-2">
+                      <div class="qg-field"><label for="qgNoteDelivery">Delivery Timeline</label><input type="text" id="qgNoteDelivery" class="qg-input" /></div>
+                      <div class="qg-field"><label for="qgNoteWarranty">Warranty Information</label><input type="text" id="qgNoteWarranty" class="qg-input" /></div>
+                      <div class="qg-field"><label for="qgNotePayTerms">Payment Terms</label><input type="text" id="qgNotePayTerms" class="qg-input" /></div>
+                      <div class="qg-field"><label for="qgNoteSpecial">Special Instructions</label><input type="text" id="qgNoteSpecial" class="qg-input" /></div>
+                    </div>
+                    <div class="qg-field"><label for="qgNoteScope">Project Scope</label><textarea id="qgNoteScope" class="qg-textarea"></textarea></div>
+                    <div class="qg-field"><label for="qgNoteCust">Customer Notes</label><textarea id="qgNoteCust" class="qg-textarea"></textarea></div>
+                    <div class="qg-field"><label for="qgNoteEndMsg">Custom Closing Message</label><input type="text" id="qgNoteEndMsg" class="qg-input" /></div>
+                  </div>
+                </details>
+
+                <details class="qg-accordion" open>
+                  <summary><span>Template &amp; Visual Customization</span><span style="font-size:12px;color:var(--muted)">Modern · Corporate · Creative</span></summary>
+                  <div class="qg-acc-body">
+                    <div class="qg-grid-4">
+                      <div class="qg-field"><label for="qgTplSelect">Template</label>
+                        <select id="qgTplSelect" class="qg-select">
+                          <option value="modern">Modern</option>
+                          <option value="corporate">Corporate</option>
+                          <option value="creative">Creative</option>
+                        </select>
+                      </div>
+                      <div class="qg-field"><label for="qgPrimaryCol">Primary Color</label><input type="color" id="qgPrimaryCol" class="qg-input" style="height:36px;padding:2px" value="#056cb8" /></div>
+                      <div class="qg-field"><label for="qgSecondaryCol">Secondary Color</label><input type="color" id="qgSecondaryCol" class="qg-input" style="height:36px;padding:2px" value="#0b132b" /></div>
+                      <div class="qg-field"><label for="qgFontSelect">Font</label>
+                        <select id="qgFontSelect" class="qg-select">
+                          <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                          <option value="Inter">Inter</option>
+                          <option value="Roboto">Roboto</option>
+                          <option value="Georgia">Georgia</option>
+                        </select>
+                      </div>
+                      <div class="qg-field"><label for="qgLogoSize">Logo Height (px)</label><input type="number" id="qgLogoSize" class="qg-input" min="24" max="72" value="42" /></div>
+                      <div class="qg-field"><label for="qgTableStyle">Table Style</label>
+                        <select id="qgTableStyle" class="qg-select">
+                          <option value="striped">Striped</option>
+                          <option value="bordered">Bordered Grid</option>
+                          <option value="minimal">Minimal</option>
+                        </select>
+                      </div>
+                      <div class="qg-field"><label for="qgHeaderLayout">Header Layout</label>
+                        <select id="qgHeaderLayout" class="qg-select">
+                          <option value="split">Left / Right Split</option>
+                          <option value="centered">Centered</option>
+                        </select>
+                      </div>
+                      <div class="qg-field"><label for="qgFooterText">Footer Text</label><input type="text" id="qgFooterText" class="qg-input" /></div>
+                    </div>
+                  </div>
+                </details>
+              </section>
+            </div>
+
+            <!-- ============ RIGHT / STICKY LIVE SUMMARY & SHARING ============ -->
+            <div class="qg-right-col">
+              <section class="qg-card" aria-labelledby="qgSummaryHead">
+                <div class="qg-card-head">
+                  <h2 id="qgSummaryHead">Live Quotation Summary</h2>
+                </div>
+
+                <div class="qg-total-hero">
+                  <span class="qg-total-kicker">Grand Total</span>
+                  <div class="qg-total-num" id="qgSumGrand">₹0</div>
+                  <p class="qg-total-words" id="qgSumWords">Rupees Zero Only.</p>
+                </div>
+
+                <div class="qg-sum-rows">
+                  <div class="qg-sum-row"><span>Taxable Subtotal</span><strong id="qgSumSub">₹0</strong></div>
+                  <div class="qg-sum-row"><span>Total Discount</span><strong id="qgSumDisc">₹0</strong></div>
+                  <div id="qgSumTaxRows"></div>
+                  <div class="qg-sum-row"><span>Additional Charges</span><strong id="qgSumCharges">₹0</strong></div>
+                  <div class="qg-sum-row" id="qgSumRoundRow" hidden><span>Round Off</span><strong id="qgSumRound">₹0</strong></div>
+                  <div class="qg-sum-row" id="qgSumAdvRow" hidden><span>Advance Amount</span><strong id="qgSumAdv">₹0</strong></div>
+                  <div class="qg-sum-row is-grand" id="qgSumBalRow" hidden><span>Balance Payable</span><strong id="qgSumBal">₹0</strong></div>
+                </div>
+
+                <ul class="qg-val-alerts" id="qgValAlerts" aria-live="polite" hidden></ul>
+
+                <div class="qg-action-grid">
+                  <button type="button" class="qg-mini-btn primary" id="qgDownloadPdfBtn2">Download PDF</button>
+                  <button type="button" class="qg-mini-btn green" id="qgWhatsappBtn">WhatsApp Share</button>
+                  <button type="button" class="qg-mini-btn" id="qgCopySummaryBtn">Copy Summary</button>
+                  <button type="button" class="qg-mini-btn" id="qgNativeShareBtn">Native Share</button>
+                </div>
+                <p class="qg-hint">WhatsApp Share opens a prefilled summary text message, attach your downloaded PDF inside WhatsApp if needed.</p>
+              </section>
+            </div>
+          </div>
+
+          <!-- ============ STEP 5: FULL LIVE QUOTATION PREVIEW ============ -->
+          <section class="qg-card" id="step5" aria-labelledby="qgStep5Head">
+            <div class="qg-card-head qg-no-print">
+              <h2 id="qgStep5Head"><span class="qg-badge-num">5</span> Live Quotation Preview</h2>
+              <span class="qg-hint">Matches your exported A4 PDF layout, template, and brand colors.</span>
+            </div>
+            <div class="qg-preview-stage" id="qgPreviewStage"></div>
+          </section>
+
+          <!-- ============ SAVED QUOTATIONS HISTORY (LOCAL INDEXEDDB) ============ -->
+          <section class="qg-card" id="qgHistoryCard" aria-labelledby="qgHistHead">
+            <div class="qg-card-head">
+              <h2 id="qgHistHead">Saved Quotations (Local Browser History)</h2>
+              <button type="button" class="qg-mini-btn danger" id="qgClearAllQuotesBtn" style="min-height:30px;font-size:12px">Clear All Saved</button>
+            </div>
+
+            <div class="qg-grid-2">
+              <input type="search" id="qgHistSearch" class="qg-input" placeholder="Search by quotation number or customer name..." />
+              <input type="date" id="qgHistDateFilter" class="qg-input" aria-label="Filter saved quotations by date" />
+            </div>
+
+            <div class="qg-table-wrap">
+              <table class="qg-hist-table" aria-label="Saved quotations">
+                <thead>
+                  <tr>
+                    <th>Quotation No.</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Grand Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="qgHistBody"></tbody>
+              </table>
+            </div>
+
+            <p class="qg-hint">
+              Saved quotations remain strictly on this browser and device using IndexedDB and may be lost if browser site data is cleared. No cloud sync or server uploads are used.
+            </p>
+          </section>
+
+          <!-- Privacy Notice -->
+          <div class="qg-privacy-box">
+            <strong>100% Browser-Based Privacy:</strong> All quotation calculations, PDF generation, and optional saved history happen locally on your device. Open Sign never uploads your business or customer data to any server.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOW TO CREATE A QUOTATION ============ -->
+      <section class="workflow-band" aria-labelledby="qgHowTitle">
+        <div class="saas-container">
+          <div class="section-head">
+            <span class="section-kicker">Simple 3-step quotation workflow</span>
+            <h2 class="section-title" id="qgHowTitle">How to Create a Quotation Online</h2>
+            <p class="section-desc">
+              Draft clean, accurate business quotes for clients in minutes and export ready-to-share A4 PDFs with zero sign-up.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">01</span>
+              <h3>Enter business &amp; customer details</h3>
+              <p>Add your company header, logo, customer billing details, quotation number, currency, and validity date.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">02</span>
+              <h3>Add line items, discounts &amp; GST</h3>
+              <p>Enter products or services with quantities, rates, percentage or fixed discounts, Indian GST (CGST/SGST or IGST), and shipping charges.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">03</span>
+              <h3>Customize template &amp; download PDF</h3>
+              <p>Pick Modern, Corporate, or Creative design, review the live preview, save locally, and download your multi-page A4 PDF.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ QUOTATION FORMAT, TOTALS & GST EXPLANATION ============ -->
+      <section class="saas-section" aria-labelledby="qgFmtTitle">
+        <div class="saas-container">
+          <div class="qg-guide-grid">
+            <div class="qg-info-card">
+              <span class="section-kicker">Standard structure</span>
+              <h2 id="qgFmtTitle">Quotation Format Example</h2>
+              <p>
+                A professional business quotation clearly lists your company branding, a unique quotation number (such as <code>OS/QUO/2026/001</code>), issue date, expiry date, itemized deliverables with rates and discounts, tax summary, total amount in words, validity terms, and authorized signatory.
+              </p>
+            </div>
+
+            <div class="qg-info-card">
+              <span class="section-kicker">Zero double-counting</span>
+              <h2>How to Calculate Quotation Totals</h2>
+              <ul>
+                <li><strong>Line Base Amount:</strong> Quantity × Rate.</li>
+                <li><strong>Taxable Amount:</strong> Base Amount − Line Discount (% or Fixed).</li>
+                <li><strong>Line Total:</strong> Taxable Amount + (Taxable Amount × Tax Rate ÷ 100).</li>
+                <li><strong>Grand Total:</strong> Taxable Subtotal + Total Tax + Additional Charges − Document Discount (± Round Off).</li>
+              </ul>
+            </div>
+
+            <div class="qg-info-card">
+              <span class="section-kicker">Indian GST breakdown</span>
+              <h2>GST Calculation Explanation</h2>
+              <p>
+                For intra-state transactions (where Company State matches Place of Supply), GST splits equally into <strong>CGST</strong> and <strong>SGST</strong> (for example, 18% GST = 9% CGST + 9% SGST). For inter-state transactions, the full rate applies as <strong>IGST</strong> (18% IGST). You can also switch to Custom Tax or No Tax anytime.
+              </p>
+            </div>
+
+            <div class="qg-info-card">
+              <span class="section-kicker">Ready to bill?</span>
+              <h2>Convert Approved Quotes into Invoices</h2>
+              <p>
+                Once your client approves your quotation, generate a full GST-compliant tax invoice with UPI QR and Tally XML export using our <a href="../../invoice-generator.html" style="color:var(--accent);font-weight:700">Free Invoice Generator</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FREQUENTLY ASKED QUESTIONS ============ -->
+      <section class="sg-faq-band" aria-labelledby="qgFaqTitle">
+        <div class="saas-container">
+          <div class="section-head">
+            <span class="section-kicker">Frequently asked questions</span>
+            <h2 class="section-title" id="qgFaqTitle">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="sg-faq-list">
+            <details class="sg-faq-item" open>
+              <summary>
+                <span>1. What is the difference between a quotation and an invoice?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>A quotation is a formal price estimate sent before work begins, specifying scope, pricing, taxes, and validity dates. An invoice is a payment request issued after goods are delivered or services are completed.</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>2. Does this Quotation Generator support Indian GST (CGST, SGST, and IGST)?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>Yes. You can choose GST, Custom Tax, or No Tax, apply 0%, 5%, 12%, 18%, 28%, or custom rates per item, and split GST into CGST + SGST (intra-state) or IGST (inter-state).</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>3. Can I save quotations and edit or duplicate them later?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>Yes. Click Save Quotation to store a quote locally in your browser's IndexedDB history. You can search by quotation number or customer name, edit, duplicate, update its status, or re-download the PDF anytime on the same browser.</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>4. Can I create quotations in USD, EUR, GBP, AED, or SGD?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>Yes. INR (₹) is selected by default with Indian numbering words (Lakhs &amp; Crores), and you can switch to USD, EUR, GBP, AED, or SGD with appropriate currency symbols and amount-in-words formatting.</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>5. Is my quotation data uploaded to Open Sign servers?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>No. Everything, including calculations, company logos, saved quotations, and A4 PDF generation, stays strictly inside your browser.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RELATED HR & BUSINESS TOOLS ============ -->
+      <section class="saas-section" aria-labelledby="qgRelatedTitle">
+        <div class="saas-container">
+          <div class="section-head">
+            <span class="section-kicker">More Business &amp; HR Tools</span>
+            <h2 class="section-title" id="qgRelatedTitle">Related HR &amp; Business Tools</h2>
+          </div>
+
+          <div class="qg-related-grid">
+            <a class="qg-related-card" href="../../invoice-generator.html">
+              <div class="qg-related-top"><span class="qg-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span class="nav-live-badge">Live</span></div>
+              <h3>Invoice Generator</h3>
+              <p>Create GST-compliant tax invoices with UPI QR codes, Tally XML, and A4 PDF export.</p>
+              <span class="qg-related-url">Open Invoice Generator →</span>
+            </a>
+
+            <a class="qg-related-card" href="../../payslip-generator.html">
+              <div class="qg-related-top"><span class="qg-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h4"/></svg></span><span class="nav-live-badge">Live</span></div>
+              <h3>Payslip Generator</h3>
+              <p>Generate individual Indian statutory monthly salary slips with instant PDF download.</p>
+              <span class="qg-related-url">Open Payslip Generator →</span>
+            </a>
+
+            <a class="qg-related-card" href="../bulk-payslip-generator/index.html">
+              <div class="qg-related-top"><span class="qg-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg></span><span class="nav-live-badge">Live</span></div>
+              <h3>Bulk Payslip Generator</h3>
+              <p>Upload Excel or CSV salary sheets to generate individual PDFs and a ZIP archive.</p>
+              <span class="qg-related-url">Open Bulk Payslip →</span>
+            </a>
+
+            <article class="qg-related-card" aria-disabled="true">
+              <div class="qg-related-top"><span class="qg-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h2M14 14h2"/></svg></span><span class="nav-soon-badge">Soon</span></div>
+              <h3>Salary Calculator</h3>
+              <p>Break down annual CTC into monthly take-home pay with PF and tax estimates.</p>
+              <span class="qg-related-url">Coming Soon</span>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ CONFIRMATION MODAL ============ -->
+  <dialog id="qgConfirmDialog" class="qg-modal-sm" aria-labelledby="qgConfirmTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="qgConfirmTitle">Confirm Action</h2>
+        <p class="dlg-sub" id="qgConfirmMsg"></p>
+      </div>
+      <button class="icon-btn" id="qgConfirmCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="qgConfirmCancel">Cancel</button>
+      <button type="button" class="btn primary" id="qgConfirmOk">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Brand & Social Column -->
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="../../index.html" aria-label="Open Sign home">
+            <img class="footer-logo" src="../../assets/open sign logo.png" alt="Open Sign logo" width="156" height="42" />
+          </a>
+          <p class="footer-tagline">
+            Enterprise-grade eSignature, smart PDF utilities, and business document tools engineered for speed, precision, and zero-retention browser privacy.
+          </p>
+          <div class="footer-socials" aria-label="Open Sign social media">
+            <a class="footer-social-btn" href="https://www.linkedin.com/company/opensignin/" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 1: E-Signature -->
+        <div class="footer-col">
+          <p class="footer-col-title">E-Signature</p>
+          <nav class="footer-links" aria-label="Footer E-Signature tools">
+            <a href="../../index.html">Sign PDF Online</a>
+            <a href="../../index.html#features">Smart Sign Auto-Detect</a>
+            <a href="../../signature-generator.html">Signature Generator</a>
+            <a href="../../index.html#workflow">How It Works</a>
+          </nav>
+        </div>
+
+        <!-- Column 2: PDF & Document -->
+        <div class="footer-col">
+          <p class="footer-col-title">PDF &amp; Document</p>
+          <nav class="footer-links" aria-label="Footer PDF and Document tools">
+            <a href="../pdf-editor/index.html">PDF Editor</a>
+            <a href="../pdf-merger/index.html">PDF Merger</a>
+            <a href="../../tools/pdf-compressor/index.html">PDF Compressor</a>
+            <a href="../../tools/pdf-splitter/index.html">PDF Splitter</a>
+            <a href="../../tools/pdf-to-jpg/index.html">PDF to JPG Converter</a>
+            <span class="footer-soon-item" aria-disabled="true">JPG to PDF Converter <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Watermark Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Page Number Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Metadata Editor <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 3: Human Resource -->
+        <div class="footer-col">
+          <p class="footer-col-title">Human Resource</p>
+          <nav class="footer-links" aria-label="Footer Human Resource tools">
+            <a href="../../payslip-generator.html">Payslip Generator</a>
+            <a href="../../tools/bulk-payslip-generator/index.html">Bulk Payslip Generator</a>
+            <a href="../../tools/attendance-sheet-generator/index.html">Attendance Sheet Generator</a>
+            <a href="../../tools/kpi-kra-calculator/index.html">KPI &amp; KRA Calculator</a>
+            <span class="footer-soon-item" aria-disabled="true">Salary &amp; Payroll Tools <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">HR Documents &amp; Leave <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">Recruitment &amp; KPI <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 4: Business + More Suites -->
+        <div class="footer-col">
+          <p class="footer-col-title">Business</p>
+          <nav class="footer-links" aria-label="Footer Business tools">
+            <a href="../../invoice-generator.html">Invoice Generator</a>
+            <a href="./" aria-current="page">Quotation Generator</a>
+          </nav>
+
+          <p class="footer-col-title" style="margin-top:12px">More Suites</p>
+          <nav class="footer-links" aria-label="Footer upcoming tool suites">
+            <a href="../../tools/robots-txt-generator/index.html">Robots.txt Generator</a>
+            <a href="../../tools/meta-tag-generator/index.html">Meta Tag Generator</a>
+            <a href="../../tools/schema-markup-generator/index.html">Schema Markup Generator</a>
+            <span class="footer-soon-item" aria-disabled="true">SEO Suite <span class="footer-soon-tag">Soon</span></span>
+            <a href="../../tools/qr-code-generator/index.html">QR Code Generator</a>
+            <span class="footer-soon-item" aria-disabled="true">Developer Suite <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 4: Company -->
+        <div class="footer-col">
+          <p class="footer-col-title">Company</p>
+          <nav class="footer-links" aria-label="Footer Company navigation">
+            <a href="../../index.html">Home</a>
+            <a href="../../about.html">About Us</a>
+            <a href="../../about.html#security">Security &amp; Privacy</a>
+            <a href="../../contact.html">Contact Us</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Open Sign. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="../../about.html">About Us</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../about.html#security">Privacy &amp; Security</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../nav.js"></script>
+  <script src="quotation-generator.js"></script>
+</body>
+</html>
