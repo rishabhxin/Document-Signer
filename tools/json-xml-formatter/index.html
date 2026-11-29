@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#056CB8" />
+  <title>Free JSON &amp; XML Formatter – Beautify, Validate &amp; Convert | Open Sign</title>
+  <meta name="description" content="Format, beautify, minify, and validate JSON and XML online for free. Convert JSON to XML and XML to JSON with syntax highlighting and instant error detection using Open Sign." />
+  <link rel="canonical" href="https://www.opensign.in/tools/json-xml-formatter/" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Open Sign" />
+  <meta property="og:title" content="Free JSON &amp; XML Formatter – Beautify, Validate &amp; Convert | Open Sign" />
+  <meta property="og:description" content="Format, minify, validate, and convert JSON and XML locally in your browser with CodeMirror syntax highlighting, code folding, and detailed error diagnostics." />
+  <meta property="og:url" content="https://www.opensign.in/tools/json-xml-formatter/" />
+  <meta property="og:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <!-- Twitter / X Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free JSON &amp; XML Formatter – Beautify, Validate &amp; Convert | Open Sign" />
+  <meta name="twitter:description" content="Free browser-based JSON &amp; XML Formatter, Validator, Minifier, and Converter with dark/light themes and zero server uploads." />
+  <meta name="twitter:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <!-- Ensure trailing slash on HTTP origins so relative asset paths resolve cleanly -->
+  <script>
+    if (/^https?:$/.test(location.protocol) && /\/tools\/json-xml-formatter$/.test(location.pathname)) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+
+  <!-- CodeMirror 5 Editor Styles & Dark Theme -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.css" />
+
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../contact.css" />
+  <link rel="stylesheet" href="../../signature-generator.css" />
+  <link rel="stylesheet" href="json-xml-formatter.css" />
+  <link rel="shortcut icon" href="../../assets/fav.png" type="image/x-icon" />
+
+  <!-- CodeMirror 5 Core, JSON/XML Modes & Folding Addons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/brace-fold.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/xml-fold.min.js"></script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Structured Data (WebApplication & BreadcrumbList) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Open Sign JSON & XML Formatter",
+        "url": "https://www.opensign.in/tools/json-xml-formatter/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "description": "Free browser-based JSON and XML Formatter, Validator, Minifier, and Converter with CodeMirror syntax highlighting, code folding, and instant error diagnostics."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.opensign.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Developer & Utility", "item": "https://www.opensign.in/tools/json-xml-formatter/" },
+          { "@type": "ListItem", "position": 3, "name": "JSON & XML Formatter", "item": "https://www.opensign.in/tools/json-xml-formatter/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-view="json-xml-formatter">
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="Open Sign home">
+      <img class="brand-logo" src="../../assets/open sign logo.png" alt="Open Sign logo" width="164" height="34" />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Home</a>
+      <a class="nav-link" href="../../about.html">About Us</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>E-Signature</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../index.html" role="menuitem"><span>Sign PDF Online</span></a>
+          <a class="nav-drop-item" href="../../index.html#features" role="menuitem"><span>Smart Sign Auto-Detect</span></a>
+          <a class="nav-drop-item" href="../../signature-generator.html" role="menuitem"><span>Signature Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>PDF &amp; Document</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../tools/pdf-editor/index.html" role="menuitem"><span>PDF Editor</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-merger/index.html" role="menuitem"><span>PDF Merger</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-compressor/index.html" role="menuitem"><span>PDF Compressor</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-splitter/index.html" role="menuitem"><span>PDF Splitter</span></a>
+          <a class="nav-drop-item" href="../pdf-to-jpg/index.html" role="menuitem"><span>PDF to JPG Converter</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JPG to PDF Converter</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Watermark Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Page Number Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Metadata Editor</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Human Resource</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu is-hr-mega" role="menu" aria-label="Human Resource suite">
+          <div class="hr-mega-head">
+            <span class="hr-mega-title">Human Resource Suite</span>
+            <span class="hr-mega-rec">Recommended</span>
+          </div>
+          <div class="hr-mega-grid">
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Salary &amp; Payroll</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>CTC Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <a class="nav-drop-item" href="../../payslip-generator.html" role="menuitem"><span>Payslip Generator</span></a>
+              <a class="nav-drop-item" href="../../tools/bulk-payslip-generator/index.html" role="menuitem"><span>Bulk Payslip Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PF &amp; ESI</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Gratuity</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>F&amp;F Settlement</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Increment Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 12h8M8 16h6"/></svg><span>HR Documents</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Offer Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appointment Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Experience Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Relieving Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Resignation Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Termination Letter</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Attendance &amp; Leave</span></p>
+              <a class="nav-drop-item" href="../../tools/attendance-sheet-generator/index.html" role="menuitem"><span>Attendance Sheet Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Working Days</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Encashment</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Notice Period</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg><span>Recruitment &amp; Employees</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JD Generator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Interview Questions</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Onboarding Checklist</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee ID Card</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Org Chart</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Performance &amp; Management</span></p>
+              <a class="nav-drop-item" href="../../tools/kpi-kra-calculator/index.html" role="menuitem"><span>KPI &amp; KRA Calculator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appraisal Form</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Attrition Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee Cost Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Business</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../invoice-generator.html" role="menuitem"><span>Invoice Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/quotation-generator/index.html" role="menuitem"><span>Quotation Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>SEO &amp; Marketing</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Sitemap Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <a class="nav-drop-item" href="../../tools/robots-txt-generator/index.html" role="menuitem"><span>Robots.txt Generator</span></a>
+          <a class="nav-drop-item" href="../meta-tag-generator/index.html" role="menuitem"><span>Meta Tag Generator</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Open Graph Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <a class="nav-drop-item" href="../schema-markup-generator/index.html" role="menuitem"><span>Schema Markup Generator</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>UTM Link Builder</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn is-current" aria-expanded="false" aria-haspopup="true">
+          <span>Developer &amp; Utility</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="./" aria-current="page" role="menuitem"><span>JSON &amp; XML Formatter</span></a>
+          <a class="nav-drop-item" href="../qr-code-generator/index.html" role="menuitem"><span>QR Code Generator</span></a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="../../contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn primary nav-cta" href="../../index.html">Sign a PDF</a>
+
+      <button class="menu-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sideNav">
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE & TABLET SIDE NAVIGATION DRAWER ============ -->
+  <div class="side-nav-backdrop" id="sideNavBackdrop" hidden></div>
+  <aside class="side-nav" id="sideNav" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+    <div class="side-nav-head">
+      <a class="brand" href="../../index.html" aria-label="Open Sign home">
+        <img class="brand-logo" src="../../assets/open sign logo.png" alt="Open Sign logo" width="146" height="30" />
+      </a>
+      <button class="side-nav-close" id="sideNavClose" type="button" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="side-nav-body">
+      <div class="side-nav-group">
+        <p class="side-nav-label">E-Signature</p>
+        <nav class="side-nav-list" aria-label="Mobile E-Signature navigation">
+          <a class="side-nav-link" href="../../tools/pdf-editor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>PDF Editor</span>
+          </a>
+          <a class="side-nav-link" href="../../index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l4-1 11-11a2 2 0 0 0-3-3L5 16l-1 4Z" />
+              <path d="M14 7l3 3" />
+            </svg>
+            <span>Home / Sign PDF</span>
+          </a>
+          <a class="side-nav-link" href="../../signature-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17c2.5-5 4.2-7 5.5-5.8 1.4 1.3-1.8 6.3.4 6.3 2 0 2.7-4.2 4.4-4.2 1.4 0 1.4 2.5 3.7 1" />
+              <path d="M4 20h16" />
+            </svg>
+            <span>Signature Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">PDF &amp; Document</p>
+        <nav class="side-nav-list" aria-label="Mobile PDF tools navigation">
+          <a class="side-nav-link" href="../../tools/pdf-merger/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M9 15h6M12 12v6" />
+            </svg>
+            <span>PDF Merger</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/pdf-compressor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+            </svg>
+            <span>PDF Compressor</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/pdf-splitter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5M8 3H3v5M21 3l-7 7v11M3 3l7 7" />
+            </svg>
+            <span>PDF Splitter</span>
+          </a>
+          <a class="side-nav-link" href="../pdf-to-jpg/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>PDF to JPG Converter</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>JPG to PDF Converter</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Watermark Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Page Number Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Metadata Editor</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Human Resource</p>
+        <details class="side-hr-acc" open>
+          <summary><span>Salary &amp; Payroll</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>CTC Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <a class="side-nav-link" href="../../payslip-generator.html">
+                <span>Payslip Generator</span>
+              </a>
+              <a class="side-nav-link" href="../../tools/bulk-payslip-generator/index.html">
+                <span>Bulk Payslip Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>PF &amp; ESI</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Gratuity</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>F&amp;F Settlement</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Increment Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>HR Documents</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Offer Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appointment Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Experience Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Relieving Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Resignation Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Termination Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc" open>
+          <summary><span>Attendance &amp; Leave</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../../tools/attendance-sheet-generator/index.html">
+                <span>Attendance Sheet Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Working Days</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Encashment</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Notice Period</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Recruitment &amp; Employees</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>JD Generator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Interview Questions</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Onboarding Checklist</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee ID Card</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Org Chart</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Performance &amp; Management</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../../tools/kpi-kra-calculator/index.html">
+                <span>KPI &amp; KRA Calculator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appraisal Form</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Attrition Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee Cost Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Business</p>
+        <nav class="side-nav-list" aria-label="Mobile Business navigation">
+          <a class="side-nav-link" href="../../invoice-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5M8 9h2" />
+            </svg>
+            <span>Invoice Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/quotation-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h6M8 9h3" />
+            </svg>
+            <span>Quotation Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">SEO &amp; Marketing</p>
+        <nav class="side-nav-list" aria-label="Mobile SEO &amp; Marketing navigation">
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>Sitemap Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <a class="side-nav-link" href="../../tools/robots-txt-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="12" rx="2" />
+              <path d="M9 11h.01M15 11h.01M9 15h6M12 2v4" />
+            </svg>
+            <span>Robots.txt Generator</span>
+          </a>
+          <a class="side-nav-link" href="../meta-tag-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>Meta Tag Generator</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>Open Graph Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <a class="side-nav-link" href="../schema-markup-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            <span>Schema Markup Generator</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>UTM Link Builder</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Developer &amp; Utility</p>
+        <nav class="side-nav-list" aria-label="Mobile developer &amp; utility navigation">
+          <a class="side-nav-link" href="./" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>JSON &amp; XML Formatter</span>
+          </a>
+          <a class="side-nav-link" href="../qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" />
+            </svg>
+            <span>QR Code Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Company</p>
+        <nav class="side-nav-list" aria-label="Mobile company navigation">
+          <a class="side-nav-link" href="../../about.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 10v6M12 7h.01" />
+            </svg>
+            <span>About Us</span>
+          </a>
+          <a class="side-nav-link" href="../../contact.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <span>Contact Us</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="side-nav-foot">
+      <a class="btn primary full-w" href="../../index.html">Upload &amp; Sign PDF</a>
+      <p class="side-nav-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
+          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+        </svg>
+        Zero-retention local processing
+      </p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="view jx-page enter">
+      <!-- ============ HERO & DEVELOPER CODE WORKSPACE ============ -->
+      <section class="jx-hero-band" aria-labelledby="jxHeroTitle">
+        <div class="jx-container">
+          <nav class="jx-breadcrumb" aria-label="Breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span class="jx-bc-sep" aria-hidden="true">/</span>
+            <span>Developer &amp; Utility</span>
+            <span class="jx-bc-sep" aria-hidden="true">/</span>
+            <span aria-current="page">JSON &amp; XML Formatter</span>
+          </nav>
+
+          <div class="jx-hero-head">
+            <h1 class="jx-title" id="jxHeroTitle">Free JSON &amp; XML Formatter</h1>
+            <p class="jx-sub">
+              Beautify, minify, validate, and convert JSON and XML data instantly in your browser. Built with syntax highlighting, code folding, exact line/column error detection, and zero server uploads.
+            </p>
+          </div>
+
+          <!-- Developer Studio Container -->
+          <div class="jx-studio" id="jxStudio" data-theme="light">
+            <!-- Top Primary Toolbar -->
+            <div class="jx-toolbar" role="toolbar" aria-label="Formatter controls">
+              <div class="jx-tb-group">
+                <div class="jx-modes" role="tablist" aria-label="Formatter mode">
+                  <button type="button" role="tab" class="jx-mode-btn active" data-mode="json">JSON</button>
+                  <button type="button" role="tab" class="jx-mode-btn" data-mode="xml">XML</button>
+                  <button type="button" role="tab" class="jx-mode-btn" data-mode="json2xml">JSON → XML</button>
+                  <button type="button" role="tab" class="jx-mode-btn" data-mode="xml2json">XML → JSON</button>
+                </div>
+
+                <button type="button" class="jx-btn primary" id="jxFormatBtn" title="Format / Convert (Ctrl+Enter)">Format</button>
+                <button type="button" class="jx-btn blue" id="jxMinifyBtn" title="Minify (Ctrl+Shift+M)">Minify</button>
+                <button type="button" class="jx-btn" id="jxValidateBtn" title="Validate syntax (Ctrl+Shift+V)">Validate</button>
+                <button type="button" class="jx-btn" id="jxSwapBtn" hidden title="Move output to input and flip conversion direction">⇄ Swap Panels</button>
+              </div>
+
+              <div class="jx-tb-group">
+                <label class="jx-btn" for="jxFileInput" title="Upload .json, .xml, or .txt file">
+                  Upload
+                  <input type="file" id="jxFileInput" class="sr-only" accept=".json,.xml,.txt,application/json,application/xml,text/xml,text/plain" />
+                </label>
+                <button type="button" class="jx-btn" id="jxDownloadBtn" title="Download formatted output">Download</button>
+                <button type="button" class="jx-btn danger" id="jxClearBtn" title="Clear input and output">Clear</button>
+              </div>
+            </div>
+
+            <!-- Secondary Formatting Options, Samples & Layout Bar -->
+            <div class="jx-options-bar">
+              <div class="jx-tb-group">
+                <select id="jxIndentSelect" class="jx-select" aria-label="Indentation">
+                  <option value="2" selected>Indent: 2 Spaces</option>
+                  <option value="4">Indent: 4 Spaces</option>
+                  <option value="tab">Indent: Tabs</option>
+                </select>
+
+                <!-- JSON Options -->
+                <span id="jxJsonOpts" class="jx-tb-group">
+                  <label class="jx-toggle"><input type="checkbox" id="jxSortKeysChk" /><span>Sort Keys</span></label>
+                  <label class="jx-toggle"><input type="checkbox" id="jxEscapeUniChk" /><span>Escape Unicode</span></label>
+                </span>
+
+                <!-- XML Options -->
+                <span id="jxXmlOpts" class="jx-tb-group" hidden>
+                  <label class="jx-toggle"><input type="checkbox" id="jxXmlDeclChk" /><span>Add XML Declaration</span></label>
+                </span>
+
+                <!-- JSON -> XML Options -->
+                <span id="jxJ2XOpts" class="jx-tb-group" hidden>
+                  <input type="text" id="jxRootTagInp" class="jx-input" style="width:92px" value="root" title="Root XML tag name" placeholder="Root tag" />
+                  <input type="text" id="jxItemTagInp" class="jx-input" style="width:92px" value="item" title="Array item XML tag name" placeholder="Item tag" />
+                </span>
+
+                <!-- XML -> JSON Options -->
+                <span id="jxX2JOpts" class="jx-tb-group" hidden>
+                  <input type="text" id="jxAttrPrefixInp" class="jx-input" style="width:66px" value="@" title="Attribute key prefix" placeholder="@" />
+                  <label class="jx-toggle"><input type="checkbox" id="jxInferTypesChk" /><span>Infer Numbers/Booleans</span></label>
+                </span>
+
+                <label class="jx-toggle"><input type="checkbox" id="jxTrailNlChk" checked /><span>Trailing Newline</span></label>
+                <label class="jx-toggle"><input type="checkbox" id="jxLiveValChk" checked /><span>Live Validate</span></label>
+              </div>
+
+              <div class="jx-tb-group">
+                <select id="jxSampleSelect" class="jx-select" aria-label="Load sample data">
+                  <option value="">Load Sample...</option>
+                  <optgroup label="JSON Samples">
+                    <option value="json:simple">JSON: Simple Object</option>
+                    <option value="json:nested">JSON: Nested Organization</option>
+                    <option value="json:array">JSON: Array of Objects</option>
+                    <option value="json:employee">JSON: Employee Data</option>
+                    <option value="json:api">JSON: API Response</option>
+                    <option value="json:product">JSON: Product Data</option>
+                  </optgroup>
+                  <optgroup label="XML Samples">
+                    <option value="xml:basic">XML: Basic Document</option>
+                    <option value="xml:nested">XML: Nested Hierarchy</option>
+                    <option value="xml:attributes">XML: With Attributes</option>
+                    <option value="xml:namespaces">XML: With Namespaces</option>
+                    <option value="xml:comments">XML: With Comments</option>
+                    <option value="xml:cdata">XML: With CDATA</option>
+                  </optgroup>
+                </select>
+
+                <select id="jxLayoutSelect" class="jx-select" aria-label="Editor layout">
+                  <option value="split" selected>Side-by-Side</option>
+                  <option value="stacked">Stacked</option>
+                  <option value="single">Single Editor</option>
+                </select>
+
+                <button type="button" class="jx-btn" id="jxToggleFindBtn" title="Find &amp; Replace (Ctrl+F / Ctrl+H)">Find / Replace</button>
+                <button type="button" class="jx-btn" id="jxThemeBtn">Dark Theme</button>
+              </div>
+            </div>
+
+            <!-- Find & Replace Strip -->
+            <div class="jx-find-bar" id="jxFindBar" hidden>
+              <input type="search" id="jxFindInput" class="jx-input" style="max-width:210px" placeholder="Find text..." />
+              <input type="text" id="jxReplaceInput" class="jx-input" style="max-width:210px" placeholder="Replace with..." />
+              <button type="button" class="jx-btn" id="jxFindPrevBtn">Prev</button>
+              <button type="button" class="jx-btn" id="jxFindNextBtn">Next</button>
+              <button type="button" class="jx-btn" id="jxReplaceBtn">Replace</button>
+              <button type="button" class="jx-btn" id="jxReplaceAllBtn">Replace All</button>
+              <span id="jxFindStatus" style="font-size:12px;color:var(--muted)"></span>
+              <button type="button" class="jx-btn" id="jxCloseFindBtn" style="margin-left:auto">×</button>
+            </div>
+
+            <!-- Uploaded File Info Strip -->
+            <div class="jx-file-strip" id="jxFileStrip" hidden>
+              <span>Loaded File: <strong id="jxFileStripName"></strong></span>
+              <span>Processed 100% locally in browser memory</span>
+            </div>
+
+            <!-- Mobile Tab Switcher -->
+            <div class="jx-mob-tabs" role="tablist" aria-label="Mobile input/output switch">
+              <button type="button" class="jx-btn active" data-mob-tab="input" style="flex:1">Input Editor</button>
+              <button type="button" class="jx-btn" data-mob-tab="output" style="flex:1">Formatted Output</button>
+            </div>
+
+            <!-- Two-Panel Resizable Code Editors -->
+            <div class="jx-editors" id="jxEditors" data-mob-tab="input">
+              <!-- Left Panel: Input Editor -->
+              <div class="jx-pane jx-pane-in" id="jxPaneIn">
+                <div class="jx-pane-head">
+                  <span id="jxInLabel">Input (JSON)</span>
+                  <div class="jx-tb-group">
+                    <button type="button" class="jx-btn" id="jxUndoBtn" style="min-height:26px;padding:0 8px;font-size:11.5px" title="Undo (Ctrl+Z)">Undo</button>
+                    <button type="button" class="jx-btn" id="jxRedoBtn" style="min-height:26px;padding:0 8px;font-size:11.5px" title="Redo (Ctrl+Y)">Redo</button>
+                    <button type="button" class="jx-btn" id="jxSelectAllBtn" style="min-height:26px;padding:0 8px;font-size:11.5px" title="Select All (Ctrl+A)">Select All</button>
+                  </div>
+                </div>
+                <div class="jx-cm-wrap">
+                  <textarea id="jxInputRaw" aria-label="Input code editor"></textarea>
+                </div>
+                <div class="jx-pane-foot">
+                  <span id="jxInMetrics">0 lines · 0 words · 0 chars · 0 B</span>
+                  <span>Drop .json / .xml / .txt file here</span>
+                </div>
+              </div>
+
+              <!-- Resizable Divider -->
+              <div class="jx-resizer" id="jxResizer" title="Drag to resize panels" role="separator" aria-orientation="vertical"></div>
+
+              <!-- Right Panel: Output Editor -->
+              <div class="jx-pane jx-pane-out" id="jxPaneOut">
+                <div class="jx-pane-head">
+                  <span id="jxOutLabel">Output (JSON)</span>
+                  <div class="jx-tb-group">
+                    <label class="jx-toggle" style="font-size:11.5px"><input type="checkbox" id="jxOutEditableChk" /><span>Editable</span></label>
+                    <button type="button" class="jx-btn" id="jxFoldAllBtn" style="min-height:26px;padding:0 8px;font-size:11.5px">Fold</button>
+                    <button type="button" class="jx-btn" id="jxUnfoldAllBtn" style="min-height:26px;padding:0 8px;font-size:11.5px">Unfold</button>
+                    <button type="button" class="jx-btn blue" id="jxCopyBtn" style="min-height:26px;padding:0 9px;font-size:11.5px">Copy</button>
+                    <button type="button" class="jx-btn" id="jxDownloadOutBtn" style="min-height:26px;padding:0 9px;font-size:11.5px">Download</button>
+                  </div>
+                </div>
+                <div class="jx-cm-wrap">
+                  <textarea id="jxOutputRaw" aria-label="Formatted output editor" readonly></textarea>
+                </div>
+                <div class="jx-pane-foot">
+                  <span id="jxOutMetrics">0 lines · 0 words · 0 chars · 0 B</span>
+                  <span>Shortcuts: Ctrl+Enter Format · Ctrl+Shift+M Minify · Ctrl+Shift+V Validate</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dedicated Validation & Error Panel -->
+            <div class="jx-val-panel" aria-live="polite">
+              <div class="jx-val-head">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <strong style="font-size:13px">Validation &amp; Diagnostics</strong>
+                  <span class="jx-val-badge" id="jxValBadge" data-state="idle">Ready</span>
+                </div>
+                <span id="jxLargeHint" style="font-size:12px;color:#b45309;font-weight:600" hidden>Large file detected (&gt;250 KB): live keystroke validation paused, click Validate or Format manually.</span>
+              </div>
+              <ul class="jx-val-list" id="jxValList"></ul>
+            </div>
+          </div>
+
+          <div class="jx-conv-note" id="jxConvNote" hidden></div>
+
+          <div class="jx-privacy-box">
+            <strong>100% Browser-Based Developer Utility:</strong> All JSON and XML parsing, validation, formatting, and conversions execute locally inside your browser. Open Sign never uploads, logs, or stores your code or data on any server.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATIONAL SEO CONTENT SECTIONS ============ -->
+      <section class="saas-section" aria-labelledby="jxWhatJsonTitle">
+        <div class="saas-container">
+          <div class="jx-guide-grid">
+            <div class="jx-info-card">
+              <span class="section-kicker">Clean readable payloads</span>
+              <h2 id="jxWhatJsonTitle">What Is JSON Formatting?</h2>
+              <p>
+                JSON (JavaScript Object Notation) is the standard data interchange format for REST APIs, webhooks, and configuration files. Formatting (beautifying) JSON adds consistent indentation and line breaks so nested objects and arrays are easy to inspect and debug, without ever changing underlying values or data types.
+              </p>
+            </div>
+
+            <div class="jx-info-card">
+              <span class="section-kicker">Structured markup hierarchy</span>
+              <h2>What Is XML Formatting?</h2>
+              <p>
+                XML (eXtensible Markup Language) is widely used for sitemaps, SOAP APIs, RSS feeds, Android layouts, and enterprise integrations. Our XML formatter parses the true DOM tree so attributes, namespaces, comments, processing instructions, and CDATA sections remain intact while producing crisp hierarchical indentation.
+              </p>
+            </div>
+
+            <div class="jx-info-card">
+              <span class="section-kicker">Syntax diagnostics</span>
+              <h2>How to Validate JSON &amp; XML</h2>
+              <ul>
+                <li><strong>JSON Validation:</strong> Uses the native JavaScript JSON parser to catch missing double quotes, trailing commas, missing colons, unclosed braces/brackets, and invalid escape characters, reporting exact line and column numbers plus duplicate-key style warnings.</li>
+                <li><strong>XML Validation:</strong> Uses the browser's native <code>DOMParser</code> (with external entity/DTD fetching disabled) to detect unclosed or mismatched tags, invalid nesting, unquoted attributes, and multiple root elements.</li>
+              </ul>
+            </div>
+
+            <div class="jx-info-card">
+              <span class="section-kicker">Bidirectional conversion</span>
+              <h2>How to Convert JSON to XML &amp; XML to JSON</h2>
+              <p>
+                Because JSON and XML have different data models (for example, XML attributes and mixed content have no direct JSON equivalent), our converter uses transparent, customizable conventions: <code>@</code>-prefixed attribute keys, repeated elements mapped to arrays, string preservation by default with optional type inference, and customizable root/item tags for JSON-to-XML output.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FREQUENTLY ASKED QUESTIONS ============ -->
+      <section class="sg-faq-band" aria-labelledby="jxFaqTitle">
+        <div class="saas-container">
+          <div class="section-head">
+            <span class="section-kicker">Frequently asked questions</span>
+            <h2 class="section-title" id="jxFaqTitle">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="sg-faq-list">
+            <details class="sg-faq-item" open>
+              <summary>
+                <span>1. Is my JSON or XML data uploaded to a server?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>No. Formatting, minification, validation, and JSON/XML conversion happen 100% locally in your browser. Sensitive API keys, payloads, and config files never leave your device.</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>2. Does formatting JSON change key order or data types?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>No. Original key order, numbers, booleans, strings, and null values are preserved by default. You can optionally enable Sort Keys to sort object keys alphabetically.</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>3. Does the XML formatter preserve comments, namespaces, and CDATA?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>Yes. Because the formatter traverses the parsed XML DOM tree instead of stripping tags with regex, XML comments, namespaces, attributes, declarations, and CDATA sections are preserved.</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>4. Why does XML-to-JSON keep numbers and booleans as strings by default?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>XML text nodes do not distinguish between strings like "00123" and numbers like 123. Preserving text values as strings prevents accidental loss of leading zeros or IDs, enable Infer Numbers/Booleans whenever you want automatic type conversion.</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>5. What keyboard shortcuts are supported?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>Use Ctrl+Enter to Format, Ctrl+Shift+M to Minify, Ctrl+Shift+V to Validate, Ctrl+F to Find, Ctrl+H to Replace, and standard Ctrl+Z / Ctrl+Y / Ctrl+A editor shortcuts.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RELATED DEVELOPER TOOLS ============ -->
+      <section class="saas-section" aria-labelledby="jxRelatedTitle">
+        <div class="saas-container">
+          <div class="section-head">
+            <span class="section-kicker">More Developer &amp; Technical Utilities</span>
+            <h2 class="section-title" id="jxRelatedTitle">Related Developer Tools</h2>
+          </div>
+
+          <div class="jx-related-grid">
+            <a class="jx-related-card" href="../qr-code-generator/index.html">
+              <div class="jx-related-top"><span class="jx-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2"/></svg></span><span class="nav-live-badge">Live</span></div>
+              <h3>QR Code Generator</h3>
+              <p>Create custom static QR codes for URLs, Wi-Fi, and vCards in PNG and SVG.</p>
+              <span class="jx-related-url">Open QR Code Generator →</span>
+            </a>
+
+            <a class="jx-related-card" href="../schema-markup-generator/index.html">
+              <div class="jx-related-top"><span class="jx-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="nav-live-badge">Live</span></div>
+              <h3>Schema Markup Generator</h3>
+              <p>Generate valid Schema.org JSON-LD structured data for 12 web content types.</p>
+              <span class="jx-related-url">Open Schema Generator →</span>
+            </a>
+
+            <article class="jx-related-card" aria-disabled="true">
+              <div class="jx-related-top"><span class="jx-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="nav-soon-badge">Soon</span></div>
+              <h3>HTML Formatter</h3>
+              <p>Beautify and indent minified HTML templates cleanly in your browser.</p>
+              <span class="jx-related-url">Coming Soon</span>
+            </article>
+
+            <article class="jx-related-card" aria-disabled="true">
+              <div class="jx-related-top"><span class="jx-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h10M4 18h14"/></svg></span><span class="nav-soon-badge">Soon</span></div>
+              <h3>CSS Minifier</h3>
+              <p>Compress CSS stylesheets by removing whitespace and redundant rules locally.</p>
+              <span class="jx-related-url">Coming Soon</span>
+            </article>
+
+            <article class="jx-related-card" aria-disabled="true">
+              <div class="jx-related-top"><span class="jx-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span><span class="nav-soon-badge">Soon</span></div>
+              <h3>Word Counter</h3>
+              <p>Count words, characters, sentences, paragraphs, and reading time instantly.</p>
+              <span class="jx-related-url">Coming Soon</span>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ CONFIRMATION MODAL ============ -->
+  <dialog id="jxConfirmDialog" class="jx-modal-sm" aria-labelledby="jxConfirmTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="jxConfirmTitle">Confirm Action</h2>
+        <p class="dlg-sub" id="jxConfirmMsg"></p>
+      </div>
+      <button class="icon-btn" id="jxConfirmCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="jxConfirmCancel">Cancel</button>
+      <button type="button" class="btn primary" id="jxConfirmOk">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Brand & Social Column -->
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="../../index.html" aria-label="Open Sign home">
+            <img class="footer-logo" src="../../assets/open sign logo.png" alt="Open Sign logo" width="156" height="42" />
+          </a>
+          <p class="footer-tagline">
+            Enterprise-grade eSignature, smart PDF utilities, and business document tools engineered for speed, precision, and zero-retention browser privacy.
+          </p>
+          <div class="footer-socials" aria-label="Open Sign social media">
+            <a class="footer-social-btn" href="https://www.linkedin.com/company/opensignin/" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 1: E-Signature -->
+        <div class="footer-col">
+          <p class="footer-col-title">E-Signature</p>
+          <nav class="footer-links" aria-label="Footer E-Signature tools">
+            <a href="../../index.html">Sign PDF Online</a>
+            <a href="../../index.html#features">Smart Sign Auto-Detect</a>
+            <a href="../../signature-generator.html">Signature Generator</a>
+            <a href="../../index.html#workflow">How It Works</a>
+          </nav>
+        </div>
+
+        <!-- Column 2: PDF & Document -->
+        <div class="footer-col">
+          <p class="footer-col-title">PDF &amp; Document</p>
+          <nav class="footer-links" aria-label="Footer PDF and Document tools">
+            <a href="../../tools/pdf-editor/index.html">PDF Editor</a>
+            <a href="../../tools/pdf-merger/index.html">PDF Merger</a>
+            <a href="../../tools/pdf-compressor/index.html">PDF Compressor</a>
+            <a href="../../tools/pdf-splitter/index.html">PDF Splitter</a>
+            <a href="../pdf-to-jpg/index.html">PDF to JPG Converter</a>
+            <span class="footer-soon-item" aria-disabled="true">JPG to PDF Converter <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Watermark Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Page Number Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Metadata Editor <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 3: Human Resource -->
+        <div class="footer-col">
+          <p class="footer-col-title">Human Resource</p>
+          <nav class="footer-links" aria-label="Footer Human Resource tools">
+            <a href="../../payslip-generator.html">Payslip Generator</a>
+            <a href="../../tools/bulk-payslip-generator/index.html">Bulk Payslip Generator</a>
+            <a href="../../tools/attendance-sheet-generator/index.html">Attendance Sheet Generator</a>
+            <a href="../../tools/kpi-kra-calculator/index.html">KPI &amp; KRA Calculator</a>
+            <span class="footer-soon-item" aria-disabled="true">Salary &amp; Payroll Tools <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">HR Documents &amp; Leave <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">Recruitment &amp; KPI <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 4: Business + More Suites -->
+        <div class="footer-col">
+          <p class="footer-col-title">Business</p>
+          <nav class="footer-links" aria-label="Footer Business tools">
+            <a href="../../invoice-generator.html">Invoice Generator</a>
+            <a href="../../tools/quotation-generator/index.html">Quotation Generator</a>
+          </nav>
+
+          <p class="footer-col-title" style="margin-top:12px">More Suites</p>
+          <nav class="footer-links" aria-label="Footer upcoming tool suites">
+            <a href="../../tools/robots-txt-generator/index.html">Robots.txt Generator</a>
+            <a href="../meta-tag-generator/index.html">Meta Tag Generator</a>
+            <a href="../schema-markup-generator/index.html">Schema Markup Generator</a>
+            <span class="footer-soon-item" aria-disabled="true">SEO Suite <span class="footer-soon-tag">Soon</span></span>
+            <a href="./" aria-current="page">JSON &amp; XML Formatter</a>
+            <a href="../qr-code-generator/index.html">QR Code Generator</a>
+            <span class="footer-soon-item" aria-disabled="true">Developer Suite <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 4: Company -->
+        <div class="footer-col">
+          <p class="footer-col-title">Company</p>
+          <nav class="footer-links" aria-label="Footer Company navigation">
+            <a href="../../index.html">Home</a>
+            <a href="../../about.html">About Us</a>
+            <a href="../../about.html#security">Security &amp; Privacy</a>
+            <a href="../../contact.html">Contact Us</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Open Sign. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="../../about.html">About Us</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../about.html#security">Privacy &amp; Security</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../nav.js"></script>
+  <script src="json-xml-formatter.js"></script>
+</body>
+</html>
