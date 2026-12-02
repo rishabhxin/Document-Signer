@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#056CB8" />
+  <title>Free Google Business Profile QR Code Generator | Open Sign</title>
+  <meta name="description" content="Create custom Google review QR codes for free. Choose from 30+ templates, add your business logo, customize designs, and download print-ready posters, stickers, and table cards." />
+  <link rel="canonical" href="https://www.opensign.in/tools/google-business-profile-qr-code-generator/" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Open Sign" />
+  <meta property="og:title" content="Free Google Business Profile QR Code Generator | Open Sign" />
+  <meta property="og:description" content="Guided 5-step wizard to generate custom Google Business Profile &amp; Google review QR codes with 30 templates, logo customization, scan verification, and print-ready PDF/PNG/SVG export." />
+  <meta property="og:url" content="https://www.opensign.in/tools/google-business-profile-qr-code-generator/" />
+  <meta property="og:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <!-- Twitter / X Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Google Business Profile QR Code Generator | Open Sign" />
+  <meta name="twitter:description" content="Step-by-step Google Review QR Code Generator with 30 templates, custom branding, and print-ready downloads." />
+  <meta name="twitter:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <!-- Ensure trailing slash on HTTP origins so relative asset paths resolve cleanly -->
+  <script>
+    if (/^https?:$/.test(location.protocol) && /\/tools\/google-business-profile-qr-code-generator$/.test(location.pathname)) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../contact.css" />
+  <link rel="stylesheet" href="../../signature-generator.css" />
+  <link rel="stylesheet" href="gbp-qr-wizard.css" />
+  <link rel="shortcut icon" href="../../assets/fav.png" type="image/x-icon" />
+
+  <!-- Client-side QR Generation, jsQR Verification & jsPDF Print Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsqr/1.4.0/jsQR.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Structured Data (WebApplication & BreadcrumbList) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Open Sign Google Business Profile QR Code Generator",
+        "url": "https://www.opensign.in/tools/google-business-profile-qr-code-generator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "description": "Free 5-step Google Business Profile QR Code Generator wizard with 30 distinct templates, custom logo and branding, live scan verification, and print-ready PNG/SVG/JPG/PDF export."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.opensign.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Business", "item": "https://www.opensign.in/tools/google-business-profile-qr-code-generator/" },
+          { "@type": "ListItem", "position": 3, "name": "Google Business Profile QR Code Generator", "item": "https://www.opensign.in/tools/google-business-profile-qr-code-generator/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-view="gbp-qr-wizard">
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="Open Sign home">
+      <img class="brand-logo" src="../../assets/open sign logo.png" alt="Open Sign logo" width="164" height="34" />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Home</a>
+      <a class="nav-link" href="../../about.html">About Us</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>E-Signature</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../index.html" role="menuitem"><span>Sign PDF Online</span></a>
+          <a class="nav-drop-item" href="../../index.html#features" role="menuitem"><span>Smart Sign Auto-Detect</span></a>
+          <a class="nav-drop-item" href="../../signature-generator.html" role="menuitem"><span>Signature Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>PDF &amp; Document</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../tools/pdf-editor/index.html" role="menuitem"><span>PDF Editor</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-merger/index.html" role="menuitem"><span>PDF Merger</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-compressor/index.html" role="menuitem"><span>PDF Compressor</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-splitter/index.html" role="menuitem"><span>PDF Splitter</span></a>
+          <a class="nav-drop-item" href="../pdf-to-jpg/index.html" role="menuitem"><span>PDF to JPG Converter</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JPG to PDF Converter</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Watermark Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Page Number Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Metadata Editor</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Human Resource</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu is-hr-mega" role="menu" aria-label="Human Resource suite">
+          <div class="hr-mega-head">
+            <span class="hr-mega-title">Human Resource Suite</span>
+            <span class="hr-mega-rec">Recommended</span>
+          </div>
+          <div class="hr-mega-grid">
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Salary &amp; Payroll</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>CTC Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <a class="nav-drop-item" href="../../payslip-generator.html" role="menuitem"><span>Payslip Generator</span></a>
+              <a class="nav-drop-item" href="../../tools/bulk-payslip-generator/index.html" role="menuitem"><span>Bulk Payslip Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PF &amp; ESI</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Gratuity</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>F&amp;F Settlement</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Increment Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 12h8M8 16h6"/></svg><span>HR Documents</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Offer Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appointment Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Experience Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Relieving Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Resignation Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Termination Letter</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Attendance &amp; Leave</span></p>
+              <a class="nav-drop-item" href="../../tools/attendance-sheet-generator/index.html" role="menuitem"><span>Attendance Sheet Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Working Days</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Encashment</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Notice Period</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg><span>Recruitment &amp; Employees</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JD Generator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Interview Questions</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Onboarding Checklist</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee ID Card</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Org Chart</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Performance &amp; Management</span></p>
+              <a class="nav-drop-item" href="../../tools/kpi-kra-calculator/index.html" role="menuitem"><span>KPI &amp; KRA Calculator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appraisal Form</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Attrition Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee Cost Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn is-current" aria-expanded="false" aria-haspopup="true">
+          <span>Business</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../invoice-generator.html" role="menuitem"><span>Invoice Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/quotation-generator/index.html" role="menuitem"><span>Quotation Generator</span></a>
+          <a class="nav-drop-item" href="./" aria-current="page" role="menuitem"><span>Google Review Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>SEO &amp; Marketing</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Sitemap Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <a class="nav-drop-item" href="../robots-txt-generator/index.html" role="menuitem"><span>Robots.txt Generator</span></a>
+          <a class="nav-drop-item" href="../meta-tag-generator/index.html" role="menuitem"><span>Meta Tag Generator</span></a>
+          <a class="nav-drop-item" href="../open-graph-generator/index.html" role="menuitem"><span>Open Graph Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/schema-markup-generator/index.html" role="menuitem"><span>Schema Markup Generator</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>UTM Link Builder</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Developer &amp; Utility</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../tools/json-xml-formatter/index.html" role="menuitem"><span>JSON &amp; XML Formatter</span></a>
+          <a class="nav-drop-item" href="../../tools/qr-code-generator/index.html" role="menuitem"><span>QR Code Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/ai-metadata-remover/index.html" role="menuitem"><span>AI &amp; Metadata Remover</span></a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="../../contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn primary nav-cta" href="../../index.html">Sign a PDF</a>
+
+      <button class="menu-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sideNav">
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE & TABLET SIDE NAVIGATION DRAWER ============ -->
+  <div class="side-nav-backdrop" id="sideNavBackdrop" hidden></div>
+  <aside class="side-nav" id="sideNav" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+    <div class="side-nav-head">
+      <a class="brand" href="../../index.html" aria-label="Open Sign home">
+        <img class="brand-logo" src="../../assets/open sign logo.png" alt="Open Sign logo" width="146" height="30" />
+      </a>
+      <button class="side-nav-close" id="sideNavClose" type="button" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="side-nav-body">
+      <div class="side-nav-group">
+        <p class="side-nav-label">E-Signature</p>
+        <nav class="side-nav-list" aria-label="Mobile E-Signature navigation">
+          <a class="side-nav-link" href="../../tools/pdf-editor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>PDF Editor</span>
+          </a>
+          <a class="side-nav-link" href="../../index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l4-1 11-11a2 2 0 0 0-3-3L5 16l-1 4Z" />
+              <path d="M14 7l3 3" />
+            </svg>
+            <span>Home / Sign PDF</span>
+          </a>
+          <a class="side-nav-link" href="../../signature-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17c2.5-5 4.2-7 5.5-5.8 1.4 1.3-1.8 6.3.4 6.3 2 0 2.7-4.2 4.4-4.2 1.4 0 1.4 2.5 3.7 1" />
+              <path d="M4 20h16" />
+            </svg>
+            <span>Signature Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">PDF &amp; Document</p>
+        <nav class="side-nav-list" aria-label="Mobile PDF tools navigation">
+          <a class="side-nav-link" href="../../tools/pdf-merger/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M9 15h6M12 12v6" />
+            </svg>
+            <span>PDF Merger</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/pdf-compressor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+            </svg>
+            <span>PDF Compressor</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/pdf-splitter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5M8 3H3v5M21 3l-7 7v11M3 3l7 7" />
+            </svg>
+            <span>PDF Splitter</span>
+          </a>
+          <a class="side-nav-link" href="../pdf-to-jpg/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>PDF to JPG Converter</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>JPG to PDF Converter</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Watermark Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Page Number Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Metadata Editor</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Human Resource</p>
+        <details class="side-hr-acc" open>
+          <summary><span>Salary &amp; Payroll</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>CTC Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <a class="side-nav-link" href="../../payslip-generator.html">
+                <span>Payslip Generator</span>
+              </a>
+              <a class="side-nav-link" href="../../tools/bulk-payslip-generator/index.html">
+                <span>Bulk Payslip Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>PF &amp; ESI</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Gratuity</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>F&amp;F Settlement</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Increment Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>HR Documents</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Offer Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appointment Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Experience Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Relieving Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Resignation Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Termination Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc" open>
+          <summary><span>Attendance &amp; Leave</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../../tools/attendance-sheet-generator/index.html">
+                <span>Attendance Sheet Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Working Days</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Encashment</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Notice Period</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Recruitment &amp; Employees</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>JD Generator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Interview Questions</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Onboarding Checklist</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee ID Card</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Org Chart</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Performance &amp; Management</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../../tools/kpi-kra-calculator/index.html">
+                <span>KPI &amp; KRA Calculator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appraisal Form</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Attrition Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee Cost Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Business</p>
+        <nav class="side-nav-list" aria-label="Mobile Business navigation">
+          <a class="side-nav-link" href="../../invoice-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5M8 9h2" />
+            </svg>
+            <span>Invoice Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/quotation-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h6M8 9h3" />
+            </svg>
+            <span>Quotation Generator</span>
+          </a>
+          <a class="side-nav-link" href="./" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 15l1.5 1.5L19 13" />
+            </svg>
+            <span>Google Review Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">SEO &amp; Marketing</p>
+        <nav class="side-nav-list" aria-label="Mobile SEO &amp; Marketing navigation">
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>Sitemap Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <a class="side-nav-link" href="../robots-txt-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="12" rx="2" />
+              <path d="M9 11h.01M15 11h.01M9 15h6M12 2v4" />
+            </svg>
+            <span>Robots.txt Generator</span>
+          </a>
+          <a class="side-nav-link" href="../meta-tag-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>Meta Tag Generator</span>
+          </a>
+          <a class="side-nav-link" href="../open-graph-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+            </svg>
+            <span>Open Graph Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/schema-markup-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            <span>Schema Markup Generator</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>UTM Link Builder</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Developer &amp; Utility</p>
+        <nav class="side-nav-list" aria-label="Mobile developer &amp; utility navigation">
+          <a class="side-nav-link" href="../../tools/json-xml-formatter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>JSON &amp; XML Formatter</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" />
+            </svg>
+            <span>QR Code Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/ai-metadata-remover/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" />
+              <path d="M9.5 12l1.8 1.8L15 10" />
+            </svg>
+            <span>AI &amp; Metadata Remover</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Company</p>
+        <nav class="side-nav-list" aria-label="Mobile company navigation">
+          <a class="side-nav-link" href="../../about.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 10v6M12 7h.01" />
+            </svg>
+            <span>About Us</span>
+          </a>
+          <a class="side-nav-link" href="../../contact.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <span>Contact Us</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="side-nav-foot">
+      <a class="btn primary full-w" href="../../index.html">Upload &amp; Sign PDF</a>
+      <p class="side-nav-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
+          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+        </svg>
+        Zero-retention local processing
+      </p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="view gw-page enter">
+      <!-- ============ HERO & 5-STEP GUIDED WIZARD ============ -->
+      <section class="gw-hero-band" aria-labelledby="gwHeroTitle">
+        <div class="gw-container">
+          <nav class="gw-breadcrumb" aria-label="Breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span class="gw-bc-sep" aria-hidden="true">/</span>
+            <span>Business</span>
+            <span class="gw-bc-sep" aria-hidden="true">/</span>
+            <span aria-current="page">Google Business Profile QR Code Generator</span>
+          </nav>
+
+          <div class="gw-hero-head">
+            <h1 class="gw-title" id="gwHeroTitle">Free Google Business Profile QR Code Generator</h1>
+            <p class="gw-sub">
+              Create custom Google review QR codes in five guided steps. Enter your review link, pick from 30 professionally designed templates, personalize your brand and format, verify scan reliability, and download print-ready files locally in your browser.
+            </p>
+          </div>
+
+          <!-- Persistent 5-Step Progress Navigation -->
+          <div class="gw-progress-shell" id="gwProgressShell">
+            <div class="gw-progress-track" aria-hidden="true"><div class="gw-progress-fill" id="gwProgressFill"></div></div>
+            <nav class="gw-steps-nav" aria-label="QR code wizard steps">
+              <button type="button" class="gw-step-btn is-active" id="gwStepNav1" aria-current="step">
+                <span class="gw-step-circle" id="gwStepCirc1">01</span>
+                <span class="gw-step-txt"><span class="gw-step-kicker">Step 1</span><span class="gw-step-lbl">Business Details</span></span>
+              </button>
+              <button type="button" class="gw-step-btn" id="gwStepNav2" disabled>
+                <span class="gw-step-circle" id="gwStepCirc2">02</span>
+                <span class="gw-step-txt"><span class="gw-step-kicker">Step 2</span><span class="gw-step-lbl">QR Code</span></span>
+              </button>
+              <button type="button" class="gw-step-btn" id="gwStepNav3" disabled>
+                <span class="gw-step-circle" id="gwStepCirc3">03</span>
+                <span class="gw-step-txt"><span class="gw-step-kicker">Step 3</span><span class="gw-step-lbl">Templates</span></span>
+              </button>
+              <button type="button" class="gw-step-btn" id="gwStepNav4" disabled>
+                <span class="gw-step-circle" id="gwStepCirc4">04</span>
+                <span class="gw-step-txt"><span class="gw-step-kicker">Step 4</span><span class="gw-step-lbl">Customize</span></span>
+              </button>
+              <button type="button" class="gw-step-btn" id="gwStepNav5" disabled>
+                <span class="gw-step-circle" id="gwStepCirc5">05</span>
+                <span class="gw-step-txt"><span class="gw-step-kicker">Step 5</span><span class="gw-step-lbl">Download</span></span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- ============================================================
+               STEP 1 – BUSINESS DETAILS
+               ============================================================ -->
+          <section class="gw-step-panel" id="wizStep1" aria-labelledby="gwS1Head">
+            <div class="gw-step-head">
+              <div>
+                <h2 id="gwS1Head">Step 1 — Business Details &amp; Google Review Link</h2>
+                <p>Enter your business name and paste your Google review link (or Google Business Profile URL) to begin.</p>
+              </div>
+              <button type="button" class="gw-link-btn" id="gwHelpToggleLink">Where can I find my review link?</button>
+            </div>
+
+            <div class="gw-help-box" id="gwHelpBox" hidden>
+              <strong>How to find your Google review link?</strong>
+              <ol>
+                <li>Open your Google Business Profile.</li>
+                <li>Select the option to request reviews.</li>
+                <li>Copy your Google review link.</li>
+                <li>Paste the link below.</li>
+              </ol>
+            </div>
+
+            <div class="gw-grid-2">
+              <div class="gw-field">
+                <label for="gwBizName">Business Name <span class="gw-req">*</span></label>
+                <input type="text" id="gwBizName" class="gw-input" placeholder="e.g. Bandra Coffee Roasters" autocomplete="organization" />
+                <p class="gw-inline-err" id="gwNameErr" hidden>Please enter your business name to continue.</p>
+              </div>
+
+              <div class="gw-field">
+                <label for="gwReviewUrl">Google Review URL <span class="gw-req">*</span></label>
+                <input type="url" id="gwReviewUrl" class="gw-input" placeholder="https://g.page/r/your-business/review" />
+                <p class="gw-hint">Supports direct Google review links, Google Maps URLs, or Google Business Profile URLs.</p>
+              </div>
+            </div>
+
+            <div class="gw-alert" id="gwUrlAlert" role="status" hidden></div>
+
+            <div class="gw-grid-3">
+              <div class="gw-field"><label for="gwBizCat">Business Category (Optional)</label><input type="text" id="gwBizCat" class="gw-input" placeholder="e.g. Cafe, Salon, Clinic" /></div>
+              <div class="gw-field"><label for="gwPhone">Phone Number (Optional)</label><input type="text" id="gwPhone" class="gw-input" placeholder="+91 22 4890 6200" /></div>
+              <div class="gw-field"><label for="gwWebsite">Website URL (Optional)</label><input type="url" id="gwWebsite" class="gw-input" placeholder="https://example.com" /></div>
+            </div>
+
+            <div class="gw-grid-2">
+              <div class="gw-field"><label for="gwAddress">Business Address (Optional)</label><input type="text" id="gwAddress" class="gw-input" placeholder="Street, Area, City" /></div>
+              <div class="gw-field"><label for="gwTagline">Business Tagline (Optional)</label><input type="text" id="gwTagline" class="gw-input" placeholder="e.g. Serving Mumbai since 2018" /></div>
+            </div>
+
+            <div class="gw-logo-bar">
+              <label class="gw-logo-drop" for="gwLogoInput">
+                <img id="gwLogoThumb" class="gw-logo-thumb" alt="Uploaded business logo" hidden />
+                <span>Upload Business Logo (Optional — PNG, JPG, JPEG, WebP)</span>
+                <input type="file" id="gwLogoInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
+              </label>
+              <button type="button" class="gw-btn danger" id="gwRemoveLogoBtn" hidden>Remove Logo</button>
+            </div>
+
+            <div class="gw-step-footer">
+              <span class="gw-hint">Required: Business Name and a valid Google Review or Profile URL.</span>
+              <button type="button" class="gw-btn primary" id="gwStep1NextBtn" disabled>Continue to QR Code →</button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               STEP 2 – GENERATE QR CODE
+               ============================================================ -->
+          <section class="gw-step-panel" id="wizStep2" hidden aria-labelledby="gwS2Head">
+            <div class="gw-step-head">
+              <div>
+                <h2 id="gwS2Head">Step 2 — Generate &amp; Verify Your QR Code</h2>
+                <p>Configure basic QR code reliability settings and confirm the encoded destination URL before choosing a template.</p>
+              </div>
+              <span class="gw-verify-pill" id="gwStep2Verify" data-st="untested">Verifying QR...</span>
+            </div>
+
+            <div class="gw-step2-grid">
+              <!-- Live QR Preview Column -->
+              <div class="gw-qr-preview-card">
+                <strong id="gwStep2BizName" style="font-size:17px;color:var(--ink)">Your Business</strong>
+                <div class="gw-qr-frame" id="gwStep2QrFrame"></div>
+                <div style="width:100%;text-align:left;display:flex;flex-direction:column;gap:5px">
+                  <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted)">Encoded Destination URL</span>
+                  <div class="gw-encoded-url" id="gwStep2EncodedUrl"></div>
+                </div>
+                <div style="font-size:12.5px;font-weight:700;color:#066a32" id="gwStep2Status"></div>
+                <button type="button" class="gw-btn blue" id="gwStep2TestBtn">Test QR Code ↗</button>
+              </div>
+
+              <!-- Basic QR Configuration Column -->
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <div class="gw-field">
+                  <label for="gwStep2Ec">Error Correction Level</label>
+                  <select id="gwStep2Ec" class="gw-select">
+                    <option value="L">Low (L — 7%)</option>
+                    <option value="M">Medium (M — 15%)</option>
+                    <option value="Q">Quartile (Q — 25%)</option>
+                    <option value="H" selected>High (H — 30% · Recommended for logos)</option>
+                  </select>
+                </div>
+
+                <div class="gw-field">
+                  <label for="gwStep2Size">QR Export Size (Pixels)</label>
+                  <select id="gwStep2Size" class="gw-select">
+                    <option value="256">256 × 256 px</option>
+                    <option value="512">512 × 512 px</option>
+                    <option value="1024" selected>1024 × 1024 px</option>
+                    <option value="2048">2048 × 2048 px</option>
+                  </select>
+                </div>
+
+                <div class="gw-field">
+                  <label>Basic QR Color</label>
+                  <div class="gw-color-presets">
+                    <button type="button" class="gw-swatch-btn active" data-basic-col="black">
+                      <span class="gw-swatch-dot" style="background:#0b132b"></span><span>Black</span>
+                    </button>
+                    <button type="button" class="gw-swatch-btn" data-basic-col="darkblue">
+                      <span class="gw-swatch-dot" style="background:#003d7a"></span><span>Dark Blue</span>
+                    </button>
+                    <button type="button" class="gw-swatch-btn" data-basic-col="brand">
+                      <span class="gw-swatch-dot" style="background:#056cb8"></span><span>Brand</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="gw-field">
+                  <label for="gwStep2BrandPick">Custom Brand Color (used when Brand preset is selected)</label>
+                  <input type="color" id="gwStep2BrandPick" class="gw-color-inp" value="#056cb8" />
+                </div>
+
+                <div class="gw-alert is-warn">
+                  Your QR code directs customers to the URL you provided. Make sure it opens the correct Google review page. Advanced QR dot styles and colors are available in Step 4.
+                </div>
+              </div>
+            </div>
+
+            <div class="gw-step-footer">
+              <button type="button" class="gw-btn" id="gwStep2BackBtn">← Back to Business Details</button>
+              <button type="button" class="gw-btn primary" id="gwStep2NextBtn">Continue to Templates →</button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               STEP 3 – CHOOSE DESIGN TEMPLATE (30 TEMPLATES GALLERY)
+               ============================================================ -->
+          <section class="gw-step-panel" id="wizStep3" hidden aria-labelledby="gwS3Head">
+            <div class="gw-step-head">
+              <div>
+                <h2 id="gwS3Head">Step 3 — Choose a Design Template</h2>
+                <p>Select one of 30 professionally designed promotional templates. You will personalize fonts, colors, copy, and format in Step 4.</p>
+              </div>
+              <input type="search" id="gwTplSearch" class="gw-input" style="max-width:240px" placeholder="Search 30 templates..." aria-label="Search templates" />
+            </div>
+
+            <div class="gw-cat-bar">
+              <div class="gw-cat-pills" role="tablist" aria-label="Template categories">
+                <button type="button" class="gw-cat-btn active" data-cat="All">All (30)</button>
+                <button type="button" class="gw-cat-btn" data-cat="Minimal &amp; Professional">Minimal &amp; Professional</button>
+                <button type="button" class="gw-cat-btn" data-cat="Premium &amp; Luxury">Premium &amp; Luxury</button>
+                <button type="button" class="gw-cat-btn" data-cat="Restaurant &amp; Cafe">Restaurant &amp; Cafe</button>
+                <button type="button" class="gw-cat-btn" data-cat="Retail &amp; Shopping">Retail &amp; Shopping</button>
+                <button type="button" class="gw-cat-btn" data-cat="Creative &amp; Modern">Creative &amp; Modern</button>
+                <button type="button" class="gw-cat-btn" data-cat="Service Businesses">Service Businesses</button>
+              </div>
+            </div>
+
+            <!-- Larger Live Preview Banner when a Template is Selected -->
+            <div class="gw-tpl-preview-banner" id="gwStep3SelectedPreview" hidden>
+              <div id="gwStep3PreviewThumb"></div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#066a32">Selected Template Preview</span>
+                <h3 id="gwStep3PreviewName" style="margin:0;font-size:21px;color:var(--ink)">—</h3>
+                <p id="gwStep3PreviewCat" style="margin:0;font-size:13.5px;color:var(--muted)"></p>
+                <p class="gw-hint">Click <strong>Continue to Customize</strong> below to adjust headlines, colors, logo size, QR dot styles, or switch to Table Tent, Poster, Sticker, or Instagram sizes.</p>
+              </div>
+            </div>
+
+            <div class="gw-tpl-grid" id="gwTplGrid"></div>
+
+            <div class="gw-alert is-warn" id="gwStep3Err">Select a template card above to unlock Step 4 (Customize Design).</div>
+
+            <div class="gw-step-footer">
+              <button type="button" class="gw-btn" id="gwStep3BackBtn">← Back to QR Code</button>
+              <button type="button" class="gw-btn primary" id="gwStep3NextBtn" disabled>Continue to Customize →</button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               STEP 4 – CUSTOMIZE DESIGN
+               ============================================================ -->
+          <section class="gw-step-panel" id="wizStep4" hidden aria-labelledby="gwS4Head">
+            <div class="gw-step-head">
+              <div>
+                <h2 id="gwS4Head">Step 4 — Customize Your Design</h2>
+                <p>Fine-tune branding, copy, QR styling, typography, layout spacing, and promotional format with instant live preview.</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <button type="button" class="gw-btn" id="gwUndoBtn" style="min-height:32px;font-size:12px" disabled>Undo</button>
+                <button type="button" class="gw-btn" id="gwRedoBtn" style="min-height:32px;font-size:12px" disabled>Redo</button>
+                <button type="button" class="gw-btn" id="gwRestoreTplBtn" style="min-height:32px;font-size:12px">Restore Default</button>
+              </div>
+            </div>
+
+            <div class="gw-step4-grid">
+              <!-- Left Sticky Large Live Preview -->
+              <div class="gw-sticky-preview">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+                  <span class="gw-verify-pill" id="gwStep4Verify" data-st="untested">Verifying QR...</span>
+                  <div class="gw-field" style="flex-direction:row;align-items:center;gap:8px">
+                    <label for="gwC4Format" style="white-space:nowrap">Format:</label>
+                    <select id="gwC4Format" class="gw-select" style="width:auto;padding:6px 10px;font-size:12.5px"></select>
+                  </div>
+                </div>
+                <div class="gw-stage">
+                  <div class="gw-stage-inner" id="gwStep4StageInner"></div>
+                </div>
+              </div>
+
+              <!-- Right Organized Customization Tabs -->
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div class="gw-cust-tabs" role="tablist" aria-label="Customization sections">
+                  <button type="button" role="tab" class="gw-cust-tab active" data-ctab="copy">Headline &amp; Branding</button>
+                  <button type="button" role="tab" class="gw-cust-tab" data-ctab="qr">QR Code</button>
+                  <button type="button" role="tab" class="gw-cust-tab" data-ctab="typo">Typography</button>
+                  <button type="button" role="tab" class="gw-cust-tab" data-ctab="layout">Design &amp; Layout</button>
+                </div>
+
+                <!-- Pane 1: Branding & Headline -->
+                <div class="gw-cust-pane active" data-cpane="copy">
+                  <div class="gw-field"><label for="gwC4Headline">Headline</label><input type="text" id="gwC4Headline" class="gw-input" /></div>
+                  <div class="gw-chips-row" id="gwHeadChips"></div>
+                  <div class="gw-field"><label for="gwC4Subtitle">Subtitle</label><input type="text" id="gwC4Subtitle" class="gw-input" /></div>
+                  <div class="gw-field"><label for="gwC4Cta">Call-to-Action Below QR</label><input type="text" id="gwC4Cta" class="gw-input" /></div>
+                  <hr style="border:0;border-top:1px solid var(--line);margin:4px 0" />
+                  <div class="gw-field"><label for="gwC4BizName">Business Name</label><input type="text" id="gwC4BizName" class="gw-input" /></div>
+                  <div class="gw-grid-2">
+                    <div class="gw-field"><label for="gwC4Tagline">Tagline</label><input type="text" id="gwC4Tagline" class="gw-input" /></div>
+                    <div class="gw-field"><label for="gwC4Phone">Phone</label><input type="text" id="gwC4Phone" class="gw-input" /></div>
+                  </div>
+                  <div class="gw-grid-2">
+                    <div class="gw-field"><label for="gwC4Address">Address</label><input type="text" id="gwC4Address" class="gw-input" /></div>
+                    <div class="gw-field"><label for="gwC4Website">Website</label><input type="url" id="gwC4Website" class="gw-input" /></div>
+                  </div>
+                  <label class="gw-btn" for="gwC4LogoInput" style="width:100%">
+                    Upload / Replace Business Logo
+                    <input type="file" id="gwC4LogoInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
+                  </label>
+                </div>
+
+                <!-- Pane 2: QR Code Styling -->
+                <div class="gw-cust-pane" data-cpane="qr">
+                  <div class="gw-grid-2">
+                    <div class="gw-field"><label for="gwC4QrFg">Foreground Color</label><input type="color" id="gwC4QrFg" class="gw-color-inp" /></div>
+                    <div class="gw-field"><label for="gwC4QrBg">Background Color</label><input type="color" id="gwC4QrBg" class="gw-color-inp" /></div>
+                    <div class="gw-field"><label for="gwC4DotStyle">Dot Style</label>
+                      <select id="gwC4DotStyle" class="gw-select">
+                        <option value="square">Square Modules</option>
+                        <option value="rounded">Rounded Modules</option>
+                        <option value="dots">Circular Dots</option>
+                      </select>
+                    </div>
+                    <div class="gw-field"><label for="gwC4FinderStyle">Finder Pattern Style</label>
+                      <select id="gwC4FinderStyle" class="gw-select">
+                        <option value="square">Square Finders</option>
+                        <option value="rounded">Rounded Finders</option>
+                      </select>
+                    </div>
+                    <div class="gw-field"><label for="gwC4QrScale">QR Size Scale</label><input type="range" id="gwC4QrScale" min="0.78" max="1.15" step="0.03" value="1" /></div>
+                    <div class="gw-field"><label for="gwC4QrPos">QR Positioning</label>
+                      <select id="gwC4QrPos" class="gw-select">
+                        <option value="center">Center</option>
+                        <option value="upper">Upper</option>
+                        <option value="lower">Lower</option>
+                      </select>
+                    </div>
+                  </div>
+                  <label class="gw-toggle"><input type="checkbox" id="gwC4CenterLogo" checked /><span>Display center logo inside QR code</span></label>
+                  <div class="gw-grid-2">
+                    <div class="gw-field"><label for="gwC4LogoSize">Logo Size (%)</label><input type="range" id="gwC4LogoSize" min="12" max="24" step="1" value="20" /></div>
+                    <label class="gw-toggle" style="align-self:end"><input type="checkbox" id="gwC4LogoWhite" checked /><span>White bg behind logo</span></label>
+                  </div>
+                </div>
+
+                <!-- Pane 3: Typography -->
+                <div class="gw-cust-pane" data-cpane="typo">
+                  <div class="gw-field"><label for="gwC4Font">Font Family</label>
+                    <select id="gwC4Font" class="gw-select">
+                      <option value="Inter">Inter</option>
+                      <option value="Roboto">Roboto</option>
+                      <option value="Poppins">Poppins</option>
+                      <option value="Montserrat">Montserrat</option>
+                      <option value="Lato">Lato</option>
+                      <option value="Playfair Display">Playfair Display</option>
+                      <option value="Open Sans">Open Sans</option>
+                    </select>
+                  </div>
+                  <div class="gw-grid-2">
+                    <div class="gw-field"><label for="gwC4FontSize">Font Size Scale</label><input type="range" id="gwC4FontSize" min="0.8" max="1.2" step="0.05" value="1" /></div>
+                    <div class="gw-field"><label for="gwC4FontWeight">Font Weight</label>
+                      <select id="gwC4FontWeight" class="gw-select">
+                        <option value="500">Medium (500)</option>
+                        <option value="600">Semi-Bold (600)</option>
+                        <option value="700">Bold (700)</option>
+                        <option value="800" selected>Extra-Bold (800)</option>
+                      </select>
+                    </div>
+                    <div class="gw-field"><label for="gwC4TextCol">Text Color</label><input type="color" id="gwC4TextCol" class="gw-color-inp" /></div>
+                    <div class="gw-field"><label for="gwC4Align">Text Alignment</label>
+                      <select id="gwC4Align" class="gw-select">
+                        <option value="center">Center</option>
+                        <option value="left">Left</option>
+                        <option value="right">Right</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 4: Design & Layout Positioning -->
+                <div class="gw-cust-pane" data-cpane="layout">
+                  <div class="gw-grid-2">
+                    <div class="gw-field"><label for="gwC4BgCol">Background Color</label><input type="color" id="gwC4BgCol" class="gw-color-inp" /></div>
+                    <div class="gw-field"><label for="gwC4AccentCol">Accent Color</label><input type="color" id="gwC4AccentCol" class="gw-color-inp" /></div>
+                    <div class="gw-field"><label for="gwC4Radius">Corner Radius (px)</label><input type="number" id="gwC4Radius" class="gw-input" min="0" max="48" value="20" /></div>
+                    <div class="gw-field"><label for="gwC4Spacing">Vertical Spacing</label><input type="range" id="gwC4Spacing" min="0.8" max="1.25" step="0.05" value="1" /></div>
+                    <div class="gw-field"><label for="gwC4HeadOff">Move Headline Y (px)</label><input type="range" id="gwC4HeadOff" min="-36" max="36" step="2" value="0" /></div>
+                    <div class="gw-field"><label for="gwC4CtaOff">Move CTA Text Y (px)</label><input type="range" id="gwC4CtaOff" min="-36" max="36" step="2" value="0" /></div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <label class="gw-toggle"><input type="checkbox" id="gwC4Border" /><span>Show outer border</span></label>
+                    <label class="gw-toggle"><input type="checkbox" id="gwC4Decor" checked /><span>Show decorative elements &amp; stars</span></label>
+                    <label class="gw-toggle"><input type="checkbox" id="gwC4ShowTag" checked /><span>Show business tagline</span></label>
+                    <label class="gw-toggle"><input type="checkbox" id="gwC4ShowAddr" checked /><span>Show business address</span></label>
+                    <label class="gw-toggle"><input type="checkbox" id="gwC4ShowContact" checked /><span>Show phone &amp; website</span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gw-step-footer">
+              <button type="button" class="gw-btn" id="gwStep4BackBtn">← Back to Templates</button>
+              <button type="button" class="gw-btn primary" id="gwStep4NextBtn">Continue to Preview &amp; Download →</button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               STEP 5 – PREVIEW & DOWNLOAD
+               ============================================================ -->
+          <section class="gw-step-panel" id="wizStep5" hidden aria-labelledby="gwS5Head">
+            <div class="gw-step-head">
+              <div>
+                <h2 id="gwS5Head">Step 5 — Final Preview &amp; Download</h2>
+                <p id="gwStep5Summary">Inspect your completed design and download high-resolution QR codes or print-ready posters.</p>
+              </div>
+              <span class="gw-verify-pill" id="gwStep5Verify" data-st="untested">Verifying QR...</span>
+            </div>
+
+            <div class="gw-step5-grid">
+              <!-- Large Completed Preview -->
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px" class="gw-no-print">
+                  <div class="gw-cust-tabs" role="tablist" aria-label="Final preview mode" style="flex:0 0 auto">
+                    <button type="button" class="gw-cust-tab active" data-prev-mode="desktop">Desktop</button>
+                    <button type="button" class="gw-cust-tab" data-prev-mode="mobile">Mobile</button>
+                    <button type="button" class="gw-cust-tab" data-prev-mode="print">Print</button>
+                    <button type="button" class="gw-cust-tab" data-prev-mode="qr_only">QR Only</button>
+                  </div>
+
+                  <div style="display:inline-flex;align-items:center;gap:5px">
+                    <button type="button" class="gw-btn" id="gwZoomOutBtn" style="min-height:30px;padding:0 9px">−</button>
+                    <strong id="gwStep5ZoomLbl" style="font-size:12px;min-width:42px;text-align:center">100%</strong>
+                    <button type="button" class="gw-btn" id="gwZoomInBtn" style="min-height:30px;padding:0 9px">+</button>
+                    <button type="button" class="gw-btn" id="gwZoomResetBtn" style="min-height:30px;padding:0 9px;font-size:11.5px">Reset</button>
+                  </div>
+                </div>
+
+                <div class="gw-stage" id="gwStep5Stage">
+                  <div class="gw-stage-inner" id="gwStep5StageInner"></div>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:8px" class="gw-no-print">
+                  <button type="button" class="gw-btn" id="gwStep5TestBtn">Test QR Destination ↗</button>
+                  <button type="button" class="gw-btn" id="gwStep5EditBtn">Edit Design (Step 4)</button>
+                </div>
+              </div>
+
+              <!-- Download & Print Settings -->
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <div class="gw-dl-card">
+                  <h3>Print &amp; Export Quality</h3>
+                  <div class="gw-grid-2">
+                    <div class="gw-field">
+                      <label for="gwPrintPaper">PDF Print Paper</label>
+                      <select id="gwPrintPaper" class="gw-select">
+                        <option value="match" selected>Match Selected Format</option>
+                        <option value="a4">A4 (210 × 297 mm)</option>
+                        <option value="a5">A5 (148 × 210 mm)</option>
+                        <option value="custom">Custom Dimensions (mm)</option>
+                      </select>
+                    </div>
+                    <div class="gw-field">
+                      <label for="gwExportQual">Export Quality</label>
+                      <select id="gwExportQual" class="gw-select">
+                        <option value="standard">Standard Quality</option>
+                        <option value="high" selected>High Quality (2×)</option>
+                        <option value="print">Print Quality (3×)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="gw-grid-2" id="gwCustomPaperRow" hidden>
+                    <div class="gw-field"><label for="gwCustomMmW">Width (mm)</label><input type="number" id="gwCustomMmW" class="gw-input" min="40" max="600" value="150" /></div>
+                    <div class="gw-field"><label for="gwCustomMmH">Height (mm)</label><input type="number" id="gwCustomMmH" class="gw-input" min="40" max="600" value="200" /></div>
+                  </div>
+                </div>
+
+                <div class="gw-dl-card">
+                  <h3>Complete Design Downloads</h3>
+                  <div class="gw-dl-btns">
+                    <button type="button" class="gw-btn primary" id="gwDlDesPdf">Download PDF</button>
+                    <button type="button" class="gw-btn blue" id="gwDlDesPng">Download PNG</button>
+                    <button type="button" class="gw-btn" id="gwDlDesJpg">Download JPG</button>
+                    <button type="button" class="gw-btn" id="gwDlDesSvg">Vector SVG</button>
+                  </div>
+                </div>
+
+                <div class="gw-dl-card">
+                  <h3>QR Code Only Downloads</h3>
+                  <div class="gw-dl-btns">
+                    <button type="button" class="gw-btn" id="gwDlQrPng">QR PNG</button>
+                    <button type="button" class="gw-btn" id="gwDlQrSvg">QR SVG</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gw-step-footer">
+              <button type="button" class="gw-btn" id="gwStep5BackBtn">← Back to Customize</button>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <button type="button" class="gw-btn" id="gwStartNewBtn">Start New QR Code</button>
+                <button type="button" class="gw-btn blue" id="gwMainDlQrBtn">Download QR Code</button>
+                <button type="button" class="gw-btn primary" id="gwMainDlDesBtn">Download Design</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="gw-privacy-box">
+            <strong>100% Browser-Local &amp; Private:</strong> Your business details, logos, and Google review QR codes are generated entirely in your browser. Open Sign never requests Google credentials, never connects to Google Business Profile APIs, and never uploads your files.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATIONAL SEO CONTENT SECTIONS ============ -->
+      <section class="saas-section" aria-labelledby="gwWhatTitle">
+        <div class="saas-container">
+          <div class="gw-guide-grid">
+            <div class="gw-info-card">
+              <span class="section-kicker">Local visibility</span>
+              <h2 id="gwWhatTitle">What Is a Google Review QR Code?</h2>
+              <p>
+                A Google Review QR code turns your Google Business Profile review link into a scannable graphic that customers can open with any phone camera. It removes friction at checkout counters, cafe tables, and reception desks so satisfied customers can share honest feedback in seconds.
+              </p>
+            </div>
+
+            <div class="gw-info-card">
+              <span class="section-kicker">Quick setup</span>
+              <h2>How to Find Your Google Review Link</h2>
+              <ol>
+                <li>Sign in to the Google account managing your Google Business Profile.</li>
+                <li>Search your business name on Google Search or Maps.</li>
+                <li>Click <strong>Ask for reviews</strong> on your profile dashboard.</li>
+                <li>Copy your unique <code>g.page/r/.../review</code> link and paste it into Step 1.</li>
+              </ol>
+            </div>
+
+            <div class="gw-info-card">
+              <span class="section-kicker">5-step wizard</span>
+              <h2>How to Generate a Google Review QR Code</h2>
+              <p>
+                Complete Step 1 with your business name and review link, verify your scannable QR code in Step 2, pick one of 30 tailored templates in Step 3, customize fonts, colors, logo, and promotional format in Step 4, and download crisp PNG, SVG, JPG, or print-ready PDF files in Step 5.
+              </p>
+            </div>
+
+            <div class="gw-info-card">
+              <span class="section-kicker">Print &amp; placement tips</span>
+              <h2>How to Print and Use QR Codes</h2>
+              <ul>
+                <li>Export <strong>Print Quality (3×)</strong> PDF or <strong>Vector SVG</strong> for sharp A4/A5 posters, Table Tents, Window Stickers, and Business Cards.</li>
+                <li>Always keep high dark-on-light contrast and an unobstructed quiet zone around the QR code.</li>
+                <li>Test your printed QR code with both iOS and Android cameras before printing bulk copies.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FREQUENTLY ASKED QUESTIONS ============ -->
+      <section class="sg-faq-band" aria-labelledby="gwFaqTitle">
+        <div class="saas-container">
+          <div class="section-head">
+            <span class="section-kicker">Frequently asked questions</span>
+            <h2 class="section-title" id="gwFaqTitle">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="sg-faq-list">
+            <details class="sg-faq-item" open>
+              <summary>
+                <span>1. Do Google Business Profile QR codes generated here ever expire?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>No. Every QR code encodes your exact destination URL directly as a static QR code with no third-party redirector or subscription limit.</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>2. Will my business details be lost if I go back to an earlier step?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>No. The 5-step wizard preserves your business details, uploaded logo, review URL, and design choices as you move backward or forward—and automatically regenerates your QR code if you update your link in Step 1.</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>3. Can I print Table Tents, Window Stickers, and A4 Posters directly from here?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>Yes. Choose Square Card, Table Tent (with Front + Back PDF pages), Counter Display, Window Sticker, Business Card, A4/A5 Poster, or Instagram formats in Step 4 and export Print Quality PDF, PNG, JPG, or SVG in Step 5.</p>
+              </div>
+            </details>
+
+            <details class="sg-faq-item">
+              <summary>
+                <span>4. Does Open Sign need access to my Google account?</span>
+                <span class="sg-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="sg-faq-body">
+                <p>No. Simply paste your public Google review link into Step 1—no Google login, API connection, or Open Sign account is ever required.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RELATED OPEN SIGN TOOLS ============ -->
+      <section class="saas-section" aria-labelledby="gwRelatedTitle">
+        <div class="saas-container">
+          <div class="section-head">
+            <span class="section-kicker">More SEO &amp; QR Tools</span>
+            <h2 class="section-title" id="gwRelatedTitle">Related Open Sign Tools</h2>
+          </div>
+
+          <div class="gw-related-grid">
+            <a class="gw-related-card" href="../qr-code-generator/index.html">
+              <span class="gw-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2"/></svg></span>
+              <h3>QR Code Generator</h3>
+              <p>Create custom static QR codes for URLs, Wi-Fi, vCards, WhatsApp, and email.</p>
+              <span class="gw-related-url">Open QR Code Generator →</span>
+            </a>
+
+            <a class="gw-related-card" href="../open-graph-generator/index.html">
+              <span class="gw-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+              <h3>Open Graph Generator</h3>
+              <p>Preview and build Facebook, LinkedIn, WhatsApp, and X social meta tags.</p>
+              <span class="gw-related-url">Open Open Graph Generator →</span>
+            </a>
+
+            <a class="gw-related-card" href="../meta-tag-generator/index.html">
+              <span class="gw-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              <h3>Meta Tag Generator</h3>
+              <p>Build SEO titles, meta descriptions, and canonical tags with SERP preview.</p>
+              <span class="gw-related-url">Open Meta Tag Generator →</span>
+            </a>
+
+            <a class="gw-related-card" href="../schema-markup-generator/index.html">
+              <span class="gw-related-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+              <h3>Schema Markup Generator</h3>
+              <p>Generate LocalBusiness Schema.org JSON-LD markup for local Google search.</p>
+              <span class="gw-related-url">Open Schema Generator →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Brand & Social Column -->
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="../../index.html" aria-label="Open Sign home">
+            <img class="footer-logo" src="../../assets/open sign logo.png" alt="Open Sign logo" width="156" height="42" />
+          </a>
+          <p class="footer-tagline">
+            Enterprise-grade eSignature, smart PDF utilities, and business document tools engineered for speed, precision, and zero-retention browser privacy.
+          </p>
+          <div class="footer-socials" aria-label="Open Sign social media">
+            <a class="footer-social-btn" href="https://www.linkedin.com/company/opensignin/" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 1: E-Signature -->
+        <div class="footer-col">
+          <p class="footer-col-title">E-Signature</p>
+          <nav class="footer-links" aria-label="Footer E-Signature tools">
+            <a href="../../index.html">Sign PDF Online</a>
+            <a href="../../index.html#features">Smart Sign Auto-Detect</a>
+            <a href="../../signature-generator.html">Signature Generator</a>
+            <a href="../../index.html#workflow">How It Works</a>
+          </nav>
+        </div>
+
+        <!-- Column 2: PDF & Document -->
+        <div class="footer-col">
+          <p class="footer-col-title">PDF &amp; Document</p>
+          <nav class="footer-links" aria-label="Footer PDF and Document tools">
+            <a href="../../tools/pdf-editor/index.html">PDF Editor</a>
+            <a href="../../tools/pdf-merger/index.html">PDF Merger</a>
+            <a href="../../tools/pdf-compressor/index.html">PDF Compressor</a>
+            <a href="../../tools/pdf-splitter/index.html">PDF Splitter</a>
+            <a href="../pdf-to-jpg/index.html">PDF to JPG Converter</a>
+            <span class="footer-soon-item" aria-disabled="true">JPG to PDF Converter <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Watermark Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Page Number Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Metadata Editor <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 3: Human Resource -->
+        <div class="footer-col">
+          <p class="footer-col-title">Human Resource</p>
+          <nav class="footer-links" aria-label="Footer Human Resource tools">
+            <a href="../../payslip-generator.html">Payslip Generator</a>
+            <a href="../../tools/bulk-payslip-generator/index.html">Bulk Payslip Generator</a>
+            <a href="../../tools/attendance-sheet-generator/index.html">Attendance Sheet Generator</a>
+            <a href="../../tools/kpi-kra-calculator/index.html">KPI &amp; KRA Calculator</a>
+            <span class="footer-soon-item" aria-disabled="true">Salary &amp; Payroll Tools <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">HR Documents &amp; Leave <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">Recruitment &amp; KPI <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 4: Business -->
+        <div class="footer-col">
+          <p class="footer-col-title">Business</p>
+          <nav class="footer-links" aria-label="Footer Business tools">
+            <a href="../../invoice-generator.html">Invoice Generator</a>
+            <a href="../quotation-generator/index.html">Quotation Generator</a>
+            <a href="./" aria-current="page">Google Review Generator</a>
+          </nav>
+        </div>
+
+        <!-- Column 5: SEO & Marketing -->
+        <div class="footer-col">
+          <p class="footer-col-title">SEO &amp; Marketing</p>
+          <nav class="footer-links" aria-label="Footer SEO and Marketing tools">
+            <a href="../robots-txt-generator/index.html">Robots.txt Generator</a>
+            <a href="../meta-tag-generator/index.html">Meta Tag Generator</a>
+            <a href="../open-graph-generator/index.html">Open Graph Generator</a>
+            <a href="../schema-markup-generator/index.html">Schema Markup Generator</a>
+            <span class="footer-soon-item" aria-disabled="true">Sitemap Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">UTM Link Builder <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 6: Developer & Utility -->
+        <div class="footer-col">
+          <p class="footer-col-title">Developer &amp; Utility</p>
+          <nav class="footer-links" aria-label="Footer Developer and Utility tools">
+            <a href="../json-xml-formatter/index.html">JSON &amp; XML Formatter</a>
+            <a href="../qr-code-generator/index.html">QR Code Generator</a>
+            <a href="../ai-metadata-remover/index.html">AI &amp; Metadata Remover</a>
+          </nav>
+        </div>
+
+        <!-- Column 7: Company -->
+        <div class="footer-col">
+          <p class="footer-col-title">Company</p>
+          <nav class="footer-links" aria-label="Footer Company navigation">
+            <a href="../../index.html">Home</a>
+            <a href="../../about.html">About Us</a>
+            <a href="../../about.html#security">Security &amp; Privacy</a>
+            <a href="../../contact.html">Contact Us</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Open Sign. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="../../about.html">About Us</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../about.html#security">Privacy &amp; Security</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../nav.js"></script>
+  <script src="gbp-qr-wizard.js"></script>
+</body>
+</html>

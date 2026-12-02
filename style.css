@@ -2991,8 +2991,8 @@ body[data-view="processing"] .menu-toggle {
 
 .footer-top {
   display: grid;
-  grid-template-columns: minmax(230px, 1.45fr) repeat(4, minmax(135px, 1fr));
-  gap: 32px 28px;
+  grid-template-columns: minmax(230px, 1.35fr) repeat(3, minmax(160px, 1fr));
+  gap: 36px 32px;
   align-items: start;
 }
 
