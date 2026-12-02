@@ -1,6 +1,7 @@
 /* =========================================================
-   Open Sign — Indian Statutory & Global Payslip Generator
-   Inherits Open Sign Cobalt/Inkwell/Ecru design tokens.
+   Open Sign — Enhanced Statutory & Global Payslip Generator
+   Inherits Open Sign global design system tokens & preserves
+   all existing payslip classes and templates.
    ========================================================= */
 
 body[data-view="payslip"] {
@@ -46,6 +47,258 @@ body[data-view="payslip"] {
   background: rgba(217, 45, 32, 0.12);
 }
 
+/* ---------- Quick Section Jump Nav & Autosave Status ---------- */
+.ps-subnav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.ps-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ps-jump-link {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+  background: var(--surface-tint);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.ps-jump-link:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ps-autosave-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #066a32;
+}
+
+.ps-autosave-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #089949;
+}
+
+/* ---------- Compact Sticky Salary Summary Strip ---------- */
+.ps-compact-summary {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 0 10px 28px -22px rgba(11, 19, 43, 0.18);
+}
+
+.ps-sum-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-tint);
+  min-width: 0;
+}
+
+.ps-sum-pill span {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps-sum-pill strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps-sum-pill.is-net {
+  background: rgba(5, 108, 184, 0.09);
+  border: 1px solid rgba(5, 108, 184, 0.22);
+}
+
+.ps-sum-pill.is-net strong {
+  color: var(--accent);
+}
+
+.ps-sum-pill.is-earn strong {
+  color: #066a32;
+}
+
+.ps-sum-pill.is-deduct strong {
+  color: #b42318;
+}
+
+/* ---------- Salary Structure Presets & CTC Panel ---------- */
+.ps-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ps-preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface-tint);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.ps-preset-btn strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ps-preset-btn span {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.ps-preset-btn:hover,
+.ps-preset-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ps-preset-btn.active strong {
+  color: var(--accent);
+}
+
+.ps-struct-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ps-struct-summary strong {
+  color: var(--ink);
+}
+
+/* Expandable Feature Panels (CTC Calculator, Attendance/Overtime, Breakdown) */
+details.ps-subpanel {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+details.ps-subpanel > summary {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--surface-tint);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+details.ps-subpanel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ps-subpanel-body {
+  padding: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ps-ctc-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+}
+
+.ps-ctc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 4px;
+}
+
+.ps-ctc-row span {
+  color: var(--muted);
+}
+
+.ps-ctc-row strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-notice {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.48;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: #78350f;
+}
+
+.ps-notice.is-info {
+  background: rgba(5, 108, 184, 0.06);
+  border-color: rgba(5, 108, 184, 0.2);
+  color: var(--ink);
+}
+
 /* ---------- Custom Employee Fields ---------- */
 .ps-custom-list {
   display: flex;
@@ -60,10 +313,10 @@ body[data-view="payslip"] {
   align-items: center;
 }
 
-/* ---------- Two-Column Earnings & Deductions Editor ---------- */
+/* ---------- Enhanced Earnings, Deductions & Employer Contributions ---------- */
 .ps-income-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -79,6 +332,7 @@ body[data-view="payslip"] {
 
 .ps-income-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -99,11 +353,101 @@ body[data-view="payslip"] {
   gap: 8px;
 }
 
+.ps-comp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  transition: border-color 0.15s, opacity 0.15s;
+}
+
+.ps-comp-card.is-dragging {
+  opacity: 0.45;
+  border-style: dashed;
+  border-color: var(--accent);
+}
+
+.ps-comp-card.is-hidden-comp {
+  opacity: 0.62;
+  background: #f8fafc;
+}
+
 .ps-comp-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) auto;
+  grid-template-columns: 22px minmax(0, 1.3fr) 92px minmax(92px, 0.78fr) auto;
   gap: 6px;
   align-items: center;
+}
+
+.ps-drag-handle {
+  width: 22px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  cursor: grab;
+  font-size: 14px;
+  user-select: none;
+}
+
+.ps-drag-handle:active {
+  cursor: grabbing;
+}
+
+.ps-comp-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ps-comp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.ps-comp-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.ps-tag-chip {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.ps-tag-chip.is-formula {
+  background: rgba(5, 108, 184, 0.1);
+  border-color: rgba(5, 108, 184, 0.25);
+  color: var(--accent);
+}
+
+.ps-tag-chip.is-var {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #92400e;
+}
+
+.ps-tag-chip.is-err {
+  background: rgba(228, 37, 39, 0.12);
+  border-color: rgba(228, 37, 39, 0.3);
+  color: #b42318;
 }
 
 .ps-income-total {
@@ -137,7 +481,7 @@ body[data-view="payslip"] {
   padding: 16px 18px;
   border-radius: 10px;
   border: 1.5px solid rgba(5, 108, 184, 0.28);
-  background: linear-gradient(135deg, rgba(5, 108, 184, 0.06) 0%, rgba(203, 194, 255, 0.2) 100%);
+  background: linear-gradient(135deg, rgba(5, 108, 184, 0.06) 0%, rgba(219, 234, 254, 0.45) 100%);
 }
 
 .ps-net-copy {
@@ -190,24 +534,148 @@ body[data-view="payslip"] {
   background: var(--ecru);
 }
 
-/* ---------- Printable A4 Payslip Preview Sheet ---------- */
+/* ---------- Modals (Formula Builder, Component Library, Profiles, Duplicate) ---------- */
+.ps-modal {
+  width: min(640px, calc(100vw - 24px));
+}
+
+.ps-modal-sm {
+  width: min(440px, calc(100vw - 24px));
+}
+
+.ps-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ps-ref-chip {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-tint);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ps-ref-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ps-lib-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ps-lib-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s, background-color 0.14s;
+}
+
+.ps-lib-item:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ps-lib-item strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.ps-lib-item span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.ps-profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 44vh;
+  overflow-y: auto;
+}
+
+.ps-profile-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-tint);
+}
+
+.ps-var-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+/* ---------- Printable A4 Payslip Preview Sheet (5 Templates) ---------- */
 .ps-paper {
   --ps-accent: #056cb8;
+  --ps-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  position: relative;
   width: 100%;
   min-height: 690px;
   background: #ffffff;
   color: #141413;
-  border: 1px solid rgba(19, 0, 50, 0.12);
+  border: 1px solid rgba(11, 19, 43, 0.14);
   border-radius: 6px;
-  box-shadow: 0 18px 44px -24px rgba(19, 0, 50, 0.25);
+  box-shadow: 0 18px 44px -24px rgba(11, 19, 43, 0.25);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  font-family: var(--ps-font);
   font-size: 12.5px;
   line-height: 1.5;
 }
 
+.ps-watermark-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.ps-watermark-layer span {
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ps-accent);
+  opacity: 0.08;
+  transform: rotate(-32deg);
+  white-space: nowrap;
+}
+
 .ps-paper-head {
+  position: relative;
+  z-index: 3;
   padding: 22px 26px 18px;
   display: flex;
   justify-content: space-between;
@@ -216,18 +684,73 @@ body[data-view="payslip"] {
   border-bottom: 2px solid var(--ps-accent);
 }
 
+.ps-paper-head.logo-center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ps-paper-head.logo-center .ps-brand-col,
+.ps-paper-head.logo-center .ps-period-col {
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ps-paper-head.logo-right .ps-brand-col {
+  flex-direction: row-reverse;
+}
+
+/* Template: Modern */
 .ps-paper[data-template="modern"] .ps-paper-head {
-  background: linear-gradient(135deg, var(--ps-accent) 0%, #130032 135%);
+  background: linear-gradient(135deg, var(--ps-accent) 0%, #0b132b 135%);
   color: #ffffff;
   border-bottom: 0;
 }
 
 .ps-paper[data-template="modern"] .ps-head-muted {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.84);
 }
 
+.ps-paper[data-template="modern"] .ps-period-val {
+  color: #ffffff;
+}
+
+/* Template: Minimal */
 .ps-paper[data-template="minimal"] .ps-paper-head {
-  border-bottom: 1px solid rgba(19, 0, 50, 0.14);
+  border-bottom: 1px solid rgba(11, 19, 43, 0.14);
+}
+
+/* Template: Professional */
+.ps-paper[data-template="professional"] {
+  border-top: 6px solid var(--ps-accent);
+  border-radius: 2px;
+}
+
+.ps-paper[data-template="professional"] .ps-paper-head {
+  background: #f8fafc;
+  border-bottom: 1.5px solid #cbd5e1;
+}
+
+/* Template: Detailed */
+.ps-paper[data-template="detailed"] {
+  border: 1.5px solid #0b132b;
+  border-radius: 2px;
+}
+
+.ps-paper[data-template="detailed"] .ps-paper-head {
+  background: #0b132b;
+  color: #ffffff;
+  border-bottom: 3px solid var(--ps-accent);
+}
+
+.ps-paper[data-template="detailed"] .ps-head-muted {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ps-paper[data-template="detailed"] .ps-period-val {
+  color: #fed600;
 }
 
 .ps-brand-col {
@@ -256,7 +779,7 @@ body[data-view="payslip"] {
 }
 
 .ps-head-muted {
-  color: #564c6b;
+  color: #4a5568;
   font-size: 11px;
   white-space: pre-line;
   margin-top: 2px;
@@ -285,15 +808,20 @@ body[data-view="payslip"] {
   letter-spacing: -0.02em;
 }
 
-.ps-paper[data-template="modern"] .ps-period-val {
-  color: #ffffff;
+.ps-ref-badge {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-top: 2px;
 }
 
 .ps-paper-body {
-  padding: 20px 26px 24px;
+  position: relative;
+  z-index: 3;
+  padding: 18px 24px 22px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 15px;
   flex: 1;
 }
 
@@ -301,18 +829,18 @@ body[data-view="payslip"] {
 .ps-summary-band {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-  gap: 16px;
+  gap: 14px;
   align-items: stretch;
 }
 
 .ps-emp-card {
-  border: 1px solid rgba(19, 0, 50, 0.1);
+  border: 1px solid rgba(11, 19, 43, 0.12);
   border-radius: 8px;
-  padding: 12px 14px;
-  background: #fcfbfd;
+  padding: 11px 13px;
+  background: #fafbfd;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .ps-section-cap {
@@ -326,7 +854,7 @@ body[data-view="payslip"] {
 .ps-emp-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 14px;
+  gap: 5px 14px;
 }
 
 .ps-emp-kv {
@@ -334,25 +862,25 @@ body[data-view="payslip"] {
   justify-content: space-between;
   gap: 8px;
   font-size: 11px;
-  border-bottom: 1px dotted rgba(19, 0, 50, 0.08);
+  border-bottom: 1px dotted rgba(11, 19, 43, 0.1);
   padding-bottom: 3px;
 }
 
 .ps-emp-kv span {
-  color: #5c556c;
+  color: #4a5568;
 }
 
 .ps-emp-kv strong {
-  color: #130032;
+  color: #0b132b;
   text-align: right;
   word-break: break-word;
 }
 
 .ps-net-hero {
   border-radius: 8px;
-  border: 1px solid rgba(21, 128, 61, 0.24);
-  background: linear-gradient(180deg, rgba(21, 128, 61, 0.08) 0%, #f4fbf6 100%);
-  padding: 14px 16px;
+  border: 1px solid rgba(8, 153, 73, 0.25);
+  background: linear-gradient(180deg, rgba(8, 153, 73, 0.08) 0%, #f4fbf6 100%);
+  padding: 13px 15px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -360,22 +888,22 @@ body[data-view="payslip"] {
 }
 
 .ps-net-hero-top {
-  border-left: 3.5px solid #15803d;
+  border-left: 3.5px solid #089949;
   padding-left: 10px;
 }
 
 .ps-net-hero-val {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
-  color: #130032;
+  color: #0b132b;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
 
 .ps-net-hero-lbl {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
-  color: #15803d;
+  color: #066a32;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-top: 2px;
@@ -386,7 +914,7 @@ body[data-view="payslip"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid rgba(21, 128, 61, 0.18);
+  border-top: 1px solid rgba(8, 153, 73, 0.2);
   font-size: 11px;
 }
 
@@ -397,12 +925,12 @@ body[data-view="payslip"] {
 }
 
 .ps-days-split span {
-  color: #564c6b;
+  color: #4a5568;
   font-size: 10px;
 }
 
 .ps-days-split strong {
-  color: #130032;
+  color: #0b132b;
   font-size: 12.5px;
 }
 
@@ -410,7 +938,7 @@ body[data-view="payslip"] {
 .ps-pay-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid rgba(19, 0, 50, 0.12);
+  border: 1px solid rgba(11, 19, 43, 0.14);
   border-radius: 8px;
 }
 
@@ -421,7 +949,7 @@ body[data-view="payslip"] {
 }
 
 .ps-pay-table th {
-  padding: 9px 12px;
+  padding: 8px 11px;
   text-align: left;
   font-size: 10px;
   font-weight: 800;
@@ -432,9 +960,14 @@ body[data-view="payslip"] {
 }
 
 .ps-paper[data-template="minimal"] .ps-pay-table th {
-  background: #f6f4fa;
-  color: #130032;
-  border-bottom: 1.5px solid #130032;
+  background: #f3f5f9;
+  color: #0b132b;
+  border-bottom: 1.5px solid #0b132b;
+}
+
+.ps-paper[data-template="detailed"] .ps-pay-table th {
+  background: #0b132b;
+  color: #ffffff;
 }
 
 .ps-pay-table th.num,
@@ -446,20 +979,41 @@ body[data-view="payslip"] {
 
 .ps-pay-table th.mid-div,
 .ps-pay-table td.mid-div {
-  border-right: 1px solid rgba(19, 0, 50, 0.12);
+  border-right: 1px solid rgba(11, 19, 43, 0.12);
 }
 
 .ps-pay-table td {
-  padding: 7.5px 12px;
-  border-bottom: 1px solid rgba(19, 0, 50, 0.07);
+  padding: 7px 11px;
+  border-bottom: 1px solid rgba(11, 19, 43, 0.07);
 }
 
 .ps-pay-table tr.ps-tot-row td {
-  background: #f8f6fb;
+  background: #f3f5f9;
   font-weight: 800;
-  color: #130032;
+  color: #0b132b;
   border-bottom: 0;
-  border-top: 1.5px solid rgba(19, 0, 50, 0.14);
+  border-top: 1.5px solid rgba(11, 19, 43, 0.14);
+}
+
+.ps-comp-desc-sub {
+  display: block;
+  font-size: 9.5px;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+/* Employer Contributions Strip inside Detailed Payslip */
+.ps-employer-strip {
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(11, 19, 43, 0.12);
+  background: #f8fafc;
+  font-size: 10.5px;
+  color: #334155;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
 }
 
 /* Bottom Net Payable Banner */
@@ -469,10 +1023,10 @@ body[data-view="payslip"] {
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
-  padding: 13px 16px;
+  padding: 12px 15px;
   border-radius: 8px;
-  background: #f6f4fa;
-  border: 1px solid rgba(5, 108, 184, 0.22);
+  background: #f3f5f9;
+  border: 1px solid rgba(5, 108, 184, 0.24);
 }
 
 .ps-net-banner-left {
@@ -483,12 +1037,12 @@ body[data-view="payslip"] {
 
 .ps-net-banner-left strong {
   font-size: 13px;
-  color: #130032;
+  color: #0b132b;
 }
 
 .ps-net-banner-left span {
   font-size: 11px;
-  color: #564c6b;
+  color: #4a5568;
 }
 
 .ps-net-banner-val {
@@ -500,18 +1054,18 @@ body[data-view="payslip"] {
 
 .ps-words-line {
   font-size: 11.5px;
-  color: #3e3650;
+  color: #1e293b;
   text-align: center;
   padding: 6px 10px;
   border-radius: 6px;
-  background: #faf8fc;
-  border: 1px solid rgba(19, 0, 50, 0.07);
+  background: #f8fafc;
+  border: 1px solid rgba(11, 19, 43, 0.08);
 }
 
 .ps-paper-foot {
   margin-top: auto;
   padding-top: 12px;
-  border-top: 1px solid rgba(19, 0, 50, 0.1);
+  border-top: 1px solid rgba(11, 19, 43, 0.1);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -522,8 +1076,21 @@ body[data-view="payslip"] {
 .ps-system-note {
   margin: 0;
   font-size: 10.5px;
-  color: #6b637c;
-  max-width: 58%;
+  color: #64748b;
+  max-width: 56%;
+}
+
+.ps-sig-stamp-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.ps-stamp-preview {
+  max-width: 66px;
+  max-height: 54px;
+  object-fit: contain;
+  opacity: 0.9;
 }
 
 /* ---------- Supporting Educational Sections ---------- */
@@ -619,16 +1186,26 @@ body[data-view="payslip"] {
 
 /* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 1120px) {
+  .ps-compact-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .ps-checklist-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
-  .ps-income-grid,
   .ps-comp-guide-grid,
-  .ps-summary-band {
+  .ps-summary-band,
+  .ps-preset-grid,
+  .ps-ctc-breakdown,
+  .ps-lib-list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ps-comp-row {
+    grid-template-columns: 20px minmax(0, 1fr) 82px minmax(82px, 0.7fr) auto;
   }
 
   .ps-checklist-grid {
@@ -637,6 +1214,18 @@ body[data-view="payslip"] {
 }
 
 @media (max-width: 640px) {
+  .ps-compact-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ps-comp-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ps-drag-handle {
+    display: none;
+  }
+
   .ps-custom-row {
     grid-template-columns: 1fr 1fr auto;
   }

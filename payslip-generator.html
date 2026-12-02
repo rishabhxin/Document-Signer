@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#056CB8" />
-  <meta name="description" content="Open Sign Payslip Generator: Create Indian statutory salary slips online in seconds with Basic, HRA, EPF, PT, TDS, LOP validation, Amount in Words, and instant PDF export." />
+  <meta name="description" content="Open Sign Payslip Generator: Create Indian statutory salary slips online in seconds with Salary Structure Presets, CTC Calculator, Custom Formulas, Employee Profiles, LOP &amp; Proration, and instant PDF/Excel/CSV export." />
   <title>Payslip Generator | Open Sign</title>
 
   <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="contact.css" />
   <link rel="stylesheet" href="signature-generator.css" />
@@ -19,6 +20,7 @@
   <link rel="shortcut icon" href="/assets/fav.png" type="image/x-icon">
 
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
 <script>
@@ -543,13 +545,17 @@
               Generate employee payslips <span class="accent-word">in seconds</span>
             </h1>
             <p class="ig-sub">
-              Create clean, statutory-compliant salary slips with company branding, Paid/LOP days validation, custom HR fields (PAN, UAN, Bank A/C), auto EPF &amp; Net Pay in words, and instant PDF export.
+              Create clean, statutory-compliant salary slips with salary structure presets, CTC calculator, custom formulas, employee profiles, LOP &amp; prorated attendance, 5 templates, and instant PDF, Excel, or CSV export.
             </p>
           </div>
 
           <!-- Top Action Toolbar -->
           <div class="ig-toolbar" role="toolbar" aria-label="Payslip tools">
             <div class="ig-toolbar-group">
+              <button type="button" class="ig-tool-btn" id="psUndoBtn" disabled title="Undo (Ctrl+Z)">Undo</button>
+              <button type="button" class="ig-tool-btn" id="psRedoBtn" disabled title="Redo (Ctrl+Y)">Redo</button>
+              <button type="button" class="ig-tool-btn accent-soft" id="psProfilesBtn" title="Save, search, and load local employee profiles">Employee Profiles</button>
+              <button type="button" class="ig-tool-btn" id="psDuplicatePrevBtn" title="Duplicate a previous payslip for a new month">Duplicate Previous</button>
               <button type="button" class="ig-tool-btn" id="psSampleBtn">Load Sample</button>
               <button type="button" class="ig-tool-btn" id="psSaveDraftBtn">Save Draft</button>
               <button type="button" class="ig-tool-btn" id="psExportJsonBtn" title="Backup payslip as JSON">Backup JSON</button>
@@ -561,6 +567,8 @@
             </div>
 
             <div class="ig-toolbar-group">
+              <button type="button" class="ig-tool-btn" id="psExportCsvBtn" title="Export salary details as CSV">CSV</button>
+              <button type="button" class="ig-tool-btn" id="psExportExcelBtn" title="Export salary details as Excel (.xlsx)">Excel</button>
               <button type="button" class="ig-tool-btn" id="psPrintBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 6 2 18 2 18 9" />
@@ -585,6 +593,31 @@
             </div>
           </div>
 
+          <!-- Quick Section Navigation & Autosave Status -->
+          <div class="ps-subnav-bar">
+            <nav class="ps-jump-links" aria-label="Payslip sections">
+              <a class="ps-jump-link" href="#psSecCompany">1. Company &amp; Template</a>
+              <a class="ps-jump-link" href="#psSecEmployee">2. Employee &amp; Attendance</a>
+              <a class="ps-jump-link" href="#psSecPresets">3. Presets &amp; CTC</a>
+              <a class="ps-jump-link" href="#psSecSalary">4. Earnings &amp; Deductions</a>
+              <a class="ps-jump-link" href="#psSecSignatory">5. Signatory &amp; Export</a>
+            </nav>
+            <span class="ps-autosave-pill" id="psAutosaveStatus" role="status" aria-live="polite">
+              <span class="ps-autosave-dot" aria-hidden="true"></span>
+              <span>Autosave active (local browser only)</span>
+            </span>
+          </div>
+
+          <!-- Compact Live Salary Summary Strip -->
+          <div class="ps-compact-summary" aria-label="Compact salary summary">
+            <div class="ps-sum-pill is-earn"><span>Total Earnings</span><strong id="psSumEarn">₹0.00</strong></div>
+            <div class="ps-sum-pill is-deduct"><span>Total Deductions</span><strong id="psSumDed">₹0.00</strong></div>
+            <div class="ps-sum-pill"><span>Gross Salary</span><strong id="psSumGross">₹0.00</strong></div>
+            <div class="ps-sum-pill is-net"><span>Net Salary</span><strong id="psSumNet">₹0.00</strong></div>
+            <div class="ps-sum-pill"><span>Paid Days</span><strong id="psSumPaid">—</strong></div>
+            <div class="ps-sum-pill"><span>LOP Days</span><strong id="psSumLop">0</strong></div>
+          </div>
+
           <!-- Inline Validation Caution Banner -->
           <div class="ps-alert" id="psAlert" role="alert" hidden>
             <span id="psAlertMsg"></span>
@@ -601,11 +634,11 @@
           <div class="ig-workspace" id="psWorkspace" data-mobile-pane="edit">
             <!-- LEFT: Editor Form -->
             <div class="ig-editor-col">
-              <!-- Card 1: Template, Branding & Pay Period -->
-              <section class="ig-card" aria-label="Payslip style and company details">
+              <!-- Card 1: Company Details, Pay Period & Advanced Template Controls -->
+              <section class="ig-card" id="psSecCompany" aria-label="Payslip style and company details">
                 <div class="ig-card-head">
-                  <h2><span class="ig-step-badge">1</span> Company Details &amp; Pay Period</h2>
-                  <span class="ig-gst-pill" id="psPeriodBadge">November 2026</span>
+                  <h2><span class="ig-step-badge">1</span> Company Details, Pay Period &amp; Template</h2>
+                  <span class="ig-gst-pill" id="psPeriodBadge">December 2026</span>
                 </div>
 
                 <div class="ig-grid-3">
@@ -622,8 +655,8 @@
                       <option value="August">August</option>
                       <option value="September">September</option>
                       <option value="October">October</option>
-                      <option value="November" selected>November</option>
-                      <option value="December">December</option>
+                      <option value="November">November</option>
+                      <option value="December" selected>December</option>
                     </select>
                   </div>
                   <div class="ig-field">
@@ -643,22 +676,35 @@
                   </div>
                 </div>
 
-                <div class="ig-grid-2" style="align-items:center">
-                  <div class="ig-field">
-                    <label>Payslip Template</label>
-                    <div class="ig-template-row" id="psTemplateRow" role="radiogroup" aria-label="Payslip template" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-                      <button type="button" class="ig-tpl-btn" data-tpl="classic" role="radio" aria-checked="true">Classic</button>
-                      <button type="button" class="ig-tpl-btn" data-tpl="modern" role="radio" aria-checked="false">Modern</button>
-                      <button type="button" class="ig-tpl-btn" data-tpl="minimal" role="radio" aria-checked="false">Minimal</button>
-                    </div>
-                  </div>
-                  <div class="ig-field">
-                    <label>Accent Color</label>
-                    <div class="ig-swatch-bar" id="psSwatches" role="radiogroup" aria-label="Accent color"></div>
+                <div class="ig-field">
+                  <label>Payslip Template (5 Layouts)</label>
+                  <div class="ig-template-row" id="psTemplateRow" role="radiogroup" aria-label="Payslip template" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+                    <button type="button" class="ig-tpl-btn" data-tpl="classic" role="radio" aria-checked="true">Classic</button>
+                    <button type="button" class="ig-tpl-btn" data-tpl="professional" role="radio" aria-checked="false">Professional</button>
+                    <button type="button" class="ig-tpl-btn" data-tpl="modern" role="radio" aria-checked="false">Modern</button>
+                    <button type="button" class="ig-tpl-btn" data-tpl="minimal" role="radio" aria-checked="false">Minimal</button>
+                    <button type="button" class="ig-tpl-btn" data-tpl="detailed" role="radio" aria-checked="false">Detailed</button>
                   </div>
                 </div>
 
-                <!-- Company Logo Upload (240x240 recommended, max 1MB) -->
+                <div class="ig-grid-2" style="align-items:center">
+                  <div class="ig-field">
+                    <label>Accent Color</label>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                      <div class="ig-swatch-bar" id="psSwatches" role="radiogroup" aria-label="Accent color"></div>
+                      <input type="color" id="psCustomColorPicker" value="#056CB8" title="Pick custom accent color" style="width:32px;height:30px;padding:1px;border:1px solid var(--line-strong);border-radius:6px;background:#fff;cursor:pointer" />
+                    </div>
+                  </div>
+                  <div class="ig-field">
+                    <label for="psRefNumber">Payslip Reference No. (Optional)</label>
+                    <div style="display:flex;gap:6px">
+                      <input type="text" id="psRefNumber" class="ig-input" placeholder="e.g. OS/PS/2026/12/001" />
+                      <button type="button" class="ig-tool-btn" id="psGenRefBtn" style="min-height:36px;font-size:12px" title="Generate unique reference number">Auto</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Company Logo Upload -->
                 <div class="ig-logo-row">
                   <label class="ig-logo-drop" for="psLogoInput">
                     <img id="psLogoThumb" class="ig-logo-thumb" alt="Company logo preview" hidden />
@@ -685,7 +731,7 @@
                   </div>
                   <div class="ig-field">
                     <label for="psCompanyCountry">Country</label>
-                    <input type="text" id="psCompanyCountry" class="ig-input" value="India" placeholder="India" />
+                    <input type="text" id="psCompanyCountry" class="ig-input" placeholder="e.g. India" />
                   </div>
                 </div>
 
@@ -699,13 +745,66 @@
                     <input type="text" id="psCompanyCity" class="ig-input" placeholder="e.g. Mumbai, Maharashtra 400013" />
                   </div>
                 </div>
+
+                <!-- Advanced Template & Branding Options -->
+                <details class="ps-subpanel">
+                  <summary>
+                    <span>Template Customization (Logo Position, Typography, Watermark, Header/Footer)</span>
+                    <span style="font-size:11.5px;color:var(--muted)">Optional</span>
+                  </summary>
+                  <div class="ps-subpanel-body">
+                    <div class="ig-grid-3">
+                      <div class="ig-field">
+                        <label for="psLogoPosition">Logo Position</label>
+                        <select id="psLogoPosition" class="ig-select">
+                          <option value="left" selected>Left Aligned</option>
+                          <option value="center">Centered Header</option>
+                          <option value="right">Right of Title</option>
+                        </select>
+                      </div>
+                      <div class="ig-field">
+                        <label for="psFontFamily">Typography</label>
+                        <select id="psFontFamily" class="ig-select">
+                          <option value="Plus Jakarta Sans" selected>Plus Jakarta Sans</option>
+                          <option value="Inter">Inter</option>
+                          <option value="Roboto">Roboto</option>
+                          <option value="Georgia">Georgia (Serif)</option>
+                        </select>
+                      </div>
+                      <div class="ig-field">
+                        <label for="psWatermarkText">Watermark (Optional)</label>
+                        <input type="text" id="psWatermarkText" class="ig-input" placeholder="e.g. CONFIDENTIAL or DRAFT" />
+                      </div>
+                    </div>
+
+                    <div class="ig-grid-2">
+                      <div class="ig-field">
+                        <label for="psHeaderSubtitle">Custom Header Title</label>
+                        <input type="text" id="psHeaderSubtitle" class="ig-input" value="Payslip For the Month" />
+                      </div>
+                      <div class="ig-field">
+                        <label for="psCustomPdfName">Custom PDF Filename (Optional)</label>
+                        <input type="text" id="psCustomPdfName" class="ig-input" placeholder="Auto: payslip-name-month-year.pdf" />
+                      </div>
+                    </div>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:14px">
+                      <label class="ig-toggle-row"><input type="checkbox" id="psShowEmpSummary" checked /><span>Show Employee Details Card</span></label>
+                      <label class="ig-toggle-row"><input type="checkbox" id="psShowEmployerContrib" checked /><span>Show Employer Contributions (Detailed)</span></label>
+                      <label class="ig-toggle-row"><input type="checkbox" id="psShowCompDesc" checked /><span>Show Component Descriptions</span></label>
+                    </div>
+                  </div>
+                </details>
               </section>
 
-              <!-- Card 2: Employee Pay Summary + Custom Fields -->
-              <section class="ig-card" aria-label="Employee pay summary">
+              <!-- Card 2: Employee Pay Summary, Profiles & Attendance / Proration -->
+              <section class="ig-card" id="psSecEmployee" aria-label="Employee pay summary">
                 <div class="ig-card-head">
-                  <h2><span class="ig-step-badge">2</span> Employee Pay Summary *</h2>
-                  <span style="font-size:12px;color:var(--muted);font-weight:600" id="psDaysCheckBadge">Paid + LOP: 30 / 31 days</span>
+                  <h2><span class="ig-step-badge">2</span> Employee Details &amp; Attendance *</h2>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <span style="font-size:12px;color:var(--muted);font-weight:600" id="psDaysCheckBadge">Paid + LOP: 0 / 31 days</span>
+                    <button type="button" class="ig-tool-btn accent-soft" id="psQuickSaveProfileBtn" style="min-height:28px;font-size:11.5px;padding:0 10px">Save Profile</button>
+                  </div>
                 </div>
 
                 <div class="ig-grid-2">
@@ -722,11 +821,11 @@
                 <div class="ig-grid-3">
                   <div class="ig-field">
                     <label for="psPaidDays">Paid Days *</label>
-                    <input type="number" id="psPaidDays" class="ig-input" value="30" min="0" max="31" step="0.5" />
+                    <input type="number" id="psPaidDays" class="ig-input" placeholder="e.g. 30" min="0" max="31" step="0.5" />
                   </div>
                   <div class="ig-field">
                     <label for="psLopDays">Loss of Pay (LOP) Days</label>
-                    <input type="number" id="psLopDays" class="ig-input" value="0" min="0" max="31" step="0.5" />
+                    <input type="number" id="psLopDays" class="ig-input" placeholder="0" min="0" max="31" step="0.5" />
                   </div>
                   <div class="ig-field">
                     <label for="psPayDate">Pay Date *</label>
@@ -734,29 +833,219 @@
                   </div>
                 </div>
 
-                <!-- Dynamic Custom Employee Fields (Designation, PAN, UAN, Bank A/C, etc.) -->
+                <!-- Advanced Attendance, Proration & Overtime Panel -->
+                <details class="ps-subpanel">
+                  <summary>
+                    <span>Working Days, Joining/Exit Proration, LOP Policy &amp; Overtime</span>
+                    <span style="font-size:11.5px;color:var(--muted)" id="psAttPolicyTag">Calendar Month</span>
+                  </summary>
+                  <div class="ps-subpanel-body">
+                    <div class="ig-grid-3">
+                      <div class="ig-field">
+                        <label for="psWorkDaysBasis">Working Days Basis</label>
+                        <select id="psWorkDaysBasis" class="ig-select">
+                          <option value="calendar" selected>Calendar Days in Month</option>
+                          <option value="30">Fixed 30 Days</option>
+                          <option value="26">Fixed 26 Working Days</option>
+                          <option value="custom">Custom Working Days</option>
+                        </select>
+                      </div>
+                      <div class="ig-field">
+                        <label for="psCustomWorkDays">Applicable Working Days</label>
+                        <input type="number" id="psCustomWorkDays" class="ig-input" value="31" min="1" max="31" step="0.5" readonly />
+                      </div>
+                      <div class="ig-field">
+                        <label for="psLopPolicy">LOP Calculation Policy</label>
+                        <select id="psLopPolicy" class="ig-select">
+                          <option value="manual" selected>Manual / Entered Amounts As-Is</option>
+                          <option value="deduction">Auto LOP Deduction (Gross ÷ Days × LOP)</option>
+                          <option value="prorata">Pro-Rate Fixed Earnings (Paid ÷ Days)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="ig-grid-3">
+                      <div class="ig-field">
+                        <label for="psJoiningDate">Joining Date (Auto-Prorate Month)</label>
+                        <input type="date" id="psJoiningDate" class="ig-input" />
+                      </div>
+                      <div class="ig-field">
+                        <label for="psExitDate">Exit / Last Working Date (Optional)</label>
+                        <input type="date" id="psExitDate" class="ig-input" />
+                      </div>
+                      <div class="ig-field" style="justify-content:flex-end">
+                        <button type="button" class="ig-tool-btn accent-soft" id="psCalcProrationBtn" style="min-height:38px">Apply Joining/Exit Proration</button>
+                      </div>
+                    </div>
+
+                    <div class="ig-grid-3" style="padding-top:8px;border-top:1px dashed var(--line)">
+                      <div class="ig-field">
+                        <label for="psOtRate">Overtime Hourly Rate</label>
+                        <input type="number" id="psOtRate" class="ig-input" placeholder="0" min="0" step="any" />
+                      </div>
+                      <div class="ig-field">
+                        <label for="psOtHours">Overtime Hours</label>
+                        <input type="number" id="psOtHours" class="ig-input" placeholder="0" min="0" step="0.5" />
+                      </div>
+                      <div class="ig-field" style="justify-content:flex-end">
+                        <button type="button" class="ig-tool-btn" id="psSyncOtBtn" style="min-height:38px">Sync Overtime Earning</button>
+                      </div>
+                    </div>
+
+                    <div class="ig-grid-2">
+                      <div class="ig-field">
+                        <label for="psEmpEmail">Employee Email (Saved in Profile)</label>
+                        <input type="email" id="psEmpEmail" class="ig-input" placeholder="employee@company.com" />
+                      </div>
+                      <div class="ig-field">
+                        <label for="psEmpPhone">Employee Phone (Saved in Profile)</label>
+                        <input type="text" id="psEmpPhone" class="ig-input" placeholder="+91 98201 00000" />
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- Dynamic Custom Employee Fields (Designation, Department, PAN, UAN, Bank A/C, etc.) -->
                 <div class="ig-field">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
-                    <label style="margin:0">Additional Employee Fields (Designation, PAN, UAN, Bank A/C...)</label>
+                    <label style="margin:0">Additional Employee Fields (Designation, Department, PAN, UAN, Bank A/C...)</label>
                     <button type="button" class="ig-tool-btn accent-soft" id="psAddCustomFieldBtn" style="min-height:30px;font-size:12px;padding:0 10px">+ Add another field</button>
                   </div>
                   <div class="ps-custom-list" id="psCustomFieldsList"></div>
                 </div>
               </section>
 
-              <!-- Card 3: Income Details (Earnings & Deductions + Smart Payroll Helpers) -->
-              <section class="ig-card" aria-label="Income details">
+              <!-- Card 3: Salary Structure Presets & CTC Calculator -->
+              <section class="ig-card" id="psSecPresets" aria-label="Salary structure presets and CTC calculator">
                 <div class="ig-card-head">
-                  <h2><span class="ig-step-badge">3</span> Income Details *</h2>
+                  <h2><span class="ig-step-badge">3</span> Salary Structure Presets &amp; CTC Calculator</h2>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <button type="button" class="ig-tool-btn" id="psSaveStructureBtn" style="min-height:28px;font-size:11.5px;padding:0 10px">Save Custom Structure</button>
+                    <select id="psSavedStructuresSelect" class="ig-select" style="width:auto;padding:4px 8px;font-size:12px" aria-label="Load saved salary structure">
+                      <option value="">Saved Structures...</option>
+                    </select>
+                  </div>
                 </div>
 
-                <!-- Optional Indian Statutory Helpers -->
+                <div class="ps-preset-grid" id="psPresetGrid" role="group" aria-label="Predefined salary structures">
+                  <button type="button" class="ps-preset-btn" data-preset="basic_hra_special">
+                    <strong>Basic + HRA + Special</strong>
+                    <span>50% Basic, 40% of Basic HRA, balancing Special Allowance</span>
+                  </button>
+                  <button type="button" class="ps-preset-btn" data-preset="basic_hra_da_special">
+                    <strong>Basic + HRA + DA + Special</strong>
+                    <span>Adds 10% of Basic Dearness Allowance (DA) formula</span>
+                  </button>
+                  <button type="button" class="ps-preset-btn" data-preset="standard_indian_5">
+                    <strong>Basic + HRA + Conveyance + Medical + Special</strong>
+                    <span>5-component standard Indian corporate structure</span>
+                  </button>
+                  <button type="button" class="ps-preset-btn" data-preset="custom">
+                    <strong>Custom Salary Structure</strong>
+                    <span>Start fresh and build with fixed, %, or custom formulas</span>
+                  </button>
+                </div>
+
+                <div class="ps-struct-summary" id="psStructSummary">
+                  <span>Structure: <strong>3 Earnings · 3 Deductions</strong></span>
+                  <span>Formula/Auto Rows: <strong>0</strong></span>
+                </div>
+
+                <!-- Optional CTC to Monthly Salary Calculator -->
+                <details class="ps-subpanel" id="psCtcPanel">
+                  <summary>
+                    <span>CTC to Monthly Salary Calculator (Annual CTC → Gross &amp; Take-Home)</span>
+                    <span style="font-size:11.5px;color:var(--accent)">Expand</span>
+                  </summary>
+                  <div class="ps-subpanel-body">
+                    <div class="ig-grid-3">
+                      <div class="ig-field">
+                        <label for="psCtcAnnual">Annual CTC</label>
+                        <input type="number" id="psCtcAnnual" class="ig-input" placeholder="e.g. 800000" min="0" step="1000" />
+                      </div>
+                      <div class="ig-field">
+                        <label for="psCtcBasicPct">Basic (% of Annual Gross)</label>
+                        <input type="number" id="psCtcBasicPct" class="ig-input" placeholder="e.g. 50" min="0" max="100" step="1" />
+                      </div>
+                      <div class="ig-field">
+                        <label for="psCtcHraPct">HRA (% of Basic)</label>
+                        <input type="number" id="psCtcHraPct" class="ig-input" placeholder="e.g. 40" min="0" max="100" step="1" />
+                      </div>
+                    </div>
+
+                    <div class="ig-grid-3">
+                      <div class="ig-field">
+                        <label for="psCtcEmpPfAnnual">Employer PF (Annual)</label>
+                        <input type="number" id="psCtcEmpPfAnnual" class="ig-input" placeholder="e.g. 21600" min="0" step="100" />
+                      </div>
+                      <div class="ig-field">
+                        <label for="psCtcOtherEmpAnnual">Other Employer Contrib. (Annual)</label>
+                        <input type="number" id="psCtcOtherEmpAnnual" class="ig-input" placeholder="0" min="0" step="100" />
+                      </div>
+                      <div class="ig-field">
+                        <label for="psCtcExtraAllowMo">Additional Allowances (Monthly)</label>
+                        <input type="number" id="psCtcExtraAllowMo" class="ig-input" placeholder="e.g. 2850" min="0" step="50" />
+                      </div>
+                    </div>
+
+                    <div class="ig-grid-3">
+                      <div class="ig-field">
+                        <label for="psCtcBonusAnnual">Annual Bonus (Optional)</label>
+                        <input type="number" id="psCtcBonusAnnual" class="ig-input" placeholder="e.g. 40000" min="0" step="500" />
+                      </div>
+                      <div class="ig-field">
+                        <label for="psCtcBonusFreq">Bonus Payout Mode</label>
+                        <select id="psCtcBonusFreq" class="ig-select">
+                          <option value="annual" selected>Paid Annually (Not in Monthly Gross)</option>
+                          <option value="monthly">Paid Monthly (Included in Monthly Gross)</option>
+                        </select>
+                      </div>
+                      <div class="ig-field">
+                        <label for="psCtcEstDedMo">Est. Monthly Deductions (EPF/PT/TDS)</label>
+                        <input type="number" id="psCtcEstDedMo" class="ig-input" placeholder="e.g. 3800" min="0" step="100" />
+                      </div>
+                    </div>
+
+                    <div class="ps-ctc-breakdown" id="psCtcBreakdownBox"></div>
+
+                    <div class="ps-notice">
+                      <strong>Statutory Verification Notice:</strong> CTC includes employer contributions and annual bonuses that are not always paid monthly. Verify PF, ESI, PT, and TDS applicability and rates against current company policy before applying.
+                    </div>
+
+                    <div style="display:flex;justify-content:flex-end;gap:8px">
+                      <button type="button" class="ig-tool-btn primary" id="psApplyCtcBtn">Apply Breakdown to Payslip</button>
+                    </div>
+                  </div>
+                </details>
+              </section>
+
+              <!-- Card 4: Income Details (Expanded Earnings, Deductions, Formulas & Employer Contributions) -->
+              <section class="ig-card" id="psSecSalary" aria-label="Income details">
+                <div class="ig-card-head">
+                  <h2><span class="ig-step-badge">4</span> Income Details &amp; Custom Formulas *</h2>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <button type="button" class="ig-tool-btn accent-soft" id="psOpenLibraryBtn" style="min-height:30px;font-size:12px">+ Component Library</button>
+                    <button type="button" class="ig-tool-btn" id="psOpenFormulaBtn" style="min-height:30px;font-size:12px">f(x) Formula Builder</button>
+                  </div>
+                </div>
+
+                <!-- Configurable Statutory Helper Strip -->
                 <div class="ps-helper-strip">
-                  <label class="ig-toggle-row">
-                    <input type="checkbox" id="psAutoEpf" />
-                    <span>Auto-calculate EPF (12% of Basic Salary)</span>
-                  </label>
-                  <button type="button" class="ig-tool-btn" id="psApplyLopBtn" style="min-height:30px;font-size:12px" title="Adjust earnings proportionally using Paid Days / (Paid + LOP)">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+                    <label class="ig-toggle-row">
+                      <input type="checkbox" id="psAutoEpf" />
+                      <span>Auto-calculate EPF</span>
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink)">
+                      Rate %
+                      <input type="number" id="psEpfRate" class="ig-input" value="12" min="0" max="50" step="0.5" style="width:62px;padding:4px 6px;font-size:12px" />
+                    </label>
+                    <label class="ig-toggle-row" style="font-size:12px">
+                      <input type="checkbox" id="psEpfCap" />
+                      <span>Cap at ₹15,000 Basic</span>
+                    </label>
+                  </div>
+                  <button type="button" class="ig-tool-btn" id="psApplyLopBtn" style="min-height:30px;font-size:12px" title="Adjust fixed earnings proportionally using Paid Days / Working Days">
                     Apply LOP Pro-Rata
                   </button>
                 </div>
@@ -765,7 +1054,7 @@
                   <!-- Earnings Column -->
                   <div class="ps-income-box">
                     <div class="ps-income-head">
-                      <h3>Earnings</h3>
+                      <h3>Earnings (Drag ⋮⋮ to Reorder)</h3>
                       <button type="button" class="ig-tool-btn accent-soft" id="psAddEarningBtn" style="min-height:28px;font-size:12px;padding:0 10px">+ Add Earnings</button>
                     </div>
                     <div class="ps-income-rows" id="psEarningsList"></div>
@@ -778,7 +1067,7 @@
                   <!-- Deductions Column -->
                   <div class="ps-income-box">
                     <div class="ps-income-head">
-                      <h3>Deductions</h3>
+                      <h3>Employee Deductions (Drag ⋮⋮ to Reorder)</h3>
                       <button type="button" class="ig-tool-btn accent-soft" id="psAddDeductionBtn" style="min-height:28px;font-size:12px;padding:0 10px">+ Add Deductions</button>
                     </div>
                     <div class="ps-income-rows" id="psDeductionsList"></div>
@@ -787,13 +1076,27 @@
                       <strong id="psTotalDeductionsVal">₹0.00</strong>
                     </div>
                   </div>
+
+                  <!-- Separate Employer Contributions Box (Excluded from Net Take-Home Deduction) -->
+                  <details class="ps-subpanel">
+                    <summary>
+                      <span>Employer Contributions (Separate from Employee Deductions — Does Not Reduce Net Pay)</span>
+                      <strong id="psEmpContribTotalTag" style="font-size:12px;color:var(--accent)">₹0.00</strong>
+                    </summary>
+                    <div class="ps-subpanel-body">
+                      <div class="ps-income-rows" id="psEmployerContribList"></div>
+                      <div>
+                        <button type="button" class="ig-tool-btn" id="psAddEmployerContribBtn" style="min-height:30px;font-size:12px">+ Add Employer Contribution</button>
+                      </div>
+                    </div>
+                  </details>
                 </div>
 
                 <!-- Net Payable Summary Box -->
                 <div class="ps-net-editor-card">
                   <div class="ps-net-copy">
                     <strong>Total Net Payable</strong>
-                    <span>Gross Earnings − Total Deductions</span>
+                    <span>Gross Earnings − Employee Deductions</span>
                   </div>
                   <div class="ps-net-amount" id="psNetPayEditorVal">₹0.00</div>
                 </div>
@@ -802,12 +1105,21 @@
                   <strong>Amount in words:</strong>
                   <span id="psWordsEditorVal">Amount is less than or equal to zero.</span>
                 </div>
+
+                <!-- Full Calculation Breakdown Accordion -->
+                <details class="ps-subpanel">
+                  <summary>
+                    <span>Full Calculation Breakdown &amp; Formula Derivation</span>
+                    <span style="font-size:11.5px;color:var(--muted)">Inspect Math</span>
+                  </summary>
+                  <div class="ps-subpanel-body" id="psCalcBreakdownBody"></div>
+                </details>
               </section>
 
-              <!-- Card 4: Signatory & Footer Note -->
-              <section class="ig-card" aria-label="Authorized signatory and notes">
+              <!-- Card 5: Signatory, Company Stamp & Footer Note -->
+              <section class="ig-card" id="psSecSignatory" aria-label="Authorized signatory and notes">
                 <div class="ig-card-head">
-                  <h2><span class="ig-step-badge">4</span> Authorized Signatory &amp; Note</h2>
+                  <h2><span class="ig-step-badge">5</span> Authorized Signatory, Stamp &amp; Declarations</h2>
                 </div>
 
                 <div class="ig-grid-2">
@@ -817,7 +1129,7 @@
                   </div>
                   <div class="ig-field">
                     <label for="psSignatoryRole">Designation</label>
-                    <input type="text" id="psSignatoryRole" class="ig-input" value="Authorized Signatory · HR & Payroll" />
+                    <input type="text" id="psSignatoryRole" class="ig-input" placeholder="Authorized Signatory · HR &amp; Payroll" />
                   </div>
                 </div>
 
@@ -825,19 +1137,32 @@
                   <img id="psSigMiniPreview" class="ig-sig-preview-mini" alt="Authorized signature preview" hidden />
                   <button type="button" class="ig-tool-btn accent-soft" id="psDrawSigBtn">Draw Signature</button>
                   <label class="ig-tool-btn" for="psUploadSigInput">
-                    Upload Signature / Stamp
+                    Upload Signature
                     <input type="file" id="psUploadSigInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
                   </label>
-                  <button type="button" class="ig-tool-btn danger" id="psClearSigBtn" hidden>Remove</button>
+                  <button type="button" class="ig-tool-btn danger" id="psClearSigBtn" hidden>Remove Sig</button>
+
+                  <img id="psStampMiniPreview" class="ig-sig-preview-mini" alt="Company stamp preview" hidden />
+                  <label class="ig-tool-btn" for="psUploadStampInput">
+                    Upload Company Stamp
+                    <input type="file" id="psUploadStampInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
+                  </label>
+                  <button type="button" class="ig-tool-btn danger" id="psClearStampBtn" hidden>Remove Stamp</button>
+                </div>
+
+                <div class="ig-field">
+                  <label for="psCustomNotes">Custom Notes / Declaration (Optional)</label>
+                  <input type="text" id="psCustomNotes" class="ig-input" placeholder="e.g. Salary credited via NEFT. Contact hr@company.com for payroll queries." />
                 </div>
 
                 <div class="ig-field">
                   <label for="psFooterNote">Payslip Footer Note</label>
-                  <input type="text" id="psFooterNote" class="ig-input" value="This is a system-generated payslip and does not require a physical signature." />
+                  <input type="text" id="psFooterNote" class="ig-input" placeholder="This is a system-generated payslip and does not require a physical signature." />
                 </div>
 
                 <div style="display:flex;flex-wrap:wrap;gap:10px">
                   <button type="button" class="btn primary" id="psGenerateBtn" style="flex:1">Generate Payslip PDF</button>
+                  <button type="button" class="btn" id="psSaveHistoryBtn">Save to History</button>
                   <button type="button" class="btn" id="psResetBottomBtn">Reset</button>
                 </div>
               </section>
@@ -873,22 +1198,22 @@
             <div class="step-card">
               <span class="step-num">01</span>
               <h3>Add company details</h3>
-              <p>Enter your company name, logo, address, and select the payslip month and year.</p>
+              <p>Enter your company name, logo, stamp, address, template style, and select the payslip month and year.</p>
             </div>
             <div class="step-card">
               <span class="step-num">02</span>
-              <h3>Fill employee summary</h3>
-              <p>Add employee name, ID, Paid Days, LOP Days, Pay Date, plus custom fields like Designation, PAN, UAN, and Bank A/C.</p>
+              <h3>Fill or load employee profile</h3>
+              <p>Enter employee details and Paid/LOP days, or load a locally saved employee profile or duplicate a previous payslip.</p>
             </div>
             <div class="step-card">
               <span class="step-num">03</span>
-              <h3>Enter earnings &amp; deductions</h3>
-              <p>Configure Basic, HRA, Special Allowance, EPF, Professional Tax, and TDS with instant Gross and Net Pay totals.</p>
+              <h3>Configure structure &amp; formulas</h3>
+              <p>Pick a salary preset, run the CTC calculator, or build custom formula components with instant validation and totals.</p>
             </div>
             <div class="step-card">
               <span class="step-num">04</span>
-              <h3>Preview, sign &amp; download</h3>
-              <p>Review the live A4 payslip, download as a crisp PDF, print directly, or open in Open Sign to apply signatures or stamps.</p>
+              <h3>Preview, sign &amp; export</h3>
+              <p>Review the live A4 payslip across 5 templates and download as crisp PDF, Excel (.xlsx), or CSV—or sign in Open Sign.</p>
             </div>
           </div>
         </div>
@@ -909,22 +1234,22 @@
             <div class="ps-check-card">
               <span class="ps-check-num">1</span>
               <h3>Employer Info</h3>
-              <p>Company name, uploaded logo, office address, and the exact payslip month and year.</p>
+              <p>Company name, uploaded logo, office address, reference number, and exact payslip month and year.</p>
             </div>
             <div class="ps-check-card">
               <span class="ps-check-num">2</span>
               <h3>Employee Details</h3>
-              <p>Employee name, Employee ID, designation, PAN, UAN, and bank account identifiers.</p>
+              <p>Employee name, Employee ID, designation, department, PAN, UAN, and bank account identifiers.</p>
             </div>
             <div class="ps-check-card">
               <span class="ps-check-num">3</span>
               <h3>Attendance &amp; Pay Date</h3>
-              <p>Total Paid Days, Loss of Pay (LOP) Days validated against calendar limits, and Payment Date.</p>
+              <p>Automatic month working days, Paid &amp; LOP days, joining/exit proration, and Payment Date.</p>
             </div>
             <div class="ps-check-card">
               <span class="ps-check-num">4</span>
               <h3>Earnings &amp; Deductions</h3>
-              <p>Itemized breakdown of Basic, HRA, allowances, EPF, Professional Tax, and TDS.</p>
+              <p>Itemized fixed, percentage, or formula-driven earnings, employee deductions, and separate employer contributions.</p>
             </div>
             <div class="ps-check-card">
               <span class="ps-check-num">5</span>
@@ -952,23 +1277,23 @@
               <ul class="ps-def-list">
                 <li>
                   <strong>Basic Salary</strong>
-                  <span>The core fixed component of salary and the foundation for calculating statutory contributions such as 12% EPF.</span>
+                  <span>The core fixed component of salary and the foundation for calculating HRA, DA, and statutory contributions such as EPF.</span>
                 </li>
                 <li>
                   <strong>House Rent Allowance (HRA)</strong>
-                  <span>Typically 40%–50% of Basic pay depending on metro/non-metro city; eligible for partial income tax exemption when filing ITR.</span>
+                  <span>Commonly 40%–50% of Basic pay depending on city tier; eligible for partial income tax exemption under the old tax regime.</span>
                 </li>
                 <li>
                   <strong>Dearness Allowance (DA)</strong>
-                  <span>Percentage of Basic pay provided to offset inflation (most common in public-sector salaries) and fully taxable.</span>
+                  <span>Percentage of Basic pay provided to offset inflation and fully taxable.</span>
                 </li>
                 <li>
-                  <strong>Performance &amp; Special Allowance</strong>
-                  <span>Variable or fixed incentive components paid to reward performance or balance CTC structure.</span>
+                  <strong>Performance Bonus, Incentives &amp; Overtime</strong>
+                  <span>Variable pay components clearly flagged so they are reviewed rather than blindly copied into future months.</span>
                 </li>
                 <li>
-                  <strong>Other Allowances</strong>
-                  <span>Additional employer-specific heads such as conveyance, medical, internet, or meal allowances.</span>
+                  <strong>Special, Conveyance, Medical &amp; Other Allowances</strong>
+                  <span>Additional employer-specific fixed or formula-based earnings including arrears and reimbursements.</span>
                 </li>
               </ul>
             </div>
@@ -978,19 +1303,19 @@
               <ul class="ps-def-list">
                 <li>
                   <strong>Employee Provident Fund (EPF)</strong>
-                  <span>Statutory retirement contribution typically calculated at 12% of Basic salary and deposited into the employee's EPF/UAN account.</span>
+                  <span>Statutory retirement contribution typically calculated at a configurable percentage of Basic salary (often 12%) and kept separate from Employer PF.</span>
                 </li>
                 <li>
-                  <strong>Professional Tax (PT)</strong>
-                  <span>State-level tax levied on salaried individuals in applicable Indian states (such as Maharashtra, Karnataka, West Bengal, and Tamil Nadu).</span>
+                  <strong>Employee State Insurance (ESI) &amp; Labour Welfare Fund</strong>
+                  <span>Applicable statutory social-security deductions based on state and wage eligibility rules.</span>
                 </li>
                 <li>
-                  <strong>Tax Deducted at Source (TDS)</strong>
-                  <span>Income tax deducted monthly by the employer on behalf of the Income Tax Department based on the employee's tax regime and slab.</span>
+                  <strong>Professional Tax (PT) &amp; TDS</strong>
+                  <span>State-level professional tax and monthly Income Tax Deducted at Source based on employee slab and regime.</span>
                 </li>
                 <li>
-                  <strong>Why Payslips Matter</strong>
-                  <span>Essential for ITR planning, formal proof of employment and visas, home/personal loan &amp; credit card approvals, and future salary negotiations.</span>
+                  <strong>LOP, Advances &amp; Loan Recovery</strong>
+                  <span>Loss of Pay deductions calculated transparently without double-counting, alongside salary advances and EMI recoveries.</span>
                 </li>
               </ul>
             </div>
@@ -1019,51 +1344,41 @@
 
             <details class="sg-faq-item">
               <summary>
-                <span>Are payslips generated here Indian statutory-compliant?</span>
+                <span>How does the Custom Salary Formula Builder work safely?</span>
                 <span class="sg-faq-plus" aria-hidden="true">+</span>
               </summary>
               <div class="sg-faq-body">
-                <p>Yes. The layout includes organization details, employee info (ID, PAN, UAN, Bank A/C), Pay Period, Paid &amp; LOP days, Payment Date, itemized Earnings &amp; Deductions, Gross Pay, Net Pay, and Amount in Words.</p>
+                <p>Open Sign uses a dedicated arithmetic parser (with zero eval or script execution) supporting +, -, *, /, parentheses, percentages, and component references like Basic * 40% or HourlyRate * OvertimeHours, while automatically detecting circular dependencies.</p>
               </div>
             </details>
 
             <details class="sg-faq-item">
               <summary>
-                <span>Can I customize, add, or remove salary components?</span>
+                <span>How are Employee Profiles and Previous Payslips stored?</span>
                 <span class="sg-faq-plus" aria-hidden="true">+</span>
               </summary>
               <div class="sg-faq-body">
-                <p>Yes. You can rename any earning or deduction head, delete unused components so they never appear on the payslip, or add unlimited custom earnings, deductions, and employee summary fields.</p>
+                <p>Everything is stored strictly in your current browser's local storage with zero server uploads. You can export/import JSON backups anytime or delete all locally saved data in one click.</p>
               </div>
             </details>
 
             <details class="sg-faq-item">
               <summary>
-                <span>Is employee salary data stored on any server?</span>
+                <span>Does duplicating a previous payslip copy last month's bonuses or overtime?</span>
                 <span class="sg-faq-plus" aria-hidden="true">+</span>
               </summary>
               <div class="sg-faq-body">
-                <p>No. Everything runs 100% locally inside your browser. Employee details, PAN/UAN numbers, salary amounts, and generated PDFs never leave your device unless you save a local draft or download a backup yourself.</p>
+                <p>No. When you duplicate a previous payslip for a new month, variable earnings and deductions (bonus, incentives, overtime, arrears, advances, LOP) are clearly highlighted for review and unchecked by default so they are never blindly carried forward.</p>
               </div>
             </details>
 
             <details class="sg-faq-item">
               <summary>
-                <span>How does Auto-EPF (12% of Basic) work?</span>
+                <span>Can I export payslips to Excel or CSV as well as PDF?</span>
                 <span class="sg-faq-plus" aria-hidden="true">+</span>
               </summary>
               <div class="sg-faq-body">
-                <p>When enabled, Open Sign automatically computes 12% of your Basic Salary row and keeps the EPF deduction row synchronized whenever you update Basic pay.</p>
-              </div>
-            </details>
-
-            <details class="sg-faq-item">
-              <summary>
-                <span>Can I add an HR signature or company stamp to the payslip?</span>
-                <span class="sg-faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div class="sg-faq-body">
-                <p>Yes. Draw or upload an authorized signature/company stamp directly in Step 4, or click "Sign in Open Sign" to open the generated payslip PDF inside our full PDF signer.</p>
+                <p>Yes. Alongside crisp A4 vector PDF export (supporting 5 templates, logo placement, watermarks, company stamps, and signatures), you can export the complete salary breakdown to Excel (.xlsx) or CSV.</p>
               </div>
             </details>
           </div>
@@ -1072,7 +1387,7 @@
     </div>
   </main>
 
-  <!-- ============ QUICK DRAW SIGNATURE MODAL ============ -->
+  <!-- ============ MODAL 1: QUICK DRAW SIGNATURE MODAL (EXISTING) ============ -->
   <dialog id="psSigDialog" class="ig-sig-modal" aria-labelledby="psSigDlgTitle">
     <div class="dlg-head">
       <div>
@@ -1096,6 +1411,216 @@
         <button type="button" class="btn" id="psSigCancel">Cancel</button>
         <button type="button" class="btn primary" id="psSigApply" disabled>Apply to Payslip</button>
       </div>
+    </div>
+  </dialog>
+
+  <!-- ============ MODAL 2: CUSTOM SALARY FORMULA BUILDER ============ -->
+  <dialog id="psFormulaDialog" class="ps-modal" aria-labelledby="psFormulaDlgTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="psFormulaDlgTitle">Custom Salary Formula Builder</h2>
+        <p class="dlg-sub">Create fixed, percentage, or formula-driven components safely with instant preview and cycle detection.</p>
+      </div>
+      <button class="icon-btn" id="psFormulaCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+      <div class="ig-grid-2">
+        <div class="ig-field">
+          <label for="psFmLabel">Component Name *</label>
+          <input type="text" id="psFmLabel" class="ig-input" placeholder="e.g. Performance Bonus, DA, Overtime" />
+        </div>
+        <div class="ig-field">
+          <label for="psFmCategory">Category</label>
+          <select id="psFmCategory" class="ig-select">
+            <option value="earning">Earning</option>
+            <option value="deduction">Employee Deduction</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ig-grid-2">
+        <div class="ig-field">
+          <label for="psFmDesc">Optional Description</label>
+          <input type="text" id="psFmDesc" class="ig-input" placeholder="e.g. 15% of Basic Salary" />
+        </div>
+        <div class="ig-field">
+          <label for="psFmTaxable">Tax Classification</label>
+          <select id="psFmTaxable" class="ig-select">
+            <option value="taxable">Taxable</option>
+            <option value="non-taxable">Non-Taxable / Exempt</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ig-field">
+        <label for="psFmExpr">Formula Expression *</label>
+        <input type="text" id="psFmExpr" class="ig-input" placeholder="e.g. Basic * 40%  or  HourlyRate * OvertimeHours" autocomplete="off" />
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:11.5px;font-weight:700;color:var(--muted)">Insert Component / Variable Reference:</span>
+        <div class="ps-chip-bar" id="psFmRefChips"></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:11.5px;font-weight:700;color:var(--muted)">Examples:</span>
+        <div class="ps-chip-bar">
+          <button type="button" class="ps-ref-chip" data-fm-ex="Basic * 40%">HRA = Basic * 40%</button>
+          <button type="button" class="ps-ref-chip" data-fm-ex="Basic * 10%">DA = Basic * 10%</button>
+          <button type="button" class="ps-ref-chip" data-fm-ex="Basic * 15%">Bonus = Basic * 15%</button>
+          <button type="button" class="ps-ref-chip" data-fm-ex="HourlyRate * OvertimeHours">Overtime = HourlyRate * OvertimeHours</button>
+          <button type="button" class="ps-ref-chip" data-fm-ex="1600">Conveyance = 1600</button>
+        </div>
+      </div>
+
+      <div id="psFmPreviewBox" class="ps-notice is-info">Enter a formula above to see the live calculated amount.</div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+        <label class="ig-toggle-row"><input type="checkbox" id="psFmVariable" /><span>Mark as variable component (review when duplicating)</span></label>
+        <label class="ig-toggle-row"><input type="checkbox" id="psFmSaveReusable" /><span>Save formula for reuse</span></label>
+      </div>
+
+      <div id="psSavedFormulasWrap" style="display:flex;flex-direction:column;gap:6px" hidden>
+        <span style="font-size:11.5px;font-weight:700;color:var(--muted)">Saved Reusable Formulas:</span>
+        <div class="ps-chip-bar" id="psSavedFormulasBar"></div>
+      </div>
+    </div>
+
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="psFormulaCancel">Cancel</button>
+      <button type="button" class="btn primary" id="psFormulaSaveBtn">Save Component</button>
+    </div>
+  </dialog>
+
+  <!-- ============ MODAL 3: SEARCHABLE COMPONENT LIBRARY ============ -->
+  <dialog id="psLibraryDialog" class="ps-modal" aria-labelledby="psLibDlgTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="psLibDlgTitle">Earnings &amp; Deductions Component Library</h2>
+        <p class="dlg-sub">Search and click any standard payroll component to add it immediately to your payslip.</p>
+      </div>
+      <button class="icon-btn" id="psLibCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="search" id="psLibSearch" class="ig-input" style="flex:1" placeholder="Search Basic, HRA, DA, Conveyance, ESI, LWF, TDS, Overtime..." />
+        <select id="psLibFilter" class="ig-select" style="width:auto">
+          <option value="all">All Components (23)</option>
+          <option value="earning">Earnings (14)</option>
+          <option value="deduction">Deductions (9)</option>
+        </select>
+      </div>
+      <div class="ps-lib-list" id="psLibList"></div>
+    </div>
+
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="psLibDoneBtn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- ============ MODAL 4: EMPLOYEE PROFILES MANAGER ============ -->
+  <dialog id="psProfilesDialog" class="ps-modal" aria-labelledby="psProfDlgTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="psProfDlgTitle">Saved Employee Profiles (Local Browser Storage)</h2>
+        <p class="dlg-sub">Save employee details and salary structures locally on this device. Data is never uploaded to any server.</p>
+      </div>
+      <button class="icon-btn" id="psProfCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <input type="search" id="psProfSearch" class="ig-input" style="flex:1" placeholder="Search by employee name, ID, or department..." />
+        <button type="button" class="ig-tool-btn primary" id="psSaveCurrentProfileBtn">Save Current Employee</button>
+      </div>
+
+      <div class="ps-profile-list" id="psProfList"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--line)">
+        <button type="button" class="ig-tool-btn" id="psExportProfilesBtn">Export Profiles Backup</button>
+        <label class="ig-tool-btn" for="psImportProfilesInput">
+          Import Profiles Backup
+          <input type="file" id="psImportProfilesInput" class="sr-only" accept="application/json,.json" />
+        </label>
+        <button type="button" class="ig-tool-btn danger" id="psDeleteAllLocalBtn" style="margin-left:auto">Delete All Local Data</button>
+      </div>
+    </div>
+
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="psProfCloseBtn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- ============ MODAL 5: DUPLICATE PREVIOUS PAYSLIP ============ -->
+  <dialog id="psDuplicateDialog" class="ps-modal" aria-labelledby="psDupDlgTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="psDupDlgTitle">Duplicate Previous Payslip</h2>
+        <p class="dlg-sub">Reuse employee details &amp; base salary for a new pay month while reviewing variable items explicitly.</p>
+      </div>
+      <button class="icon-btn" id="psDupCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+      <div class="ig-field">
+        <label for="psDupSourceSelect">Select Saved Payslip</label>
+        <select id="psDupSourceSelect" class="ig-select"></select>
+      </div>
+
+      <div class="ig-grid-2">
+        <div class="ig-field">
+          <label for="psDupNewMonth">New Salary Month</label>
+          <select id="psDupNewMonth" class="ig-select">
+            <option value="January">January</option><option value="February">February</option><option value="March">March</option>
+            <option value="April">April</option><option value="May">May</option><option value="June">June</option>
+            <option value="July">July</option><option value="August">August</option><option value="September">September</option>
+            <option value="October">October</option><option value="November">November</option><option value="December">December</option>
+          </select>
+        </div>
+        <div class="ig-field">
+          <label for="psDupNewYear">New Year</label>
+          <input type="number" id="psDupNewYear" class="ig-input" value="2026" min="2000" max="2100" />
+        </div>
+      </div>
+
+      <div id="psDupVariableBox" hidden>
+        <div class="ps-notice" style="margin-bottom:8px">
+          <strong>Variable Components Detected:</strong> Unchecked items below will be reset to 0 for the new month so previous bonuses, overtime, arrears, or advances are never blindly carried forward. Check any item you intentionally want to keep:
+        </div>
+        <div class="ps-var-review-list" id="psDupVariableList"></div>
+      </div>
+    </div>
+
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="psDupCancel">Cancel</button>
+      <button type="button" class="btn primary" id="psDupApplyBtn">Create Duplicated Payslip</button>
+    </div>
+  </dialog>
+
+  <!-- ============ MODAL 6: CONFIRM DESTRUCTIVE ACTION ============ -->
+  <dialog id="psConfirmDialog" class="ps-modal-sm" aria-labelledby="psConfirmTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="psConfirmTitle">Confirm Action</h2>
+        <p class="dlg-sub" id="psConfirmMsg"></p>
+      </div>
+      <button class="icon-btn" id="psConfirmCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="psConfirmCancel">Cancel</button>
+      <button type="button" class="btn primary" id="psConfirmOk">Confirm</button>
     </div>
   </dialog>
 
@@ -1232,3 +1757,4 @@
   <script src="payslip-generator.js"></script>
 </body>
 </html>
+
