@@ -88,6 +88,8 @@
           isParagraphLike: false,
           inSignatureSection: true,
           labelY: w.y,
+          inTable: false,
+          reason: "Native PDF AcroForm full name field",
         });
       }
     }
@@ -115,7 +117,7 @@
       if (!placement) continue;
 
       const inSignatureSection =
-        normalizedPage.signatureSectionY !== null && seg.y >= normalizedPage.signatureSectionY - 0.03;
+        NS.isInExecutionZone ? NS.isInExecutionZone(seg.y, normalizedPage) : (normalizedPage.signatureSectionY !== null && seg.y >= normalizedPage.signatureSectionY - 0.03);
 
       candidates.push({
         type: "name",
@@ -130,6 +132,8 @@
         isParagraphLike: seg.isParagraphLike,
         inSignatureSection,
         labelY: seg.y,
+        inTable: !!seg.geometry.inTable,
+        reason: `Full Name label "${text.slice(0, 36)}" (${placement.blankType})`,
       });
     }
 

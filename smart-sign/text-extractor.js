@@ -3,7 +3,7 @@
   const NS = (root.OpenSignSmartSign = root.OpenSignSmartSign || {});
 
   const TESSERACT_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-  const MIN_TEXT_CHARS_FOR_NATIVE = 15;
+  const MIN_TEXT_CHARS_FOR_NATIVE = 18;
   let tesseractScriptPromise = null;
 
   function loadTesseractLibrary() {
@@ -40,6 +40,7 @@
   async function extractVectorGeometry(page, viewport) {
     const CoordinateMapper = NS.CoordinateMapper;
     const lines = [];
+    const vLines = [];
     const boxes = [];
     const OPS = window.pdfjsLib.OPS;
 
@@ -47,13 +48,14 @@
     try {
       opList = await page.getOperatorList();
     } catch (_) {
-      return { lines, boxes };
+      return { lines, vLines, boxes, hasLargeImage: false };
     }
 
     let ctm = [1, 0, 0, 1, 0, 0];
     const stack = [];
     let curX = 0;
     let curY = 0;
+    let hasLargeImage = false;
 
     const pushSegment = (x1, y1, x2, y2) => {
       const [px1, py1] = applyPoint(ctm, x1, y1);
@@ -62,13 +64,21 @@
       const p2 = CoordinateMapper.pdfPointToNormalized(px2, py2, viewport);
       const dx = Math.abs(p2.x - p1.x);
       const dy = Math.abs(p2.y - p1.y);
-      if (dx >= 0.06 && dy <= 0.008) {
+      if (dx >= 0.055 && dy <= 0.008) {
         lines.push({
           x: Math.min(p1.x, p2.x),
           y: (p1.y + p2.y) / 2,
           width: dx,
           height: Math.max(0.002, dy),
           source: "vector",
+        });
+      } else if (dy >= 0.025 && dx <= 0.008) {
+        vLines.push({
+          x: (p1.x + p2.x) / 2,
+          y: Math.min(p1.y, p2.y),
+          width: Math.max(0.002, dx),
+          height: dy,
+          source: "vector-v",
         });
       }
     };
@@ -77,9 +87,11 @@
       const [px1, py1] = applyPoint(ctm, rx, ry);
       const [px2, py2] = applyPoint(ctm, rx + rw, ry + rh);
       const norm = CoordinateMapper.pdfRectToNormalized([px1, py1, px2, py2], viewport);
-      if (norm.width >= 0.06 && norm.height <= 0.009) {
+      if (norm.width >= 0.055 && norm.height <= 0.009) {
         lines.push({ ...norm, source: "vector-rect" });
-      } else if (norm.width >= 0.05 && norm.width <= 0.85 && norm.height >= 0.016 && norm.height <= 0.16) {
+      } else if (norm.height >= 0.025 && norm.width <= 0.009) {
+        vLines.push({ ...norm, source: "vector-vrect" });
+      } else if (norm.width >= 0.05 && norm.width <= 0.9 && norm.height >= 0.016 && norm.height <= 0.2) {
         boxes.push({ ...norm, source: "vector-box" });
       }
     };
@@ -95,6 +107,12 @@
         ctm = stack.pop() || [1, 0, 0, 1, 0, 0];
       } else if (fn === OPS.transform && args && args.length === 6) {
         ctm = multiplyTransform(ctm, args);
+      } else if (fn === OPS.paintImageXObject || fn === OPS.paintInlineImageXObject) {
+        const imgW = Math.hypot(ctm[0], ctm[1]);
+        const imgH = Math.hypot(ctm[2], ctm[3]);
+        if (imgW >= viewport.width * 0.45 && imgH >= viewport.height * 0.35) {
+          hasLargeImage = true;
+        }
       } else if (fn === OPS.moveTo && args) {
         curX = args[0];
         curY = args[1];
@@ -138,7 +156,7 @@
       }
     }
 
-    return { lines, boxes };
+    return { lines, vLines, boxes, hasLargeImage };
   }
 
   async function extractFormWidgets(page, viewport) {
@@ -168,61 +186,111 @@
     return widgets;
   }
 
-  function detectCanvasHorizontalLines(canvas) {
+  function detectCanvasVisualElements(canvas) {
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     const w = canvas.width;
     const h = canvas.height;
     const img = ctx.getImageData(0, 0, w, h).data;
     const lines = [];
-    const minRunPx = Math.floor(w * 0.09);
+    const vLines = [];
+    const boxes = [];
+    const minRunPx = Math.floor(w * 0.085);
 
-    for (let y = 2; y < h - 2; y += 2) {
+    const isDarkAt = (x, y) => {
+      const idx = (y * w + x) * 4;
+      return img[idx] * 0.299 + img[idx + 1] * 0.587 + img[idx + 2] * 0.114 < 170;
+    };
+
+    for (let y = 3; y < h - 3; y += 2) {
       let runStart = -1;
+      let darkCount = 0;
       let gap = 0;
       for (let x = 0; x < w; x++) {
-        const idx = (y * w + x) * 4;
-        const luma = img[idx] * 0.299 + img[idx + 1] * 0.587 + img[idx + 2] * 0.114;
-        const dark = luma < 165;
-        if (dark) {
+        if (isDarkAt(x, y)) {
           if (runStart === -1) runStart = x;
+          darkCount++;
           gap = 0;
         } else if (runStart !== -1) {
           gap++;
-          if (gap > 3) {
+          if (gap > 7) {
             const runLen = x - gap - runStart;
-            if (runLen >= minRunPx) {
+            if (runLen >= minRunPx && darkCount / Math.max(1, runLen) >= 0.22) {
               lines.push({
                 x: runStart / w,
                 y: y / h,
                 width: runLen / w,
                 height: 0.003,
-                source: "ocr-line",
+                source: darkCount / runLen < 0.65 ? "ocr-dotted-line" : "ocr-line",
               });
+            }
+            runStart = -1;
+            darkCount = 0;
+            gap = 0;
+          }
+        }
+      }
+      if (runStart !== -1) {
+        const runLen = w - runStart;
+        if (runLen >= minRunPx && darkCount / Math.max(1, runLen) >= 0.22) {
+          lines.push({
+            x: runStart / w,
+            y: y / h,
+            width: runLen / w,
+            height: 0.003,
+            source: darkCount / runLen < 0.65 ? "ocr-dotted-line" : "ocr-line",
+          });
+        }
+      }
+    }
+
+    const minVRunPx = Math.floor(h * 0.025);
+    for (let x = 3; x < w - 3; x += 4) {
+      let runStart = -1;
+      let gap = 0;
+      for (let y = 0; y < h; y += 2) {
+        if (isDarkAt(x, y)) {
+          if (runStart === -1) runStart = y;
+          gap = 0;
+        } else if (runStart !== -1) {
+          gap += 2;
+          if (gap > 4) {
+            const runLen = y - gap - runStart;
+            if (runLen >= minVRunPx) {
+              vLines.push({ x: x / w, y: runStart / h, width: 0.003, height: runLen / h, source: "ocr-vline" });
             }
             runStart = -1;
             gap = 0;
           }
         }
       }
-      if (runStart !== -1 && w - runStart >= minRunPx) {
-        lines.push({
-          x: runStart / w,
-          y: y / h,
-          width: (w - runStart) / w,
-          height: 0.003,
-          source: "ocr-line",
-        });
+    }
+
+    const mergedH = [];
+    for (const ln of lines) {
+      const prev = mergedH.find(
+        (m) => Math.abs(m.y - ln.y) < 0.008 && Math.abs(m.x - ln.x) < 0.03 && Math.abs(m.width - ln.width) < 0.05
+      );
+      if (!prev) mergedH.push(ln);
+    }
+
+    for (let i = 0; i < mergedH.length; i++) {
+      const top = mergedH[i];
+      if (top.width < 0.08 || top.width > 0.85) continue;
+      for (let j = i + 1; j < mergedH.length; j++) {
+        const bot = mergedH[j];
+        const dy = bot.y - top.y;
+        if (dy < 0.022 || dy > 0.16) continue;
+        if (Math.abs(bot.x - top.x) > 0.02 || Math.abs(bot.width - top.width) > 0.03) continue;
+        const hasLeft = vLines.some((v) => Math.abs(v.x - top.x) < 0.02 && v.y <= top.y + 0.015 && v.y + v.height >= bot.y - 0.015);
+        const hasRight = vLines.some((v) => Math.abs(v.x - (top.x + top.width)) < 0.02 && v.y <= top.y + 0.015 && v.y + v.height >= bot.y - 0.015);
+        if (hasLeft && hasRight) {
+          boxes.push({ x: top.x, y: top.y, width: top.width, height: dy, source: "ocr-box" });
+          break;
+        }
       }
     }
 
-    const merged = [];
-    for (const ln of lines) {
-      const prev = merged.find(
-        (m) => Math.abs(m.y - ln.y) < 0.008 && Math.abs(m.x - ln.x) < 0.03 && Math.abs(m.width - ln.width) < 0.05
-      );
-      if (!prev) merged.push(ln);
-    }
-    return merged;
+    return { lines: mergedH, vLines, boxes };
   }
 
   async function extractPageWithOcr(page, pageIndex, totalPages, ocrHolder, signal, onProgress) {
@@ -232,7 +300,7 @@
     onProgress?.({
       stage: "ocr",
       message: `Running local OCR on page ${pageIndex + 1} of ${totalPages}...`,
-      progress: 0.15 + ((pageIndex + 0.3) / totalPages) * 0.55,
+      progress: 0.14 + ((pageIndex + 0.25) / totalPages) * 0.56,
     });
 
     const baseVp = page.getViewport({ scale: 1 });
@@ -248,7 +316,7 @@
 
     if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
 
-    const scannedLines = detectCanvasHorizontalLines(canvas);
+    const visual = detectCanvasVisualElements(canvas);
     const items = [];
 
     try {
@@ -263,7 +331,7 @@
               onProgress?.({
                 stage: "ocr",
                 message: `Running local OCR on page ${pageIndex + 1} of ${totalPages} (${pct}%)...`,
-                progress: 0.15 + ((pageIndex + m.progress) / totalPages) * 0.55,
+                progress: 0.14 + ((pageIndex + m.progress) / totalPages) * 0.56,
               });
             }
           },
@@ -274,35 +342,26 @@
       const words = data?.words || [];
       for (const w of words) {
         const text = (w.text || "").trim();
-        if (!text || (w.confidence != null && w.confidence < 25)) continue;
+        if (!text || (w.confidence != null && w.confidence < 22)) continue;
         const box = CoordinateMapper.ocrBoxToNormalized(w.bbox, canvas.width, canvas.height);
-        items.push({
-          text,
-          x: box.x,
-          y: box.y,
-          width: box.width,
-          height: box.height,
-          fontSize: box.height,
-          source: "ocr",
-        });
+        items.push({ text, x: box.x, y: box.y, width: box.width, height: box.height, fontSize: box.height, source: "ocr" });
       }
     } catch (err) {
       if (err?.name === "AbortError") throw err;
-      console.warn(`[Smart Sign] OCR failed on page ${pageIndex + 1}:`, err);
-      return { items: [], lines: scannedLines, ocrFailed: true };
+      return { items: [], lines: visual.lines, vLines: visual.vLines, boxes: visual.boxes, ocrFailed: true };
     } finally {
       canvas.width = 0;
       canvas.height = 0;
     }
 
-    return { items, lines: scannedLines, ocrFailed: false };
+    return { items, lines: visual.lines, vLines: visual.vLines, boxes: visual.boxes, ocrFailed: false };
   }
 
   NS.extractDocumentPages = async function extractDocumentPages(pdfBytes, { signal, onProgress } = {}) {
     const pdfjsLib = window.pdfjsLib;
     if (!pdfjsLib) throw new Error("PDF.js is not loaded.");
 
-    onProgress?.({ stage: "reading", message: "Reading document...", progress: 0.05 });
+    onProgress?.({ stage: "reading", message: "Reading full multi-page PDF...", progress: 0.05 });
 
     let pdf;
     try {
@@ -324,17 +383,13 @@
       if (ocrHolder.worker) {
         const w = ocrHolder.worker;
         ocrHolder.worker = null;
-        try {
-          await w.terminate();
-        } catch (_) {}
+        try { await w.terminate(); } catch (_) {}
       }
     };
 
     const onAbort = () => {
       cleanupOcr();
-      try {
-        pdf.destroy?.();
-      } catch (_) {}
+      try { pdf.destroy?.(); } catch (_) {}
     };
     signal?.addEventListener("abort", onAbort, { once: true });
 
@@ -345,13 +400,13 @@
         onProgress?.({
           stage: "extracting",
           message: `Analysing page ${i} of ${totalPages}...`,
-          progress: 0.1 + ((i - 1) / totalPages) * 0.55,
+          progress: 0.08 + ((i - 1) / totalPages) * 0.58,
         });
 
         const page = await pdf.getPage(i);
         const viewport = page.getViewport({ scale: 1 });
         const textContent = await page.getTextContent();
-        const { lines, boxes } = await extractVectorGeometry(page, viewport);
+        const { lines, vLines, boxes, hasLargeImage } = await extractVectorGeometry(page, viewport);
         const widgets = await extractFormWidgets(page, viewport);
 
         const items = [];
@@ -360,7 +415,7 @@
         for (const raw of textContent.items) {
           const str = raw.str;
           if (!str || !str.trim()) continue;
-          alphaNumCount += (str.match(/[a-zA-Z0-9]/g) || []).length;
+          alphaNumCount += (str.match(/[a-zA-Z0-9\u0900-\u097F]/g) || []).length;
 
           const tx = pdfjsLib.Util.transform(viewport.transform, raw.transform);
           const fontHeight = Math.hypot(tx[2], tx[3]) || Math.abs(raw.height) || 10;
@@ -375,27 +430,23 @@
           const width = Math.min(1 - x, Math.max(0.002, itemWidth / vw));
           const height = Math.min(1 - y, Math.max(0.004, fontHeight / vh));
 
-          items.push({
-            text: str,
-            x,
-            y,
-            width,
-            height,
-            fontSize: height,
-            source: "pdf",
-          });
+          items.push({ text: str, x, y, width, height, fontSize: height, source: "pdf" });
         }
 
         let isScanned = false;
         let combinedLines = lines;
+        let combinedVLines = vLines;
+        let combinedBoxes = boxes;
 
-        if (alphaNumCount < MIN_TEXT_CHARS_FOR_NATIVE && widgets.length === 0) {
+        if ((alphaNumCount < MIN_TEXT_CHARS_FOR_NATIVE || (hasLargeImage && alphaNumCount < 45)) && widgets.length === 0) {
           isScanned = true;
           hadScannedPages = true;
           const ocrRes = await extractPageWithOcr(page, i - 1, totalPages, ocrHolder, signal, onProgress);
           if (ocrRes.ocrFailed) hadOcrErrors = true;
           items.push(...ocrRes.items);
           combinedLines = lines.concat(ocrRes.lines);
+          combinedVLines = vLines.concat(ocrRes.vLines);
+          combinedBoxes = boxes.concat(ocrRes.boxes);
         }
 
         pagesData.push({
@@ -406,7 +457,8 @@
           isScanned,
           items,
           lines: combinedLines,
-          boxes,
+          vLines: combinedVLines,
+          boxes: combinedBoxes,
           widgets,
         });
 
@@ -416,16 +468,9 @@
     } finally {
       signal?.removeEventListener("abort", onAbort);
       await cleanupOcr();
-      try {
-        await pdf.destroy?.();
-      } catch (_) {}
+      try { await pdf.destroy?.(); } catch (_) {}
     }
 
-    return {
-      totalPages,
-      pages: pagesData,
-      hadScannedPages,
-      hadOcrErrors,
-    };
+    return { totalPages, pages: pagesData, hadScannedPages, hadOcrErrors };
   };
 })(typeof self !== "undefined" ? self : window);
