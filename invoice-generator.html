@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#056CB8" />
-  <meta name="description" content="Open Sign Invoice Generator: Create GST-compliant and international invoices, quotes, and receipts in seconds with UPI QR codes, templates, and instant PDF export." />
+  <meta name="theme-color" content="#8176D9" />
+  <meta name="description" content="Open Sign Invoice Generator: Create GST-compliant and international invoices, quotes, and receipts in seconds with client &amp; product libraries, payment tracking, UPI QR codes, 5 templates, and instant PDF/CSV export." />
   <title>Invoice Generator | Open Sign</title>
 
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="contact.css" />
   <link rel="stylesheet" href="signature-generator.css" />
@@ -536,547 +536,696 @@
 
   <main id="main">
     <div class="view ig-page enter">
-      <!-- ============ 1. HERO + INTERACTIVE INVOICE STUDIO ============ -->
-      <section class="ig-hero-band" aria-labelledby="igHeroTitle">
-        <div class="ig-container">
-          <div class="ig-hero-head">
-            <h1 class="ig-title" id="igHeroTitle">
-              Create professional invoices <span class="accent-word">in seconds</span>
-            </h1>
-            <p class="ig-sub">
-              Build GST-compliant tax invoices, quotes, delivery challans, and receipts with auto CGST/SGST/IGST splits, HSN/SAC codes, scannable UPI QR codes, authorized signatures, and instant PDF export.
-            </p>
-          </div>
-
-          <!-- Top Action Toolbar -->
-          <div class="ig-toolbar" role="toolbar" aria-label="Invoice tools">
-            <div class="ig-toolbar-group">
-              <button type="button" class="ig-tool-btn" id="igSampleBtn">Load Sample</button>
-              <button type="button" class="ig-tool-btn" id="igSaveDraftBtn">Save Draft</button>
-              <button type="button" class="ig-tool-btn" id="igExportXmlBtn" title="Export Tally-compatible XML voucher">Export XML</button>
-              <button type="button" class="ig-tool-btn" id="igExportJsonBtn" title="Backup invoice data as JSON">Backup JSON</button>
-              <label class="ig-tool-btn" for="igImportJsonInput" title="Restore invoice from JSON backup">
-                Import JSON
-                <input type="file" id="igImportJsonInput" class="sr-only" accept="application/json,.json" />
-              </label>
-              <button type="button" class="ig-tool-btn danger" id="igResetBtn">Reset</button>
+      <!-- ============ SOFT LAVENDER OUTER CANVAS & WHITE SAAS APPLICATION SHELL ============ -->
+      <section class="iv-stage" aria-label="Open Sign Invoice Workspace">
+        <div class="iv-shell">
+          <!-- COMPACT SAAS TOP NAVIGATION -->
+          <div class="iv-app-nav">
+            <div class="iv-nav-brand">
+              <span class="iv-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                  <path d="M14 2v6h6M8 13h8M8 17h5M8 9h2" />
+                </svg>
+              </span>
+              <div class="iv-brand-copy">
+                <strong>Invoice Generator</strong>
+                <span>Open Sign Billing</span>
+              </div>
             </div>
 
-            <div class="ig-toolbar-group">
-              <button type="button" class="ig-tool-btn" id="igPrintBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 6 2 18 2 18 9" />
-                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                  <rect x="6" y="14" width="12" height="8" />
-                </svg>
-                Print
+            <nav class="iv-tabs-wrap" role="tablist" aria-label="Invoice workspace views">
+              <button type="button" role="tab" class="iv-nav-tab is-active" data-iv-tab="overview" aria-selected="true">Overview</button>
+              <button type="button" role="tab" class="iv-nav-tab" data-iv-tab="create" aria-selected="false">Create Invoice</button>
+              <button type="button" role="tab" class="iv-nav-tab" data-iv-tab="clients" aria-selected="false">Clients <span class="iv-tab-count" id="ivTabClientCount">0</span></button>
+              <button type="button" role="tab" class="iv-nav-tab" data-iv-tab="products" aria-selected="false">Products &amp; Services <span class="iv-tab-count" id="ivTabProdCount">0</span></button>
+              <button type="button" role="tab" class="iv-nav-tab" data-iv-tab="history" aria-selected="false">Invoice History <span class="iv-tab-count" id="ivTabHistCount">0</span></button>
+            </nav>
+
+            <div class="iv-nav-right">
+              <span class="iv-autosave-pill" id="ivAutosaveStatus" role="status" aria-live="polite">
+                <span class="iv-dot-live" aria-hidden="true"></span>
+                <span>Local autosave</span>
+              </span>
+              <button type="button" class="iv-icon-btn" id="ivHelpBtn" title="Shortcuts &amp; Help" aria-label="Help">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.3 2.1-2.3 3.4"/><path d="M12 17h.01"/></svg>
               </button>
-              <button type="button" class="ig-tool-btn accent-soft" id="igSignInOpenSignBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 20l4-1 11-11a2 2 0 0 0-3-3L5 16l-1 4Z" />
-                  <path d="M14 7l3 3" />
-                </svg>
-                Sign in Open Sign
-              </button>
-              <button type="button" class="ig-tool-btn primary" id="igDownloadPdfBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
-                </svg>
-                Download PDF
+              <button type="button" class="iv-icon-btn" id="ivSettingsBtn" title="Numbering &amp; Data Settings" aria-label="Settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
               </button>
             </div>
           </div>
 
-          <!-- Mobile / Tablet Pane Toggle -->
-          <div class="ig-mobile-switcher" role="tablist" aria-label="Invoice workspace view">
-            <button type="button" role="tab" class="active" data-pane="edit" aria-selected="true">Edit Invoice</button>
-            <button type="button" role="tab" data-pane="preview" aria-selected="false">Live Preview</button>
-          </div>
-
-          <!-- Split Studio: Editor Left | Sticky Live A4 Paper Right -->
-          <div class="ig-workspace" id="igWorkspace" data-mobile-pane="edit">
-            <!-- LEFT: Editor Controls -->
-            <div class="ig-editor-col">
-              <!-- Card 1: Document Type, Template, Currency & Tax Mode -->
-              <section class="ig-card" aria-label="Invoice settings and template">
-                <div class="ig-card-head">
-                  <h2><span class="ig-step-badge">1</span> Document Style &amp; Tax Settings</h2>
-                  <span class="ig-gst-pill" id="igTaxModeBadge">GST: CGST + SGST</span>
+          <div class="iv-body">
+            <!-- ============================================================
+                 VIEW 1: OVERVIEW DASHBOARD
+                 ============================================================ -->
+            <section class="iv-view" id="ivViewOverview" aria-labelledby="igHeroTitle">
+              <div class="iv-view-head">
+                <div>
+                  <h1 class="iv-view-title" id="igHeroTitle">Invoice Workspace</h1>
+                  <p class="iv-view-sub">Create, track and export GST-compliant or international invoices.</p>
                 </div>
+                <div class="iv-head-actions">
+                  <button type="button" class="iv-btn" id="ivOvSampleBtn">Load Sample</button>
+                  <button type="button" class="iv-btn primary" id="ivOvNewBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    Create Invoice
+                  </button>
+                </div>
+              </div>
 
-                <div class="ig-grid-3">
-                  <div class="ig-field">
-                    <label for="igDocType">Document Type</label>
-                    <select id="igDocType" class="ig-select">
-                      <option value="TAX INVOICE">Tax Invoice (GST)</option>
-                      <option value="INVOICE">Commercial Invoice</option>
-                      <option value="QUOTE">Quote / Estimate</option>
-                      <option value="PROFORMA INVOICE">Proforma Invoice</option>
-                      <option value="DELIVERY CHALLAN">Delivery Challan</option>
-                      <option value="RECEIPT">Payment Receipt</option>
-                    </select>
+              <!-- 4 Real-Data Summary Cards -->
+              <div class="iv-kpi-grid">
+                <div class="iv-kpi-card">
+                  <div class="iv-kpi-top">
+                    <span class="iv-kpi-label">Total Invoices</span>
+                    <span class="iv-pill is-lavender" id="ivKpiTotalPill">0 saved</span>
                   </div>
-
-                  <div class="ig-field">
-                    <label for="igCurrency">Currency</label>
-                    <select id="igCurrency" class="ig-select">
-                      <option value="INR" selected>INR (₹) — Indian Rupee</option>
-                      <option value="USD">USD ($) — US Dollar</option>
-                      <option value="EUR">EUR (€) — Euro</option>
-                      <option value="GBP">GBP (£) — British Pound</option>
-                      <option value="AED">AED — UAE Dirham</option>
-                      <option value="SGD">SGD (S$) — Singapore Dollar</option>
-                      <option value="AUD">AUD (A$) — Australian Dollar</option>
-                      <option value="CAD">CAD (C$) — Canadian Dollar</option>
-                    </select>
-                  </div>
-
-                  <div class="ig-field">
-                    <label for="igTaxMode">Tax System</label>
-                    <select id="igTaxMode" class="ig-select">
-                      <option value="gst" selected>Indian GST (Auto CGST/SGST / IGST)</option>
-                      <option value="simple">Standard Tax / VAT (%)</option>
-                      <option value="none">No Tax / Non-GST Registered</option>
-                    </select>
+                  <div class="iv-kpi-bottom">
+                    <strong class="iv-kpi-val" id="ivKpiTotalVal">0</strong>
+                    <span class="iv-kpi-meta" id="ivKpiTotalMeta">No invoices yet</span>
                   </div>
                 </div>
 
-                <div class="ig-field">
-                  <label>Invoice Template</label>
-                  <div class="ig-template-row" id="igTemplateRow" role="radiogroup" aria-label="Invoice template">
-                    <button type="button" class="ig-tpl-btn" data-tpl="modern" role="radio" aria-checked="true">Modern</button>
-                    <button type="button" class="ig-tpl-btn" data-tpl="classic" role="radio" aria-checked="false">Classic</button>
-                    <button type="button" class="ig-tpl-btn" data-tpl="minimal" role="radio" aria-checked="false">Minimal</button>
-                    <button type="button" class="ig-tpl-btn" data-tpl="spreadsheet" role="radio" aria-checked="false">Detailed Grid</button>
+                <div class="iv-kpi-card">
+                  <div class="iv-kpi-top">
+                    <span class="iv-kpi-label">Paid Invoices</span>
+                    <span class="iv-pill is-mint" id="ivKpiPaidPill">Settled</span>
+                  </div>
+                  <div class="iv-kpi-bottom">
+                    <strong class="iv-kpi-val" id="ivKpiPaidVal">0</strong>
+                    <span class="iv-kpi-meta" id="ivKpiPaidMeta">0% paid</span>
                   </div>
                 </div>
 
-                <div class="ig-grid-2" style="align-items:center">
-                  <div class="ig-field">
-                    <label>Brand Accent Color</label>
-                    <div class="ig-swatch-bar" id="igSwatches" role="radiogroup" aria-label="Brand color"></div>
+                <div class="iv-kpi-card">
+                  <div class="iv-kpi-top">
+                    <span class="iv-kpi-label">Pending Invoices</span>
+                    <span class="iv-pill is-warn" id="ivKpiPendPill">Open</span>
                   </div>
-                  <div style="display:flex;flex-direction:column;gap:8px">
-                    <label class="ig-toggle-row">
-                      <input type="checkbox" id="igShowHsn" checked />
-                      <span>Show HSN / SAC Code column</span>
-                    </label>
-                    <label class="ig-toggle-row">
-                      <input type="checkbox" id="igTaxInclusive" />
-                      <span>Item rates are tax-inclusive</span>
-                    </label>
+                  <div class="iv-kpi-bottom">
+                    <strong class="iv-kpi-val" id="ivKpiPendVal">0</strong>
+                    <span class="iv-kpi-meta" id="ivKpiPendMeta">₹0.00 balance due</span>
                   </div>
                 </div>
-              </section>
 
-              <!-- Card 2: Logo, Business (From) & Client (Bill To) -->
-              <section class="ig-card" aria-label="Business and client details">
-                <div class="ig-card-head">
-                  <h2><span class="ig-step-badge">2</span> Business &amp; Client Details</h2>
-                  <label class="ig-toggle-row">
-                    <input type="checkbox" id="igShowShipTo" />
-                    <span>Add Ship To address</span>
-                  </label>
+                <div class="iv-kpi-card">
+                  <div class="iv-kpi-top">
+                    <span class="iv-kpi-label">Total Revenue</span>
+                    <span class="iv-pill is-mint" id="ivKpiRevPill">Collected</span>
+                  </div>
+                  <div class="iv-kpi-bottom">
+                    <strong class="iv-kpi-val" id="ivKpiRevVal">₹0.00</strong>
+                    <span class="iv-kpi-meta" id="ivKpiRevMeta">From saved invoices</span>
+                  </div>
                 </div>
+              </div>
 
-                <div class="ig-logo-row">
-                  <label class="ig-logo-drop" for="igLogoInput">
-                    <img id="igLogoThumb" class="ig-logo-thumb" alt="Business logo preview" hidden />
-                    <span class="ig-logo-placeholder" id="igLogoPlaceholder" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2" />
-                        <circle cx="8.5" cy="8.5" r="1.5" />
-                        <path d="M21 15l-5-5L5 21" />
-                      </svg>
-                    </span>
-                    <span class="ig-logo-copy">
-                      <strong>Upload your business logo</strong>
-                      <span>PNG, JPG, or WebP, embedded cleanly in PDF</span>
-                    </span>
-                    <input type="file" id="igLogoInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
-                  </label>
-                  <button type="button" class="ig-tool-btn danger" id="igRemoveLogoBtn" hidden>Remove Logo</button>
-                </div>
-
-                <div class="ig-grid-2">
-                  <!-- From (Seller) -->
-                  <div style="display:flex;flex-direction:column;gap:10px">
-                    <div class="ig-field">
-                      <label for="igSellerName">From (Your Business / Name)</label>
-                      <input type="text" id="igSellerName" class="ig-input" placeholder="e.g. Acme Creative Studio Pvt. Ltd." />
+              <!-- Main 2-Column Overview Grid -->
+              <div class="iv-overview-grid">
+                <!-- Left: Recent Invoices & Recent Clients -->
+                <div style="display:flex;flex-direction:column;gap:14px">
+                  <div class="iv-panel">
+                    <div class="iv-panel-head">
+                      <h2 class="iv-panel-title">Recent Invoices</h2>
+                      <button type="button" class="iv-btn sm" id="ivOvViewHistBtn">View All</button>
                     </div>
-                    <div class="ig-field">
-                      <label for="igSellerGstin">Your GSTIN / Tax ID</label>
-                      <input type="text" id="igSellerGstin" class="ig-input" placeholder="e.g. 27AAACA1234A1Z5" maxlength="30" />
+                    <div id="ivOvDraftRow" hidden></div>
+                    <div id="ivOvRecentList"></div>
+                  </div>
+
+                  <div class="iv-panel">
+                    <div class="iv-panel-head">
+                      <h2 class="iv-panel-title">Recent Clients</h2>
+                      <button type="button" class="iv-btn sm" id="ivOvViewClientsBtn">Directory</button>
                     </div>
-                    <div class="ig-field">
-                      <label for="igSellerState">Origin State (for GST)</label>
-                      <select id="igSellerState" class="ig-select"></select>
+                    <div id="ivOvClientsList"></div>
+                  </div>
+                </div>
+
+                <!-- Right: Quick Actions & Templates -->
+                <div style="display:flex;flex-direction:column;gap:14px">
+                  <div class="iv-panel">
+                    <div class="iv-panel-head">
+                      <h2 class="iv-panel-title">Quick Actions</h2>
                     </div>
-                    <div class="ig-field">
-                      <label for="igSellerContact">Email &amp; Phone</label>
-                      <input type="text" id="igSellerContact" class="ig-input" placeholder="billing@company.com · +91 98765 43210" />
-                    </div>
-                    <div class="ig-field">
-                      <label for="igSellerAddress">Business Address</label>
-                      <textarea id="igSellerAddress" class="ig-textarea" rows="2" placeholder="Street, City, State, PIN Code"></textarea>
+                    <div class="iv-quick-grid">
+                      <button type="button" class="iv-quick-tile" id="ivQaCreate">
+                        <span class="iv-quick-icon c-lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                        <div><strong>Create New Invoice</strong><span>Split-screen editor</span></div>
+                      </button>
+                      <button type="button" class="iv-quick-tile" id="ivQaAddClient">
+                        <span class="iv-quick-icon c-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a4.5 4.5 0 0 1 9 0V20M18 8v6M15 11h6"/></svg></span>
+                        <div><strong>Add New Client</strong><span>Reusable billing info</span></div>
+                      </button>
+                      <button type="button" class="iv-quick-tile" id="ivQaAddProd">
+                        <span class="iv-quick-icon c-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg></span>
+                        <div><strong>Add Product</strong><span>Save rate &amp; tax</span></div>
+                      </button>
+                      <button type="button" class="iv-quick-tile" id="ivQaHistory">
+                        <span class="iv-quick-icon c-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                        <div><strong>Invoice History</strong><span>Payments &amp; status</span></div>
+                      </button>
                     </div>
                   </div>
 
-                  <!-- Bill To (Client) -->
-                  <div style="display:flex;flex-direction:column;gap:10px">
-                    <div class="ig-field">
-                      <label for="igClientName">Bill To (Client / Company Name)</label>
-                      <input type="text" id="igClientName" class="ig-input" placeholder="e.g. Horizon Tech Solutions LLP" />
+                  <div class="iv-panel">
+                    <div class="iv-panel-head">
+                      <h2 class="iv-panel-title">Invoice Templates</h2>
                     </div>
-                    <div class="ig-field">
-                      <label for="igClientGstin">Client GSTIN / Tax ID (Optional)</label>
-                      <input type="text" id="igClientGstin" class="ig-input" placeholder="e.g. 27BBBCB5678B1Z2" maxlength="30" />
+                    <div class="iv-list-rows" id="ivOvTemplatesList"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW 2: CREATE INVOICE SPLIT-SCREEN WORKSPACE (55% / 45%)
+                 ============================================================ -->
+            <section class="iv-view" id="ivViewCreate" hidden aria-label="Create Invoice Workspace">
+              <!-- Compact Action Bar -->
+              <div class="iv-create-bar" role="toolbar" aria-label="Invoice editor actions">
+                <div class="iv-bar-grp">
+                  <button type="button" class="iv-icon-btn" id="ivUndoBtn" disabled title="Undo (Ctrl+Z)" aria-label="Undo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                  </button>
+                  <button type="button" class="iv-icon-btn" id="ivRedoBtn" disabled title="Redo (Ctrl+Y)" aria-label="Redo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+                  </button>
+                  <button type="button" class="iv-btn sm" id="igSampleBtn">Sample</button>
+                  <button type="button" class="iv-btn sm" id="igSaveDraftBtn">Save Draft</button>
+                  <button type="button" class="iv-btn sm" id="ivSaveHistoryBtn">Save Invoice</button>
+                  <button type="button" class="iv-btn sm" id="ivDuplicateCurBtn">Duplicate</button>
+                  <button type="button" class="iv-btn sm danger" id="igResetBtn">Reset</button>
+                </div>
+
+                <div class="iv-bar-grp">
+                  <button type="button" class="iv-btn sm" id="ivExportCsvBtn" title="Export CSV">CSV</button>
+                  <button type="button" class="iv-btn sm" id="igExportXmlBtn" title="Export Tally XML">XML</button>
+                  <button type="button" class="iv-btn sm" id="igPrintBtn">Print</button>
+                  <button type="button" class="iv-btn sm soft" id="igSignInOpenSignBtn">Sign in Open Sign</button>
+                  <button type="button" class="iv-btn sm primary" id="igDownloadPdfBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                    Download PDF
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mobile Edit / Preview Switcher -->
+              <div class="iv-mobile-switch" role="tablist" aria-label="Mobile invoice workspace view">
+                <button type="button" role="tab" class="active" data-pane="edit" aria-selected="true">Edit Invoice</button>
+                <button type="button" role="tab" data-pane="preview" aria-selected="false">Live Preview</button>
+              </div>
+
+              <!-- Split Screen: Left Form (55%) / Right Sticky Preview (45%) -->
+              <div class="iv-split" id="igWorkspace" data-mobile-pane="edit">
+                <!-- LEFT: FORM SECTIONS A–F -->
+                <div class="iv-editor-col">
+                  <!-- SECTION A: BUSINESS DETAILS -->
+                  <section class="iv-section" aria-label="Business details">
+                    <div class="iv-sec-head">
+                      <h2><span class="iv-sec-tag">A</span> Business Details</h2>
+                      <button type="button" class="iv-btn sm" id="ivSaveBizBtn" title="Save business info locally for future invoices">Save as Default</button>
                     </div>
-                    <div class="ig-field">
-                      <label for="igPlaceOfSupply">Place of Supply (Client State)</label>
-                      <select id="igPlaceOfSupply" class="ig-select"></select>
+
+                    <div class="iv-media-row">
+                      <label class="iv-upload-chip" for="igLogoInput">
+                        <img id="igLogoThumb" class="iv-mini-thumb" alt="Business logo" hidden />
+                        <span id="igLogoPlaceholder" aria-hidden="true" style="display:inline-flex">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg>
+                        </span>
+                        <span>Upload Logo</span>
+                        <input type="file" id="igLogoInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
+                      </label>
+                      <button type="button" class="iv-btn sm danger" id="igRemoveLogoBtn" hidden>Remove</button>
                     </div>
-                    <div class="ig-field">
-                      <label for="igClientContact">Client Email / Phone</label>
-                      <input type="text" id="igClientContact" class="ig-input" placeholder="accounts@client.com" />
+
+                    <div class="iv-grid-2">
+                      <div class="iv-field"><label for="igSellerName">Business Name *</label><input type="text" id="igSellerName" class="iv-input" placeholder="Your company or legal name" /></div>
+                      <div class="iv-field"><label for="igSellerState">State (GST Supply Origin)</label><select id="igSellerState" class="iv-select"></select></div>
                     </div>
-                    <div class="ig-field">
-                      <label for="igClientAddress">Billing Address</label>
-                      <textarea id="igClientAddress" class="ig-textarea" rows="2" placeholder="Client billing address"></textarea>
+
+                    <div class="iv-grid-3">
+                      <div class="iv-field"><label for="igSellerGstin">GSTIN</label><input type="text" id="igSellerGstin" class="iv-input" placeholder="27AABCU9603R1ZM" /></div>
+                      <div class="iv-field"><label for="igSellerPan">PAN</label><input type="text" id="igSellerPan" class="iv-input" placeholder="AABCU9603R" /></div>
+                      <div class="iv-field"><label for="igSellerWebsite">Website</label><input type="text" id="igSellerWebsite" class="iv-input" placeholder="company.com" /></div>
                     </div>
-                  </div>
-                </div>
 
-                <div id="igShipToWrap" hidden>
-                  <div class="ig-field">
-                    <label for="igShipToAddress">Shipping / Delivery Address</label>
-                    <textarea id="igShipToAddress" class="ig-textarea" rows="2" placeholder="Recipient name and delivery address (optional)"></textarea>
-                  </div>
-                </div>
-              </section>
+                    <div class="iv-grid-3">
+                      <div class="iv-field"><label for="igSellerEmail">Email</label><input type="email" id="igSellerEmail" class="iv-input" placeholder="billing@company.com" /></div>
+                      <div class="iv-field"><label for="igSellerPhone">Phone</label><input type="text" id="igSellerPhone" class="iv-input" placeholder="+91 22 4000 0000" /></div>
+                      <div class="iv-field"><label for="igSellerAddress">Address</label><input type="text" id="igSellerAddress" class="iv-input" placeholder="Street, City, Pincode" /></div>
+                    </div>
+                  </section>
 
-              <!-- Card 3: Invoice Metadata -->
-              <section class="ig-card" aria-label="Invoice metadata and dates">
-                <div class="ig-card-head">
-                  <h2><span class="ig-step-badge">3</span> Invoice Number, Dates &amp; Terms</h2>
-                </div>
+                  <!-- SECTION B: CLIENT DETAILS -->
+                  <section class="iv-section" aria-label="Client details">
+                    <div class="iv-sec-head">
+                      <h2><span class="iv-sec-tag">B</span> Client Details</h2>
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                        <select id="ivQuickLoadClient" class="iv-select" style="width:auto;height:29px;font-size:12px" aria-label="Select existing client">
+                          <option value="">Select Client...</option>
+                        </select>
+                        <button type="button" class="iv-btn sm soft" id="ivQuickSaveClientBtn">Save Client</button>
+                      </div>
+                    </div>
 
-                <div class="ig-grid-3">
-                  <div class="ig-field">
-                    <label for="igInvoiceNum">Invoice / Doc #</label>
-                    <input type="text" id="igInvoiceNum" class="ig-input" value="INV-2026-001" />
-                  </div>
-                  <div class="ig-field">
-                    <label for="igIssueDate">Invoice Date</label>
-                    <input type="date" id="igIssueDate" class="ig-input" />
-                  </div>
-                  <div class="ig-field">
-                    <label for="igPaymentTerms">Payment Terms</label>
-                    <select id="igPaymentTerms" class="ig-select">
-                      <option value="0">Due on Receipt</option>
-                      <option value="7">Net 7 Days</option>
-                      <option value="15" selected>Net 15 Days</option>
-                      <option value="30">Net 30 Days</option>
-                      <option value="45">Net 45 Days</option>
-                      <option value="60">Net 60 Days</option>
-                      <option value="custom">Custom Due Date</option>
-                    </select>
-                  </div>
-                </div>
+                    <div class="iv-grid-2">
+                      <div class="iv-field"><label for="igClientName">Client Name *</label><input type="text" id="igClientName" class="iv-input" placeholder="Contact person" /></div>
+                      <div class="iv-field"><label for="igClientCompany">Company Name</label><input type="text" id="igClientCompany" class="iv-input" placeholder="Client company" /></div>
+                    </div>
 
-                <div class="ig-grid-2">
-                  <div class="ig-field">
-                    <label for="igDueDate">Due Date</label>
-                    <input type="date" id="igDueDate" class="ig-input" />
-                  </div>
-                  <div class="ig-field">
-                    <label for="igPoNumber">P.O. / Reference # (Optional)</label>
-                    <input type="text" id="igPoNumber" class="ig-input" placeholder="e.g. PO-8842 or E-Way Bill #" />
-                  </div>
-                </div>
-              </section>
+                    <div class="iv-grid-3">
+                      <div class="iv-field"><label for="igClientEmail">Email</label><input type="email" id="igClientEmail" class="iv-input" placeholder="client@company.com" /></div>
+                      <div class="iv-field"><label for="igClientPhone">Phone</label><input type="text" id="igClientPhone" class="iv-input" placeholder="+91 98201 00000" /></div>
+                      <div class="iv-field"><label for="igClientGstin">Client GSTIN</label><input type="text" id="igClientGstin" class="iv-input" placeholder="Optional" /></div>
+                    </div>
 
-              <!-- Card 4: Dynamic Line Items -->
-              <section class="ig-card" aria-label="Line items">
-                <div class="ig-card-head">
-                  <h2><span class="ig-step-badge">4</span> Line Items &amp; Services</h2>
-                  <button type="button" class="ig-tool-btn accent-soft" id="igAddItemBtn">+ Add Line Item</button>
-                </div>
+                    <div class="iv-grid-2">
+                      <div class="iv-field"><label for="igClientAddress">Billing Address</label><input type="text" id="igClientAddress" class="iv-input" placeholder="Billing address, City" /></div>
+                      <div class="iv-field"><label for="igPlaceOfSupply">Place of Supply</label><select id="igPlaceOfSupply" class="iv-select"></select></div>
+                    </div>
 
-                <div class="ig-items-list" id="igItemsList"></div>
-              </section>
+                    <div style="display:flex;flex-wrap:wrap;gap:14px">
+                      <label class="iv-check-lbl"><input type="checkbox" id="igShowShipTo" /><span>Different Shipping Address</span></label>
+                    </div>
+                    <div class="iv-field" id="igShipToWrap" hidden>
+                      <label for="igShipToAddress">Shipping Address</label>
+                      <input type="text" id="igShipToAddress" class="iv-input" placeholder="Delivery address" />
+                    </div>
+                  </section>
 
-              <!-- Card 5: Discounts, Shipping, Round-Off & Advance Paid -->
-              <section class="ig-card" aria-label="Discounts and adjustments">
-                <div class="ig-card-head">
-                  <h2><span class="ig-step-badge">5</span> Discounts, Shipping &amp; Balance</h2>
-                  <label class="ig-toggle-row">
-                    <input type="checkbox" id="igRoundOff" checked />
-                    <span>Auto Round-off</span>
-                  </label>
-                </div>
-
-                <div class="ig-grid-3">
-                  <div class="ig-field">
-                    <label for="igDiscountVal">Discount</label>
-                    <div style="display:flex;gap:6px">
-                      <input type="number" id="igDiscountVal" class="ig-input" value="0" min="0" step="any" />
-                      <select id="igDiscountType" class="ig-select" style="width:74px;flex:none" aria-label="Discount type">
-                        <option value="pct">%</option>
-                        <option value="flat">Flat</option>
+                  <!-- SECTION C: INVOICE INFORMATION -->
+                  <section class="iv-section" aria-label="Invoice information">
+                    <div class="iv-sec-head">
+                      <h2><span class="iv-sec-tag">C</span> Invoice Information</h2>
+                      <select id="ivStatusSelect" class="iv-select" style="width:auto;height:29px;font-size:12px" aria-label="Invoice status">
+                        <option value="draft">Draft</option>
+                        <option value="sent">Sent</option>
+                        <option value="paid">Paid</option>
+                        <option value="cancelled">Cancelled</option>
                       </select>
                     </div>
+
+                    <div class="iv-grid-3">
+                      <div class="iv-field">
+                        <label for="igDocType">Document Type</label>
+                        <select id="igDocType" class="iv-select">
+                          <option value="TAX INVOICE">Tax Invoice</option>
+                          <option value="INVOICE">Invoice</option>
+                          <option value="PROFORMA INVOICE">Proforma Invoice</option>
+                          <option value="QUOTE">Quote</option>
+                          <option value="RECEIPT">Receipt</option>
+                        </select>
+                      </div>
+                      <div class="iv-field">
+                        <label for="igInvoiceNum">Invoice Number</label>
+                        <div style="display:flex;gap:5px">
+                          <input type="text" id="igInvoiceNum" class="iv-input" placeholder="INV-2026-001" />
+                          <button type="button" class="iv-btn sm" id="ivNextNumBtn" style="height:36px" title="Generate next invoice number">Auto</button>
+                        </div>
+                      </div>
+                      <div class="iv-field">
+                        <label for="igCurrency">Currency</label>
+                        <select id="igCurrency" class="iv-select">
+                          <option value="INR" selected>INR (₹)</option>
+                          <option value="USD">USD ($)</option>
+                          <option value="EUR">EUR (€)</option>
+                          <option value="GBP">GBP (£)</option>
+                          <option value="AED">AED</option>
+                          <option value="SGD">SGD (S$)</option>
+                          <option value="AUD">AUD (A$)</option>
+                          <option value="CAD">CAD (C$)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="iv-grid-3">
+                      <div class="iv-field"><label for="igIssueDate">Invoice Date</label><input type="date" id="igIssueDate" class="iv-input" /></div>
+                      <div class="iv-field">
+                        <label for="igPaymentTerms">Payment Terms</label>
+                        <select id="igPaymentTerms" class="iv-select">
+                          <option value="0">Due on Receipt</option>
+                          <option value="7">Net 7 Days</option>
+                          <option value="15" selected>Net 15 Days</option>
+                          <option value="30">Net 30 Days</option>
+                          <option value="45">Net 45 Days</option>
+                          <option value="60">Net 60 Days</option>
+                          <option value="custom">Custom Due Date</option>
+                        </select>
+                      </div>
+                      <div class="iv-field"><label for="igDueDate">Due Date</label><input type="date" id="igDueDate" class="iv-input" /></div>
+                    </div>
+
+                    <div class="iv-grid-2">
+                      <div class="iv-field"><label for="igPoNumber">PO Number</label><input type="text" id="igPoNumber" class="iv-input" placeholder="Optional" /></div>
+                      <div class="iv-field"><label for="igRefNumber">Reference Number</label><input type="text" id="igRefNumber" class="iv-input" placeholder="Optional" /></div>
+                    </div>
+                  </section>
+
+                  <!-- SECTION D: PRODUCTS & SERVICES -->
+                  <section class="iv-section" aria-label="Products and services">
+                    <div class="iv-sec-head">
+                      <h2><span class="iv-sec-tag">D</span> Products &amp; Services</h2>
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                        <select id="ivQuickAddProd" class="iv-select" style="width:auto;height:29px;font-size:12px" aria-label="Insert saved product">
+                          <option value="">Insert Product...</option>
+                        </select>
+                        <button type="button" class="iv-btn sm soft" id="igAddItemBtn">+ Add Item</button>
+                      </div>
+                    </div>
+
+                    <div class="iv-items-list" id="igItemsList"></div>
+                  </section>
+
+                  <!-- SECTION E: TAX & CALCULATIONS -->
+                  <section class="iv-section" aria-label="Tax and calculations">
+                    <div class="iv-sec-head">
+                      <h2><span class="iv-sec-tag">E</span> Tax &amp; Calculations</h2>
+                      <span class="iv-pill is-lavender" id="igTaxModeBadge">CGST + SGST</span>
+                    </div>
+
+                    <div class="iv-grid-3">
+                      <div class="iv-field">
+                        <label for="igTaxMode">Tax Applicability</label>
+                        <select id="igTaxMode" class="iv-select">
+                          <option value="gst" selected>Indian GST (CGST/SGST/IGST)</option>
+                          <option value="simple">Simple Tax / VAT</option>
+                          <option value="none">No Tax</option>
+                        </select>
+                      </div>
+                      <div class="iv-field">
+                        <label for="igDiscountVal">Invoice Discount</label>
+                        <div style="display:flex;gap:5px">
+                          <input type="number" id="igDiscountVal" class="iv-input" placeholder="0" min="0" step="any" />
+                          <select id="igDiscountType" class="iv-select" style="width:68px">
+                            <option value="pct">%</option>
+                            <option value="flat">Flat</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="iv-field"><label for="igShipping">Shipping Charges</label><input type="number" id="igShipping" class="iv-input" placeholder="0" min="0" step="any" /></div>
+                    </div>
+
+                    <div class="iv-grid-3">
+                      <div class="iv-field"><label for="igAdditionalCharges">Additional Charges</label><input type="number" id="igAdditionalCharges" class="iv-input" placeholder="0" min="0" step="any" /></div>
+                      <div class="iv-field"><label for="igAmountPaid">Advance / Amount Paid</label><input type="number" id="igAmountPaid" class="iv-input" placeholder="0" min="0" step="any" /></div>
+                      <div style="display:flex;flex-direction:column;justify-content:center;gap:6px;padding-top:14px">
+                        <label class="iv-check-lbl"><input type="checkbox" id="igTaxInclusive" /><span>Tax-inclusive rates</span></label>
+                        <label class="iv-check-lbl"><input type="checkbox" id="igShowHsn" checked /><span>HSN/SAC</span></label>
+                        <label class="iv-check-lbl"><input type="checkbox" id="igRoundOff" checked /><span>Round off total</span></label>
+                      </div>
+                    </div>
+
+                    <div class="iv-summary-strip">
+                      <div class="iv-sum-box"><span>Subtotal</span><strong id="ivSumSubtotal">₹0.00</strong></div>
+                      <div class="iv-sum-box"><span>Total Tax</span><strong id="ivSumTax">₹0.00</strong></div>
+                      <div class="iv-sum-box is-total"><span>Balance Due</span><strong id="ivSumBalance">₹0.00</strong></div>
+                    </div>
+                  </section>
+
+                  <!-- SECTION F: ADDITIONAL INFORMATION (COLLAPSIBLE) -->
+                  <section class="iv-section" aria-label="Additional information">
+                    <div class="iv-sec-head">
+                      <h2><span class="iv-sec-tag">F</span> Payment Details, Signature &amp; Notes</h2>
+                    </div>
+
+                    <details class="iv-expand">
+                      <summary><span>Bank Details &amp; UPI QR Code</span><span style="font-size:11.5px;color:var(--iv-muted)">Optional</span></summary>
+                      <div class="iv-expand-body">
+                        <div class="iv-grid-2">
+                          <div class="iv-field"><label for="igUpiId">UPI ID (Auto QR for INR)</label><input type="text" id="igUpiId" class="iv-input" placeholder="name@upi" /></div>
+                          <div class="iv-field"><label for="igBankName">Bank Name</label><input type="text" id="igBankName" class="iv-input" placeholder="HDFC Bank" /></div>
+                        </div>
+                        <div class="iv-grid-2">
+                          <div class="iv-field"><label for="igAccountNo">Account Number</label><input type="text" id="igAccountNo" class="iv-input" placeholder="Account number" /></div>
+                          <div class="iv-field"><label for="igIfsc">IFSC / SWIFT</label><input type="text" id="igIfsc" class="iv-input" placeholder="HDFC0000123" /></div>
+                        </div>
+                        <div class="iv-field"><label for="igPayInstructions">Payment Instructions</label><input type="text" id="igPayInstructions" class="iv-input" placeholder="Include invoice number in transfer remarks" /></div>
+                      </div>
+                    </details>
+
+                    <details class="iv-expand">
+                      <summary><span>Authorized Signature &amp; Company Stamp</span><span style="font-size:11.5px;color:var(--iv-muted)">Optional</span></summary>
+                      <div class="iv-expand-body">
+                        <div class="iv-grid-2">
+                          <div class="iv-field"><label for="igSignatoryName">Signatory Name</label><input type="text" id="igSignatoryName" class="iv-input" placeholder="Name" /></div>
+                          <div class="iv-field"><label for="igSignatoryRole">Designation</label><input type="text" id="igSignatoryRole" class="iv-input" placeholder="Authorized Signatory" /></div>
+                        </div>
+                        <div class="iv-media-row">
+                          <button type="button" class="iv-btn sm soft" id="igDrawSigBtn">Draw Signature</button>
+                          <label class="iv-upload-chip" for="igUploadSigInput">
+                            <img id="igSigMiniPreview" class="iv-mini-thumb" alt="Signature" hidden />
+                            <span>Upload Signature</span>
+                            <input type="file" id="igUploadSigInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
+                          </label>
+                          <button type="button" class="iv-btn sm danger" id="igClearSigBtn" hidden>Remove</button>
+
+                          <label class="iv-upload-chip" for="igUploadStampInput">
+                            <img id="igStampMiniPreview" class="iv-mini-thumb" alt="Stamp" hidden />
+                            <span>Company Stamp</span>
+                            <input type="file" id="igUploadStampInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
+                          </label>
+                          <button type="button" class="iv-btn sm danger" id="igClearStampBtn" hidden>Remove</button>
+                        </div>
+                      </div>
+                    </details>
+
+                    <details class="iv-expand">
+                      <summary><span>Notes &amp; Terms</span><span style="font-size:11.5px;color:var(--iv-muted)">Optional</span></summary>
+                      <div class="iv-expand-body">
+                        <div class="iv-field"><label for="igNotes">Customer Notes</label><textarea id="igNotes" class="iv-textarea" placeholder="Thank you for your business."></textarea></div>
+                        <div class="iv-field">
+                          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+                            <label for="igTerms">Terms &amp; Conditions</label>
+                            <div style="display:flex;gap:4px">
+                              <button type="button" class="iv-btn sm" data-term-preset="standard">Standard</button>
+                              <button type="button" class="iv-btn sm" data-term-preset="freelance">Freelance</button>
+                              <button type="button" class="iv-btn sm" data-term-preset="gst">GST</button>
+                            </div>
+                          </div>
+                          <textarea id="igTerms" class="iv-textarea" placeholder="Payment terms and conditions"></textarea>
+                        </div>
+                      </div>
+                    </details>
+                  </section>
+                </div>
+
+                <!-- RIGHT: STICKY LIVE INVOICE PREVIEW (45%) -->
+                <div class="iv-preview-col">
+                  <div class="iv-preview-toolbar">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                      <div class="iv-seg-group" role="tablist" aria-label="Preview mode">
+                        <button type="button" class="iv-seg-btn active" data-prev-view="desktop">Desktop</button>
+                        <button type="button" class="iv-seg-btn" data-prev-view="print">Print</button>
+                      </div>
+                      <div class="iv-seg-group" aria-label="Preview zoom">
+                        <button type="button" class="iv-seg-btn" id="ivZoomOut" title="Zoom out">−</button>
+                        <span style="padding:0 6px;font-size:11px;font-weight:600;color:var(--iv-text-2);align-self:center" id="ivZoomLbl">100%</span>
+                        <button type="button" class="iv-seg-btn" id="ivZoomIn" title="Zoom in">+</button>
+                      </div>
+                    </div>
+                    <span style="font-size:12px;font-weight:600;color:var(--iv-accent-hover)" id="igPreviewSummaryTotal">Total: ₹0.00</span>
                   </div>
-                  <div class="ig-field">
-                    <label for="igShipping">Shipping / Extra Charges</label>
-                    <input type="number" id="igShipping" class="ig-input" value="0" min="0" step="any" />
+
+                  <!-- 5 Professional Templates + Accent Swatches -->
+                  <div class="iv-tpl-strip">
+                    <div class="iv-seg-group" id="igTemplateRow" role="radiogroup" aria-label="Invoice template">
+                      <button type="button" class="iv-seg-btn ig-tpl-btn" data-tpl="minimal" role="radio" aria-checked="false">Minimal</button>
+                      <button type="button" class="iv-seg-btn ig-tpl-btn active" data-tpl="professional" role="radio" aria-checked="true">Professional</button>
+                      <button type="button" class="iv-seg-btn ig-tpl-btn" data-tpl="modern" role="radio" aria-checked="false">Modern</button>
+                      <button type="button" class="iv-seg-btn ig-tpl-btn" data-tpl="corporate" role="radio" aria-checked="false">Corporate</button>
+                      <button type="button" class="iv-seg-btn ig-tpl-btn" data-tpl="premium" role="radio" aria-checked="false">Premium</button>
+                    </div>
+
+                    <div class="iv-swatch-row">
+                      <div class="iv-swatch-row" id="igSwatches" role="radiogroup" aria-label="Accent color"></div>
+                      <input type="color" id="ivCustomColor" value="#8176D9" title="Custom accent" style="width:22px;height:22px;padding:0;border:1px solid var(--iv-border-strong);border-radius:50%;cursor:pointer;background:transparent" />
+                    </div>
                   </div>
-                  <div class="ig-field">
-                    <label for="igAmountPaid">Amount Already Paid</label>
-                    <input type="number" id="igAmountPaid" class="ig-input" value="0" min="0" step="any" />
+
+                  <!-- Collapsible Document Styling -->
+                  <details class="iv-expand">
+                    <summary><span>Customize Layout (Logo, Font, Table, Signature)</span><span style="font-size:11px;color:var(--iv-muted)">Style</span></summary>
+                    <div class="iv-expand-body">
+                      <div class="iv-grid-3">
+                        <div class="iv-field">
+                          <label for="ivLogoPos">Logo Position</label>
+                          <select id="ivLogoPos" class="iv-select">
+                            <option value="left" selected>Left</option>
+                            <option value="center">Center</option>
+                            <option value="right">Right</option>
+                          </select>
+                        </div>
+                        <div class="iv-field">
+                          <label for="ivFontFamily">Typography</label>
+                          <select id="ivFontFamily" class="iv-select">
+                            <option value="Inter" selected>Inter</option>
+                            <option value="Plus Jakarta Sans">Plus Jakarta</option>
+                            <option value="Roboto">Roboto</option>
+                            <option value="Georgia">Georgia</option>
+                          </select>
+                        </div>
+                        <div class="iv-field">
+                          <label for="ivTableStyle">Table Style</label>
+                          <select id="ivTableStyle" class="iv-select">
+                            <option value="clean" selected>Clean</option>
+                            <option value="striped">Striped</option>
+                            <option value="bordered">Bordered</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="iv-grid-2">
+                        <div class="iv-field">
+                          <label for="ivSigPos">Signature Placement</label>
+                          <select id="ivSigPos" class="iv-select">
+                            <option value="right" selected>Bottom Right</option>
+                            <option value="left">Bottom Left</option>
+                          </select>
+                        </div>
+                        <div class="iv-field"><label for="ivFooterText">Custom Footer</label><input type="text" id="ivFooterText" class="iv-input" placeholder="Optional footer line" /></div>
+                      </div>
+                    </div>
+                  </details>
+
+                  <!-- Live Document Preview -->
+                  <div class="iv-paper-viewport" id="ivPaperViewport">
+                    <div class="iv-paper-zoom" id="ivPaperZoom">
+                      <article class="inv-paper" id="invPaper" data-template="professional" aria-label="Live invoice preview"></article>
+                    </div>
                   </div>
                 </div>
-              </section>
+              </div>
+            </section>
 
-              <!-- Card 6: UPI QR Code, Bank Details, Notes & Authorized Signatory -->
-              <section class="ig-card" aria-label="Payment details and signatory">
-                <div class="ig-card-head">
-                  <h2><span class="ig-step-badge">6</span> UPI QR, Bank Details &amp; Signatory</h2>
+            <!-- ============================================================
+                 VIEW 3: CLIENTS DIRECTORY
+                 ============================================================ -->
+            <section class="iv-view" id="ivViewClients" hidden aria-label="Clients directory">
+              <div class="iv-view-head">
+                <div>
+                  <h2 class="iv-view-title">Clients</h2>
+                  <p class="iv-view-sub">Reusable billing contacts saved locally in your browser.</p>
                 </div>
-
-                <div class="ig-grid-2">
-                  <div class="ig-field">
-                    <label for="igUpiId">UPI ID (Generates Scannable Payment QR)</label>
-                    <input type="text" id="igUpiId" class="ig-input" placeholder="e.g. studio@okaxis or business@upi" />
-                  </div>
-                  <div class="ig-field">
-                    <label for="igBankName">Bank Name</label>
-                    <input type="text" id="igBankName" class="ig-input" placeholder="e.g. HDFC Bank" />
-                  </div>
-                  <div class="ig-field">
-                    <label for="igAccountNo">Account Number</label>
-                    <input type="text" id="igAccountNo" class="ig-input" placeholder="e.g. 50200012345678" />
-                  </div>
-                  <div class="ig-field">
-                    <label for="igIfsc">IFSC / SWIFT Code</label>
-                    <input type="text" id="igIfsc" class="ig-input" placeholder="e.g. HDFC0001234" />
-                  </div>
+                <div class="iv-head-actions">
+                  <button type="button" class="iv-btn sm primary" id="ivAddClientBtn">+ Add Client</button>
                 </div>
-
-                <!-- Authorized Signatory -->
-                <div class="ig-grid-2">
-                  <div class="ig-field">
-                    <label for="igSignatoryName">Authorized Signatory Name</label>
-                    <input type="text" id="igSignatoryName" class="ig-input" placeholder="e.g. Aarav Mehta" />
-                  </div>
-                  <div class="ig-field">
-                    <label for="igSignatoryRole">Designation / Label</label>
-                    <input type="text" id="igSignatoryRole" class="ig-input" value="Authorized Signatory" />
-                  </div>
-                </div>
-
-                <div class="ig-sig-box">
-                  <img id="igSigMiniPreview" class="ig-sig-preview-mini" alt="Authorized signature preview" hidden />
-                  <button type="button" class="ig-tool-btn accent-soft" id="igDrawSigBtn">Draw Signature</button>
-                  <label class="ig-tool-btn" for="igUploadSigInput">
-                    Upload Signature
-                    <input type="file" id="igUploadSigInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
-                  </label>
-                  <button type="button" class="ig-tool-btn danger" id="igClearSigBtn" hidden>Remove</button>
-                </div>
-
-                <!-- Notes & Terms -->
-                <div class="ig-field">
-                  <label for="igNotes">Customer Notes</label>
-                  <textarea id="igNotes" class="ig-textarea" rows="2" placeholder="Thank you for your business!"></textarea>
-                </div>
-
-                <div class="ig-field">
-                  <label for="igTerms">Terms &amp; Conditions</label>
-                  <div class="ig-preset-chips" style="margin-bottom:4px">
-                    <button type="button" class="ig-preset-chip" data-term-preset="standard">Standard Net 15</button>
-                    <button type="button" class="ig-preset-chip" data-term-preset="freelance">Freelance / Milestone</button>
-                    <button type="button" class="ig-preset-chip" data-term-preset="gst">GST Compliance Note</button>
-                  </div>
-                  <textarea id="igTerms" class="ig-textarea" rows="2" placeholder="Payment is due within 15 days of the invoice date."></textarea>
-                </div>
-              </section>
-            </div>
-
-            <!-- RIGHT: Sticky Live A4 Paper Preview -->
-            <div class="ig-preview-col">
-              <div class="ig-preview-bar">
-                <span class="ig-live-dot">Live A4 Invoice Preview</span>
-                <span id="igPreviewSummaryTotal">Total: ₹0.00</span>
               </div>
 
-              <div class="ig-paper-stage">
-                <article class="inv-paper" id="invPaper" data-template="modern" aria-label="Live invoice preview"></article>
+              <div class="iv-filter-bar">
+                <div class="iv-filter-left">
+                  <input type="search" id="ivClientSearch" class="iv-input" style="max-width:260px" placeholder="Search name, company, email..." />
+                  <select id="ivClientSort" class="iv-select" style="width:auto">
+                    <option value="recent">Recently Added</option>
+                    <option value="name_asc">Name (A–Z)</option>
+                    <option value="outstanding_desc">Highest Balance</option>
+                  </select>
+                </div>
               </div>
-            </div>
+
+              <div id="ivClientsTableWrap"></div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW 4: PRODUCTS & SERVICES LIBRARY
+                 ============================================================ -->
+            <section class="iv-view" id="ivViewProducts" hidden aria-label="Products and services library">
+              <div class="iv-view-head">
+                <div>
+                  <h2 class="iv-view-title">Products &amp; Services</h2>
+                  <p class="iv-view-sub">Save reusable items with unit, rate, SKU/HSN, and default tax rate.</p>
+                </div>
+                <div class="iv-head-actions">
+                  <button type="button" class="iv-btn sm primary" id="ivAddProdBtn">+ Add Product</button>
+                </div>
+              </div>
+
+              <div class="iv-filter-bar">
+                <div class="iv-filter-left">
+                  <input type="search" id="ivProdSearch" class="iv-input" style="max-width:280px" placeholder="Search product, SKU, description..." />
+                </div>
+              </div>
+
+              <div id="ivProdGridWrap"></div>
+            </section>
+
+            <!-- ============================================================
+                 VIEW 5: INVOICE HISTORY & PAYMENT MANAGEMENT
+                 ============================================================ -->
+            <section class="iv-view" id="ivViewHistory" hidden aria-label="Invoice history">
+              <div class="iv-view-head">
+                <div>
+                  <h2 class="iv-view-title">Invoice History</h2>
+                  <p class="iv-view-sub">Track invoice status, record payments, duplicate, or export PDFs.</p>
+                </div>
+                <div class="iv-head-actions">
+                  <button type="button" class="iv-btn sm primary" id="ivHistNewBtn">+ Create Invoice</button>
+                </div>
+              </div>
+
+              <div class="iv-filter-bar">
+                <div class="iv-filter-left">
+                  <input type="search" id="ivHistSearch" class="iv-input" style="max-width:230px" placeholder="Search invoice #, client..." />
+                  <select id="ivHistStatusFilter" class="iv-select" style="width:auto">
+                    <option value="">All Statuses</option>
+                    <option value="draft">Draft</option>
+                    <option value="sent">Sent</option>
+                    <option value="paid">Paid</option>
+                    <option value="partial">Partially Paid</option>
+                    <option value="overdue">Overdue</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                  <input type="month" id="ivHistDateFilter" class="iv-input" style="width:auto" aria-label="Filter by month" />
+                  <select id="ivHistSort" class="iv-select" style="width:auto">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="total_desc">Highest Total</option>
+                    <option value="bal_desc">Highest Balance</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="ivHistTableWrap"></div>
+            </section>
           </div>
         </div>
       </section>
 
-      <!-- ============ 2. BUILT FOR INDIAN & GLOBAL BUSINESSES ============ -->
-      <section class="saas-section" aria-labelledby="igWhoTitle">
-        <div class="saas-container">
-          <div class="section-head">
-            <span class="section-kicker">Complete invoicing toolkit</span>
-            <h2 class="section-title" id="igWhoTitle">Built for freelancers, agencies, consultants, and growing businesses.</h2>
-            <p class="section-desc">
-              Generate GST-compliant tax invoices in India or clean international commercial invoices, without mandatory accounts, watermarks, or server storage.
-            </p>
-          </div>
-
-          <div class="ig-usecase-grid">
-            <div class="ig-usecase-card">
-              <div class="ig-usecase-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                </svg>
-              </div>
-              <h3>Auto GST Split</h3>
-              <p>Automatically calculates intra-state CGST + SGST or inter-state IGST based on origin state and Place of Supply, with HSN/SAC codes.</p>
+      <!-- ============ COMPACT SEO & FAQ REFERENCE ============ -->
+      <section class="iv-seo-band" aria-label="Invoice Generator Reference">
+        <div class="iv-seo-inner">
+          <div class="iv-seo-grid">
+            <div class="iv-seo-item">
+              <h3>GST &amp; International Invoicing</h3>
+              <p>Automatic intra-state CGST/SGST and inter-state IGST splits, simple VAT/tax mode, or tax-free invoicing across 8 currencies with Amount in Words.</p>
             </div>
-
-            <div class="ig-usecase-card">
-              <div class="ig-usecase-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="7" height="7" rx="1" />
-                  <rect x="14" y="3" width="7" height="7" rx="1" />
-                  <rect x="3" y="14" width="7" height="7" rx="1" />
-                  <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" />
-                </svg>
-              </div>
-              <h3>Scannable UPI QR</h3>
-              <p>Add your UPI ID to embed a real, scannable payment QR code directly onto your invoice PDF so clients pay faster.</p>
+            <div class="iv-seo-item">
+              <h3>Clients, Products &amp; Payments</h3>
+              <p>Reuse saved clients and service rates, record partial or full payments, track balances, and generate instant UPI QR codes for INR invoices.</p>
             </div>
-
-            <div class="ig-usecase-card">
-              <div class="ig-usecase-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-                  <path d="M14 2v6h6M8 13h8M8 17h5" />
-                </svg>
-              </div>
-              <h3>Multi-Document &amp; Tally XML</h3>
-              <p>Switch seamlessly between Tax Invoices, Quotes, Proforma Invoices, Delivery Challans, and Receipts, plus one-click XML &amp; JSON export.</p>
-            </div>
-
-            <div class="ig-usecase-card">
-              <div class="ig-usecase-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 20l4-1 11-11a2 2 0 0 0-3-3L5 16l-1 4Z" />
-                  <path d="M14 7l3 3" />
-                </svg>
-              </div>
-              <h3>Sign-Ready PDFs</h3>
-              <p>Attach your drawn or uploaded authorized signature immediately, or open the generated invoice straight into Open Sign's PDF editor.</p>
+            <div class="iv-seo-item">
+              <h3>Private Browser-Local Storage</h3>
+              <p>All business details, client lists, payment records, and PDF/CSV/Tally XML exports run 100% inside your browser with zero server uploads.</p>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- ============ 3. WORKFLOW BAND ============ -->
-      <section class="workflow-band" aria-labelledby="igFlowTitle">
-        <div class="saas-container">
-          <div class="section-head">
-            <span class="section-kicker">Simple billing workflow</span>
-            <h2 class="section-title" id="igFlowTitle">Create, brand, and export invoices in three steps.</h2>
-            <p class="section-desc">
-              Everything calculates live inside your browser with zero file uploads and instant high-resolution PDF generation.
-            </p>
-          </div>
-
-          <div class="steps-grid">
-            <div class="step-card">
-              <span class="step-num">01</span>
-              <h3>Customize &amp; add items</h3>
-              <p>Pick a template and brand color, upload your logo, enter business and client GSTIN/details, and add itemized rates with per-line tax.</p>
-            </div>
-            <div class="step-card">
-              <span class="step-num">02</span>
-              <h3>Attach UPI QR &amp; signature</h3>
-              <p>Add your UPI ID for a scannable payment QR, include bank transfer details, and apply your authorized signature directly on the sheet.</p>
-            </div>
-            <div class="step-card">
-              <span class="step-num">03</span>
-              <h3>Export PDF or sign further</h3>
-              <p>Download a clean A4 PDF, print directly, export Tally XML, or click "Sign in Open Sign" to add stamps, dates, and Smart Sign fields.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ 4. FAQ SECTION ============ -->
-      <section class="sg-faq-band" aria-labelledby="igFaqTitle">
-        <div class="saas-container">
-          <div class="section-head">
-            <span class="section-kicker">Frequently asked questions</span>
-            <h2 class="section-title" id="igFaqTitle">Everything you need to know about Open Sign Invoice Generator.</h2>
-          </div>
-
-          <div class="sg-faq-list">
-            <details class="sg-faq-item" open>
-              <summary>
-                <span>Is Open Sign Invoice Generator GST-compliant for India?</span>
-                <span class="sg-faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div class="sg-faq-body">
-                <p>Yes. It supports seller and client GSTIN fields, HSN/SAC codes, Indian State Place of Supply codes, and automatic intra-state (CGST + SGST) vs. inter-state (IGST) tax calculations, plus amount in words in Lakhs and Crores.</p>
-              </div>
+          <div class="iv-faq-compact">
+            <details>
+              <summary>How does GST CGST/SGST vs IGST detection work?</summary>
+              <p>In Indian GST mode, matching Seller State and Place of Supply splits tax into CGST + SGST; different states apply IGST automatically.</p>
             </details>
-
-            <details class="sg-faq-item">
-              <summary>
-                <span>Can I use this if I am not GST-registered or billing overseas clients?</span>
-                <span class="sg-faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div class="sg-faq-body">
-                <p>Yes. Switch the Tax System dropdown to "Standard Tax / VAT" or "No Tax / Non-GST Registered" and choose from INR, USD, EUR, GBP, AED, SGD, AUD, or CAD at any time.</p>
-              </div>
+            <details>
+              <summary>Can I record partial payments and track balance due?</summary>
+              <p>Yes. Save any invoice to Invoice History and click Record Payment to log transfers, UPI, card, or cash payments and update status automatically.</p>
             </details>
-
-            <details class="sg-faq-item">
-              <summary>
-                <span>How does the UPI payment QR code work?</span>
-                <span class="sg-faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div class="sg-faq-body">
-                <p>Enter your UPI ID (such as business@okaxis) and the tool generates a standard UPI payment QR code locally in your browser pre-filled with the balance due. Clients can scan it with GPay, PhonePe, Paytm, or BHIM.</p>
-              </div>
+            <details>
+              <summary>Are my invoices or client records stored on a server?</summary>
+              <p>No. Everything stays locally in your browser storage. Use Settings anytime to export a JSON backup or wipe all local data.</p>
             </details>
-
-            <details class="sg-faq-item">
-              <summary>
-                <span>Is my invoice or financial data uploaded to any server?</span>
-                <span class="sg-faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div class="sg-faq-body">
-                <p>Never. All calculations, QR code rendering, PDF generation, and optional draft saves stay 100% locally inside your browser on your own device.</p>
-              </div>
-            </details>
-
-            <details class="sg-faq-item">
-              <summary>
-                <span>Can I add my digital signature to the invoice?</span>
-                <span class="sg-faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div class="sg-faq-body">
-                <p>Yes. Draw or upload your authorized signature right in Section 6, or generate one in Open Sign's Signature Generator, it carries over automatically. You can also open the exported invoice directly in Open Sign's full PDF signer.</p>
-              </div>
-            </details>
-
-            <details class="sg-faq-item">
-              <summary>
-                <span>Can I create quotes, proforma invoices, or delivery challans?</span>
-                <span class="sg-faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div class="sg-faq-body">
-                <p>Yes. Change the Document Type in Step 1 to generate a Tax Invoice, Commercial Invoice, Quote / Estimate, Proforma Invoice, Delivery Challan, or Payment Receipt, and export a backup JSON or Tally-friendly XML anytime.</p>
-              </div>
+            <details>
+              <summary>Can I sign my generated invoice PDF in Open Sign?</summary>
+              <p>Yes. Draw or upload a signature directly inside Section F, or click Sign in Open Sign to open the generated PDF in our full signer.</p>
             </details>
           </div>
         </div>
@@ -1084,30 +1233,193 @@
     </div>
   </main>
 
-  <!-- ============ QUICK DRAW SIGNATURE MODAL ============ -->
+  <!-- ============ MODAL 1: DRAW SIGNATURE ============ -->
   <dialog id="igSigDialog" class="ig-sig-modal" aria-labelledby="igSigDlgTitle">
     <div class="dlg-head">
       <div>
-        <h2 id="igSigDlgTitle">Draw authorized signature</h2>
-        <p class="dlg-sub">Sign smoothly inside the box below to embed it on your invoice.</p>
+        <h2 id="igSigDlgTitle">Draw Authorized Signature</h2>
+        <p class="dlg-sub">Sign inside the pad to embed on your invoice.</p>
       </div>
       <button class="icon-btn" id="igSigCloseTop" type="button" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6 6 18" />
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </div>
-
     <div class="ig-sig-canvas-wrap">
-      <canvas id="igSigCanvas" width="760" height="250" aria-label="Authorized signature drawing pad"></canvas>
+      <canvas id="igSigCanvas" width="760" height="250" aria-label="Signature drawing pad"></canvas>
     </div>
-
     <div class="dlg-actions">
-      <button type="button" class="btn ghost" id="igSigClearPad">Clear</button>
+      <button type="button" class="iv-btn" id="igSigClearPad">Clear</button>
       <div class="dlg-actions-right">
-        <button type="button" class="btn" id="igSigCancel">Cancel</button>
-        <button type="button" class="btn primary" id="igSigApply" disabled>Apply to Invoice</button>
+        <button type="button" class="iv-btn" id="igSigCancel">Cancel</button>
+        <button type="button" class="iv-btn primary" id="igSigApply" disabled>Apply Signature</button>
       </div>
+    </div>
+  </dialog>
+
+  <!-- ============ MODAL 2: ADD / EDIT CLIENT ============ -->
+  <dialog id="ivClientModal" class="iv-modal" aria-labelledby="ivClientModalTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="ivClientModalTitle">Add Client</h2>
+        <p class="dlg-sub">Stored locally in your browser for quick reuse.</p>
+      </div>
+      <button class="icon-btn" id="ivClientCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:16px">
+      <div class="iv-grid-2">
+        <div class="iv-field"><label for="ivClName">Client Name *</label><input type="text" id="ivClName" class="iv-input" placeholder="Contact name" /></div>
+        <div class="iv-field"><label for="ivClCompany">Company Name</label><input type="text" id="ivClCompany" class="iv-input" placeholder="Company" /></div>
+      </div>
+      <div class="iv-grid-2">
+        <div class="iv-field"><label for="ivClEmail">Email</label><input type="email" id="ivClEmail" class="iv-input" placeholder="client@company.com" /></div>
+        <div class="iv-field"><label for="ivClPhone">Phone</label><input type="text" id="ivClPhone" class="iv-input" placeholder="+91 98201 00000" /></div>
+      </div>
+      <div class="iv-grid-2">
+        <div class="iv-field"><label for="ivClGstin">GSTIN</label><input type="text" id="ivClGstin" class="iv-input" placeholder="Optional" /></div>
+        <div class="iv-field"><label for="ivClSupply">Place of Supply</label><select id="ivClSupply" class="iv-select"></select></div>
+      </div>
+      <div class="iv-field"><label for="ivClAddress">Billing Address</label><input type="text" id="ivClAddress" class="iv-input" placeholder="Street, City, Pincode" /></div>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="iv-btn" id="ivClientCancel">Cancel</button>
+      <button type="button" class="iv-btn primary" id="ivClientSaveBtn">Save Client</button>
+    </div>
+  </dialog>
+
+  <!-- ============ MODAL 3: ADD / EDIT PRODUCT ============ -->
+  <dialog id="ivProdModal" class="iv-modal" aria-labelledby="ivProdModalTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="ivProdModalTitle">Add Product / Service</h2>
+        <p class="dlg-sub">Reusable line item with default unit, rate, and tax.</p>
+      </div>
+      <button class="icon-btn" id="ivProdCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:16px">
+      <div class="iv-grid-2">
+        <div class="iv-field"><label for="ivPrName">Product / Service Name *</label><input type="text" id="ivPrName" class="iv-input" placeholder="e.g. Website Design" /></div>
+        <div class="iv-field"><label for="ivPrSku">SKU / HSN / SAC</label><input type="text" id="ivPrSku" class="iv-input" placeholder="998314" /></div>
+      </div>
+      <div class="iv-field"><label for="ivPrDesc">Description</label><input type="text" id="ivPrDesc" class="iv-input" placeholder="Optional details" /></div>
+      <div class="iv-grid-3">
+        <div class="iv-field"><label for="ivPrUnit">Unit</label><select id="ivPrUnit" class="iv-select"></select></div>
+        <div class="iv-field"><label for="ivPrPrice">Unit Price *</label><input type="number" id="ivPrPrice" class="iv-input" placeholder="0" min="0" step="any" /></div>
+        <div class="iv-field"><label for="ivPrTax">Tax Rate (%)</label><input type="number" id="ivPrTax" class="iv-input" placeholder="18" min="0" max="100" step="any" /></div>
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="iv-btn" id="ivProdCancel">Cancel</button>
+      <button type="button" class="iv-btn primary" id="ivProdSaveBtn">Save Product</button>
+    </div>
+  </dialog>
+
+  <!-- ============ MODAL 4: RECORD PAYMENT ============ -->
+  <dialog id="ivPayModal" class="iv-modal" aria-labelledby="ivPayModalTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="ivPayModalTitle">Record Payment</h2>
+        <p class="dlg-sub" id="ivPayModalSub">Log a partial or full payment for this invoice.</p>
+      </div>
+      <button class="icon-btn" id="ivPayCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+      <div class="iv-grid-2">
+        <div class="iv-field"><label for="ivPayAmount">Payment Amount *</label><input type="number" id="ivPayAmount" class="iv-input" min="0" step="any" /></div>
+        <div class="iv-field"><label for="ivPayDate">Payment Date</label><input type="date" id="ivPayDate" class="iv-input" /></div>
+      </div>
+      <div class="iv-grid-2">
+        <div class="iv-field">
+          <label for="ivPayMethod">Payment Method</label>
+          <select id="ivPayMethod" class="iv-select">
+            <option value="Bank Transfer / NEFT">Bank Transfer / NEFT</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+            <option value="Cash">Cash</option>
+            <option value="Cheque">Cheque</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="iv-field"><label for="ivPayRef">Transaction Reference</label><input type="text" id="ivPayRef" class="iv-input" placeholder="UTR / Ref ID" /></div>
+      </div>
+
+      <div id="ivPayHistWrap" hidden>
+        <span style="font-size:11.5px;font-weight:600;color:var(--iv-text-2);display:block;margin-bottom:6px">Recorded Payments</span>
+        <div class="iv-list-rows" id="ivPayHistList"></div>
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="iv-btn" id="ivPayCancel">Close</button>
+      <button type="button" class="iv-btn primary" id="ivPaySaveBtn">Save Payment</button>
+    </div>
+  </dialog>
+
+  <!-- ============ MODAL 5: HELP ============ -->
+  <dialog id="ivHelpDialog" class="iv-modal-sm" aria-labelledby="ivHelpTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="ivHelpTitle">Invoice Workspace Help</h2>
+        <p class="dlg-sub">100% browser-local billing workspace.</p>
+      </div>
+      <button class="icon-btn" id="ivHelpCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--iv-text-2);margin-bottom:16px">
+      <div><strong style="color:var(--iv-text)">Undo / Redo:</strong> Ctrl+Z / Ctrl+Y outside input fields.</div>
+      <div><strong style="color:var(--iv-text)">GST Split:</strong> Same Seller State &amp; Place of Supply = CGST + SGST; different = IGST.</div>
+      <div><strong style="color:var(--iv-text)">UPI QR Code:</strong> Enter a valid UPI ID in INR currency to embed a scannable payment QR.</div>
+    </div>
+    <div class="dlg-actions"><button type="button" class="iv-btn primary" id="ivHelpOk">Close</button></div>
+  </dialog>
+
+  <!-- ============ MODAL 6: SETTINGS & BACKUP ============ -->
+  <dialog id="ivSettingsDialog" class="iv-modal-sm" aria-labelledby="ivSettingsTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="ivSettingsTitle">Invoice Settings &amp; Data</h2>
+        <p class="dlg-sub">Configure auto-numbering and manage local backups.</p>
+      </div>
+      <button class="icon-btn" id="ivSettingsCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+      <div class="iv-grid-2">
+        <div class="iv-field"><label for="ivNumPrefix">Invoice Prefix</label><input type="text" id="ivNumPrefix" class="iv-input" value="INV-2026-" /></div>
+        <div class="iv-field"><label for="ivNumNext">Next Number</label><input type="number" id="ivNumNext" class="iv-input" value="1" min="1" /></div>
+      </div>
+      <button type="button" class="iv-btn soft" id="ivSaveNumCfgBtn">Save Numbering Settings</button>
+      <hr style="border:0;border-top:1px solid var(--iv-border);margin:2px 0" />
+      <button type="button" class="iv-btn" id="igExportJsonBtn">Backup Current Invoice (JSON)</button>
+      <label class="iv-btn" for="igImportJsonInput">
+        Restore Invoice from JSON
+        <input type="file" id="igImportJsonInput" class="sr-only" accept="application/json,.json" />
+      </label>
+      <button type="button" class="iv-btn danger" id="ivDeleteAllBtn">Delete All Locally Saved Data</button>
+    </div>
+    <div class="dlg-actions"><button type="button" class="iv-btn" id="ivSettingsClose">Done</button></div>
+  </dialog>
+
+  <!-- ============ MODAL 7: CONFIRM ACTION ============ -->
+  <dialog id="ivConfirmDialog" class="iv-modal-sm" aria-labelledby="ivConfirmTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="ivConfirmTitle">Confirm Action</h2>
+        <p class="dlg-sub" id="ivConfirmMsg"></p>
+      </div>
+      <button class="icon-btn" id="ivConfirmCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="iv-btn" id="ivConfirmCancel">Cancel</button>
+      <button type="button" class="iv-btn primary" id="ivConfirmOk">Confirm</button>
     </div>
   </dialog>
 
@@ -1244,3 +1556,4 @@
   <script src="invoice-generator.js"></script>
 </body>
 </html>
+
