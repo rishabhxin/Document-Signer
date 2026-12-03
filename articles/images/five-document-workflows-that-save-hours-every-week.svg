@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Five Document Workflows That Save Teams Hours Every Week">
+  <rect width="1200" height="630" fill="#F0EFFB"/>
+  <rect x="44" y="44" width="1112" height="542" rx="24" fill="#FFFFFF" stroke="#E8E7EF" stroke-width="2"/>
+  <rect x="96" y="112" width="196" height="36" rx="18" fill="#6E62C9" opacity="0.14"/>
+  <text x="194" y="135" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#6E62C9">Productivity</text>
+  <text x="96" y="230" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="700" fill="#191925">Five Document Workflows That S</text>
+  <text x="96" y="282" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="700" fill="#191925">ave Teams Hours Every Week</text>
+  <rect x="96" y="340" width="84" height="6" rx="3" fill="#EAE8FA"/>
+  <text x="96" y="510" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#77788A">OPEN SIGN ARTICLES</text>
+  <rect x="740" y="120" width="350" height="390" rx="18" fill="#FFFFFF" stroke="#E8E7EF" stroke-width="2"/><rect x="780" y="165" width="270" height="90" rx="12" fill="#6E62C9" opacity="0.12"/><rect x="780" y="280" width="125" height="90" rx="12" fill="#EAE8FA" opacity="0.4"/><rect x="925" y="280" width="125" height="90" rx="12" fill="#F7F7FC" stroke="#E8E7EF" stroke-width="1.5"/><rect x="780" y="395" width="270" height="75" rx="12" fill="#F7F7FC" stroke="#E8E7EF" stroke-width="1.5"/>
+</svg>

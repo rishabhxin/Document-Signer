@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8176D9" />
+  <title>Behind Open Sign Smart Sign: Technologies & Engineering | Open Sign</title>
+  <meta name="description" content="	Explore how Open Sign Smart Sign uses JavaScript, PDF.js, PDF-lib, OCR, and browser technologies to detect signature locations across PDF documents." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Open Sign" />
+  <meta property="og:title" content="Behind Open Sign Smart Sign: Technologies & Engineering | Open Sign" />
+  <meta property="og:description" content="	Explore how Open Sign Smart Sign uses JavaScript, PDF.js, PDF-lib, OCR, and browser technologies to detect signature locations across PDF documents." />
+  <meta property="og:url" content="" />
+  <meta property="og:image" content="" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../contact.css" />
+  <link rel="stylesheet" href="articles.css" />
+  <link rel="shortcut icon" href="../assets/fav.png" type="image/x-icon" />
+</head>
+<body data-view="article-detail">
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <a class="brand" href="article.html?slug=.." data-nav="home" aria-label="Open Sign home">
+      <img class="brand-logo" src="../assets/open sign logo.png" alt="Open Sign" width="164" height="34" />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="article.html?slug=.." data-nav="home">Home</a>
+      <a class="nav-link" href="../about.html">About Us</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>E-Signature</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="article.html?slug=.." data-nav="home" role="menuitem"><span>Sign PDF Online</span></a>
+          <a class="nav-drop-item" href="../index.html#features" role="menuitem"><span>Smart Sign Auto-Detect</span></a>
+          <a class="nav-drop-item" href="../signature-generator.html" role="menuitem"><span>Signature Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>PDF &amp; Document</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../tools/pdf-editor/index.html" role="menuitem"><span>PDF Editor</span></a>
+          <a class="nav-drop-item" href="../tools/pdf-merger/index.html" role="menuitem"><span>PDF Merger</span></a>
+          <a class="nav-drop-item" href="../tools/pdf-compressor/index.html" role="menuitem"><span>PDF Compressor</span></a>
+          <a class="nav-drop-item" href="../tools/pdf-splitter/index.html" role="menuitem"><span>PDF Splitter</span></a>
+          <a class="nav-drop-item" href="../tools/pdf-to-jpg/index.html" role="menuitem"><span>PDF to JPG Converter</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JPG to PDF Converter</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Watermark Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Page Number Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Metadata Editor</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Human Resource</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu is-hr-mega" role="menu" aria-label="Human Resource suite">
+          <div class="hr-mega-head">
+            <span class="hr-mega-title">Human Resource Suite</span>
+            <span class="hr-mega-rec">Recommended</span>
+          </div>
+          <div class="hr-mega-grid">
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Salary &amp; Payroll</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>CTC Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <a class="nav-drop-item" href="../payslip-generator.html" role="menuitem"><span>Payslip Generator</span></a>
+              <a class="nav-drop-item" href="../tools/bulk-payslip-generator/index.html" role="menuitem"><span>Bulk Payslip Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PF &amp; ESI</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Gratuity</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>F&amp;F Settlement</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Increment Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 12h8M8 16h6"/></svg><span>HR Documents</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Offer Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appointment Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Experience Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Relieving Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Resignation Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Termination Letter</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Attendance &amp; Leave</span></p>
+              <a class="nav-drop-item" href="../tools/attendance-sheet-generator/index.html" role="menuitem"><span>Attendance Sheet Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Working Days</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Encashment</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Notice Period</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg><span>Recruitment &amp; Employees</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JD Generator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Interview Questions</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Onboarding Checklist</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee ID Card</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Org Chart</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Performance &amp; Management</span></p>
+              <a class="nav-drop-item" href="../tools/kpi-kra-calculator/index.html" role="menuitem"><span>KPI &amp; KRA Calculator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appraisal Form</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Attrition Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee Cost Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Business</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../invoice-generator.html" role="menuitem"><span>Invoice Generator</span></a>
+          <a class="nav-drop-item" href="../tools/quotation-generator/index.html" role="menuitem"><span>Quotation Generator</span></a>
+          <a class="nav-drop-item" href="../tools/google-business-profile-qr-code-generator/index.html" role="menuitem"><span>Google Review Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>SEO &amp; Marketing</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Sitemap Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <a class="nav-drop-item" href="../tools/robots-txt-generator/index.html" role="menuitem"><span>Robots.txt Generator</span></a>
+          <a class="nav-drop-item" href="../tools/meta-tag-generator/index.html" role="menuitem"><span>Meta Tag Generator</span></a>
+          <a class="nav-drop-item" href="../tools/open-graph-generator/index.html" role="menuitem"><span>Open Graph Generator</span></a>
+          <a class="nav-drop-item" href="../tools/schema-markup-generator/index.html" role="menuitem"><span>Schema Markup Generator</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>UTM Link Builder</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Developer &amp; Utility</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../tools/json-xml-formatter/index.html" role="menuitem"><span>JSON &amp; XML Formatter</span></a>
+          <a class="nav-drop-item" href="../tools/qr-code-generator/index.html" role="menuitem"><span>QR Code Generator</span></a>
+          <a class="nav-drop-item" href="../tools/ai-metadata-remover/index.html" role="menuitem"><span>AI &amp; Metadata Remover</span></a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="../articles/index.html" aria-current="page">Articles</a>
+      <a class="nav-link" href="../contact.html">Contact</a>
+    </nav>
+
+    <div class="doc-meta" id="docMeta">
+      <span class="doc-sep" aria-hidden="true">/</span>
+      <span class="doc-name" id="docName"></span>
+      <span class="doc-pages" id="docPages"></span>
+    </div>
+
+    <div class="header-actions">
+      <label class="btn primary nav-cta" for="fileInput">Upload PDF</label>
+
+      <button class="menu-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sideNav">
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <button class="btn primary" id="downloadBtn" type="button" data-state="idle" disabled>
+        <svg class="dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+        </svg>
+        <svg class="dl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" />
+        </svg>
+        <span id="dlLabel">Download</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE & TABLET SIDE NAVIGATION DRAWER ============ -->
+  <div class="side-nav-backdrop" id="sideNavBackdrop" hidden></div>
+  <aside class="side-nav" id="sideNav" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+    <div class="side-nav-head">
+      <a class="brand" href="article.html?slug=.." data-nav="home" aria-label="Open Sign home">
+        <img class="brand-logo" src="../assets/open sign logo.png" alt="Open Sign" width="146" height="30" />
+      </a>
+      <button class="side-nav-close" id="sideNavClose" type="button" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="side-nav-body">
+      <div class="side-nav-group">
+        <p class="side-nav-label">E-Signature</p>
+        <nav class="side-nav-list" aria-label="Mobile E-Signature navigation">
+          <a class="side-nav-link" href="../tools/pdf-editor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>PDF Editor</span>
+          </a>
+          <a class="side-nav-link" href="article.html?slug=.." data-nav="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l4-1 11-11a2 2 0 0 0-3-3L5 16l-1 4Z" />
+              <path d="M14 7l3 3" />
+            </svg>
+            <span>Home / Sign PDF</span>
+          </a>
+          <a class="side-nav-link" href="../signature-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17c2.5-5 4.2-7 5.5-5.8 1.4 1.3-1.8 6.3.4 6.3 2 0 2.7-4.2 4.4-4.2 1.4 0 1.4 2.5 3.7 1" />
+              <path d="M4 20h16" />
+            </svg>
+            <span>Signature Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">PDF &amp; Document</p>
+        <nav class="side-nav-list" aria-label="Mobile PDF tools navigation">
+          <a class="side-nav-link" href="../tools/pdf-merger/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M9 15h6M12 12v6" />
+            </svg>
+            <span>PDF Merger</span>
+          </a>
+          <a class="side-nav-link" href="../tools/pdf-compressor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+            </svg>
+            <span>PDF Compressor</span>
+          </a>
+          <a class="side-nav-link" href="../tools/pdf-splitter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5M8 3H3v5M21 3l-7 7v11M3 3l7 7" />
+            </svg>
+            <span>PDF Splitter</span>
+          </a>
+          <a class="side-nav-link" href="../tools/pdf-to-jpg/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>PDF to JPG Converter</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>JPG to PDF Converter</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Watermark Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Page Number Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Metadata Editor</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Human Resource</p>
+        <details class="side-hr-acc" open>
+          <summary><span>Salary &amp; Payroll</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>CTC Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <a class="side-nav-link" href="../payslip-generator.html">
+                <span>Payslip Generator</span>
+              </a>
+              <a class="side-nav-link" href="../tools/bulk-payslip-generator/index.html">
+                <span>Bulk Payslip Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>PF &amp; ESI</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Gratuity</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>F&amp;F Settlement</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Increment Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>HR Documents</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Offer Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appointment Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Experience Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Relieving Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Resignation Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Termination Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc" open>
+          <summary><span>Attendance &amp; Leave</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../tools/attendance-sheet-generator/index.html">
+                <span>Attendance Sheet Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Working Days</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Encashment</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Notice Period</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Recruitment &amp; Employees</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>JD Generator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Interview Questions</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Onboarding Checklist</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee ID Card</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Org Chart</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Performance &amp; Management</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../tools/kpi-kra-calculator/index.html">
+                <span>KPI &amp; KRA Calculator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appraisal Form</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Attrition Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee Cost Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Business</p>
+        <nav class="side-nav-list" aria-label="Mobile Business navigation">
+          <a class="side-nav-link" href="../invoice-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5M8 9h2" />
+            </svg>
+            <span>Invoice Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/quotation-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h6M8 9h3" />
+            </svg>
+            <span>Quotation Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/google-business-profile-qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 15l1.5 1.5L19 13" />
+            </svg>
+            <span>Google Review Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">SEO &amp; Marketing</p>
+        <nav class="side-nav-list" aria-label="Mobile SEO &amp; Marketing navigation">
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>Sitemap Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <a class="side-nav-link" href="../tools/robots-txt-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="12" rx="2" />
+              <path d="M9 11h.01M15 11h.01M9 15h6M12 2v4" />
+            </svg>
+            <span>Robots.txt Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/meta-tag-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>Meta Tag Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/open-graph-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+            </svg>
+            <span>Open Graph Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/schema-markup-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            <span>Schema Markup Generator</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>UTM Link Builder</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Developer &amp; Utility</p>
+        <nav class="side-nav-list" aria-label="Mobile developer &amp; utility navigation">
+          <a class="side-nav-link" href="../tools/json-xml-formatter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>JSON &amp; XML Formatter</span>
+          </a>
+          <a class="side-nav-link" href="../tools/qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" />
+            </svg>
+            <span>QR Code Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/ai-metadata-remover/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" />
+              <path d="M9.5 12l1.8 1.8L15 10" />
+            </svg>
+            <span>AI &amp; Metadata Remover</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Company</p>
+        <nav class="side-nav-list" aria-label="Mobile company navigation">
+          <a class="side-nav-link" href="../about.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 10v6M12 7h.01" />
+            </svg>
+            <span>About Us</span>
+          </a>
+          <a class="side-nav-link" href="../articles/index.html" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            </svg>
+            <span>Articles</span>
+          </a>
+          <a class="side-nav-link" href="../contact.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <span>Contact Us</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="side-nav-foot">
+      <a class="btn primary full-w" href="article.html?slug=..">Upload &amp; Sign PDF</a>
+      <p class="side-nav-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
+          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+        </svg>
+        Zero-retention local processing
+      </p>
+    </div>
+  </aside>
+
+  <main id="main" class="ar-main">
+    <div class="ar-detail-shell">
+      <nav class="ar-breadcrumb" aria-label="Breadcrumb">
+        <a href="/index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/articles/index.html">Articles</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Technology</span>
+      </nav>
+
+      <div class="ar-detail-grid">
+        <article class="ar-article-card">
+          <header class="ar-art-head">
+            <span class="ar-cat-tag">Technology</span>
+            <h1 class="ar-art-title">Behind Open Sign Smart Sign: Technologies & Engineering</h1>
+            <p class="ar-art-intro">Explore how Open Sign Smart Sign uses JavaScript, PDF.js, PDF-lib, OCR, and browser technologies to detect signature locations across PDF documents.</p>
+            <div class="ar-meta-row">
+              <span>By <strong>Open Sign Editorial</strong></span>
+              <span aria-hidden="true">·</span>
+              <span>Published Dec 3, 2026</span>
+              <span aria-hidden="true">·</span>
+              <span>5 min read</span>
+            </div>
+          </header>
+
+          <figure class="ar-hero-figure">
+            <img src="images/how-browser-first-esignatures-protect-document-privacy.svg" alt="Minimal editorial diagram showing local browser-first PDF signing" width="1200" height="630" />
+          </figure>
+
+          <!-- Pure HTML Mobile Collapsible Table of Contents -->
+          <details class="ar-toc-mobile">
+            <summary>Table of Contents</summary>
+            <ul class="ar-toc-list" style="margin-top:8px">
+              <li><a class="ar-toc-link" href="#A1-1">The Engineering Behind Smart Sign</a></li>
+            <li><a class="ar-toc-link" href="#A1-2">How the Hybrid Detection Pipeline Works</a></li>
+            <li><a class="ar-toc-link" href="#A1-3">Precision Through Confidence Scoring</a></li>
+            <li><a class="ar-toc-link" href="#A1-4">Built for Multi-Page Documents</a></li>
+            <li><a class="ar-toc-link" href="#A1-5">Browser-Based Processing</a></li>
+            <li><a class="ar-toc-link" href="#A1-6">Our Engineering Philosophy</a></li>
+            </ul>
+          </details>
+
+          <!-- Article Body (Pure HTML) -->
+          
+<div class="ar-prose">
+
+  <p>Reliable signature detection on real-world PDFs requires more than searching for the word "Signature". Documents come in different formats, layouts, and structures, from clean digital contracts to lengthy scanned agreements with handwritten sections and dotted signature lines.</p>
+
+  <h2 id="A1-1">The Engineering Behind Smart Sign</h2>
+
+  <p>Smart Sign combines multiple document-processing technologies to identify potential signature locations accurately across every page.</p>
+
+  <ol>
+    <li><strong>PDF Document Analysis:</strong> Uses PDF.js to extract text, inspect page structures, and identify the positioning of relevant document elements.</li>
+    <li><strong>Automatic OCR Processing:</strong> Uses Tesseract.js to recognise text in scanned and image-based PDF pages where selectable text is unavailable.</li>
+    <li><strong>Visual Layout Detection:</strong> Analyses text positions, page layouts, vector lines, and visual elements to identify potential signing areas.</li>
+    <li><strong>Contextual Detection:</strong> Evaluates phrases such as "Authorized Signatory", "Employee Signature", "Witness", and "Signed By" along with their surrounding content.</li>
+    <li><strong>Precision Positioning:</strong> Uses coordinate calculations and HTML5 Canvas rendering techniques to position signature fields accurately within the PDF editor.</li>
+    <li><strong>PDF Integration:</strong> Uses PDF-lib to support PDF modifications and integrate signature fields into the document workflow.</li>
+  </ol>
+
+  <h2 id="A1-2">How the Hybrid Detection Pipeline Works</h2>
+
+  <p>Smart Sign follows a multi-stage detection approach designed to handle different types of PDF documents.</p>
+
+  <ol>
+    <li><strong>Full-document extraction:</strong> Analyses every page, extracting available text, document elements, and relevant positional information.</li>
+    <li><strong>OCR fallback:</strong> Uses browser-based Tesseract OCR to recognise text on scanned pages and image-based documents.</li>
+    <li><strong>Visual analysis:</strong> Identifies potential signature areas using surrounding text, layout patterns, and visual indicators.</li>
+    <li><strong>Contextual scoring:</strong> Evaluates candidate locations based on keyword relevance, surrounding content, document structure, and positioning.</li>
+    <li><strong>Field placement:</strong> Converts detected locations into signature field coordinates and displays them in the PDF editor.</li>
+    <li><strong>User verification:</strong> Allows users to review, reposition, add, or remove suggested fields before sending the document.</li>
+  </ol>
+
+  <h2 id="A1-3">Precision Through Confidence Scoring</h2>
+
+  <p>Not every detected keyword represents an actual signing requirement. That's why Smart Sign focuses on the quality of detection rather than simply identifying as many possible locations as possible.</p>
+
+  <p>Each potential signature location can be evaluated using contextual relevance, nearby text, visual indicators, and placement suitability. These signals help distinguish genuine signing areas from ordinary references to signatures within the document.</p>
+
+  <p>The objective is to prioritise relevant suggestions, minimise false positives, and keep users in control of the final document.</p>
+
+  <h2 id="A1-4">Built for Multi-Page Documents</h2>
+
+  <p>Signature requirements don't always appear on the final page. Employment agreements, legal contracts, business forms, and authorisation documents can contain multiple signing sections across different pages.</p>
+
+  <p>Smart Sign is designed to analyse the complete document while accounting for page dimensions, orientation, rendering scale, and coordinate transformations. This helps maintain consistent field positioning throughout the PDF.</p>
+
+  <h2 id="A1-5">Browser-Based Processing</h2>
+
+  <p>Our technology stack uses JavaScript and browser-based processing to keep document analysis closely integrated with the Open Sign experience.</p>
+
+  <ul>
+    <li><strong>PDF.js:</strong> PDF rendering and text extraction.</li>
+    <li><strong>PDF-lib:</strong> PDF manipulation and document generation.</li>
+    <li><strong>Tesseract.js:</strong> Optical Character Recognition (OCR).</li>
+    <li><strong>HTML5 Canvas:</strong> Visual rendering and coordinate-based positioning.</li>
+    <li><strong>Web Workers:</strong> Background processing to keep the interface responsive.</li>
+  </ul>
+
+  <h2 id="A1-6">Our Engineering Philosophy</h2>
+
+  <p>We believe automation should reduce work, not create more of it. Smart Sign is being engineered around a simple idea: upload a document, let the system analyse it, review the suggested signature locations, and get it ready for signing.</p>
+
+  <p>Behind this simple experience is a combination of PDF processing, OCR, contextual analysis, and precision engineering, all working towards making electronic signatures easier and more reliable.</p>
+
+  <p><strong>Open Sign Smart Sign: Less manual work. Smarter document signing.</strong></p>
+
+</div>
+
+
+          <footer class="ar-art-footer">
+            <div class="ar-author-share">
+              <div class="ar-author-box">
+                <span class="ar-author-avatar" aria-hidden="true">OS</span>
+                <div class="ar-author-meta">
+                  <strong>Editorial Team</strong>
+                  <span>Open Sign</span>
+                </div>
+              </div>
+
+              <div class="ar-share-btns">
+                <a class="ar-action-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.opensign.in/articles/article.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="ar-action-btn" href="https://x.com/intent/tweet?url=https://www.opensign.in/articles/article.html" target="_blank" rel="noopener noreferrer">X</a>
+                <a class="ar-action-btn" href="https://wa.me/?text=https://www.opensign.in/articles/article.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </div>
+            </div>
+
+            <nav class="ar-prev-next" aria-label="Adjacent articles" hidden>
+              <a class="ar-nav-card" href="index.html">
+                <span>← All Articles</span>
+                <strong>Back to Articles</strong>
+              </a>
+              <a class="ar-nav-card is-next" href="article.html">
+                <span>Next Article →</span>
+                <strong>Smart Sign: How Local Layout Analysis Finds Signature Fields</strong>
+              </a>
+            </nav>
+
+            <div>
+              <a class="ar-action-btn" href="index.html">← Back to Articles</a>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Sticky Desktop Table of Contents (Pure HTML Anchor Links) -->
+        <aside class="ar-toc-aside" aria-label="Table of contents">
+          <p class="ar-toc-title">On this page</p>
+          <ul class="ar-toc-list">
+            <li><a class="ar-toc-link" href="#A1-1">The Engineering Behind Smart Sign</a></li>
+            <li><a class="ar-toc-link" href="#A1-2">How the Hybrid Detection Pipeline Works</a></li>
+            <li><a class="ar-toc-link" href="#A1-3">Precision Through Confidence Scoring</a></li>
+            <li><a class="ar-toc-link" href="#A1-4">Built for Multi-Page Documents</a></li>
+            <li><a class="ar-toc-link" href="#A1-5">Browser-Based Processing</a></li>
+            <li><a class="ar-toc-link" href="#A1-6">Our Engineering Philosophy</a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Related Articles (3-Column Desktop, 1-Column Tablet/Mobile) -->
+      <section class="ar-related-section" aria-labelledby="arRelTitle" hidden>
+        <div class="ar-related-head">
+          <h2 id="arRelTitle">Related Articles</h2>
+          <a class="ar-action-btn" href="index.html">All Articles →</a>
+        </div>
+        <div class="ar-grid">
+          <a class="ar-card" href="article.html">
+            <div class="ar-card-media">
+              <img src="images/smart-sign-how-local-layout-analysis-finds-signature-fields.svg" alt="Diagram of Smart Sign hybrid layout analysis and confidence scoring" width="1200" height="630" loading="lazy" />
+            </div>
+            <div class="ar-card-body">
+              <span class="ar-cat-tag">eSignature</span>
+              <h3 class="ar-card-title">Smart Sign: How Local Layout Analysis Finds Signature Fields</h3>
+              <p class="ar-card-excerpt">Inside Open Sign&#39;s hybrid pipeline combining PDF text extraction, vector line detection, local OCR, and confidence scoring.</p>
+              <div class="ar-card-foot">
+                <span>Dec 01, 2026 · 5 min read</span>
+                <span class="ar-read-more">Read Article →</span>
+              </div>
+            </div>
+          </a>
+          <a class="ar-card" href="article.html">
+            <div class="ar-card-media">
+              <img src="images/how-to-reduce-pdf-file-size-without-losing-print-quality.svg" alt="Editorial illustration of PDF compression and clean document pages" width="1200" height="630" loading="lazy" />
+            </div>
+            <div class="ar-card-body">
+              <span class="ar-cat-tag">PDF &amp; Documents</span>
+              <h3 class="ar-card-title">How to Reduce PDF File Size Without Losing Print Quality</h3>
+              <p class="ar-card-excerpt">A practical guide to balancing DPI, embedded fonts, and image compression so contracts and brochures stay crisp under email limits.</p>
+              <div class="ar-card-foot">
+                <span>Nov 12, 2026 · 4 min read</span>
+                <span class="ar-read-more">Read Article →</span>
+              </div>
+            </div>
+          </a>
+          <a class="ar-card" href="article.html">
+            <div class="ar-card-media">
+              <img src="images/understanding-indian-salary-slip-components-ctc-vs-net-pay.svg" alt="Structured payroll breakdown showing CTC, Gross Salary, and Net Pay" width="1200" height="630" loading="lazy" />
+            </div>
+            <div class="ar-card-body">
+              <span class="ar-cat-tag">HR &amp; Payroll</span>
+              <h3 class="ar-card-title">Indian Salary Slip Components: CTC vs. Gross vs. Net Pay</h3>
+              <p class="ar-card-excerpt">A clear breakdown of Basic, HRA, Special Allowance, EPF, Professional Tax, and why Cost to Company differs from monthly take-home pay.</p>
+              <div class="ar-card-foot">
+                <span>Nov 08, 2026 · 6 min read</span>
+                <span class="ar-read-more">Read Article →</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Brand & Social Column -->
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="article.html?slug=.." data-nav="home" aria-label="Open Sign home">
+            <img class="footer-logo" src="../assets/open sign logo.png" alt="Open Sign logo" width="156" height="42" />
+          </a>
+          <p class="footer-tagline">
+            Enterprise-grade eSignature, smart PDF utilities, and business document tools engineered for speed, precision, and zero-retention browser privacy.
+          </p>
+          <div class="footer-socials" aria-label="Open Sign social media">
+            <a class="footer-social-btn" href="https://www.linkedin.com/company/opensignin/" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 1: E-Signature -->
+        <div class="footer-col">
+          <p class="footer-col-title">E-Signature</p>
+          <nav class="footer-links" aria-label="Footer E-Signature tools">
+            <a href="article.html?slug=.." data-nav="home">Sign PDF Online</a>
+            <a href="../index.html#features">Smart Sign Auto-Detect</a>
+            <a href="../signature-generator.html">Signature Generator</a>
+            <a href="../index.html#workflow">How It Works</a>
+          </nav>
+        </div>
+
+        <!-- Column 2: PDF & Document -->
+        <div class="footer-col">
+          <p class="footer-col-title">PDF &amp; Document</p>
+          <nav class="footer-links" aria-label="Footer PDF and Document tools">
+            <a href="../tools/pdf-editor/index.html">PDF Editor</a>
+            <a href="../tools/pdf-merger/index.html">PDF Merger</a>
+            <a href="../tools/pdf-compressor/index.html">PDF Compressor</a>
+            <a href="../tools/pdf-splitter/index.html">PDF Splitter</a>
+            <a href="../tools/pdf-to-jpg/index.html">PDF to JPG Converter</a>
+            <span class="footer-soon-item" aria-disabled="true">JPG to PDF Converter <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Watermark Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Page Number Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Metadata Editor <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 3: Human Resource -->
+        <div class="footer-col">
+          <p class="footer-col-title">Human Resource</p>
+          <nav class="footer-links" aria-label="Footer Human Resource tools">
+            <a href="../payslip-generator.html">Payslip Generator</a>
+            <a href="../tools/bulk-payslip-generator/index.html">Bulk Payslip Generator</a>
+            <a href="../tools/attendance-sheet-generator/index.html">Attendance Sheet Generator</a>
+            <a href="../tools/kpi-kra-calculator/index.html">KPI &amp; KRA Calculator</a>
+            <span class="footer-soon-item" aria-disabled="true">Salary &amp; Payroll Tools <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">HR Documents &amp; Leave <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">Recruitment &amp; KPI <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 4: Business -->
+        <div class="footer-col">
+          <p class="footer-col-title">Business</p>
+          <nav class="footer-links" aria-label="Footer Business tools">
+            <a href="../invoice-generator.html">Invoice Generator</a>
+            <a href="../tools/quotation-generator/index.html">Quotation Generator</a>
+            <a href="../tools/google-business-profile-qr-code-generator/index.html">Google Review Generator</a>
+          </nav>
+        </div>
+
+        <!-- Column 5: SEO & Marketing -->
+        <div class="footer-col">
+          <p class="footer-col-title">SEO &amp; Marketing</p>
+          <nav class="footer-links" aria-label="Footer SEO and Marketing tools">
+            <a href="../tools/robots-txt-generator/index.html">Robots.txt Generator</a>
+            <a href="../tools/meta-tag-generator/index.html">Meta Tag Generator</a>
+            <a href="../tools/open-graph-generator/index.html">Open Graph Generator</a>
+            <a href="../tools/schema-markup-generator/index.html">Schema Markup Generator</a>
+            <span class="footer-soon-item" aria-disabled="true">Sitemap Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">UTM Link Builder <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 6: Developer & Utility -->
+        <div class="footer-col">
+          <p class="footer-col-title">Developer &amp; Utility</p>
+          <nav class="footer-links" aria-label="Footer Developer and Utility tools">
+            <a href="../tools/json-xml-formatter/index.html">JSON &amp; XML Formatter</a>
+            <a href="../tools/qr-code-generator/index.html">QR Code Generator</a>
+            <a href="../tools/ai-metadata-remover/index.html">AI &amp; Metadata Remover</a>
+          </nav>
+        </div>
+
+        <!-- Column 7: Company -->
+        <div class="footer-col">
+          <p class="footer-col-title">Company</p>
+          <nav class="footer-links" aria-label="Footer Company navigation">
+            <a href="article.html?slug=.." data-nav="home">Home</a>
+            <a href="../about.html">About Us</a>
+            <a href="../articles/index.html" aria-current="page">Articles</a>
+            <a href="../about.html#security">Security &amp; Privacy</a>
+            <a href="../contact.html">Contact Us</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Open Sign. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="../about.html">About Us</a>
+          <span aria-hidden="true">·</span>
+          <a href="../about.html#security">Privacy &amp; Security</a>
+          <span aria-hidden="true">·</span>
+          <a href="../contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../nav.js"></script>
+</body>
+</html>

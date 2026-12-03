@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Smart Sign: How Local Layout Analysis Finds Signature Fields">
+  <rect width="1200" height="630" fill="#F0EFFB"/>
+  <rect x="44" y="44" width="1112" height="542" rx="24" fill="#FFFFFF" stroke="#E8E7EF" stroke-width="2"/>
+  <rect x="96" y="112" width="196" height="36" rx="18" fill="#31B995" opacity="0.14"/>
+  <text x="194" y="135" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#31B995">eSignature</text>
+  <text x="96" y="230" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="700" fill="#191925">Smart Sign: How Local Layout A</text>
+  <text x="96" y="282" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="700" fill="#191925">nalysis Finds Signature Fields</text>
+  <rect x="96" y="340" width="84" height="6" rx="3" fill="#EAE8FA"/>
+  <text x="96" y="510" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#77788A">OPEN SIGN ARTICLES</text>
+  <rect x="750" y="110" width="340" height="410" rx="18" fill="#FFFFFF" stroke="#E8E7EF" stroke-width="2"/><circle cx="840" cy="200" r="34" fill="#31B995" opacity="0.16"/><circle cx="840" cy="200" r="16" fill="#31B995"/><rect x="895" y="184" width="150" height="12" rx="6" fill="#191925" opacity="0.8"/><rect x="895" y="208" width="110" height="10" rx="5" fill="#A1A1B2" opacity="0.5"/><line x1="790" y1="275" x2="1050" y2="275" stroke="#E8E7EF" stroke-width="2"/><rect x="790" y="305" width="260" height="46" rx="10" fill="#EAE8FA" opacity="0.35"/><rect x="790" y="368" width="260" height="46" rx="10" fill="#F7F7FC" stroke="#E8E7EF" stroke-width="1.5"/><rect x="790" y="431" width="170" height="46" rx="10" fill="#31B995" opacity="0.14"/>
+</svg>
