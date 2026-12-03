@@ -4,167 +4,127 @@
 
   <url>
        <loc>https://www.opensign.in/</loc>
-       <lastmod>2026-11-25T16:02:08+00:00</lastmod>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
        <priority>1.0000</priority>
   </url>
   <url>
-       <loc>https://www.opensign.in/signature-generator</loc>
-       <lastmod>2026-11-25T16:02:08+00:00</lastmod>
+       <loc>https://www.opensign.in/about</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://www.opensign.in/invoice-generator</loc>
-       <lastmod>2026-11-25T16:02:08+00:00</lastmod>
+       <loc>https://www.opensign.in/signature-generator</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://www.opensign.in/payslip-generator</loc>
-       <lastmod>2026-11-25T16:02:08+00:00</lastmod>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://www.opensign.in/about</loc>
-       <lastmod>2026-11-25T16:02:08+00:00</lastmod>
+       <loc>https://www.opensign.in/invoice-generator</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
        <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/tools/pdf-merger/</loc>
-       <lastmod>2026-11-26T19:00:00+00:00</lastmod>
-       <priority>0.8000</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/tools/pdf-compressor/</loc>
-       <lastmod>2026-11-26T19:00:00+00:00</lastmod>
-       <priority>0.8000</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/tools/pdf-splitter/</loc>
-       <lastmod>2026-11-26T19:00:00+00:00</lastmod>
-       <priority>0.8000</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/tools/pdf-to-jpg/</loc>
-       <lastmod>2026-11-26T19:21:00+00:00</lastmod>
-       <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://www.opensign.in/contact</loc>
-       <lastmod>2026-11-26T19:40:00+00:00</lastmod>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://www.opensign.in/tools/meta-tag-generator/</loc>
-       <lastmod>2026-11-27T19:25:00+00:00</lastmod>
-       <priority>0.8000</priority>
+       <loc>https://www.opensign.in/tools/pdf-editor/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://www.opensign.in/tools/schema-markup-generator/</loc>
-       <lastmod>2026-11-27T20:08:00+00:00</lastmod>
-       <priority>0.8000</priority>
+       <loc>https://www.opensign.in/tools/pdf-merger/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://www.opensign.in/tools/qr-code-generator/</loc>
-       <lastmod>2026-11-27T20:55:00+00:00</lastmod>
-       <priority>0.8000</priority>
+       <loc>https://www.opensign.in/tools/pdf-compressor/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://www.opensign.in/tools/attendance-sheet-generator/</loc>
-       <lastmod>2026-11-27T21:47:00+00:00</lastmod>
-       <priority>0.8000</priority>
+       <loc>https://www.opensign.in/tools/pdf-splitter/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://www.opensign.in/tools/kpi-kra-calculator/</loc>
-       <lastmod>2026-11-28T10:42:00+00:00</lastmod>
-       <priority>0.8000</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/tools/robots-txt-generator/</loc>
-       <lastmod>2026-11-28T14:33:00+00:00</lastmod>
-       <priority>0.8000</priority>
+       <loc>https://www.opensign.in/tools/pdf-to-jpg/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://www.opensign.in/tools/bulk-payslip-generator/</loc>
-       <lastmod>2026-11-28T15:14:00+00:00</lastmod>
-       <priority>0.8000</priority>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://www.opensign.in/tools/pdf-editor/</loc>
-       <lastmod>2026-11-28T18:29:00+00:00</lastmod>
-       <priority>0.8000</priority>
+       <loc>https://www.opensign.in/tools/attendance-sheet-generator/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/tools/kpi-kra-calculator/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://www.opensign.in/tools/quotation-generator/</loc>
-       <lastmod>2026-11-28T21:05:00+00:00</lastmod>
-       <priority>0.8000</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/tools/json-xml-formatter/</loc>
-       <lastmod>2026-11-29T11:37:00+00:00</lastmod>
-       <priority>0.8000</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/tools/open-graph-generator/</loc>
-       <lastmod>2026-11-29T21:47:00+00:00</lastmod>
-       <priority>0.8000</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/tools/ai-metadata-remover/</loc>
-       <lastmod>2026-11-30T15:18:00+00:00</lastmod>
-       <priority>0.8000</priority>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://www.opensign.in/tools/google-business-profile-qr-code-generator/</loc>
-       <lastmod>2026-12-02T15:51:00+00:00</lastmod>
-       <priority>0.8000</priority>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/tools/robots-txt-generator/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/tools/meta-tag-generator/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/tools/open-graph-generator/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/tools/schema-markup-generator/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/tools/json-xml-formatter/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/tools/qr-code-generator/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/tools/ai-metadata-remover/</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://www.opensign.in/articles/</loc>
-       <lastmod>2026-12-02T22:05:00+00:00</lastmod>
-       <priority>0.8500</priority>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://www.opensign.in/articles/smart-sign-how-local-layout-analysis-finds-signature-fields/</loc>
-       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
-       <priority>0.7500</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/articles/how-browser-first-esignatures-protect-document-privacy/</loc>
-       <lastmod>2026-11-28T00:00:00+00:00</lastmod>
-       <priority>0.7500</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/articles/how-to-reduce-pdf-file-size-without-losing-print-quality/</loc>
-       <lastmod>2026-11-24T00:00:00+00:00</lastmod>
-       <priority>0.7500</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/articles/understanding-indian-salary-slip-components-ctc-vs-net-pay/</loc>
-       <lastmod>2026-12-01T00:00:00+00:00</lastmod>
-       <priority>0.7500</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/articles/gst-invoice-checklist-for-indian-businesses-and-freelancers/</loc>
-       <lastmod>2026-11-29T00:00:00+00:00</lastmod>
-       <priority>0.7500</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/articles/five-document-workflows-that-save-hours-every-week/</loc>
-       <lastmod>2026-11-20T00:00:00+00:00</lastmod>
-       <priority>0.7500</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/articles/why-client-side-web-tools-are-replacing-server-uploads/</loc>
-       <lastmod>2026-11-30T00:00:00+00:00</lastmod>
-       <priority>0.7500</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/articles/open-graph-and-schema-markup-essentials-for-higher-ctr/</loc>
-       <lastmod>2026-11-29T00:00:00+00:00</lastmod>
-       <priority>0.7500</priority>
-  </url>
-  <url>
-       <loc>https://www.opensign.in/articles/step-by-step-guide-to-preparing-multi-page-contracts-for-signing/</loc>
-       <lastmod>2026-12-02T00:00:00+00:00</lastmod>
-       <priority>0.7500</priority>
+       <loc>https://www.opensign.in/articles/behind-opensign-smart-sign-engineering</loc>
+       <lastmod>2026-12-03T08:26:50+00:00</lastmod>
+       <priority>0.4096</priority>
   </url>
 </urlset>
