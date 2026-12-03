@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8176D9" />
+  <title>Free Online Collaborative Whiteboard | Open Sign</title>
+  <meta name="description" content="Create, draw and brainstorm together with Open Sign's free online collaborative whiteboard. Share boards, collaborate in real time and export your work." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.opensign.in/tools/collaborative-whiteboard/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Open Sign" />
+  <meta property="og:title" content="Free Online Collaborative Whiteboard | Open Sign" />
+  <meta property="og:description" content="Create, draw and brainstorm together in real time with live cursors, sticky notes, flowcharts, PDF annotation, presentation mode, and PNG/SVG/PDF export." />
+  <meta property="og:url" content="https://www.opensign.in/tools/collaborative-whiteboard/" />
+  <meta property="og:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <script>
+    if (/^https?:$/.test(location.protocol) && /\/collaborative-whiteboard$/.test(location.pathname)) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../contact.css" />
+  <link rel="stylesheet" href="whiteboard.css" />
+  <link rel="shortcut icon" href="../../assets/fav.png" type="image/x-icon" />
+
+  <!-- Dependencies: WebRTC DataChannels (PeerJS), QR Code, PDF.js, pdf-lib -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "znbq9f19tl");
+</script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Open Sign Collaborative Whiteboard",
+    "url": "https://www.opensign.in/tools/collaborative-whiteboard/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body data-view="whiteboard">
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <a class="brand" href="../../index.html" data-nav="home" aria-label="Open Sign home">
+      <img class="brand-logo" src="../../assets/open sign logo.png" alt="Open Sign" width="164" height="34" />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html" data-nav="home">Home</a>
+      <a class="nav-link" href="../../about.html">About Us</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>E-Signature</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../index.html" data-nav="home" role="menuitem"><span>Sign PDF Online</span></a>
+          <a class="nav-drop-item" href="../../index.html#features" role="menuitem"><span>Smart Sign Auto-Detect</span></a>
+          <a class="nav-drop-item" href="../../signature-generator.html" role="menuitem"><span>Signature Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>PDF &amp; Document</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../tools/pdf-editor/index.html" role="menuitem"><span>PDF Editor</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-merger/index.html" role="menuitem"><span>PDF Merger</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-compressor/index.html" role="menuitem"><span>PDF Compressor</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-splitter/index.html" role="menuitem"><span>PDF Splitter</span></a>
+          <a class="nav-drop-item" href="../../tools/pdf-to-jpg/index.html" role="menuitem"><span>PDF to JPG Converter</span></a>
+          <a class="nav-drop-item" href="../../compare-pdfs/index.html" role="menuitem"><span>Compare PDF</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JPG to PDF Converter</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Watermark Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Page Number Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Metadata Editor</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Human Resource</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu is-hr-mega" role="menu" aria-label="Human Resource suite">
+          <div class="hr-mega-head">
+            <span class="hr-mega-title">Human Resource Suite</span>
+            <span class="hr-mega-rec">Recommended</span>
+          </div>
+          <div class="hr-mega-grid">
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Salary &amp; Payroll</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>CTC Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <a class="nav-drop-item" href="../../payslip-generator.html" role="menuitem"><span>Payslip Generator</span></a>
+              <a class="nav-drop-item" href="../../tools/bulk-payslip-generator/index.html" role="menuitem"><span>Bulk Payslip Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PF &amp; ESI</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Gratuity</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>F&amp;F Settlement</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Increment Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 12h8M8 16h6"/></svg><span>HR Documents</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Offer Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appointment Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Experience Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Relieving Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Resignation Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Termination Letter</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Attendance &amp; Leave</span></p>
+              <a class="nav-drop-item" href="../../tools/attendance-sheet-generator/index.html" role="menuitem"><span>Attendance Sheet Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Working Days</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Encashment</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Notice Period</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg><span>Recruitment &amp; Employees</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JD Generator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Interview Questions</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Onboarding Checklist</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee ID Card</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Org Chart</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Performance &amp; Management</span></p>
+              <a class="nav-drop-item" href="../../tools/kpi-kra-calculator/index.html" role="menuitem"><span>KPI &amp; KRA Calculator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appraisal Form</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Attrition Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee Cost Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Business</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../invoice-generator.html" role="menuitem"><span>Invoice Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/quotation-generator/index.html" role="menuitem"><span>Quotation Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/google-business-profile-qr-code-generator/index.html" role="menuitem"><span>Google Review Generator</span></a>
+          <a class="nav-drop-item" href="index.html" role="menuitem" aria-current="page"><span>Collaborative Whiteboard</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>SEO &amp; Marketing</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Sitemap Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <a class="nav-drop-item" href="../../tools/robots-txt-generator/index.html" role="menuitem"><span>Robots.txt Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/meta-tag-generator/index.html" role="menuitem"><span>Meta Tag Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/open-graph-generator/index.html" role="menuitem"><span>Open Graph Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/schema-markup-generator/index.html" role="menuitem"><span>Schema Markup Generator</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>UTM Link Builder</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Developer &amp; Utility</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../../tools/json-xml-formatter/index.html" role="menuitem"><span>JSON &amp; XML Formatter</span></a>
+          <a class="nav-drop-item" href="../../tools/qr-code-generator/index.html" role="menuitem"><span>QR Code Generator</span></a>
+          <a class="nav-drop-item" href="../../tools/ai-metadata-remover/index.html" role="menuitem"><span>AI &amp; Metadata Remover</span></a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="../../articles/index.html">Articles</a>
+      <a class="nav-link" href="../../contact.html">Contact</a>
+    </nav>
+
+    <div class="doc-meta" id="docMeta">
+      <span class="doc-sep" aria-hidden="true">/</span>
+      <span class="doc-name" id="docName"></span>
+      <span class="doc-pages" id="docPages"></span>
+    </div>
+
+    <div class="header-actions">
+      <label class="btn primary nav-cta" for="fileInput">Upload PDF</label>
+
+      <button class="menu-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sideNav">
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <button class="btn primary" id="downloadBtn" type="button" data-state="idle" disabled>
+        <svg class="dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+        </svg>
+        <svg class="dl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" />
+        </svg>
+        <span id="dlLabel">Download</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE & TABLET SIDE NAVIGATION DRAWER ============ -->
+  <div class="side-nav-backdrop" id="sideNavBackdrop" hidden></div>
+  <aside class="side-nav" id="sideNav" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+    <div class="side-nav-head">
+      <a class="brand" href="../../index.html" data-nav="home" aria-label="Open Sign home">
+        <img class="brand-logo" src="../../assets/open sign logo.png" alt="Open Sign" width="146" height="30" />
+      </a>
+      <button class="side-nav-close" id="sideNavClose" type="button" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="side-nav-body">
+      <div class="side-nav-group">
+        <p class="side-nav-label">E-Signature</p>
+        <nav class="side-nav-list" aria-label="Mobile E-Signature navigation">
+          <a class="side-nav-link" href="../../tools/pdf-editor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>PDF Editor</span>
+          </a>
+          <a class="side-nav-link" href="../../index.html" data-nav="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l4-1 11-11a2 2 0 0 0-3-3L5 16l-1 4Z" />
+              <path d="M14 7l3 3" />
+            </svg>
+            <span>Home / Sign PDF</span>
+          </a>
+          <a class="side-nav-link" href="../../signature-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17c2.5-5 4.2-7 5.5-5.8 1.4 1.3-1.8 6.3.4 6.3 2 0 2.7-4.2 4.4-4.2 1.4 0 1.4 2.5 3.7 1" />
+              <path d="M4 20h16" />
+            </svg>
+            <span>Signature Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">PDF &amp; Document</p>
+        <nav class="side-nav-list" aria-label="Mobile PDF tools navigation">
+          <a class="side-nav-link" href="../../tools/pdf-merger/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M9 15h6M12 12v6" />
+            </svg>
+            <span>PDF Merger</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/pdf-compressor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+            </svg>
+            <span>PDF Compressor</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/pdf-splitter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5M8 3H3v5M21 3l-7 7v11M3 3l7 7" />
+            </svg>
+            <span>PDF Splitter</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/pdf-to-jpg/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>PDF to JPG Converter</span>
+          </a>
+          <a class="side-nav-link" href="../../compare-pdfs/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="8" height="16" rx="1.5" />
+              <rect x="13" y="4" width="8" height="16" rx="1.5" />
+            </svg>
+            <span>Compare PDF</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>JPG to PDF Converter</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Watermark Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Page Number Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Metadata Editor</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Human Resource</p>
+        <details class="side-hr-acc" open>
+          <summary><span>Salary &amp; Payroll</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>CTC Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <a class="side-nav-link" href="../../payslip-generator.html">
+                <span>Payslip Generator</span>
+              </a>
+              <a class="side-nav-link" href="../../tools/bulk-payslip-generator/index.html">
+                <span>Bulk Payslip Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>PF &amp; ESI</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Gratuity</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>F&amp;F Settlement</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Increment Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>HR Documents</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Offer Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appointment Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Experience Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Relieving Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Resignation Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Termination Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc" open>
+          <summary><span>Attendance &amp; Leave</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../../tools/attendance-sheet-generator/index.html">
+                <span>Attendance Sheet Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Working Days</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Encashment</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Notice Period</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Recruitment &amp; Employees</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>JD Generator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Interview Questions</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Onboarding Checklist</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee ID Card</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Org Chart</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Performance &amp; Management</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../../tools/kpi-kra-calculator/index.html">
+                <span>KPI &amp; KRA Calculator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appraisal Form</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Attrition Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee Cost Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Business</p>
+        <nav class="side-nav-list" aria-label="Mobile Business navigation">
+          <a class="side-nav-link" href="../../invoice-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5M8 9h2" />
+            </svg>
+            <span>Invoice Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/quotation-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h6M8 9h3" />
+            </svg>
+            <span>Quotation Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/google-business-profile-qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 15l1.5 1.5L19 13" />
+            </svg>
+            <span>Google Review Generator</span>
+          </a>
+          <a class="side-nav-link" href="index.html" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h20" />
+              <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
+              <path d="m7 21 5-5 5 5" />
+            </svg>
+            <span>Collaborative Whiteboard</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">SEO &amp; Marketing</p>
+        <nav class="side-nav-list" aria-label="Mobile SEO &amp; Marketing navigation">
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>Sitemap Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <a class="side-nav-link" href="../../tools/robots-txt-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="12" rx="2" />
+              <path d="M9 11h.01M15 11h.01M9 15h6M12 2v4" />
+            </svg>
+            <span>Robots.txt Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/meta-tag-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>Meta Tag Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/open-graph-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+            </svg>
+            <span>Open Graph Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/schema-markup-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            <span>Schema Markup Generator</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>UTM Link Builder</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Developer &amp; Utility</p>
+        <nav class="side-nav-list" aria-label="Mobile developer &amp; utility navigation">
+          <a class="side-nav-link" href="../../tools/json-xml-formatter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>JSON &amp; XML Formatter</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" />
+            </svg>
+            <span>QR Code Generator</span>
+          </a>
+          <a class="side-nav-link" href="../../tools/ai-metadata-remover/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" />
+              <path d="M9.5 12l1.8 1.8L15 10" />
+            </svg>
+            <span>AI &amp; Metadata Remover</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Company</p>
+        <nav class="side-nav-list" aria-label="Mobile company navigation">
+          <a class="side-nav-link" href="../../about.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 10v6M12 7h.01" />
+            </svg>
+            <span>About Us</span>
+          </a>
+          <a class="side-nav-link" href="../../articles/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            </svg>
+            <span>Articles</span>
+          </a>
+          <a class="side-nav-link" href="../../contact.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <span>Contact Us</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="side-nav-foot">
+      <a class="btn primary full-w" href="../../index.html">Upload &amp; Sign PDF</a>
+      <p class="side-nav-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
+          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+        </svg>
+        Zero-retention local processing
+      </p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ============================================================
+         STATE A: WHITEBOARD LANDING PAGE
+         ============================================================ -->
+    <section class="wb-landing" id="wbLanding" aria-labelledby="wbLandTitle">
+      <div class="wb-landing-shell">
+        <div class="wb-land-head">
+          <div>
+            <span class="wb-land-kicker">Open Sign Business Tools</span>
+            <h1 class="wb-land-title" id="wbLandTitle">Collaborative Whiteboard</h1>
+            <p class="wb-land-sub">Draw, brainstorm, build flowcharts, annotate PDFs, and collaborate in real time.</p>
+          </div>
+          <span class="wb-pill is-mint">Real-Time WebRTC + Cloud Sync</span>
+        </div>
+
+        <div class="wb-land-grid">
+          <!-- Create New Whiteboard -->
+          <div class="wb-land-card">
+            <h2>Create New Whiteboard</h2>
+            <p>Start a live room with a unique code, QR invite, and host controls.</p>
+            <div class="wb-form-row">
+              <div class="wb-field"><label for="wbCreateTitle">Board Name</label><input type="text" id="wbCreateTitle" class="wb-input" placeholder="Sprint Planning" /></div>
+              <div class="wb-field"><label for="wbCreateName">Your Name</label><input type="text" id="wbCreateName" class="wb-input" placeholder="Host" /></div>
+            </div>
+            <div class="wb-form-row">
+              <div class="wb-field">
+                <label for="wbCreatePerm">Default Guest Role</label>
+                <select id="wbCreatePerm" class="wb-select">
+                  <option value="editor" selected>Editor (Can draw &amp; edit)</option>
+                  <option value="viewer">Viewer (Read-only)</option>
+                </select>
+              </div>
+              <div class="wb-field"><label for="wbCreatePass">Room Password (Optional)</label><input type="password" id="wbCreatePass" class="wb-input" placeholder="Leave blank for open" /></div>
+            </div>
+            <button type="button" class="wb-btn primary" id="wbCreateBtn">Create New Whiteboard</button>
+          </div>
+
+          <!-- Join Existing Whiteboard -->
+          <div class="wb-land-card">
+            <h2>Join Existing Whiteboard</h2>
+            <p>Enter a 6-character room code or open a shared invite link or QR code.</p>
+            <div class="wb-form-row">
+              <div class="wb-field"><label for="wbJoinCode">Room Code *</label><input type="text" id="wbJoinCode" class="wb-input" placeholder="e.g. A7K9P2" maxlength="10" style="text-transform:uppercase;font-family:ui-monospace,monospace" /></div>
+              <div class="wb-field"><label for="wbJoinName">Your Name</label><input type="text" id="wbJoinName" class="wb-input" placeholder="Guest" /></div>
+            </div>
+            <div class="wb-field"><label for="wbJoinPass">Room Password (If protected)</label><input type="password" id="wbJoinPass" class="wb-input" placeholder="Optional" /></div>
+            <button type="button" class="wb-btn soft" id="wbJoinBtn">Join Room</button>
+          </div>
+        </div>
+
+        <!-- Recent Saved Boards -->
+        <div class="wb-recent-wrap" id="wbRecentSection" hidden>
+          <h2 style="margin:0;font-size:15px;font-weight:600">Recent Boards (Saved Locally)</h2>
+          <div class="wb-recent-grid" id="wbRecentGrid"></div>
+        </div>
+
+        <!-- Compact Feature Overview -->
+        <div class="wb-feat-grid">
+          <div class="wb-feat-tile"><strong>Infinite Canvas</strong><span>Pan, zoom, dot/grid/ruled backgrounds, snapping, and mini-map.</span></div>
+          <div class="wb-feat-tile"><strong>Live Collaboration</strong><span>Real-time WebRTC &amp; cloud room sync, live cursors, roles, chat, and reactions.</span></div>
+          <div class="wb-feat-tile"><strong>Diagrams &amp; Templates</strong><span>12 editable templates, sticky voting, attached connectors, and AI generators.</span></div>
+          <div class="wb-feat-tile"><strong>PDF, Images &amp; Export</strong><span>Annotate PDF pages, present frames full-screen, and export PNG, JPG, SVG, or PDF.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STATE B: ACTIVE INFINITE CANVAS WHITEBOARD WORKSPACE
+         ============================================================ -->
+    <section class="wb-workspace" id="wbWorkspace" hidden aria-label="Active Whiteboard Workspace">
+      <!-- TOP BAR -->
+      <header class="wb-top-bar">
+        <div class="wb-top-left">
+          <button type="button" class="wb-icon-btn" id="wbBackLandingBtn" title="Back to Whiteboard Home" aria-label="Back to home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="wb-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>
+          </span>
+          <input type="text" id="wbTitleInput" class="wb-title-input" value="Untitled Whiteboard" aria-label="Board title" />
+          <button type="button" class="wb-room-badge" id="wbRoomCodeBadge" title="Click to share room code &amp; QR">
+            <span class="wb-collab-dot" id="wbSyncDot" aria-hidden="true"></span>
+            <span id="wbRoomCodeTxt">------</span>
+          </button>
+          <span class="wb-pill is-neutral" id="wbRoleBadge" style="font-size:10.5px">HOST</span>
+        </div>
+
+        <div class="wb-top-center">
+          <button type="button" class="wb-icon-btn" id="wbUndoBtn" disabled title="Undo (Ctrl+Z)" aria-label="Undo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          </button>
+          <button type="button" class="wb-icon-btn" id="wbRedoBtn" disabled title="Redo (Ctrl+Shift+Z)" aria-label="Redo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+          </button>
+          <span style="font-size:11.5px;color:var(--wb-muted)" id="wbSyncStatusLbl">Live Room</span>
+          <span style="font-size:11.5px;color:var(--wb-muted)" id="wbSaveStatus">Saved</span>
+        </div>
+
+        <div class="wb-top-right">
+          <div class="wb-avatars" id="wbAvatars"></div>
+          <button type="button" class="wb-btn sm" id="wbToggleDrawerBtn" title="Participants, Chat, Comments, Frames &amp; History">Panel</button>
+          <button type="button" class="wb-btn sm" id="wbPresentBtn" title="Presentation Mode">Present</button>
+          <button type="button" class="wb-btn sm" id="wbExportBtn" title="Export PNG, JPG, SVG, PDF, JSON">Export</button>
+          <button type="button" class="wb-btn sm primary" id="wbShareBtn">Share</button>
+        </div>
+      </header>
+
+      <!-- CANVAS AREA -->
+      <div class="wb-canvas-area" id="wbCanvasArea">
+        <canvas id="wbCanvas" aria-label="Infinite collaborative whiteboard canvas"></canvas>
+        <div class="wb-cursors-layer" id="wbCursorsLayer"></div>
+        <div class="wb-reactions-layer" id="wbReactionsLayer"></div>
+
+        <div class="wb-announcement" id="wbAnnouncement" hidden>
+          <span id="wbAnnounceTxt"></span>
+        </div>
+
+        <div class="wb-timer-pill" id="wbTimerPill" hidden>
+          <span id="wbTimerTxt">05:00</span>
+          <button type="button" class="wb-icon-btn" id="wbStopTimerBtn" style="width:22px;height:22px" title="Stop timer">&times;</button>
+        </div>
+
+        <!-- Contextual Property Bar -->
+        <div class="wb-prop-bar" id="wbPropBar" hidden>
+          <div class="wb-swatch-row" id="wbStrokeSwatches"></div>
+          <span class="wb-prop-sep"></span>
+          <div class="wb-swatch-row" id="wbFillSwatches"></div>
+          <span class="wb-prop-sep"></span>
+          <select id="wbStrokeW" class="wb-select" style="width:62px;height:26px;font-size:11.5px;padding:0 5px" title="Stroke width">
+            <option value="1">1px</option><option value="2" selected>2px</option><option value="4">4px</option><option value="6">6px</option><option value="10">10px</option>
+          </select>
+          <select id="wbLineStyle" class="wb-select" style="width:74px;height:26px;font-size:11.5px;padding:0 5px" title="Line style">
+            <option value="solid" selected>Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option>
+          </select>
+          <select id="wbFontSize" class="wb-select" style="width:62px;height:26px;font-size:11.5px;padding:0 5px" title="Font size">
+            <option value="12">12</option><option value="15" selected>15</option><option value="18">18</option><option value="24">24</option><option value="32">32</option>
+          </select>
+          <input type="range" id="wbOpacity" min="20" max="100" value="100" title="Opacity" style="width:54px;accent-color:var(--wb-accent)" />
+          <div id="wbSelOnlyControls" style="display:inline-flex;align-items:center;gap:4px">
+            <span class="wb-prop-sep"></span>
+            <button type="button" class="wb-btn sm" id="wbVoteBtn" title="Add vote to selected sticky">+1 Vote</button>
+            <button type="button" class="wb-btn sm" id="wbPropDupBtn" title="Duplicate (Ctrl+D)">Dup</button>
+            <button type="button" class="wb-btn sm" id="wbPropLockBtn" title="Lock / Unlock">Lock</button>
+            <button type="button" class="wb-btn sm danger" id="wbPropDelBtn" title="Delete">Del</button>
+          </div>
+        </div>
+
+        <!-- Floating Left Drawing Toolbar -->
+        <aside class="wb-left-dock" id="wbLeftDock" aria-label="Drawing toolbar">
+          <button type="button" class="wb-icon-btn is-active" data-wb-tool="select" title="Select (V)" aria-label="Select">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3l14 7-6 2-2 6z"/></svg>
+          </button>
+          <button type="button" class="wb-icon-btn" data-wb-tool="hand" title="Hand / Pan (Space+Drag)" aria-label="Pan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V5a2 2 0 0 0-4 0v8l-1.5-1.5a2 2 0 0 0-2.8 2.8L7 20a5 5 0 0 0 4 2h3a6 6 0 0 0 6-6v-5a2 2 0 0 0-2-2Z"/></svg>
+          </button>
+          <div class="wb-dock-sep"></div>
+          <button type="button" class="wb-icon-btn" data-wb-tool="pen-menu" title="Pen, Pencil, Marker, Highlighter" aria-label="Drawing pens">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+          </button>
+          <button type="button" class="wb-icon-btn" data-wb-tool="eraser" title="Eraser" aria-label="Eraser">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21H7Z"/><path d="M22 21H7"/></svg>
+          </button>
+          <button type="button" class="wb-icon-btn" data-wb-tool="text" title="Text (Double-click to edit)" aria-label="Text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          </button>
+          <button type="button" class="wb-icon-btn" data-wb-tool="shape-menu" title="Shapes &amp; Flowchart Symbols" aria-label="Shapes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><circle cx="17" cy="7" r="4"/><path d="M12 13l5 8H7l5-8z"/></svg>
+          </button>
+          <button type="button" class="wb-icon-btn" data-wb-tool="connector" title="Smart Connector (Attaches to shapes)" aria-label="Connector">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7 17L17 7"/></svg>
+          </button>
+          <button type="button" class="wb-icon-btn" data-wb-tool="sticky-menu" title="Sticky Notes" aria-label="Sticky note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+          </button>
+          <button type="button" class="wb-icon-btn" data-wb-tool="frame" title="Presentation Frame" aria-label="Frame">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 6H2M22 18H2M6 2v20M18 2v20"/></svg>
+          </button>
+          <div class="wb-dock-sep"></div>
+          <label class="wb-icon-btn" for="wbImgInput" title="Upload Image (PNG, JPG, SVG, WebP)" aria-label="Upload image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <input type="file" id="wbImgInput" class="sr-only" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" />
+          </label>
+          <label class="wb-icon-btn" for="wbPdfInput" title="Import PDF Pages to Annotate" aria-label="Import PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 14h6M9 17h4"/></svg>
+            <input type="file" id="wbPdfInput" class="sr-only" accept="application/pdf,.pdf" />
+          </label>
+          <button type="button" class="wb-icon-btn" data-wb-tool="comment" title="Pin Comment" aria-label="Comment">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <button type="button" class="wb-icon-btn" data-wb-tool="laser" title="Laser Pointer" aria-label="Laser pointer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+          </button>
+        </aside>
+
+        <!-- Flyout: Pens -->
+        <div class="wb-flyout" id="wbPenFlyout" hidden>
+          <span class="wb-flyout-title">Drawing Brushes</span>
+          <div class="wb-flyout-grid" style="grid-template-columns:repeat(2,1fr)">
+            <button type="button" class="wb-fly-btn" data-pen-type="pen">Pen</button>
+            <button type="button" class="wb-fly-btn" data-pen-type="pencil">Pencil</button>
+            <button type="button" class="wb-fly-btn" data-pen-type="marker">Marker</button>
+            <button type="button" class="wb-fly-btn" data-pen-type="highlighter">Highlighter</button>
+          </div>
+        </div>
+
+        <!-- Flyout: Shapes & Flowchart Symbols -->
+        <div class="wb-flyout" id="wbShapeFlyout" hidden>
+          <span class="wb-flyout-title">Shapes &amp; Flowchart</span>
+          <div class="wb-flyout-grid">
+            <button type="button" class="wb-fly-btn" data-shape-type="rect">Rectangle</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="roundrect">Rounded</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="circle">Circle</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="ellipse">Ellipse</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="triangle">Triangle</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="diamond">Diamond</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="polygon">Hexagon</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="line">Line</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="arrow">Arrow</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="double-arrow">2-Way</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="flowchart-start">Start/End</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="flowchart-decision">Decision</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="flowchart-db">Database</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="flowchart-doc">Document</button>
+            <button type="button" class="wb-fly-btn" data-shape-type="flowchart-io">Input/Out</button>
+          </div>
+        </div>
+
+        <!-- Flyout: Sticky Note Pastel Colors -->
+        <div class="wb-flyout" id="wbStickyFlyout" hidden>
+          <span class="wb-flyout-title">Sticky Note Color</span>
+          <div class="wb-flyout-grid">
+            <button type="button" class="wb-fly-btn" data-sticky-color="#FEF08A" style="background:#FEF08A">Yellow</button>
+            <button type="button" class="wb-fly-btn" data-sticky-color="#EAE8FA" style="background:#EAE8FA">Lavender</button>
+            <button type="button" class="wb-fly-btn" data-sticky-color="#D1FAE5" style="background:#D1FAE5">Mint</button>
+            <button type="button" class="wb-fly-btn" data-sticky-color="#FCE7F3" style="background:#FCE7F3">Rose</button>
+            <button type="button" class="wb-fly-btn" data-sticky-color="#FFEDD5" style="background:#FFEDD5">Peach</button>
+            <button type="button" class="wb-fly-btn" data-sticky-color="#E0F2FE" style="background:#E0F2FE">Sky</button>
+          </div>
+        </div>
+
+        <!-- Bottom Left Productivity Dock -->
+        <div class="wb-bottom-left" id="wbBottomLeft">
+          <button type="button" class="wb-btn sm soft" id="wbTemplatesBtn">Templates</button>
+          <button type="button" class="wb-btn sm soft" id="wbAiBtn">AI Tools</button>
+          <select id="wbBgSelect" class="wb-select" style="width:94px;height:30px;font-size:12px;padding:0 6px" aria-label="Canvas background">
+            <option value="dots" selected>Dotted</option>
+            <option value="grid">Grid</option>
+            <option value="ruled">Ruled</option>
+            <option value="plain">Plain</option>
+          </select>
+          <button type="button" class="wb-btn sm" id="wbSnapBtn" title="Toggle Grid Snap">Snap</button>
+          <button type="button" class="wb-btn sm" id="wbTimerBtn" title="Countdown Timer">Timer</button>
+          <button type="button" class="wb-btn sm" id="wbReactBtn" title="Send Reaction">React</button>
+          <button type="button" class="wb-btn sm" id="wbHandBtn" title="Raise Hand">Hand</button>
+          <button type="button" class="wb-btn sm" id="wbSearchBtn" title="Search Objects">Find</button>
+        </div>
+
+        <!-- Bottom Right Zoom & Mini-Map -->
+        <div class="wb-bottom-right" id="wbBottomRight">
+          <div class="wb-minimap-box" id="wbMinimapBox">
+            <canvas id="wbMinimap" width="180" height="112" aria-label="Board mini-map"></canvas>
+          </div>
+          <div class="wb-zoom-pill">
+            <button type="button" class="wb-icon-btn" id="wbMinimapToggle" style="width:26px;height:26px" title="Toggle Mini-map">M</button>
+            <button type="button" class="wb-icon-btn" id="wbZoomOutBtn" style="width:26px;height:26px" title="Zoom out">−</button>
+            <span id="wbZoomLbl" style="min-width:40px;text-align:center">100%</span>
+            <button type="button" class="wb-icon-btn" id="wbZoomInBtn" style="width:26px;height:26px" title="Zoom in">+</button>
+            <button type="button" class="wb-icon-btn" id="wbFitBtn" style="width:28px;height:26px;font-size:11px;font-weight:600" title="Fit board to screen">Fit</button>
+            <button type="button" class="wb-icon-btn" id="wbResetViewBtn" style="width:28px;height:26px;font-size:11px;font-weight:600" title="Reset viewport">1:1</button>
+          </div>
+        </div>
+
+        <!-- Right Collapsible Collaboration Drawer -->
+        <aside class="wb-side-drawer" id="wbSideDrawer" hidden aria-label="Collaboration panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--wb-border)">
+            <strong style="font-size:13px">Workspace Panel</strong>
+            <button type="button" class="wb-icon-btn" id="wbDrawerClose" style="width:26px;height:26px">&times;</button>
+          </div>
+          <div class="wb-drawer-tabs">
+            <button type="button" class="wb-dtab is-active" data-dtab="people">People</button>
+            <button type="button" class="wb-dtab" data-dtab="chat">Chat</button>
+            <button type="button" class="wb-dtab" data-dtab="comments">Notes</button>
+            <button type="button" class="wb-dtab" data-dtab="frames">Frames</button>
+            <button type="button" class="wb-dtab" data-dtab="versions">History</button>
+          </div>
+          <div class="wb-drawer-body" id="wbDrawerBody"></div>
+          <div class="wb-drawer-foot" id="wbDrawerFoot"></div>
+        </aside>
+
+        <!-- Dedicated Mobile Bottom Toolbar -->
+        <div class="wb-mobile-bar" aria-label="Mobile drawing bar">
+          <button type="button" class="wb-btn sm" id="wbMobToolsBtn">Tools</button>
+          <button type="button" class="wb-btn sm" id="wbMobSelectBtn">Select</button>
+          <button type="button" class="wb-btn sm soft" id="wbMobPenBtn">Draw</button>
+          <button type="button" class="wb-btn sm" id="wbMobStickyBtn">Sticky</button>
+          <button type="button" class="wb-btn sm" id="wbMobDrawerBtn">Room</button>
+        </div>
+      </div>
+
+      <!-- STATE C: PRESENTATION MODE OVERLAY -->
+      <div class="wb-present-notes" id="wbPresentNotes" hidden></div>
+      <div class="wb-present-bar" id="wbPresentBar" hidden>
+        <button type="button" class="wb-btn sm" id="wbPresPrev">← Prev</button>
+        <span id="wbPresFrameLbl" style="font-size:12.5px;font-weight:600">1 / 1</span>
+        <button type="button" class="wb-btn sm" id="wbPresNext">Next →</button>
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;cursor:pointer">
+          <input type="checkbox" id="wbFollowChk" /><span>Follow Presenter</span>
+        </label>
+        <button type="button" class="wb-btn sm danger" id="wbPresExit">Exit</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Right-Click Context Menu -->
+  <div class="wb-ctx-menu" id="wbCtxMenu" hidden role="menu">
+    <button type="button" class="wb-ctx-btn" id="ctxDup"><span>Duplicate</span><span>Ctrl+D</span></button>
+    <button type="button" class="wb-ctx-btn" id="ctxFront"><span>Bring to Front</span></button>
+    <button type="button" class="wb-ctx-btn" id="ctxBack"><span>Send to Back</span></button>
+    <button type="button" class="wb-ctx-btn" id="ctxGroup"><span>Group Selected</span></button>
+    <button type="button" class="wb-ctx-btn" id="ctxUngroup"><span>Ungroup</span></button>
+    <button type="button" class="wb-ctx-btn" id="ctxAlignL"><span>Align Left</span></button>
+    <button type="button" class="wb-ctx-btn" id="ctxAlignC"><span>Align Center</span></button>
+    <button type="button" class="wb-ctx-btn" id="ctxLock"><span>Lock / Unlock</span></button>
+    <button type="button" class="wb-ctx-btn danger" id="ctxDel"><span>Delete</span><span>Del</span></button>
+  </div>
+
+  <!-- MODAL 1: SHARE, QR CODE & ROOM PERMISSIONS -->
+  <dialog id="wbShareModal" class="wb-modal" aria-labelledby="wbShareTitle">
+    <div class="dlg-head">
+      <div><h2 id="wbShareTitle">Share Collaborative Whiteboard</h2><p class="dlg-sub">Invite teammates via room code, link, or QR code.</p></div>
+      <button class="icon-btn" id="wbShareClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:16px;padding:12px;border-radius:12px;background:var(--wb-bg-2);border:1px solid var(--wb-border)">
+        <canvas id="wbShareQr" width="160" height="160" style="width:110px;height:110px;border-radius:8px;border:1px solid var(--wb-border);background:#fff"></canvas>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:11.5px;color:var(--wb-muted);text-transform:uppercase;font-weight:700">Room Code</span>
+          <strong id="wbShareCode" style="font-size:24px;letter-spacing:0.1em;font-family:ui-monospace,monospace">------</strong>
+          <span style="font-size:12px;color:var(--wb-text-2)">Anonymous rooms expire after 24 hours.</span>
+        </div>
+      </div>
+
+      <div class="wb-field">
+        <label for="wbShareEditLink">Collaborator Invite Link</label>
+        <div style="display:flex;gap:6px"><input type="text" id="wbShareEditLink" class="wb-input" readonly /><button type="button" class="wb-btn sm primary" id="wbCopyEditLink">Copy</button></div>
+      </div>
+      <div class="wb-field">
+        <label for="wbShareViewLink">Read-Only Viewer Link</label>
+        <div style="display:flex;gap:6px"><input type="text" id="wbShareViewLink" class="wb-input" readonly /><button type="button" class="wb-btn sm" id="wbCopyViewLink">Copy</button></div>
+      </div>
+
+      <div id="wbHostControlsWrap" style="display:flex;flex-direction:column;gap:10px;padding-top:10px;border-top:1px solid var(--wb-border)">
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer">
+          <input type="checkbox" id="wbLockRoomChk" style="accent-color:var(--wb-accent)" /><span>Lock room (block new participants from joining)</span>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="wb-btn sm danger" id="wbClearBoardBtn">Clear Entire Board</button>
+          <button type="button" class="wb-btn sm danger" id="wbEndRoomBtn">End Session for All</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: TEMPLATES LIBRARY -->
+  <dialog id="wbTemplatesModal" class="wb-modal-lg" aria-labelledby="wbTplTitle">
+    <div class="dlg-head">
+      <div><h2 id="wbTplTitle">Whiteboard Templates</h2><p class="dlg-sub">Insert editable brainstorming, strategy, or flowchart templates directly onto your canvas.</p></div>
+      <button class="icon-btn" id="wbTplClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="wb-tpl-grid" id="wbTplGrid"></div>
+  </dialog>
+
+  <!-- MODAL 3: OPTIONAL AI PRODUCTIVITY TOOLS -->
+  <dialog id="wbAiModal" class="wb-modal" aria-labelledby="wbAiTitle">
+    <div class="dlg-head">
+      <div><h2 id="wbAiTitle">Smart Productivity &amp; AI Helpers</h2><p class="dlg-sub">Optional local tools to generate editable diagrams, group notes, or convert sketches.</p></div>
+      <button class="icon-btn" id="wbAiClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="wb-field">
+        <label for="wbAiPrompt">Process Steps or Mind Map Topic (one per line or separated by ->)</label>
+        <textarea id="wbAiPrompt" class="wb-textarea" placeholder="e.g. User Signs Up -> Email Verified? -> Onboarding -> Active User"></textarea>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" class="wb-btn sm primary" id="wbAiFlowBtn">Text to Flowchart</button>
+        <button type="button" class="wb-btn sm primary" id="wbAiMindBtn">Text to Mind Map</button>
+        <button type="button" class="wb-btn sm soft" id="wbAiSketchBtn">Sketch to Shape</button>
+        <button type="button" class="wb-btn sm soft" id="wbAiClusterBtn">Group Sticky Notes</button>
+        <button type="button" class="wb-btn sm" id="wbAiSummaryBtn">Board Summary</button>
+        <button type="button" class="wb-btn sm" id="wbAiHandwriteBtn">Handwriting to Text (OCR)</button>
+      </div>
+      <div id="wbAiSummaryOut" hidden style="padding:12px;border-radius:10px;background:var(--wb-bg-2);border:1px solid var(--wb-border);font-size:12.5px;line-height:1.5"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 4: PDF PAGE IMPORTER -->
+  <dialog id="wbPdfModal" class="wb-modal" aria-labelledby="wbPdfTitle">
+    <div class="dlg-head">
+      <div><h2 id="wbPdfTitle">Import PDF Pages</h2><p class="dlg-sub" id="wbPdfInfo"></p></div>
+      <button class="icon-btn" id="wbPdfClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="wb-field"><label for="wbPdfPagesInput">Pages to place on canvas (e.g. 1 or 1-3)</label><input type="text" id="wbPdfPagesInput" class="wb-input" value="1" /></div>
+      <button type="button" class="wb-btn primary" id="wbPdfImportConfirm">Place Pages on Whiteboard</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL 5: EXPORT BOARD -->
+  <dialog id="wbExportModal" class="wb-modal" aria-labelledby="wbExpTitle">
+    <div class="dlg-head">
+      <div><h2 id="wbExpTitle">Export Whiteboard</h2><p class="dlg-sub">Download high-resolution images, vector SVG, multi-frame PDF, or JSON backup.</p></div>
+      <button class="icon-btn" id="wbExportClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="wb-form-row">
+        <div class="wb-field">
+          <label for="wbExpFmt">Format</label>
+          <select id="wbExpFmt" class="wb-select">
+            <option value="png" selected>PNG Image</option>
+            <option value="jpg">JPG Image</option>
+            <option value="svg">Vector SVG</option>
+            <option value="pdf">PDF Document</option>
+            <option value="json">JSON Board Backup</option>
+          </select>
+        </div>
+        <div class="wb-field">
+          <label for="wbExpScope">Scope</label>
+          <select id="wbExpScope" class="wb-select">
+            <option value="all" selected>Entire Board</option>
+            <option value="selected">Selected Objects</option>
+            <option value="frames">Presentation Frames (PDF Deck)</option>
+          </select>
+        </div>
+      </div>
+      <div class="wb-form-row">
+        <div class="wb-field">
+          <label for="wbExpScale">Resolution</label>
+          <select id="wbExpScale" class="wb-select"><option value="1">1x Standard</option><option value="2" selected>2x Retina</option><option value="3">3x Print</option></select>
+        </div>
+        <div class="wb-field">
+          <label for="wbExpPdfSize">PDF Page &amp; Orientation</label>
+          <div style="display:flex;gap:6px">
+            <select id="wbExpPdfSize" class="wb-select"><option value="A4" selected>A4</option><option value="Letter">Letter</option></select>
+            <select id="wbExpPdfOrient" class="wb-select"><option value="landscape" selected>Landscape</option><option value="portrait">Portrait</option></select>
+          </div>
+        </div>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+        <input type="checkbox" id="wbExpTrans" style="accent-color:var(--wb-accent)" /><span>Transparent background (PNG only)</span>
+      </label>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="wb-btn" id="wbCopyImgBtn">Copy Board Image</button>
+        <button type="button" class="wb-btn primary" id="wbDoExportBtn">Download Export</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Brand & Social Column -->
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="../../index.html" data-nav="home" aria-label="Open Sign home">
+            <img class="footer-logo" src="../../assets/open sign logo.png" alt="Open Sign logo" width="156" height="42" />
+          </a>
+          <p class="footer-tagline">
+            Enterprise-grade eSignature, smart PDF utilities, and business document tools engineered for speed, precision, and zero-retention browser privacy.
+          </p>
+          <div class="footer-socials" aria-label="Open Sign social media">
+            <a class="footer-social-btn" href="https://www.linkedin.com/company/opensignin/" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 1: E-Signature -->
+        <div class="footer-col">
+          <p class="footer-col-title">E-Signature</p>
+          <nav class="footer-links" aria-label="Footer E-Signature tools">
+            <a href="../../index.html" data-nav="home">Sign PDF Online</a>
+            <a href="../../index.html#features">Smart Sign Auto-Detect</a>
+            <a href="../../signature-generator.html">Signature Generator</a>
+            <a href="../../index.html#workflow">How It Works</a>
+          </nav>
+        </div>
+
+        <!-- Column 2: PDF & Document -->
+        <div class="footer-col">
+          <p class="footer-col-title">PDF &amp; Document</p>
+          <nav class="footer-links" aria-label="Footer PDF and Document tools">
+            <a href="../../tools/pdf-editor/index.html">PDF Editor</a>
+            <a href="../../tools/pdf-merger/index.html">PDF Merger</a>
+            <a href="../../tools/pdf-compressor/index.html">PDF Compressor</a>
+            <a href="../../tools/pdf-splitter/index.html">PDF Splitter</a>
+            <a href="../../tools/pdf-to-jpg/index.html">PDF to JPG Converter</a>
+            <a href="../../compare-pdfs/index.html">Compare PDF</a>
+            <span class="footer-soon-item" aria-disabled="true">JPG to PDF Converter <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Watermark Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Page Number Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Metadata Editor <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 3: Human Resource -->
+        <div class="footer-col">
+          <p class="footer-col-title">Human Resource</p>
+          <nav class="footer-links" aria-label="Footer Human Resource tools">
+            <a href="../../payslip-generator.html">Payslip Generator</a>
+            <a href="../../tools/bulk-payslip-generator/index.html">Bulk Payslip Generator</a>
+            <a href="../../tools/attendance-sheet-generator/index.html">Attendance Sheet Generator</a>
+            <a href="../../tools/kpi-kra-calculator/index.html">KPI &amp; KRA Calculator</a>
+            <span class="footer-soon-item" aria-disabled="true">Salary &amp; Payroll Tools <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">HR Documents &amp; Leave <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">Recruitment &amp; KPI <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 4: Business -->
+        <div class="footer-col">
+          <p class="footer-col-title">Business</p>
+          <nav class="footer-links" aria-label="Footer Business tools">
+            <a href="../../invoice-generator.html">Invoice Generator</a>
+            <a href="../../tools/quotation-generator/index.html">Quotation Generator</a>
+            <a href="../../tools/google-business-profile-qr-code-generator/index.html">Google Review Generator</a>
+            <a href="index.html" aria-current="page">Collaborative Whiteboard</a>
+          </nav>
+        </div>
+
+        <!-- Column 5: SEO & Marketing -->
+        <div class="footer-col">
+          <p class="footer-col-title">SEO &amp; Marketing</p>
+          <nav class="footer-links" aria-label="Footer SEO and Marketing tools">
+            <a href="../../tools/robots-txt-generator/index.html">Robots.txt Generator</a>
+            <a href="../../tools/meta-tag-generator/index.html">Meta Tag Generator</a>
+            <a href="../../tools/open-graph-generator/index.html">Open Graph Generator</a>
+            <a href="../../tools/schema-markup-generator/index.html">Schema Markup Generator</a>
+            <span class="footer-soon-item" aria-disabled="true">Sitemap Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">UTM Link Builder <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 6: Developer & Utility -->
+        <div class="footer-col">
+          <p class="footer-col-title">Developer &amp; Utility</p>
+          <nav class="footer-links" aria-label="Footer Developer and Utility tools">
+            <a href="../../tools/json-xml-formatter/index.html">JSON &amp; XML Formatter</a>
+            <a href="../../tools/qr-code-generator/index.html">QR Code Generator</a>
+            <a href="../../tools/ai-metadata-remover/index.html">AI &amp; Metadata Remover</a>
+          </nav>
+        </div>
+
+        <!-- Column 7: Company -->
+        <div class="footer-col">
+          <p class="footer-col-title">Company</p>
+          <nav class="footer-links" aria-label="Footer Company navigation">
+            <a href="../../index.html" data-nav="home">Home</a>
+            <a href="../../about.html">About Us</a>
+            <a href="../../articles/index.html">Articles</a>
+            <a href="../../about.html#security">Security &amp; Privacy</a>
+            <a href="../../contact.html">Contact Us</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Open Sign. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="../../about.html">About Us</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../about.html#security">Privacy &amp; Security</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../nav.js"></script>
+  <script src="wb-collab.js"></script>
+  <script src="wb-canvas.js"></script>
+  <script src="wb-features.js"></script>
+  <script src="wb-app.js"></script>
+</body>
+</html>
