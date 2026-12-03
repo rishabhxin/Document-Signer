@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8176D9" />
+  <title>Compare PDF Files Online Free – Find Document Differences | Open Sign</title>
+  <meta name="description" content="Compare two PDF documents online for free. Find added, deleted and modified text, review differences and download a detailed PDF comparison report." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.opensign.in/compare-pdfs/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Open Sign" />
+  <meta property="og:title" content="Compare PDF Files Online Free – Find Document Differences | Open Sign" />
+  <meta property="og:description" content="Compare two PDF documents locally in your browser. Detect added, deleted, modified, moved, and important clause changes." />
+  <meta property="og:url" content="https://www.opensign.in/compare-pdfs/" />
+  <meta property="og:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <script>
+    if (/^https?:$/.test(location.protocol) && /\/compare-pdfs$/.test(location.pathname)) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../contact.css" />
+  <link rel="stylesheet" href="compare-pdfs.css" />
+  <link rel="shortcut icon" href="../assets/fav.png" type="image/x-icon" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Open Sign Compare PDF",
+    "url": "https://www.opensign.in/compare-pdfs/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my PDF files uploaded to a server during comparison?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both PDFs are parsed, compared, and rendered 100% locally in your browser memory. Nothing is transmitted to external servers or stored permanently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Text, Visual, and Combined comparison?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Text comparison uses word-level Myers diff to highlight added, deleted, modified, and moved text. Visual comparison checks rendered pages pixel-by-pixel for layout, image, or signature changes. Combined runs both."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare scanned or image-based PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open Comparison Settings and enable local OCR for scanned PDFs. Tesseract.js extracts text in your browser so you can compare scans, with a reminder to double-check critical numbers and dates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Important Change Detection work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rule-based checks flag edits involving currency amounts, percentages, dates, deadlines, registration or invoice IDs, and obligation flips such as adding or removing \"not\", \"shall\", or \"must\"."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if a paragraph is inserted on page 1 of a long contract?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Sign aligns paragraphs across pages before running word-level diffs, preventing a single inserted paragraph from falsely marking every following page as changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare password-protected PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When you select an encrypted PDF, Open Sign prompts for its password locally to unlock and compare it without bypassing PDF security."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does moved paragraph detection work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When enabled in settings, unmatched deleted and inserted paragraphs are compared using text similarity so relocated clauses are flagged as Moved rather than separate deletions and additions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What export formats are available after comparing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can download a structured PDF Comparison Report, a Marked-up PDF (Original, Revised, or Combined with highlights), a CSV spreadsheet of all changes, or print directly from the workspace."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-view="compare">
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <a class="brand" href="../index.html" data-nav="home" aria-label="Open Sign home">
+      <img class="brand-logo" src="../assets/open sign logo.png" alt="Open Sign" width="164" height="34" />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="../index.html" data-nav="home">Home</a>
+      <a class="nav-link" href="../about.html">About Us</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>E-Signature</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../index.html" data-nav="home" role="menuitem"><span>Sign PDF Online</span></a>
+          <a class="nav-drop-item" href="../index.html#features" role="menuitem"><span>Smart Sign Auto-Detect</span></a>
+          <a class="nav-drop-item" href="../signature-generator.html" role="menuitem"><span>Signature Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>PDF &amp; Document</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../tools/pdf-editor/index.html" role="menuitem"><span>PDF Editor</span></a>
+          <a class="nav-drop-item" href="../tools/pdf-merger/index.html" role="menuitem"><span>PDF Merger</span></a>
+          <a class="nav-drop-item" href="../tools/pdf-compressor/index.html" role="menuitem"><span>PDF Compressor</span></a>
+          <a class="nav-drop-item" href="../tools/pdf-splitter/index.html" role="menuitem"><span>PDF Splitter</span></a>
+          <a class="nav-drop-item" href="../tools/pdf-to-jpg/index.html" role="menuitem"><span>PDF to JPG Converter</span></a>
+          <a class="nav-drop-item" href="index.html" role="menuitem" aria-current="page"><span>Compare PDF</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JPG to PDF Converter</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Watermark Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Page Number Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Metadata Editor</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Human Resource</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu is-hr-mega" role="menu" aria-label="Human Resource suite">
+          <div class="hr-mega-head">
+            <span class="hr-mega-title">Human Resource Suite</span>
+            <span class="hr-mega-rec">Recommended</span>
+          </div>
+          <div class="hr-mega-grid">
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Salary &amp; Payroll</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>CTC Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <a class="nav-drop-item" href="../payslip-generator.html" role="menuitem"><span>Payslip Generator</span></a>
+              <a class="nav-drop-item" href="../tools/bulk-payslip-generator/index.html" role="menuitem"><span>Bulk Payslip Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PF &amp; ESI</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Gratuity</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>F&amp;F Settlement</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Increment Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 12h8M8 16h6"/></svg><span>HR Documents</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Offer Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appointment Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Experience Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Relieving Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Resignation Letter</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Termination Letter</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Attendance &amp; Leave</span></p>
+              <a class="nav-drop-item" href="../tools/attendance-sheet-generator/index.html" role="menuitem"><span>Attendance Sheet Generator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Working Days</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Leave Encashment</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Notice Period</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg><span>Recruitment &amp; Employees</span></p>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>JD Generator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Interview Questions</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Onboarding Checklist</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee ID Card</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Org Chart</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Performance &amp; Management</span></p>
+              <a class="nav-drop-item" href="../tools/kpi-kra-calculator/index.html" role="menuitem"><span>KPI &amp; KRA Calculator</span></a>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Appraisal Form</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Attrition Calculator</span><span class="nav-soon-badge">Soon</span></span>
+              <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Employee Cost Calculator</span><span class="nav-soon-badge">Soon</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Business</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../invoice-generator.html" role="menuitem"><span>Invoice Generator</span></a>
+          <a class="nav-drop-item" href="../tools/quotation-generator/index.html" role="menuitem"><span>Quotation Generator</span></a>
+          <a class="nav-drop-item" href="../tools/google-business-profile-qr-code-generator/index.html" role="menuitem"><span>Google Review Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>SEO &amp; Marketing</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Sitemap Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <a class="nav-drop-item" href="../tools/robots-txt-generator/index.html" role="menuitem"><span>Robots.txt Generator</span></a>
+          <a class="nav-drop-item" href="../tools/meta-tag-generator/index.html" role="menuitem"><span>Meta Tag Generator</span></a>
+          <a class="nav-drop-item" href="../tools/open-graph-generator/index.html" role="menuitem"><span>Open Graph Generator</span></a>
+          <a class="nav-drop-item" href="../tools/schema-markup-generator/index.html" role="menuitem"><span>Schema Markup Generator</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>UTM Link Builder</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Developer &amp; Utility</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="../tools/json-xml-formatter/index.html" role="menuitem"><span>JSON &amp; XML Formatter</span></a>
+          <a class="nav-drop-item" href="../tools/qr-code-generator/index.html" role="menuitem"><span>QR Code Generator</span></a>
+          <a class="nav-drop-item" href="../tools/ai-metadata-remover/index.html" role="menuitem"><span>AI &amp; Metadata Remover</span></a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="../articles/index.html">Articles</a>
+      <a class="nav-link" href="../contact.html">Contact</a>
+    </nav>
+
+    <div class="doc-meta" id="docMeta">
+      <span class="doc-sep" aria-hidden="true">/</span>
+      <span class="doc-name" id="docName"></span>
+      <span class="doc-pages" id="docPages"></span>
+    </div>
+
+    <div class="header-actions">
+      <label class="btn primary nav-cta" for="fileInput">Upload PDF</label>
+
+      <button class="menu-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sideNav">
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <button class="btn primary" id="downloadBtn" type="button" data-state="idle" disabled>
+        <svg class="dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+        </svg>
+        <svg class="dl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" />
+        </svg>
+        <span id="dlLabel">Download</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE & TABLET SIDE NAVIGATION DRAWER ============ -->
+  <div class="side-nav-backdrop" id="sideNavBackdrop" hidden></div>
+  <aside class="side-nav" id="sideNav" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+    <div class="side-nav-head">
+      <a class="brand" href="../index.html" data-nav="home" aria-label="Open Sign home">
+        <img class="brand-logo" src="../assets/open sign logo.png" alt="Open Sign" width="146" height="30" />
+      </a>
+      <button class="side-nav-close" id="sideNavClose" type="button" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="side-nav-body">
+      <div class="side-nav-group">
+        <p class="side-nav-label">E-Signature</p>
+        <nav class="side-nav-list" aria-label="Mobile E-Signature navigation">
+          <a class="side-nav-link" href="../tools/pdf-editor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>PDF Editor</span>
+          </a>
+          <a class="side-nav-link" href="../index.html" data-nav="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l4-1 11-11a2 2 0 0 0-3-3L5 16l-1 4Z" />
+              <path d="M14 7l3 3" />
+            </svg>
+            <span>Home / Sign PDF</span>
+          </a>
+          <a class="side-nav-link" href="../signature-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17c2.5-5 4.2-7 5.5-5.8 1.4 1.3-1.8 6.3.4 6.3 2 0 2.7-4.2 4.4-4.2 1.4 0 1.4 2.5 3.7 1" />
+              <path d="M4 20h16" />
+            </svg>
+            <span>Signature Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">PDF &amp; Document</p>
+        <nav class="side-nav-list" aria-label="Mobile PDF tools navigation">
+          <a class="side-nav-link" href="../tools/pdf-merger/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M9 15h6M12 12v6" />
+            </svg>
+            <span>PDF Merger</span>
+          </a>
+          <a class="side-nav-link" href="../tools/pdf-compressor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+            </svg>
+            <span>PDF Compressor</span>
+          </a>
+          <a class="side-nav-link" href="../tools/pdf-splitter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5M8 3H3v5M21 3l-7 7v11M3 3l7 7" />
+            </svg>
+            <span>PDF Splitter</span>
+          </a>
+          <a class="side-nav-link" href="../tools/pdf-to-jpg/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>PDF to JPG Converter</span>
+          </a>
+          <a class="side-nav-link" href="index.html" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="8" height="16" rx="1.5" />
+              <rect x="13" y="4" width="8" height="16" rx="1.5" />
+            </svg>
+            <span>Compare PDF</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>JPG to PDF Converter</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Watermark Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Page Number Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Metadata Editor</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Human Resource</p>
+        <details class="side-hr-acc" open>
+          <summary><span>Salary &amp; Payroll</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>CTC Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <a class="side-nav-link" href="../payslip-generator.html">
+                <span>Payslip Generator</span>
+              </a>
+              <a class="side-nav-link" href="../tools/bulk-payslip-generator/index.html">
+                <span>Bulk Payslip Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>PF &amp; ESI</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Gratuity</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>F&amp;F Settlement</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Increment Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>HR Documents</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Offer Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appointment Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Experience Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Relieving Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Resignation Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Termination Letter</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc" open>
+          <summary><span>Attendance &amp; Leave</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../tools/attendance-sheet-generator/index.html">
+                <span>Attendance Sheet Generator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Working Days</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Leave Encashment</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Notice Period</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Recruitment &amp; Employees</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>JD Generator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Interview Questions</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Onboarding Checklist</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee ID Card</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Org Chart</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+        <details class="side-hr-acc">
+          <summary><span>Performance &amp; Management</span><svg class="side-sub-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></summary>
+          <div class="side-hr-list">
+              <a class="side-nav-link" href="../tools/kpi-kra-calculator/index.html">
+                <span>KPI &amp; KRA Calculator</span>
+              </a>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Appraisal Form</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Attrition Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+              <span class="side-nav-link is-disabled" aria-disabled="true">
+                <span class="side-nav-link-inner"><span>Employee Cost Calculator</span></span>
+                <span class="nav-soon-badge">Soon</span>
+              </span>
+          </div>
+        </details>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Business</p>
+        <nav class="side-nav-list" aria-label="Mobile Business navigation">
+          <a class="side-nav-link" href="../invoice-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5M8 9h2" />
+            </svg>
+            <span>Invoice Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/quotation-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h6M8 9h3" />
+            </svg>
+            <span>Quotation Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/google-business-profile-qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 15l1.5 1.5L19 13" />
+            </svg>
+            <span>Google Review Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">SEO &amp; Marketing</p>
+        <nav class="side-nav-list" aria-label="Mobile SEO &amp; Marketing navigation">
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>Sitemap Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <a class="side-nav-link" href="../tools/robots-txt-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="12" rx="2" />
+              <path d="M9 11h.01M15 11h.01M9 15h6M12 2v4" />
+            </svg>
+            <span>Robots.txt Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/meta-tag-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>Meta Tag Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/open-graph-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+            </svg>
+            <span>Open Graph Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/schema-markup-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            <span>Schema Markup Generator</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>UTM Link Builder</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Developer &amp; Utility</p>
+        <nav class="side-nav-list" aria-label="Mobile developer &amp; utility navigation">
+          <a class="side-nav-link" href="../tools/json-xml-formatter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>JSON &amp; XML Formatter</span>
+          </a>
+          <a class="side-nav-link" href="../tools/qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" />
+            </svg>
+            <span>QR Code Generator</span>
+          </a>
+          <a class="side-nav-link" href="../tools/ai-metadata-remover/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" />
+              <path d="M9.5 12l1.8 1.8L15 10" />
+            </svg>
+            <span>AI &amp; Metadata Remover</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Company</p>
+        <nav class="side-nav-list" aria-label="Mobile company navigation">
+          <a class="side-nav-link" href="../about.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 10v6M12 7h.01" />
+            </svg>
+            <span>About Us</span>
+          </a>
+          <a class="side-nav-link" href="../articles/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            </svg>
+            <span>Articles</span>
+          </a>
+          <a class="side-nav-link" href="../contact.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <span>Contact Us</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="side-nav-foot">
+      <a class="btn primary full-w" href="../index.html">Upload &amp; Sign PDF</a>
+      <p class="side-nav-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
+          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+        </svg>
+        Zero-retention local processing
+      </p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="cp-stage" aria-label="Open Sign Compare PDF Workspace">
+      <div class="cp-shell">
+        <!-- COMPACT SAAS APPLICATION HEADER -->
+        <div class="cp-app-nav">
+          <div class="cp-nav-brand">
+            <span class="cp-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="8" height="16" rx="1.5" />
+                <rect x="13" y="4" width="8" height="16" rx="1.5" />
+              </svg>
+            </span>
+            <div class="cp-brand-copy">
+              <strong>Compare PDF</strong>
+              <span>Open Sign Document Diff</span>
+            </div>
+          </div>
+
+          <nav class="cp-tabs" role="tablist" aria-label="Compare PDF sections">
+            <button type="button" role="tab" class="cp-nav-tab" data-cp-tab="overview" aria-selected="false">Overview</button>
+            <button type="button" role="tab" class="cp-nav-tab is-active" data-cp-tab="compare" aria-selected="true">Compare PDF</button>
+            <button type="button" role="tab" class="cp-nav-tab" data-cp-tab="how" aria-selected="false">How It Works</button>
+          </nav>
+
+          <div class="cp-nav-right">
+            <span class="cp-privacy-pill" title="Documents are processed locally in your browser">
+              <span class="cp-dot-mint" aria-hidden="true"></span>
+              <span>100% Browser-Local</span>
+            </span>
+            <button type="button" class="cp-icon-btn" id="cpHelpBtn" title="Help &amp; Comparison Legend" aria-label="Help">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.3 2.1-2.3 3.4"/><path d="M12 17h.01"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="cp-body">
+          <!-- Inline Alert / Warning Banner -->
+          <div class="cp-alert" id="cpAlert" role="alert" hidden>
+            <span id="cpAlertMsg"></span>
+            <button type="button" class="cp-alert-close" id="cpAlertClose" aria-label="Dismiss">&times;</button>
+          </div>
+
+          <!-- ============================================================
+               TAB 1: OVERVIEW
+               ============================================================ -->
+          <section class="cp-view" id="cpViewOverview" hidden aria-label="Compare PDF Overview">
+            <div class="cp-head">
+              <div>
+                <h2 class="cp-title">PDF Comparison Workspace</h2>
+                <p class="cp-sub">Detect word-level, visual, and critical clause differences between two PDF versions locally.</p>
+              </div>
+              <button type="button" class="cp-btn primary" id="cpOvStartBtn">Start Comparison</button>
+            </div>
+            <div class="cp-info-grid">
+              <div class="cp-info-card">
+                <strong>Word &amp; Paragraph Alignment</strong>
+                <p>Myers diff aligns paragraphs across pages so inserting text does not cascade false changes onto later pages.</p>
+              </div>
+              <div class="cp-info-card">
+                <strong>Important Change Detection</strong>
+                <p>Flags modifications involving monetary values, dates, deadlines, identifiers, and obligation flips like "not" or "shall".</p>
+              </div>
+              <div class="cp-info-card">
+                <strong>Visual Diff &amp; Local OCR</strong>
+                <p>Compare rendered page layouts pixel-by-pixel with an opacity overlay, or run browser-local OCR on scanned PDFs.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               TAB 2: MAIN COMPARE PDF WORKSPACE
+               ============================================================ -->
+          <section class="cp-view" id="cpViewCompare" aria-labelledby="cpMainTitle">
+            <!-- PHASE A: UPLOAD & SETTINGS -->
+            <div id="cpUploadView" style="display:flex;flex-direction:column;gap:16px">
+              <div class="cp-head">
+                <div>
+                  <h1 class="cp-title" id="cpMainTitle">Compare PDF</h1>
+                  <p class="cp-sub">Find every important difference between two documents.</p>
+                </div>
+                <button type="button" class="cp-btn sm" id="cpClearAllBtn">Clear All</button>
+              </div>
+
+              <!-- Two Equal-Sized Upload Cards -->
+              <div class="cp-upload-grid">
+                <!-- Document A -->
+                <div class="cp-upload-card">
+                  <div class="cp-upload-card-head">
+                    <strong>Original PDF</strong>
+                    <span class="cp-pill is-neutral">Document A</span>
+                  </div>
+
+                  <input type="file" id="cpFileA" class="sr-only" accept="application/pdf,.pdf" />
+
+                  <div class="cp-dropzone" id="cpDropA" role="button" tabindex="0" aria-label="Upload Original PDF Document A">
+                    <span class="cp-drop-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
+                    </span>
+                    <strong>Drop PDF here</strong>
+                    <span>Or browse files (up to 50 MB)</span>
+                  </div>
+
+                  <div class="cp-upload-prog" id="cpProgWrapA" hidden><div class="cp-upload-prog-fill" id="cpProgFillA"></div></div>
+
+                  <div class="cp-file-loaded" id="cpLoadedA" hidden>
+                    <div class="cp-file-info">
+                      <span class="cp-drop-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+                      </span>
+                      <div class="cp-file-meta">
+                        <span class="cp-file-name" id="cpNameA"></span>
+                        <div class="cp-file-stats" id="cpStatsA"></div>
+                      </div>
+                    </div>
+                    <div class="cp-file-actions">
+                      <button type="button" class="cp-btn sm" id="cpReplaceA">Replace File</button>
+                      <button type="button" class="cp-btn sm danger" id="cpRemoveA">Remove</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Document B -->
+                <div class="cp-upload-card">
+                  <div class="cp-upload-card-head">
+                    <strong>Revised PDF</strong>
+                    <span class="cp-pill is-moved">Document B</span>
+                  </div>
+
+                  <input type="file" id="cpFileB" class="sr-only" accept="application/pdf,.pdf" />
+
+                  <div class="cp-dropzone" id="cpDropB" role="button" tabindex="0" aria-label="Upload Revised PDF Document B">
+                    <span class="cp-drop-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
+                    </span>
+                    <strong>Drop PDF here</strong>
+                    <span>Or browse files (up to 50 MB)</span>
+                  </div>
+
+                  <div class="cp-upload-prog" id="cpProgWrapB" hidden><div class="cp-upload-prog-fill" id="cpProgFillB"></div></div>
+
+                  <div class="cp-file-loaded" id="cpLoadedB" hidden>
+                    <div class="cp-file-info">
+                      <span class="cp-drop-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+                      </span>
+                      <div class="cp-file-meta">
+                        <span class="cp-file-name" id="cpNameB"></span>
+                        <div class="cp-file-stats" id="cpStatsB"></div>
+                      </div>
+                    </div>
+                    <div class="cp-file-actions">
+                      <button type="button" class="cp-btn sm" id="cpReplaceB">Replace File</button>
+                      <button type="button" class="cp-btn sm danger" id="cpRemoveB">Remove</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Expandable Comparison Settings -->
+              <details class="cp-settings-box">
+                <summary>
+                  <span>Comparison Settings</span>
+                  <span style="font-size:12px;color:var(--cp-text-2);font-weight:500">Mode, Ignore Rules, OCR &amp; Page Range</span>
+                </summary>
+                <div class="cp-settings-body">
+                  <div class="cp-set-col">
+                    <h3>Comparison Mode</h3>
+                    <select id="cpModeSelect" class="cp-select" aria-label="Comparison mode">
+                      <option value="text" selected>Text Comparison (Word Diff)</option>
+                      <option value="visual">Visual Comparison (Pixel Diff)</option>
+                      <option value="combined">Combined (Text + Visual)</option>
+                    </select>
+                    <select id="cpRangeMode" class="cp-select" aria-label="Page scope">
+                      <option value="all" selected>Compare all pages</option>
+                      <option value="range">Selected page ranges</option>
+                    </select>
+                    <div id="cpRangeInputs" style="display:flex;gap:6px" hidden>
+                      <input type="text" id="cpRangeA" class="cp-input" style="flex:1" placeholder="Doc A: e.g. 1-5" />
+                      <input type="text" id="cpRangeB" class="cp-input" style="flex:1" placeholder="Doc B: e.g. 1-5" />
+                    </div>
+                  </div>
+
+                  <div class="cp-set-col">
+                    <h3>Ignore Options</h3>
+                    <label class="cp-check-lbl"><input type="checkbox" id="cpIgnCase" /><span>Ignore capitalization</span></label>
+                    <label class="cp-check-lbl"><input type="checkbox" id="cpIgnPunct" /><span>Ignore punctuation</span></label>
+                    <label class="cp-check-lbl"><input type="checkbox" id="cpIgnSpace" checked /><span>Ignore extra whitespace</span></label>
+                    <label class="cp-check-lbl"><input type="checkbox" id="cpIgnBreaks" checked /><span>Ignore line-break differences</span></label>
+                    <label class="cp-check-lbl"><input type="checkbox" id="cpIgnFormat" checked /><span>Ignore formatting differences</span></label>
+                  </div>
+
+                  <div class="cp-set-col">
+                    <h3>Intelligence &amp; Scans</h3>
+                    <label class="cp-check-lbl"><input type="checkbox" id="cpDetectMoved" checked /><span>Detect moved paragraphs</span></label>
+                    <label class="cp-check-lbl"><input type="checkbox" id="cpDetectImportant" checked /><span>Detect important changes</span></label>
+                    <label class="cp-check-lbl"><input type="checkbox" id="cpEnableOcr" /><span>Enable local OCR for scanned PDFs</span></label>
+                  </div>
+                </div>
+              </details>
+
+              <div class="cp-action-footer">
+                <span style="font-size:12px;color:var(--cp-text-2)">Files stay in browser memory. Nothing is uploaded.</span>
+                <button type="button" class="cp-btn primary" id="cpCompareBtn" disabled>Compare Documents</button>
+              </div>
+            </div>
+
+            <!-- PHASE B: PROCESSING PROGRESS -->
+            <div class="cp-progress-panel" id="cpProgressView" hidden role="status" aria-live="polite">
+              <strong id="cpProgMsg" style="font-size:14px">Analysing documents...</strong>
+              <div class="cp-prog-bar"><div class="cp-prog-fill" id="cpProgBarFill"></div></div>
+              <button type="button" class="cp-btn sm" id="cpCancelProgBtn">Cancel</button>
+            </div>
+
+            <!-- PHASE C: DEDICATED RESULTS WORKSPACE -->
+            <div id="cpResultsView" hidden style="display:flex;flex-direction:column;gap:14px">
+              <div class="cp-res-head">
+                <div>
+                  <h2 class="cp-title" style="font-size:18px">Comparison Complete</h2>
+                  <div class="cp-res-files">
+                    <span>A: <strong id="cpResNameA"></strong></span>
+                    <span aria-hidden="true">vs.</span>
+                    <span>B: <strong id="cpResNameB"></strong></span>
+                  </div>
+                </div>
+
+                <div class="cp-export-bar">
+                  <button type="button" class="cp-btn sm" id="cpNewCompBtn">New Comparison</button>
+                  <button type="button" class="cp-btn sm" id="cpExportCsvBtn">Export CSV</button>
+                  <button type="button" class="cp-btn sm" id="cpExportMarkedBtn">Export Marked PDF</button>
+                  <button type="button" class="cp-btn sm" id="cpPrintBtn">Print</button>
+                  <button type="button" class="cp-btn sm primary" id="cpExportReportBtn">Download Report</button>
+                </div>
+              </div>
+
+              <!-- 6 Compact Pastel Metric Cards (Clickable Filters) -->
+              <div class="cp-kpi-strip">
+                <button type="button" class="cp-kpi is-active" data-filter="all"><span>Total Differences</span><strong id="cpKpiTotal">0</strong></button>
+                <button type="button" class="cp-kpi k-add" data-filter="added"><span>Added</span><strong id="cpKpiAdded">0</strong></button>
+                <button type="button" class="cp-kpi k-del" data-filter="deleted"><span>Deleted</span><strong id="cpKpiDeleted">0</strong></button>
+                <button type="button" class="cp-kpi k-mod" data-filter="modified"><span>Modified</span><strong id="cpKpiModified">0</strong></button>
+                <button type="button" class="cp-kpi k-mov" data-filter="moved"><span>Moved</span><strong id="cpKpiMoved">0</strong></button>
+                <button type="button" class="cp-kpi k-imp" data-filter="important"><span>Important</span><strong id="cpKpiImportant">0</strong></button>
+              </div>
+
+              <!-- Legend + Sync + Visual Overlay Controls -->
+              <div class="cp-viewer-topbar">
+                <div class="cp-legend">
+                  <span class="cp-leg-item"><span class="cp-swatch sw-del"></span>Deleted</span>
+                  <span class="cp-leg-item"><span class="cp-swatch sw-add"></span>Added</span>
+                  <span class="cp-leg-item"><span class="cp-swatch sw-mod"></span>Modified / Important</span>
+                  <span class="cp-leg-item"><span class="cp-swatch sw-mov"></span>Moved</span>
+                  <span class="cp-leg-item"><span class="cp-swatch sw-unc"></span>Unchanged</span>
+                </div>
+
+                <div class="cp-viewer-controls-right">
+                  <label class="cp-check-lbl" style="font-size:12px"><input type="checkbox" id="cpSyncScrollChk" checked /><span>Sync scroll</span></label>
+                  <label id="cpVisualOpacityWrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--cp-text-2)" hidden>
+                    <span>Visual Diff</span>
+                    <input type="range" id="cpVisualOpacity" min="0" max="100" value="65" style="width:76px;accent-color:var(--cp-accent)" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Mobile / Tablet Pane Switcher -->
+              <div class="cp-mob-tabs" role="tablist" aria-label="Comparison view tabs">
+                <button type="button" class="active" data-mob-tab="changes">Changes</button>
+                <button type="button" data-mob-tab="a">Original (A)</button>
+                <button type="button" data-mob-tab="b">Revised (B)</button>
+              </div>
+
+              <!-- Three-Column Desktop Results Workspace -->
+              <div class="cp-workspace" id="cpResultsWorkspace" data-mobile-tab="changes" data-tablet-doc="a">
+                <!-- Left Panel: Changes List -->
+                <aside class="cp-changes-panel" id="cpChangesPanel" aria-label="Detected differences">
+                  <div class="cp-changes-head">
+                    <input type="search" id="cpChangeSearch" class="cp-input" placeholder="Search changes..." aria-label="Search changes" />
+                    <div class="cp-filter-pills">
+                      <button type="button" class="cp-fpill active" data-filter="all">All</button>
+                      <button type="button" class="cp-fpill" data-filter="added">Added</button>
+                      <button type="button" class="cp-fpill" data-filter="deleted">Deleted</button>
+                      <button type="button" class="cp-fpill" data-filter="modified">Modified</button>
+                      <button type="button" class="cp-fpill" data-filter="moved">Moved</button>
+                      <button type="button" class="cp-fpill" data-filter="important">Important</button>
+                    </div>
+                  </div>
+                  <div class="cp-changes-list" id="cpChangesList"></div>
+                  <div class="cp-changes-nav">
+                    <button type="button" class="cp-mini-btn" id="cpPrevChangeBtn">← Prev</button>
+                    <span id="cpChangePosLbl">0 / 0</span>
+                    <button type="button" class="cp-mini-btn" id="cpNextChangeBtn">Next →</button>
+                  </div>
+                </aside>
+
+                <!-- Centre Panel: Original Document A -->
+                <section class="cp-doc-pane" id="cpPaneA" aria-label="Original Document A Viewer">
+                  <div class="cp-doc-head">
+                    <span class="cp-doc-name" id="cpPaneTitleA">Original PDF</span>
+                    <div class="cp-doc-tools">
+                      <input type="search" id="cpSearchA" class="cp-doc-search" placeholder="Find..." aria-label="Search in Original PDF" />
+                      <button type="button" class="cp-mini-btn" id="cpPrevPA" title="Previous page">‹</button>
+                      <span style="font-size:11px;color:var(--cp-text-2)" id="cpPageLblA">1/1</span>
+                      <button type="button" class="cp-mini-btn" id="cpNextPA" title="Next page">›</button>
+                      <button type="button" class="cp-mini-btn" id="cpZoomOutA" title="Zoom out">−</button>
+                      <button type="button" class="cp-mini-btn" id="cpZoomInA" title="Zoom in">+</button>
+                      <button type="button" class="cp-mini-btn" id="cpFitWA" title="Fit to width">Fit W</button>
+                      <button type="button" class="cp-mini-btn" id="cpFitPA" title="Fit to page">Fit P</button>
+                    </div>
+                  </div>
+                  <div class="cp-doc-scroll" id="cpScrollA"></div>
+                </section>
+
+                <!-- Right Panel: Revised Document B -->
+                <section class="cp-doc-pane" id="cpPaneB" aria-label="Revised Document B Viewer">
+                  <div class="cp-doc-head">
+                    <span class="cp-doc-name" id="cpPaneTitleB">Revised PDF</span>
+                    <div class="cp-doc-tools">
+                      <input type="search" id="cpSearchB" class="cp-doc-search" placeholder="Find..." aria-label="Search in Revised PDF" />
+                      <button type="button" class="cp-mini-btn" id="cpPrevPB" title="Previous page">‹</button>
+                      <span style="font-size:11px;color:var(--cp-text-2)" id="cpPageLblB">1/1</span>
+                      <button type="button" class="cp-mini-btn" id="cpNextPB" title="Next page">›</button>
+                      <button type="button" class="cp-mini-btn" id="cpZoomOutB" title="Zoom out">−</button>
+                      <button type="button" class="cp-mini-btn" id="cpZoomInB" title="Zoom in">+</button>
+                      <button type="button" class="cp-mini-btn" id="cpFitWB" title="Fit to width">Fit W</button>
+                      <button type="button" class="cp-mini-btn" id="cpFitPB" title="Fit to page">Fit P</button>
+                    </div>
+                  </div>
+                  <div class="cp-doc-scroll" id="cpScrollB"></div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               TAB 3: HOW IT WORKS
+               ============================================================ -->
+          <section class="cp-view" id="cpViewHow" hidden aria-label="How Compare PDF works">
+            <div class="cp-head">
+              <div>
+                <h2 class="cp-title">How It Works</h2>
+                <p class="cp-sub">Three steps to verify revisions without uploading confidential PDFs.</p>
+              </div>
+            </div>
+            <div class="cp-info-grid">
+              <div class="cp-info-card">
+                <strong>1. Upload Two Versions</strong>
+                <p>Drop your Original PDF (Document A) and Revised PDF (Document B). Password-protected PDFs can be unlocked locally.</p>
+              </div>
+              <div class="cp-info-card">
+                <strong>2. Inspect Side-by-Side</strong>
+                <p>Filter by Added, Deleted, Modified, Moved, or Important changes and click any item to jump directly to its page and line.</p>
+              </div>
+              <div class="cp-info-card">
+                <strong>3. Download Reports</strong>
+                <p>Export a summary PDF report, a highlighted Marked-up PDF (Original, Revised, or Combined), or a structured CSV file.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ SECTION (MATCHING SAAS WORKSPACE LAYOUT) ============ -->
+    <section class="cp-faq-band" aria-labelledby="cpFaqTitle">
+      <div class="cp-faq-shell">
+        <div class="cp-faq-head">
+          <div>
+            <span class="cp-faq-kicker">Frequently Asked Questions</span>
+            <h2 class="cp-faq-title" id="cpFaqTitle">Quick Answers</h2>
+            <p class="cp-faq-sub">Privacy, comparison modes, scanned PDFs, and report exports.</p>
+          </div>
+          <span class="cp-pill is-neutral">8 Questions</span>
+        </div>
+
+        <div class="cp-faq-grid">
+          <details class="cp-faq-item">
+            <summary><span>Are my PDF files uploaded to a server during comparison?</span><svg class="cp-faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="cp-faq-ans">No. Both PDFs are parsed, compared, and rendered 100% locally in your browser memory. Nothing is transmitted to external servers or stored permanently.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary><span>What is the difference between Text, Visual, and Combined comparison?</span><svg class="cp-faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="cp-faq-ans">Text comparison uses word-level Myers diff to highlight added, deleted, modified, and moved text. Visual comparison checks rendered pages pixel-by-pixel for layout, image, or signature changes. Combined runs both.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary><span>Can I compare scanned or image-based PDFs?</span><svg class="cp-faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="cp-faq-ans">Yes. Open Comparison Settings and enable local OCR for scanned PDFs. Tesseract.js extracts text in your browser so you can compare scans, with a reminder to double-check critical numbers and dates.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary><span>How does Important Change Detection work?</span><svg class="cp-faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="cp-faq-ans">Rule-based checks flag edits involving currency amounts, percentages, dates, deadlines, registration or invoice IDs, and obligation flips such as adding or removing "not", "shall", or "must".</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary><span>What happens if a paragraph is inserted on page 1 of a long contract?</span><svg class="cp-faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="cp-faq-ans">Open Sign aligns paragraphs across pages before running word-level diffs, preventing a single inserted paragraph from falsely marking every following page as changed.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary><span>Can I compare password-protected PDFs?</span><svg class="cp-faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="cp-faq-ans">Yes. When you select an encrypted PDF, Open Sign prompts for its password locally to unlock and compare it without bypassing PDF security.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary><span>How does moved paragraph detection work?</span><svg class="cp-faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="cp-faq-ans">When enabled in settings, unmatched deleted and inserted paragraphs are compared using text similarity so relocated clauses are flagged as Moved rather than separate deletions and additions.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary><span>What export formats are available after comparing?</span><svg class="cp-faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="cp-faq-ans">You can download a structured PDF Comparison Report, a Marked-up PDF (Original, Revised, or Combined with highlights), a CSV spreadsheet of all changes, or print directly from the workspace.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: PASSWORD-PROTECTED PDF -->
+  <dialog id="cpPasswordModal" class="cp-modal" aria-labelledby="cpPwTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="cpPwTitle">Password Required</h2>
+        <p class="dlg-sub" id="cpPwSub"></p>
+      </div>
+      <button class="icon-btn" id="cpPwCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <form id="cpPwForm" style="display:flex;flex-direction:column;gap:12px">
+      <input type="password" id="cpPwInput" class="cp-input" placeholder="Enter PDF password" required />
+      <div class="dlg-actions">
+        <button type="button" class="cp-btn sm" id="cpPwCancel">Cancel</button>
+        <button type="submit" class="cp-btn sm primary">Unlock PDF</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 2: MARKED-UP PDF EXPORT OPTIONS -->
+  <dialog id="cpMarkedModal" class="cp-modal" aria-labelledby="cpMarkedTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="cpMarkedTitle">Export Marked-up PDF</h2>
+        <p class="dlg-sub">Original source files remain untouched.</p>
+      </div>
+      <button class="icon-btn" id="cpMarkedCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px">
+      <label style="font-size:12.5px;font-weight:500;color:var(--cp-text-2)">Output Document</label>
+      <select id="cpMarkedMode" class="cp-select">
+        <option value="revised" selected>Revised PDF with Addition &amp; Modification Highlights</option>
+        <option value="original">Original PDF with Deletion Highlights</option>
+        <option value="combined">Combined Comparison PDF (Original + Revised Pages)</option>
+      </select>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="cp-btn sm" id="cpMarkedCancel">Cancel</button>
+      <button type="button" class="cp-btn sm primary" id="cpMarkedDownloadBtn">Download Marked PDF</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: HELP -->
+  <dialog id="cpHelpModal" class="cp-modal" aria-labelledby="cpHelpTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="cpHelpTitle">Compare PDF Guide</h2>
+        <p class="cp-sub">100% client-side PDF diffing.</p>
+      </div>
+      <button class="icon-btn" id="cpHelpCloseTop" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--cp-text-2);margin-bottom:16px">
+      <div><strong style="color:var(--cp-text)">Red:</strong> Deleted text removed from Original PDF.</div>
+      <div><strong style="color:var(--cp-text)">Green:</strong> Added text introduced in Revised PDF.</div>
+      <div><strong style="color:var(--cp-text)">Yellow:</strong> Modified wording or rule-flagged important changes (amounts, dates, deadlines, negations).</div>
+      <div><strong style="color:var(--cp-text)">Note:</strong> Rule-based important change flags assist review and do not replace legal advice.</div>
+    </div>
+    <div class="dlg-actions"><button type="button" class="cp-btn sm primary" id="cpHelpOk">Close</button></div>
+  </dialog>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Brand & Social Column -->
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="../index.html" data-nav="home" aria-label="Open Sign home">
+            <img class="footer-logo" src="../assets/open sign logo.png" alt="Open Sign logo" width="156" height="42" />
+          </a>
+          <p class="footer-tagline">
+            Enterprise-grade eSignature, smart PDF utilities, and business document tools engineered for speed, precision, and zero-retention browser privacy.
+          </p>
+          <div class="footer-socials" aria-label="Open Sign social media">
+            <a class="footer-social-btn" href="https://www.linkedin.com/company/opensignin/" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 1: E-Signature -->
+        <div class="footer-col">
+          <p class="footer-col-title">E-Signature</p>
+          <nav class="footer-links" aria-label="Footer E-Signature tools">
+            <a href="../index.html" data-nav="home">Sign PDF Online</a>
+            <a href="../index.html#features">Smart Sign Auto-Detect</a>
+            <a href="../signature-generator.html">Signature Generator</a>
+            <a href="../index.html#workflow">How It Works</a>
+          </nav>
+        </div>
+
+        <!-- Column 2: PDF & Document -->
+        <div class="footer-col">
+          <p class="footer-col-title">PDF &amp; Document</p>
+          <nav class="footer-links" aria-label="Footer PDF and Document tools">
+            <a href="../tools/pdf-editor/index.html">PDF Editor</a>
+            <a href="../tools/pdf-merger/index.html">PDF Merger</a>
+            <a href="../tools/pdf-compressor/index.html">PDF Compressor</a>
+            <a href="../tools/pdf-splitter/index.html">PDF Splitter</a>
+            <a href="../tools/pdf-to-jpg/index.html">PDF to JPG Converter</a>
+            <a href="index.html" aria-current="page">Compare PDF</a>
+            <span class="footer-soon-item" aria-disabled="true">JPG to PDF Converter <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Watermark Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Page Number Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Metadata Editor <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 3: Human Resource -->
+        <div class="footer-col">
+          <p class="footer-col-title">Human Resource</p>
+          <nav class="footer-links" aria-label="Footer Human Resource tools">
+            <a href="../payslip-generator.html">Payslip Generator</a>
+            <a href="../tools/bulk-payslip-generator/index.html">Bulk Payslip Generator</a>
+            <a href="../tools/attendance-sheet-generator/index.html">Attendance Sheet Generator</a>
+            <a href="../tools/kpi-kra-calculator/index.html">KPI &amp; KRA Calculator</a>
+            <span class="footer-soon-item" aria-disabled="true">Salary &amp; Payroll Tools <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">HR Documents &amp; Leave <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">Recruitment &amp; KPI <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 4: Business -->
+        <div class="footer-col">
+          <p class="footer-col-title">Business</p>
+          <nav class="footer-links" aria-label="Footer Business tools">
+            <a href="../invoice-generator.html">Invoice Generator</a>
+            <a href="../tools/quotation-generator/index.html">Quotation Generator</a>
+            <a href="../tools/google-business-profile-qr-code-generator/index.html">Google Review Generator</a>
+          </nav>
+        </div>
+
+        <!-- Column 5: SEO & Marketing -->
+        <div class="footer-col">
+          <p class="footer-col-title">SEO &amp; Marketing</p>
+          <nav class="footer-links" aria-label="Footer SEO and Marketing tools">
+            <a href="../tools/robots-txt-generator/index.html">Robots.txt Generator</a>
+            <a href="../tools/meta-tag-generator/index.html">Meta Tag Generator</a>
+            <a href="../tools/open-graph-generator/index.html">Open Graph Generator</a>
+            <a href="../tools/schema-markup-generator/index.html">Schema Markup Generator</a>
+            <span class="footer-soon-item" aria-disabled="true">Sitemap Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">UTM Link Builder <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 6: Developer & Utility -->
+        <div class="footer-col">
+          <p class="footer-col-title">Developer &amp; Utility</p>
+          <nav class="footer-links" aria-label="Footer Developer and Utility tools">
+            <a href="../tools/json-xml-formatter/index.html">JSON &amp; XML Formatter</a>
+            <a href="../tools/qr-code-generator/index.html">QR Code Generator</a>
+            <a href="../tools/ai-metadata-remover/index.html">AI &amp; Metadata Remover</a>
+          </nav>
+        </div>
+
+        <!-- Column 7: Company -->
+        <div class="footer-col">
+          <p class="footer-col-title">Company</p>
+          <nav class="footer-links" aria-label="Footer Company navigation">
+            <a href="../index.html" data-nav="home">Home</a>
+            <a href="../about.html">About Us</a>
+            <a href="../articles/index.html">Articles</a>
+            <a href="../about.html#security">Security &amp; Privacy</a>
+            <a href="../contact.html">Contact Us</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Open Sign. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="../about.html">About Us</a>
+          <span aria-hidden="true">·</span>
+          <a href="../about.html#security">Privacy &amp; Security</a>
+          <span aria-hidden="true">·</span>
+          <a href="../contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../nav.js"></script>
+  <script src="compare-engine.js"></script>
+  <script src="compare-app.js"></script>
+</body>
+</html>
