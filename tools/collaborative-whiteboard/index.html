@@ -668,12 +668,155 @@
           <div class="wb-recent-grid" id="wbRecentGrid"></div>
         </div>
 
-        <!-- Compact Feature Overview -->
+        <!-- Illustrated Feature Overview -->
         <div class="wb-feat-grid">
-          <div class="wb-feat-tile"><strong>Infinite Canvas</strong><span>Pan, zoom, dot/grid/ruled backgrounds, snapping, and mini-map.</span></div>
-          <div class="wb-feat-tile"><strong>Live Collaboration</strong><span>Real-time WebRTC &amp; cloud room sync, live cursors, roles, chat, and reactions.</span></div>
-          <div class="wb-feat-tile"><strong>Diagrams &amp; Templates</strong><span>12 editable templates, sticky voting, attached connectors, and AI generators.</span></div>
-          <div class="wb-feat-tile"><strong>PDF, Images &amp; Export</strong><span>Annotate PDF pages, present frames full-screen, and export PNG, JPG, SVG, or PDF.</span></div>
+          <!-- 1. Infinite Canvas -->
+          <div class="wb-feat-tile">
+            <div class="wb-feat-illus" aria-hidden="true">
+              <svg viewBox="0 0 240 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="wbIllusDots" width="14" height="14" patternUnits="userSpaceOnUse">
+                    <circle cx="3" cy="3" r="1.15" fill="#D4D2E6" />
+                  </pattern>
+                </defs>
+                <rect width="240" height="124" rx="10" fill="#F7F7FC" />
+                <rect x="6" y="6" width="228" height="112" rx="8" fill="url(#wbIllusDots)" />
+                <!-- Selected Canvas Card with Handles -->
+                <rect x="26" y="22" width="84" height="54" rx="8" fill="#FFFFFF" stroke="#8176D9" stroke-width="1.6" />
+                <rect x="23" y="19" width="6" height="6" rx="1.5" fill="#FFFFFF" stroke="#8176D9" stroke-width="1.4" />
+                <rect x="107" y="19" width="6" height="6" rx="1.5" fill="#FFFFFF" stroke="#8176D9" stroke-width="1.4" />
+                <rect x="23" y="73" width="6" height="6" rx="1.5" fill="#FFFFFF" stroke="#8176D9" stroke-width="1.4" />
+                <rect x="107" y="73" width="6" height="6" rx="1.5" fill="#FFFFFF" stroke="#8176D9" stroke-width="1.4" />
+                <rect x="38" y="34" width="44" height="6" rx="3" fill="#EAE8FA" />
+                <rect x="38" y="46" width="58" height="5" rx="2.5" fill="#E8E7EF" />
+                <rect x="38" y="56" width="38" height="5" rx="2.5" fill="#E8E7EF" />
+                <!-- Smooth Freehand Path -->
+                <path d="M126 52 C142 26, 162 72, 184 40 C193 27, 204 35, 212 30" stroke="#31B995" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Mini-map & Zoom Pill -->
+                <rect x="164" y="76" width="60" height="34" rx="6" fill="#FFFFFF" stroke="#E2E0EE" stroke-width="1.2" />
+                <rect x="171" y="83" width="18" height="11" rx="2" fill="#EAE8FA" stroke="#8176D9" stroke-width="1" />
+                <rect x="195" y="88" width="22" height="14" rx="2" fill="#EAF7F3" />
+                <rect x="26" y="92" width="42" height="18" rx="9" fill="#FFFFFF" stroke="#E2E0EE" stroke-width="1.2" />
+                <text x="47" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#77788A">100%</text>
+              </svg>
+            </div>
+            <div class="wb-feat-copy">
+              <strong>Infinite Canvas</strong>
+              <span>Pan, zoom, dot/grid/ruled backgrounds, snapping, and mini-map.</span>
+            </div>
+          </div>
+
+          <!-- 2. Live Collaboration -->
+          <div class="wb-feat-tile">
+            <div class="wb-feat-illus" aria-hidden="true">
+              <svg viewBox="0 0 240 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="240" height="124" rx="10" fill="#F7F7FC" />
+                <!-- Top Avatar Stack -->
+                <circle cx="174" cy="24" r="10" fill="#8176D9" stroke="#FFFFFF" stroke-width="2" />
+                <text x="174" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#FFFFFF">AK</text>
+                <circle cx="190" cy="24" r="10" fill="#31B995" stroke="#FFFFFF" stroke-width="2" />
+                <text x="190" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#FFFFFF">RS</text>
+                <circle cx="206" cy="24" r="10" fill="#EAC36C" stroke="#FFFFFF" stroke-width="2" />
+                <text x="206" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#191925">+3</text>
+                <!-- Shared Card Being Edited -->
+                <rect x="22" y="22" width="112" height="60" rx="10" fill="#FFFFFF" stroke="#E2E0EE" stroke-width="1.3" />
+                <rect x="34" y="34" width="54" height="7" rx="3.5" fill="#EAE8FA" />
+                <rect x="34" y="48" width="84" height="5" rx="2.5" fill="#E8E7EF" />
+                <rect x="34" y="59" width="66" height="5" rx="2.5" fill="#E8E7EF" />
+                <!-- Live Cursor 1 (Host - Lavender) -->
+                <path d="M114 54 L114 70 L119 66 L124 72 L127 70 L122 64 L128 63 Z" fill="#8176D9" />
+                <rect x="124" y="72" width="38" height="16" rx="8" fill="#8176D9" />
+                <text x="143" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="600" fill="#FFFFFF">Host</text>
+                <!-- Live Cursor 2 (Editor - Mint) -->
+                <path d="M178 62 L178 78 L183 74 L188 80 L191 78 L186 72 L192 71 Z" fill="#31B995" />
+                <rect x="188" y="80" width="38" height="16" rx="8" fill="#31B995" />
+                <text x="207" y="91" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="600" fill="#FFFFFF">Maya</text>
+                <!-- Chat Pill -->
+                <rect x="22" y="92" width="82" height="20" rx="10" fill="#FFFFFF" stroke="#E2E0EE" stroke-width="1.2" />
+                <circle cx="34" cy="102" r="3.5" fill="#31B995" />
+                <rect x="43" y="99.5" width="48" height="5" rx="2.5" fill="#D9D7E6" />
+              </svg>
+            </div>
+            <div class="wb-feat-copy">
+              <strong>Live Collaboration</strong>
+              <span>Real-time WebRTC &amp; cloud room sync, live cursors, roles, chat, and reactions.</span>
+            </div>
+          </div>
+
+          <!-- 3. Diagrams & Templates -->
+          <div class="wb-feat-tile">
+            <div class="wb-feat-illus" aria-hidden="true">
+              <svg viewBox="0 0 240 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="240" height="124" rx="10" fill="#F7F7FC" />
+                <!-- Connectors -->
+                <path d="M74 42 H102" stroke="#8176D9" stroke-width="1.7" stroke-linecap="round" />
+                <polygon points="103,42 97,38.5 97,45.5" fill="#8176D9" />
+                <path d="M132 58 V76" stroke="#8176D9" stroke-width="1.7" stroke-linecap="round" />
+                <polygon points="132,78 128.5,72 135.5,72" fill="#8176D9" />
+                <path d="M160 42 H178" stroke="#31B995" stroke-width="1.7" stroke-linecap="round" />
+                <polygon points="180,42 174,38.5 174,45.5" fill="#31B995" />
+                <!-- Start Pill -->
+                <rect x="18" y="28" width="56" height="28" rx="14" fill="#EAF7F3" stroke="#31B995" stroke-width="1.5" />
+                <rect x="32" y="39.5" width="28" height="5" rx="2.5" fill="#31B995" opacity="0.7" />
+                <!-- Decision Diamond -->
+                <path d="M132 22 L160 42 L132 62 L104 42 Z" fill="#FDF6E4" stroke="#EAC36C" stroke-width="1.6" />
+                <rect x="122" y="39.5" width="20" height="5" rx="2.5" fill="#B58118" opacity="0.65" />
+                <!-- Process Card -->
+                <rect x="96" y="79" width="72" height="28" rx="7" fill="#FFFFFF" stroke="#8176D9" stroke-width="1.5" />
+                <rect x="110" y="90.5" width="44" height="5" rx="2.5" fill="#8176D9" opacity="0.45" />
+                <!-- Sticky Note with Vote Badge -->
+                <rect x="181" y="22" width="44" height="44" rx="7" fill="#FEF08A" stroke="#EAC36C" stroke-width="1.2" />
+                <rect x="189" y="32" width="26" height="4" rx="2" fill="#8A6112" opacity="0.45" />
+                <rect x="189" y="40" width="20" height="4" rx="2" fill="#8A6112" opacity="0.3" />
+                <rect x="200" y="54" width="22" height="13" rx="6.5" fill="#8176D9" />
+                <text x="211" y="63" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#FFFFFF">+4</text>
+              </svg>
+            </div>
+            <div class="wb-feat-copy">
+              <strong>Diagrams &amp; Templates</strong>
+              <span>12 editable templates, sticky voting, attached connectors, and AI generators.</span>
+            </div>
+          </div>
+
+          <!-- 4. PDF, Images & Export -->
+          <div class="wb-feat-tile">
+            <div class="wb-feat-illus" aria-hidden="true">
+              <svg viewBox="0 0 240 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="240" height="124" rx="10" fill="#F7F7FC" />
+                <!-- PDF Sheet Being Annotated -->
+                <rect x="24" y="16" width="82" height="92" rx="8" fill="#FFFFFF" stroke="#E2E0EE" stroke-width="1.4" />
+                <rect x="34" y="27" width="38" height="6" rx="3" fill="#EAE8FA" />
+                <rect x="34" y="40" width="60" height="4.5" rx="2" fill="#E8E7EF" />
+                <rect x="34" y="50" width="54" height="4.5" rx="2" fill="#E8E7EF" />
+                <!-- Highlighted Line on PDF -->
+                <rect x="32" y="61" width="64" height="10" rx="3" fill="#FEF08A" opacity="0.85" />
+                <rect x="36" y="64" width="48" height="4" rx="2" fill="#8A6112" opacity="0.45" />
+                <rect x="34" y="79" width="46" height="4.5" rx="2" fill="#E8E7EF" />
+                <!-- Comment Pin -->
+                <circle cx="98" cy="66" r="9" fill="#8176D9" stroke="#FFFFFF" stroke-width="2" />
+                <text x="98" y="69" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">C</text>
+                <!-- Export Format Chips -->
+                <rect x="130" y="22" width="86" height="22" rx="7" fill="#FFFFFF" stroke="#E2E0EE" stroke-width="1.2" />
+                <rect x="137" y="27" width="26" height="12" rx="4" fill="#EAE8FA" />
+                <text x="150" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="#6E62C9">PDF</text>
+                <rect x="169" y="30.5" width="38" height="5" rx="2.5" fill="#D9D7E6" />
+
+                <rect x="130" y="51" width="86" height="22" rx="7" fill="#FFFFFF" stroke="#E2E0EE" stroke-width="1.2" />
+                <rect x="137" y="56" width="26" height="12" rx="4" fill="#EAF7F3" />
+                <text x="150" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="#167960">PNG</text>
+                <rect x="169" y="59.5" width="34" height="5" rx="2.5" fill="#D9D7E6" />
+
+                <rect x="130" y="80" width="86" height="22" rx="7" fill="#FFFFFF" stroke="#E2E0EE" stroke-width="1.2" />
+                <rect x="137" y="85" width="26" height="12" rx="4" fill="#FDF6E4" />
+                <text x="150" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="#8A6112">SVG</text>
+                <rect x="169" y="88.5" width="40" height="5" rx="2.5" fill="#D9D7E6" />
+              </svg>
+            </div>
+            <div class="wb-feat-copy">
+              <strong>PDF, Images &amp; Export</strong>
+              <span>Annotate PDF pages, present frames full-screen, and export PNG, JPG, SVG, or PDF.</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
