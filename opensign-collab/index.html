@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Sign Collab: Browser-First Collaboration</title>
+  <meta name="description" content="Open the website. Create a workspace. Invite your team. Start collaborating. No login, no registration, no mandatory cloud storage." />
+  <meta name="theme-color" content="#8176D9" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <!-- Optional client-side libraries for QR, PDF rendering/export, and ZIP -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <!-- LANDING / ZERO-AUTH ENTRY VIEW -->
+  <div id="landing-view" class="landing-view">
+    <header class="landing-header">
+      <div class="brand">
+        <div class="brand-mark">OS</div>
+        <div>
+          <span class="brand-name">Open Sign Collab</span>
+          <span class="brand-tag">Browser-First</span>
+        </div>
+      </div>
+      <div class="landing-status">
+        <span id="landing-offline-badge" class="pill pill-mint">Local-First &amp; Private</span>
+        <button id="btn-import-landing" class="btn btn-secondary btn-sm">Import JSON</button>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <h1>Create a workspace. Invite your team. Collaborate instantly.</h1>
+          <p class="subtitle">
+            Runs 100% inside your browser. No login, no accounts, no installation, and no mandatory cloud storage.
+          </p>
+        </div>
+
+        <div class="entry-grid">
+          <!-- Create Workspace -->
+          <div class="card entry-card">
+            <h2>New Workspace</h2>
+            <label class="field-label" for="create-name">Display Name</label>
+            <input id="create-name" class="input" type="text" placeholder="e.g. Alex Rivera" maxlength="40" />
+            <label class="field-label" for="create-title">Workspace Title</label>
+            <input id="create-title" class="input" type="text" placeholder="e.g. Q4 Product Sprint" maxlength="60" />
+            <button id="btn-create-room" class="btn btn-primary btn-full">Create Workspace</button>
+            <p class="hint">Creates a cryptographically random room ID &amp; assigns you as Host.</p>
+          </div>
+
+          <!-- Join Workspace -->
+          <div class="card entry-card">
+            <h2>Join Room</h2>
+            <label class="field-label" for="join-name">Display Name</label>
+            <input id="join-name" class="input" type="text" placeholder="e.g. Samira Patel" maxlength="40" />
+            <label class="field-label" for="join-code">Room Code or Invite Link</label>
+            <input id="join-code" class="input" type="text" placeholder="e.g. A9F2-K4X8 or paste link" />
+            <button id="btn-join-room" class="btn btn-accent btn-full">Join Workspace</button>
+            <p class="hint">Temporary session identity only. Stored in sessionStorage.</p>
+          </div>
+        </div>
+
+        <!-- Local Saved Workspaces -->
+        <div class="card saved-card">
+          <div class="card-header-row">
+            <div>
+              <h3>Saved Local Workspaces (IndexedDB)</h3>
+              <p class="hint">Stored privately in this browser. Not automatically backed up to any cloud.</p>
+            </div>
+            <button id="btn-clear-all-data" class="btn btn-ghost btn-sm text-danger">Clear Browser Data</button>
+          </div>
+          <div id="saved-workspaces-list" class="saved-list">
+            <div class="empty-state">No local workspaces saved yet. Create one above to get started.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MAIN WORKSPACE VIEW -->
+  <div id="workspace-view" class="workspace-view hidden">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-back-home" class="icon-btn" title="Back to Home">
+          <span class="brand-mark sm">OS</span>
+        </button>
+        <input id="workspace-title-input" class="workspace-title-input" type="text" value="Untitled Workspace" aria-label="Workspace Title" />
+        <span id="room-code-badge" class="pill pill-lavender" title="Click to copy Room Code">CODE</span>
+        <span id="role-badge" class="pill pill-mint">Host</span>
+      </div>
+
+      <nav class="module-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="whiteboard" role="tab">Whiteboard</button>
+        <button class="tab-btn" data-tab="document" role="tab">Document</button>
+        <button class="tab-btn" data-tab="tasks" role="tab">Projects &amp; Tasks</button>
+        <button class="tab-btn" data-tab="meetings" role="tab">Notes &amp; Polls</button>
+        <button class="tab-btn" data-tab="pdf" role="tab">PDF Annotate</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div id="conn-indicator" class="conn-indicator" title="Connection Status">
+          <span class="conn-dot"></span>
+          <span id="conn-label">Local / P2P Ready</span>
+        </div>
+        <div id="participant-avatars" class="avatar-stack" title="Active Participants"></div>
+        <button id="btn-open-invite" class="btn btn-primary btn-sm">Invite / P2P</button>
+        <button id="btn-open-storage" class="btn btn-secondary btn-sm">Save / Export</button>
+      </div>
+    </header>
+
+    <!-- OFFLINE / VIEWER BANNER -->
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <!-- MODULE CONTAINER -->
+    <main class="workspace-main">
+      <!-- 1. WHITEBOARD MODULE -->
+      <section id="tab-whiteboard" class="module-panel active">
+        <div class="wb-toolbar">
+          <div class="tool-group">
+            <button class="tool-btn active" data-tool="select" title="Select / Move (V)">↖</button>
+            <button class="tool-btn" data-tool="pan" title="Pan Canvas (Space/H)">✋</button>
+            <button class="tool-btn" data-tool="pen" title="Pen (P)">✒️</button>
+            <button class="tool-btn" data-tool="pencil" title="Pencil">✏️</button>
+            <button class="tool-btn" data-tool="marker" title="Marker">🖍️</button>
+            <button class="tool-btn" data-tool="highlighter" title="Highlighter">🟨</button>
+            <button class="tool-btn" data-tool="eraser" title="Object Eraser (E)">⌫</button>
+          </div>
+          <div class="tool-divider"></div>
+          <div class="tool-group">
+            <button class="tool-btn" data-tool="rect" title="Rectangle">▭</button>
+            <button class="tool-btn" data-tool="circle" title="Circle / Ellipse">◯</button>
+            <button class="tool-btn" data-tool="diamond" title="Diamond">◇</button>
+            <button class="tool-btn" data-tool="arrow" title="Arrow / Connector">↗</button>
+            <button class="tool-btn" data-tool="sticky" title="Sticky Note">📝</button>
+            <button class="tool-btn" data-tool="text" title="Text">T</button>
+            <button class="tool-btn" data-tool="image" title="Insert Image">🖼️</button>
+            <button class="tool-btn" data-tool="comment" title="Comment Pin">💬</button>
+            <button class="tool-btn" data-tool="laser" title="Laser Pointer">🔴</button>
+          </div>
+          <div class="tool-divider"></div>
+          <div class="tool-group">
+            <input id="wb-color" type="color" value="#191925" title="Stroke / Fill Color" class="color-picker" />
+            <select id="wb-size" class="select-sm" title="Stroke Width">
+              <option value="2">Thin</option>
+              <option value="4" selected>Medium</option>
+              <option value="8">Thick</option>
+              <option value="16">Bold</option>
+            </select>
+            <button id="wb-grid-toggle" class="tool-btn" title="Toggle Background: Dots / Grid / Blank">⊞</button>
+          </div>
+          <div class="tool-divider"></div>
+          <div class="tool-group">
+            <button id="wb-undo" class="tool-btn" title="Undo (Ctrl+Z)">↩</button>
+            <button id="wb-redo" class="tool-btn" title="Redo (Ctrl+Y)">↪</button>
+            <button id="wb-copy" class="tool-btn" title="Duplicate Selected">⧉</button>
+            <button id="wb-delete" class="tool-btn" title="Delete Selected">🗑</button>
+            <button id="wb-clear" class="tool-btn text-danger" title="Clear Board">✕</button>
+          </div>
+          <div class="tool-divider"></div>
+          <div class="tool-group">
+            <button id="wb-export-png" class="btn btn-secondary btn-xs">PNG</button>
+            <button id="wb-export-jpg" class="btn btn-secondary btn-xs">JPG</button>
+            <button id="wb-export-svg" class="btn btn-secondary btn-xs">SVG</button>
+          </div>
+        </div>
+
+        <div class="wb-stage" id="wb-stage">
+          <canvas id="wb-canvas"></canvas>
+          <div id="remote-cursors" class="remote-cursors"></div>
+          <div class="wb-zoom-controls">
+            <button id="wb-zoom-out" class="icon-btn-sm">−</button>
+            <span id="wb-zoom-label">100%</span>
+            <button id="wb-zoom-in" class="icon-btn-sm">+</button>
+            <button id="wb-zoom-reset" class="icon-btn-sm" title="Reset View">⌖</button>
+          </div>
+          <div class="wb-minimap-wrap" title="Canvas Mini-Map">
+            <canvas id="wb-minimap" width="150" height="96"></canvas>
+          </div>
+          <input id="wb-image-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+        </div>
+      </section>
+
+      <!-- 2. COLLABORATIVE DOCUMENT MODULE -->
+      <section id="tab-document" class="module-panel">
+        <div class="doc-layout">
+          <div class="doc-main">
+            <div class="doc-toolbar">
+              <button class="tool-btn" data-cmd="formatBlock" data-val="H1">H1</button>
+              <button class="tool-btn" data-cmd="formatBlock" data-val="H2">H2</button>
+              <button class="tool-btn" data-cmd="formatBlock" data-val="P">P</button>
+              <div class="tool-divider"></div>
+              <button class="tool-btn" data-cmd="bold"><b>B</b></button>
+              <button class="tool-btn" data-cmd="italic"><i>I</i></button>
+              <button class="tool-btn" data-cmd="underline"><u>U</u></button>
+              <button class="tool-btn" data-cmd="insertUnorderedList">• List</button>
+              <button class="tool-btn" data-cmd="insertOrderedList">1. List</button>
+              <div class="tool-divider"></div>
+              <button id="doc-insert-table" class="btn btn-secondary btn-xs">+ Table</button>
+              <button id="doc-insert-link" class="btn btn-secondary btn-xs">+ Link</button>
+              <button id="doc-insert-img" class="btn btn-secondary btn-xs">+ Image</button>
+              <div class="spacer"></div>
+              <span id="doc-word-count" class="hint">0 words</span>
+              <button id="doc-export-docx" class="btn btn-secondary btn-xs">Export DOC</button>
+              <button id="doc-export-pdf" class="btn btn-primary btn-xs">Export PDF</button>
+            </div>
+            <div class="doc-page-wrap">
+              <div id="doc-editor" class="doc-editor" contenteditable="true" spellcheck="true">
+                <h1>Workspace Document</h1>
+                <p>Start typing here. Edits are automatically saved to IndexedDB and synchronized across connected peers.</p>
+              </div>
+            </div>
+          </div>
+          <aside class="doc-sidebar">
+            <div class="sidebar-header">
+              <h3>Comments</h3>
+            </div>
+            <div id="doc-comments-list" class="comments-list"></div>
+            <div class="comment-composer">
+              <input id="doc-comment-input" class="input input-sm" type="text" placeholder="Add a comment..." />
+              <button id="btn-add-doc-comment" class="btn btn-primary btn-sm">Post</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 3. PROJECTS & KANBAN TASKS MODULE -->
+      <section id="tab-tasks" class="module-panel">
+        <div class="panel-scroll">
+          <div class="section-header-bar">
+            <div>
+              <h2>Project Planner &amp; Kanban Board</h2>
+              <p class="hint">Track milestones, drag tasks across stages, and assign to active room participants.</p>
+            </div>
+            <div class="btn-row">
+              <button id="btn-new-milestone" class="btn btn-secondary btn-sm">+ Milestone</button>
+              <button id="btn-new-task" class="btn btn-primary btn-sm">+ New Task</button>
+            </div>
+          </div>
+
+          <!-- Project Info & Milestones -->
+          <div class="card project-overview-card">
+            <div class="project-meta-grid">
+              <div>
+                <label class="field-label">Project Name</label>
+                <input id="proj-name" class="input input-sm" type="text" value="Browser-First Launch" />
+              </div>
+              <div>
+                <label class="field-label">Status</label>
+                <select id="proj-status" class="input input-sm">
+                  <option value="Planning">Planning</option>
+                  <option value="In Progress" selected>In Progress</option>
+                  <option value="At Risk">At Risk</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Target Date</label>
+                <input id="proj-date" class="input input-sm" type="date" />
+              </div>
+            </div>
+            <div class="milestones-bar" id="milestones-list"></div>
+          </div>
+
+          <!-- Kanban Board -->
+          <div class="kanban-board" id="kanban-board">
+            <div class="kanban-col" data-status="backlog">
+              <div class="kanban-col-head"><span>Backlog</span><span class="count-badge" id="cnt-backlog">0</span></div>
+              <div class="kanban-cards" data-status="backlog"></div>
+            </div>
+            <div class="kanban-col" data-status="inprogress">
+              <div class="kanban-col-head"><span>In Progress</span><span class="count-badge" id="cnt-inprogress">0</span></div>
+              <div class="kanban-cards" data-status="inprogress"></div>
+            </div>
+            <div class="kanban-col" data-status="review">
+              <div class="kanban-col-head"><span>Review</span><span class="count-badge" id="cnt-review">0</span></div>
+              <div class="kanban-cards" data-status="review"></div>
+            </div>
+            <div class="kanban-col" data-status="done">
+              <div class="kanban-col-head"><span>Done</span><span class="count-badge" id="cnt-done">0</span></div>
+              <div class="kanban-cards" data-status="done"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MEETING NOTES & POLLS MODULE -->
+      <section id="tab-meetings" class="module-panel">
+        <div class="panel-scroll split-grid">
+          <!-- Meeting Notes -->
+          <div class="card meeting-card">
+            <div class="card-header-row">
+              <h2>Meeting Notes</h2>
+              <button id="btn-export-notes" class="btn btn-secondary btn-xs">Export Markdown</button>
+            </div>
+            <div class="form-stack">
+              <label class="field-label">Agenda</label>
+              <textarea id="meet-agenda" class="textarea" rows="3" placeholder="1. Review goals&#10;2. Blockers"></textarea>
+
+              <label class="field-label">Shared Notes</label>
+              <textarea id="meet-notes" class="textarea" rows="5" placeholder="Capture live discussion points..."></textarea>
+
+              <label class="field-label">Key Decisions</label>
+              <textarea id="meet-decisions" class="textarea" rows="3" placeholder="Document agreed decisions..."></textarea>
+
+              <label class="field-label">Action Items</label>
+              <div id="action-items-list" class="action-items-list"></div>
+              <div class="inline-add">
+                <input id="action-item-input" class="input input-sm" type="text" placeholder="Add action item (e.g. @Alex finalize deck)" />
+                <button id="btn-add-action" class="btn btn-primary btn-sm">Add</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Polls -->
+          <div class="card polls-card">
+            <div class="card-header-row">
+              <h2>Live Anonymous Polls</h2>
+              <button id="btn-create-poll-toggle" class="btn btn-primary btn-xs">+ New Poll</button>
+            </div>
+
+            <div id="poll-creator" class="poll-creator hidden">
+              <input id="poll-question" class="input input-sm" type="text" placeholder="Poll question..." />
+              <select id="poll-type" class="input input-sm">
+                <option value="single">Multiple Choice (Single Vote)</option>
+                <option value="ranking">Ranking / Priority Score</option>
+              </select>
+              <input id="poll-options" class="input input-sm" type="text" placeholder="Options comma-separated (e.g. Option A, Option B, Option C)" />
+              <div class="btn-row">
+                <button id="btn-save-poll" class="btn btn-primary btn-sm">Launch Poll</button>
+                <button id="btn-cancel-poll" class="btn btn-ghost btn-sm">Cancel</button>
+              </div>
+            </div>
+
+            <div id="polls-list" class="polls-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CLIENT-SIDE PDF ANNOTATOR MODULE -->
+      <section id="tab-pdf" class="module-panel">
+        <div class="pdf-toolbar">
+          <label class="btn btn-primary btn-xs file-btn">
+            Import Local PDF
+            <input id="pdf-file-input" type="file" accept="application/pdf" class="hidden" />
+          </label>
+          <button id="pdf-load-sample" class="btn btn-secondary btn-xs">Load Sample PDF</button>
+          <div class="tool-divider"></div>
+          <button class="tool-btn pdf-tool active" data-pdftool="highlight" title="Highlight">🟨</button>
+          <button class="tool-btn pdf-tool" data-pdftool="draw" title="Freehand Draw">✒️</button>
+          <button class="tool-btn pdf-tool" data-pdftool="arrow" title="Arrow">↗</button>
+          <button class="tool-btn pdf-tool" data-pdftool="text" title="Text Note">T</button>
+          <button class="tool-btn pdf-tool" data-pdftool="comment" title="Comment">💬</button>
+          <input id="pdf-color" type="color" value="#8176D9" class="color-picker" />
+          <button id="pdf-undo" class="tool-btn" title="Undo Annotation">↩</button>
+          <div class="spacer"></div>
+          <div class="pdf-pager">
+            <button id="pdf-prev" class="icon-btn-sm">‹</button>
+            <span id="pdf-page-label">0 / 0</span>
+            <button id="pdf-next" class="icon-btn-sm">›</button>
+          </div>
+          <button id="pdf-export" class="btn btn-accent btn-xs">Export Annotated PDF</button>
+        </div>
+        <div class="pdf-stage" id="pdf-stage">
+          <div class="pdf-canvas-wrap" id="pdf-canvas-wrap">
+            <canvas id="pdf-render-canvas"></canvas>
+            <canvas id="pdf-annot-canvas"></canvas>
+            <div id="pdf-empty-msg" class="empty-state">
+              Import a local PDF file (never uploaded to any server) or click <b>Load Sample PDF</b> to start annotating.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: INVITE, PARTICIPANTS & WEBRTC P2P -->
+  <div id="modal-invite" class="modal-overlay hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>Invite &amp; Peer-to-Peer Room</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-invite">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="invite-grid">
+          <div>
+            <label class="field-label">Invitation Link (does NOT contain private workspace content)</label>
+            <div class="inline-add">
+              <input id="invite-link-input" class="input input-sm" type="text" readonly />
+              <button id="btn-copy-link" class="btn btn-primary btn-sm">Copy</button>
+            </div>
+            <label class="field-label mt-12">Room Code</label>
+            <div class="inline-add">
+              <input id="invite-code-input" class="input input-sm" type="text" readonly />
+              <button id="btn-copy-code" class="btn btn-secondary btn-sm">Copy</button>
+            </div>
+            <div class="host-controls mt-12" id="host-controls">
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-lock-room" />
+                <span>Lock room (block new participants)</span>
+              </label>
+              <button id="btn-follow-toggle" class="btn btn-secondary btn-xs mt-8">Follow Host Viewport: Off</button>
+            </div>
+          </div>
+          <div class="qr-box">
+            <div id="qr-container"></div>
+            <span class="hint">Scan to join</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <h4>Participants</h4>
+        <div id="participants-modal-list" class="participants-list"></div>
+
+        <hr class="divider" />
+
+        <!-- Honest WebRTC Direct P2P Handshake -->
+        <details class="p2p-details">
+          <summary>Direct Cross-Device WebRTC P2P Handshake (Zero-Server Manual Signaling)</summary>
+          <p class="hint mt-8">
+            Same-browser tabs sync automatically via <code>BroadcastChannel</code>. To connect two different devices directly without a signaling server, exchange the SDP Offer/Answer below. Data flows directly peer-to-peer; no server relays your content.
+          </p>
+          <div class="p2p-grid mt-8">
+            <div>
+              <button id="btn-rtc-create-offer" class="btn btn-secondary btn-xs">1. Create P2P Offer</button>
+              <button id="btn-rtc-accept-offer" class="btn btn-secondary btn-xs">2. Accept Offer &amp; Create Answer</button>
+              <button id="btn-rtc-accept-answer" class="btn btn-primary btn-xs">3. Complete Connection</button>
+            </div>
+            <textarea id="rtc-sdp-box" class="textarea mt-8" rows="4" placeholder="Paste or copy WebRTC SDP Offer/Answer JSON here..."></textarea>
+            <div id="rtc-status-text" class="hint mt-8">WebRTC DataChannel: Idle</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: STORAGE, SNAPSHOTS & EXPORT -->
+  <div id="modal-storage" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Local Storage &amp; Portability</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-storage">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">
+          Your workspace is saved locally in your browser's <b>IndexedDB</b>. An invitation link connects peers in real time; export a JSON file for a persistent backup.
+        </p>
+        <div class="storage-actions mt-12">
+          <button id="btn-save-now" class="btn btn-primary btn-sm">Save Snapshot Now</button>
+          <button id="btn-duplicate-ws" class="btn btn-secondary btn-sm">Duplicate Workspace</button>
+          <button id="btn-export-json" class="btn btn-accent btn-sm">Export Workspace (.json)</button>
+          <button id="btn-export-zip" class="btn btn-secondary btn-sm">Export Bundle (.zip)</button>
+          <label class="btn btn-secondary btn-sm file-btn">
+            Import Workspace (.json)
+            <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="btn-delete-ws" class="btn btn-ghost btn-sm text-danger">Delete Local Workspace</button>
+        </div>
+        <div id="last-saved-info" class="hint mt-12">Auto-save enabled.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW / EDIT TASK -->
+  <div id="modal-task" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create Task</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-task">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <label class="field-label">Title</label>
+        <input id="task-title-in" class="input input-sm" type="text" placeholder="Task title" />
+        <label class="field-label">Description</label>
+        <textarea id="task-desc-in" class="textarea" rows="2" placeholder="Details..."></textarea>
+        <div class="two-col">
+          <div>
+            <label class="field-label">Priority</label>
+            <select id="task-prio-in" class="input input-sm">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Due Date</label>
+            <input id="task-due-in" class="input input-sm" type="date" />
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <label class="field-label">Assignee</label>
+            <input id="task-assignee-in" class="input input-sm" type="text" placeholder="Participant name" />
+          </div>
+          <div>
+            <label class="field-label">Labels (comma-separated)</label>
+            <input id="task-labels-in" class="input input-sm" type="text" placeholder="design, urgent" />
+          </div>
+        </div>
+        <label class="field-label">Checklist Items (one per line)</label>
+        <textarea id="task-check-in" class="textarea" rows="3" placeholder="Subtask 1&#10;Subtask 2"></textarea>
+        <button id="btn-save-task" class="btn btn-primary btn-full mt-8">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+</body>
+</html>

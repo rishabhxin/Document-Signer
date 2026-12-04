@@ -6,17 +6,5 @@
       "source": "/articles/:slug",
       "destination": "/articles/article.html"
     }
-  ],
-  "redirects": [
-    {
-      "source": "/collaborative-whiteboard",
-      "destination": "/tools/collaborative-whiteboard/",
-      "permanent": true
-    },
-    {
-      "source": "/collaborative-whiteboard/",
-      "destination": "/tools/collaborative-whiteboard/",
-      "permanent": true
-    }
   ]
 }
