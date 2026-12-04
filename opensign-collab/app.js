@@ -270,6 +270,9 @@
 
     handleMessage(msg) {
       if (!msg || msg.senderId === me?.id || !workspace) return;
+      if (typeof msg.type === 'string' && msg.type.startsWith('chat:')) {
+        if (window.__osTeamChat?.handleIncomingSync?.(msg)) return;
+      }
 
       switch (msg.type) {
         case 'presence:join': {
@@ -1728,6 +1731,7 @@
   // 10. PARTICIPANTS, ROOM ENTRY & STORAGE MODALS
   // =========================================================================
   function renderParticipants() {
+    window.__osTeamChat?.onParticipantsUpdated?.();
     const stack = $('participant-avatars');
     const modalList = $('participants-modal-list');
     const all = Array.from(participants.values());
@@ -1791,6 +1795,7 @@
     WB.render();
     PDFMod.renderAnnotations();
     window.__osCollabUI?.refreshAll?.();
+    window.__osTeamChat?.onWorkspaceReady?.();
   }
 
   async function enterWorkspace(ws, displayName, role) {
@@ -2058,11 +2063,11 @@
 
     // Online / Offline listeners
     window.addEventListener('online', () => {
-      $('landing-offline-badge').textContent = 'Local-First & Private';
+      if ($('landing-offline-badge')) $('landing-offline-badge').textContent = 'Local-First & Private';
       Sync.updateConnUI();
     });
     window.addEventListener('offline', () => {
-      $('landing-offline-badge').textContent = 'Offline Mode (Local Only)';
+      if ($('landing-offline-badge')) $('landing-offline-badge').textContent = 'Offline Mode (Local Only)';
       Sync.updateConnUI();
     });
 

@@ -5,6 +5,7 @@
 
   const MODULE_TO_SLUG = {
     home: 'home',
+    chat: 'chat',
     whiteboard: 'whiteboard',
     document: 'documents',
     tasks: 'projects',
@@ -17,6 +18,8 @@
 
   const SLUG_TO_MODULE = {
     home: 'home',
+    chat: 'chat',
+    'team-chat': 'chat',
     whiteboard: 'whiteboard',
     whiteboards: 'whiteboard',
     documents: 'document',
@@ -115,6 +118,8 @@
       refreshHomeAndBadges();
     } else if (mod === 'files') {
       renderFilesModule();
+    } else if (mod === 'chat') {
+      window.__osTeamChat?.onTabOpened?.();
     } else if (mod === 'settings') {
       const me = core?.getMe?.();
       if ($('ws-set-display-name') && me) $('ws-set-display-name').value = me.name || '';
@@ -241,6 +246,11 @@
     (ws.polls || []).forEach((p) => {
       if ((p.question || '').toLowerCase().includes(q)) hits.push({ label: p.question, type: 'Poll', mod: 'polls' });
     });
+    (ws.chat?.messages || []).forEach((m) => {
+      if (!m.deletedAt && (m.content || '').toLowerCase().includes(q)) {
+        hits.push({ label: `${m.senderDisplayName}: ${m.content.slice(0, 48)}`, type: 'Chat', mod: 'chat' });
+      }
+    });
     (ws.files || []).forEach((f) => {
       if ((f.name || '').toLowerCase().includes(q)) hits.push({ label: f.name, type: 'File', mod: 'files' });
     });
@@ -297,6 +307,7 @@
         refreshHomeAndBadges();
         renderFilesModule();
       },
+      pushNotification: (text) => logActivity(text),
     };
 
     // Landing Page CTAs -> Scroll cleanly & focus Create or Join input

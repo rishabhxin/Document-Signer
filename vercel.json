@@ -25,6 +25,10 @@
     {
       "source": "/opensign-collab/w/:roomId/:module",
       "destination": "/opensign-collab/index.html"
+    },
+    {
+      "source": "/opensign-collab/w/:roomId/:module/:subId",
+      "destination": "/opensign-collab/index.html"
     }
   ],
   "headers": [

@@ -1,10 +1,12 @@
-const CACHE_NAME = 'open-sign-collab-v2';
+const CACHE_NAME = 'open-sign-collab-v3';
 const ASSETS = [
   '/opensign-collab/',
   '/opensign-collab/index.html',
   '/opensign-collab/style.css',
   '/opensign-collab/app.js',
   '/opensign-collab/collab-enhance.js',
+  '/opensign-collab/team-chat.css',
+  '/opensign-collab/team-chat.js',
   '/opensign-collab/manifest.json',
   '/assets/open%20sign%20logo.png',
   '/assets/fav.png'
