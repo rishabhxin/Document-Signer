@@ -29,11 +29,24 @@
     {
       "source": "/opensign-collab/w/:roomId/:module/:subId",
       "destination": "/opensign-collab/index.html"
+    },
+    {
+      "source": "/sign/:token",
+      "destination": "/sign/index.html"
     }
   ],
   "headers": [
     {
       "source": "/opensign-collab/w/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/sign/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

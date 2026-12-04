@@ -1,0 +1,367 @@
+/* =========================================================================
+   Open Sign — Mobile-First Recipient Signing Experience (/sign/:token)
+   No login, no registration, responsive PDF.js viewer + touch signing.
+   ========================================================================= */
+
+:root {
+  --sg-bg: #F0EFFB;
+  --sg-bg-2: #F7F7FC;
+  --sg-surface: #FFFFFF;
+  --sg-text: #191925;
+  --sg-text-2: #77788A;
+  --sg-muted: #9899AA;
+  --sg-accent: #8176D9;
+  --sg-accent-hover: #6E62C9;
+  --sg-accent-soft: #EAE8FA;
+  --sg-wa: #25D366;
+  --sg-wa-dark: #1A9F4D;
+  --sg-wa-soft: #E9FBF0;
+  --sg-wa-ink: #116D35;
+  --sg-danger: #DE8B91;
+  --sg-danger-soft: #FDF0F1;
+  --sg-danger-ink: #B43841;
+  --sg-border: #E8E7EF;
+  --sg-font: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  font-family: var(--sg-font);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+.hidden { display: none !important; }
+
+/* Top Bar */
+.sg-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--sg-surface);
+  border-bottom: 1px solid var(--sg-border);
+  padding: 10px clamp(12px, 3vw, 24px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.sg-brand img {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+
+.sg-doc-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sg-doc-meta strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sg-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+.sg-doc-meta span {
+  font-size: 11.5px;
+  color: var(--sg-text-2);
+}
+
+.sg-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--sg-wa-soft);
+  color: var(--sg-wa-ink);
+}
+
+/* State Cards (Loading, OTP, Waiting Turn, Expired/Revoked, Confirmed) */
+.sg-center-wrap {
+  min-height: calc(100dvh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+}
+
+.sg-state-card {
+  width: min(460px, 100%);
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-border);
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: 0 18px 44px -26px rgba(25, 25, 37, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.sg-state-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--sg-accent-soft);
+  color: var(--sg-accent);
+  display: grid;
+  place-items: center;
+}
+.sg-state-icon.is-success { background: var(--sg-wa-soft); color: var(--sg-wa-dark); }
+.sg-state-icon.is-danger { background: var(--sg-danger-soft); color: var(--sg-danger-ink); }
+.sg-state-icon svg { width: 26px; height: 26px; }
+
+.sg-state-card h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.sg-state-card p { font-size: 13.5px; color: var(--sg-text-2); line-height: 1.55; }
+
+/* Buttons & Inputs */
+.sg-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #D9D7E6;
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.sg-btn.primary { background: var(--sg-accent); border-color: var(--sg-accent); color: #FFFFFF; }
+.sg-btn.primary:hover:not(:disabled) { background: var(--sg-accent-hover); }
+.sg-btn.wa { background: var(--sg-wa); border-color: var(--sg-wa-dark); color: #FFFFFF; }
+.sg-btn.wa:hover:not(:disabled) { background: var(--sg-wa-dark); }
+.sg-btn.danger { color: var(--sg-danger-ink); border-color: rgba(222, 139, 145, 0.55); }
+.sg-btn.sm { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
+.sg-btn.full { width: 100%; }
+
+.sg-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #D9D7E6;
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  font-family: inherit;
+  font-size: 15px;
+}
+.sg-input:focus { outline: none; border-color: var(--sg-accent); box-shadow: 0 0 0 3px var(--sg-accent-soft); }
+
+/* Mobile-First Responsive PDF Viewer */
+.sg-viewer-wrap {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 14px 12px 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.sg-toolbar {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sg-page-wrap {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid var(--sg-border);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px -18px rgba(25, 25, 37, 0.22);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.sg-page-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sg-field-slot {
+  position: absolute;
+  border: 2px dashed var(--sg-accent);
+  background: rgba(129, 118, 217, 0.14);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  padding: 2px 4px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.sg-field-slot.is-filled {
+  border-style: solid;
+  border-color: var(--sg-wa-dark);
+  background: rgba(233, 251, 240, 0.55);
+}
+
+.sg-field-slot.is-missing {
+  border-color: var(--sg-danger-ink);
+  background: rgba(253, 240, 241, 0.72);
+}
+
+.sg-slot-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sg-accent-hover);
+  text-align: center;
+  pointer-events: none;
+}
+
+.sg-slot-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.sg-slot-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sg-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sticky Bottom Action Bar */
+.sg-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: var(--sg-surface);
+  border-top: 1px solid var(--sg-border);
+  padding: 10px clamp(12px, 3vw, 24px) calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 -8px 24px -16px rgba(25, 25, 37, 0.18);
+}
+
+/* Signature Capture Modal (Draw / Type / Upload) */
+dialog.sg-modal {
+  width: min(560px, calc(100vw - 20px));
+  border: 1px solid var(--sg-border);
+  border-radius: 18px;
+  padding: 20px;
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  box-shadow: 0 24px 60px -24px rgba(25, 25, 37, 0.28);
+}
+dialog.sg-modal::backdrop { background: rgba(25, 25, 37, 0.45); }
+
+.sg-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.sg-tab-btn {
+  flex: 1;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--sg-border);
+  background: var(--sg-bg-2);
+  color: var(--sg-text-2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sg-tab-btn.active {
+  background: var(--sg-accent-soft);
+  border-color: var(--sg-accent);
+  color: var(--sg-accent-hover);
+}
+
+.sg-pad-box {
+  border: 1.5px dashed #D9D7E6;
+  border-radius: 12px;
+  background: var(--sg-bg-2);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.sg-pad-box canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.sg-toast {
+  position: fixed;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  background: var(--sg-text);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.sg-toast.show { opacity: 1; }
+
+@media (max-width: 600px) {
+  .sg-bottom-bar { flex-direction: column; align-items: stretch; }
+  .sg-bottom-bar .sg-btn { width: 100%; }
+}

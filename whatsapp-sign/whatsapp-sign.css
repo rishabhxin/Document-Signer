@@ -1,0 +1,413 @@
+/* =========================================================================
+   Open Sign — Sign via WhatsApp (Manual Click-to-Chat Share & Field Assignment)
+   Uses Open Sign's lavender/white SaaS palette + WhatsApp green (#25D366).
+   ========================================================================= */
+
+:root {
+  --wa-green: #25D366;
+  --wa-green-dark: #1A9F4D;
+  --wa-green-soft: #E9FBF0;
+  --wa-green-ink: #116D35;
+  --wa-accent: #8176D9;
+  --wa-accent-soft: #EAE8FA;
+  --wa-surface: #FFFFFF;
+  --wa-bg-2: #F7F7FC;
+  --wa-text: #191925;
+  --wa-text-2: #77788A;
+  --wa-border: #E8E7EF;
+  --wa-danger: #DE8B91;
+  --wa-danger-soft: #FDF0F1;
+  --wa-danger-ink: #B43841;
+  --wa-warn-soft: #FDF6E4;
+  --wa-warn-ink: #8A6112;
+}
+
+/* WhatsApp Button in Editor Dock */
+.tool.is-wa {
+  color: var(--wa-green-ink);
+  background: var(--wa-green-soft);
+  border: 1px solid rgba(37, 211, 102, 0.35);
+}
+.tool.is-wa:hover:not(:disabled) {
+  background: #D7F7E3;
+  color: #0D592B;
+}
+.tool.is-wa svg {
+  color: var(--wa-green-dark);
+}
+
+.btn-wa {
+  background: var(--wa-green);
+  border: 1px solid var(--wa-green-dark);
+  color: #FFFFFF;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.btn-wa:hover:not(:disabled) {
+  background: var(--wa-green-dark);
+  color: #FFFFFF;
+}
+
+/* Recipient Field Assignment Banner above PDF Editor */
+.wa-assign-bar {
+  position: fixed;
+  top: calc(var(--header-h, 66px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 65;
+  background: var(--wa-surface);
+  border: 1px solid rgba(37, 211, 102, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px -18px rgba(25, 25, 37, 0.25);
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+}
+.wa-assign-bar[hidden] { display: none !important; }
+
+.wa-assign-select {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--wa-border);
+  background: var(--wa-bg-2);
+  color: var(--wa-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wa-field-tool {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--wa-border);
+  background: var(--wa-surface);
+  color: var(--wa-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wa-field-tool:hover { border-color: var(--wa-accent); background: var(--wa-accent-soft); }
+.wa-field-tool.active { background: var(--wa-accent); border-color: var(--wa-accent); color: #FFFFFF; }
+
+/* On-Canvas Assigned Recipient Field Box */
+.wa-assigned-field {
+  position: absolute;
+  border: 2px dashed var(--wa-field-col, #25D366);
+  background: color-mix(in srgb, var(--wa-field-col, #25D366) 14%, #FFFFFF);
+  border-radius: 6px;
+  cursor: move;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  user-select: none;
+  touch-action: none;
+}
+
+.wa-assigned-tag {
+  position: absolute;
+  top: -20px;
+  left: -2px;
+  padding: 1px 7px;
+  border-radius: 6px 6px 6px 0;
+  background: var(--wa-field-col, #1A9F4D);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.wa-assigned-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wa-text);
+  pointer-events: none;
+  text-align: center;
+}
+
+.wa-assigned-del {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #FFFFFF;
+  background: var(--wa-danger-ink);
+  color: #FFFFFF;
+  font-size: 12px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.wa-assigned-rz {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: #FFFFFF;
+  border: 2px solid var(--wa-field-col, #1A9F4D);
+  cursor: nwse-resize;
+}
+
+/* Modal with Properly Scrollable Body & Pinned Footer */
+dialog.wa-modal {
+  width: min(720px, calc(100vw - 20px));
+  max-height: 90dvh;
+  border: 1px solid var(--wa-border);
+  border-radius: 18px;
+  padding: 0;
+  background: var(--wa-surface);
+  color: var(--wa-text);
+  box-shadow: 0 24px 60px -24px rgba(25, 25, 37, 0.28);
+  overflow: hidden;
+}
+dialog.wa-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.wa-modal::backdrop {
+  background: rgba(25, 25, 37, 0.45);
+}
+
+.wa-modal-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+  min-height: 0;
+  flex: 1;
+}
+
+.wa-step-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.wa-step-wrap[hidden] {
+  display: none !important;
+}
+
+.wa-modal-head {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--wa-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--wa-surface);
+  flex-shrink: 0;
+}
+
+.wa-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wa-badge-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--wa-green-soft);
+  color: var(--wa-green-dark);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.wa-badge-icon svg { width: 19px; height: 19px; }
+
+.wa-modal-head h2 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--wa-text);
+}
+
+.wa-modal-head p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--wa-text-2);
+}
+
+.wa-modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wa-modal-foot {
+  padding: 13px 20px;
+  border-top: 1px solid var(--wa-border);
+  background: var(--wa-bg-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Recipient Rows */
+.wa-rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wa-rec-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--wa-border);
+  background: var(--wa-bg-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wa-rec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wa-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wa-text);
+}
+
+.wa-rec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.wa-grid-3 {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr 1.15fr;
+  gap: 8px;
+}
+
+.wa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wa-field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--wa-text-2);
+}
+
+.wa-input,
+.wa-select,
+.wa-textarea {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid #D9D7E6;
+  background: #FFFFFF;
+  color: var(--wa-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+.wa-textarea {
+  height: auto;
+  min-height: 84px;
+  padding: 9px 11px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.wa-input:focus, .wa-select:focus, .wa-textarea:focus {
+  outline: none;
+  border-color: var(--wa-green-dark);
+  box-shadow: 0 0 0 3px var(--wa-green-soft);
+}
+
+.wa-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--wa-text);
+  cursor: pointer;
+}
+.wa-check input { width: 15px; height: 15px; accent-color: var(--wa-green-dark); }
+
+.wa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wa-pill.is-wa { background: var(--wa-green-soft); color: var(--wa-green-ink); }
+.wa-pill.is-neutral { background: var(--wa-bg-2); color: var(--wa-text-2); border: 1px solid var(--wa-border); }
+
+.wa-share-result-card {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--wa-border);
+  background: var(--wa-bg-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wa-otp-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--wa-warn-soft);
+  color: var(--wa-warn-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wa-note-box {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--wa-bg-2);
+  border: 1px solid var(--wa-border);
+  font-size: 12px;
+  color: var(--wa-text-2);
+  line-height: 1.48;
+}
+
+@media (max-width: 767px) {
+  .wa-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wa-modal-head, .wa-modal-body, .wa-modal-foot {
+    padding: 13px 14px;
+  }
+}

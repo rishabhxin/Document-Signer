@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#8176D9" />
+  <title>Sign Document | Open Sign</title>
+
+  <link rel="shortcut icon" href="/assets/fav.png" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/sign/sign.css" onerror="this.href='./sign.css'" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header class="sg-header">
+    <div style="display:flex;align-items:center;gap:12px;min-width:0">
+      <a class="sg-brand" href="/" aria-label="Open Sign">
+        <img src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" />
+      </a>
+      <div class="sg-doc-meta">
+        <strong id="sgDocName">Loading document…</strong>
+        <span id="sgSenderMeta">Secure WhatsApp Signing · No account required</span>
+      </div>
+    </div>
+    <div class="sg-head-right">
+      <span class="sg-pill" id="sgProgressPill">0 / 0 fields</span>
+    </div>
+  </header>
+
+  <!-- STATE 1: LOADING / ERROR / WAITING / EXPIRED / REVOKED -->
+  <section id="sgStateView" class="sg-center-wrap">
+    <div class="sg-state-card">
+      <div class="sg-state-icon" id="sgStateIcon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+      </div>
+      <h1 id="sgStateTitle">Opening secure signing link…</h1>
+      <p id="sgStateMsg">Verifying your invitation token and loading document details.</p>
+      <div id="sgStateActions" style="display:flex;flex-direction:column;gap:8px;width:100%"></div>
+    </div>
+  </section>
+
+  <!-- STATE 2: OPTIONAL 6-DIGIT OTP VERIFICATION -->
+  <section id="sgOtpView" class="sg-center-wrap hidden">
+    <form id="sgOtpForm" class="sg-state-card">
+      <div class="sg-state-icon is-success">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h1>Verification Code Required</h1>
+      <p id="sgOtpSub">Enter the 6-digit OTP code shared by the sender for this document.</p>
+      <input id="sgOtpInput" class="sg-input" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code" autocomplete="one-time-code" style="text-align:center;font-size:20px;letter-spacing:0.25em;font-family:ui-monospace,monospace" required />
+      <p id="sgOtpErr" style="color:var(--sg-danger-ink);font-size:12.5px" class="hidden"></p>
+      <button type="submit" class="sg-btn primary full" id="sgOtpVerifyBtn">Verify &amp; Open Document</button>
+    </form>
+  </section>
+
+  <!-- STATE 3: RESPONSIVE MOBILE SIGNING WORKSPACE -->
+  <main id="sgSignView" class="sg-viewer-wrap hidden">
+    <div class="sg-toolbar">
+      <span style="font-size:12.5px;color:var(--sg-text-2)">Tap highlighted fields below to sign or fill.</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="sg-btn sm" id="sgZoomOut">−</button>
+        <span id="sgZoomLbl" style="font-size:12px;font-weight:600">100%</span>
+        <button type="button" class="sg-btn sm" id="sgZoomIn">+</button>
+        <button type="button" class="sg-btn sm" id="sgNextFieldBtn">Next Field ↓</button>
+      </div>
+    </div>
+    <div id="sgPagesContainer" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:16px"></div>
+  </main>
+
+  <div id="sgBottomBar" class="sg-bottom-bar hidden">
+    <div style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="sg-btn sm danger" id="sgDeclineBtn">Decline</button>
+      <span id="sgBottomStatus" style="font-size:12.5px;color:var(--sg-text-2)">Complete all required fields to submit.</span>
+    </div>
+    <button type="button" class="sg-btn wa" id="sgSubmitBtn">Complete &amp; Submit Signature</button>
+  </div>
+
+  <!-- MODAL: DRAW / TYPE / UPLOAD SIGNATURE -->
+  <dialog id="sgSigModal" class="sg-modal" aria-labelledby="sgSigTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 id="sgSigTitle" style="font-size:16px">Add Your Signature</h2>
+      <button type="button" class="sg-btn sm" id="sgSigClose">&times;</button>
+    </div>
+
+    <div class="sg-tabs" role="tablist">
+      <button type="button" class="sg-tab-btn active" data-sg-tab="draw">Draw</button>
+      <button type="button" class="sg-tab-btn" data-sg-tab="type">Type</button>
+      <button type="button" class="sg-tab-btn" data-sg-tab="upload">Upload</button>
+    </div>
+
+    <div id="sgTabDraw">
+      <div class="sg-pad-box"><canvas id="sgPad" width="680" height="220"></canvas></div>
+    </div>
+
+    <div id="sgTabType" class="hidden">
+      <input id="sgTypeInput" class="sg-input" type="text" placeholder="Type your full name" maxlength="40" style="margin-bottom:10px" />
+      <div class="sg-pad-box"><canvas id="sgTypeCanvas" width="680" height="180"></canvas></div>
+    </div>
+
+    <div id="sgTabUpload" class="hidden">
+      <label class="sg-btn full" style="margin-bottom:10px">
+        Choose Signature Image (PNG / JPG)
+        <input id="sgUploadInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+      </label>
+      <div class="sg-pad-box"><canvas id="sgUploadCanvas" width="680" height="180"></canvas></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:8px">
+      <button type="button" class="sg-btn sm" id="sgSigClear">Clear</button>
+      <button type="button" class="sg-btn primary sm" id="sgSigApply">Apply Signature</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL: TEXT / DATE / INITIALS FIELD INPUT -->
+  <dialog id="sgTextModal" class="sg-modal" aria-labelledby="sgTextModalTitle">
+    <h2 id="sgTextModalTitle" style="font-size:16px;margin-bottom:10px">Enter Field Value</h2>
+    <input id="sgTextModalInput" class="sg-input" type="text" style="margin-bottom:14px" />
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button type="button" class="sg-btn sm" id="sgTextCancel">Cancel</button>
+      <button type="button" class="sg-btn primary sm" id="sgTextSave">Save</button>
+    </div>
+  </dialog>
+
+  <div id="sgToast" class="sg-toast" role="status" aria-live="polite"></div>
+
+  <script src="/whatsapp-sign/whatsapp-store.js" onerror="this.src='../whatsapp-sign/whatsapp-store.js'"></script>
+  <script src="/sign/sign.js" onerror="this.src='./sign.js'"></script>
+</body>
+</html>
