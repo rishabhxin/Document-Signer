@@ -5,6 +5,37 @@
     {
       "source": "/articles/:slug",
       "destination": "/articles/article.html"
+    },
+    {
+      "source": "/opensign-collab",
+      "destination": "/opensign-collab/index.html"
+    },
+    {
+      "source": "/opensign-collab/workspace",
+      "destination": "/opensign-collab/index.html"
+    },
+    {
+      "source": "/opensign-collab/workspace/",
+      "destination": "/opensign-collab/index.html"
+    },
+    {
+      "source": "/opensign-collab/w/:roomId",
+      "destination": "/opensign-collab/index.html"
+    },
+    {
+      "source": "/opensign-collab/w/:roomId/:module",
+      "destination": "/opensign-collab/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/opensign-collab/w/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
     }
   ]
 }

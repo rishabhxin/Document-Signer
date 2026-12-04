@@ -372,6 +372,11 @@
           renderPolls();
           scheduleAutosave();
           break;
+        case 'files:sync':
+          workspace.files = msg.files || [];
+          window.__osCollabUI?.refreshAll?.();
+          scheduleAutosave();
+          break;
         case 'pdf:annot':
           workspace.pdfAnnotations = msg.pdfAnnotations;
           PDFMod.renderAnnotations();
@@ -591,9 +596,48 @@
       });
 
       // Pointer Events
-      this.canvas.addEventListener('pointerdown', (e) => this.onDown(e));
-      window.addEventListener('pointermove', (e) => this.onMove(e));
-      window.addEventListener('pointerup', () => this.onUp());
+      this._ptrs = new Map();
+      this._pinchDist = null;
+      this._pinchMid = null;
+      this.canvas.addEventListener('pointerdown', (e) => {
+        this._ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (this._ptrs.size === 2) {
+          const pts = Array.from(this._ptrs.values());
+          this._pinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          this._pinchMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+          this.isDown = false;
+          this.activeObj = null;
+          return;
+        }
+        this.onDown(e);
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (this._ptrs.has(e.pointerId)) {
+          this._ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        }
+        if (this._ptrs.size === 2 && this._pinchDist) {
+          const pts = Array.from(this._ptrs.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+          this.cam.x += mid.x - this._pinchMid.x;
+          this.cam.y += mid.y - this._pinchMid.y;
+          if (dist > 10 && this._pinchDist > 10) {
+            this.zoomBy(dist / this._pinchDist, mid.x, mid.y);
+          }
+          this._pinchDist = dist;
+          this._pinchMid = mid;
+          this.render();
+          return;
+        }
+        this.onMove(e);
+      });
+      const clearPtr = (e) => {
+        if (e && this._ptrs.has(e.pointerId)) this._ptrs.delete(e.pointerId);
+        if (this._ptrs.size < 2) { this._pinchDist = null; this._pinchMid = null; }
+        this.onUp();
+      };
+      window.addEventListener('pointerup', clearPtr);
+      window.addEventListener('pointercancel', clearPtr);
       this.canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
         const factor = e.deltaY < 0 ? 1.1 : 0.9;
@@ -1746,6 +1790,7 @@
     renderPolls();
     WB.render();
     PDFMod.renderAnnotations();
+    window.__osCollabUI?.refreshAll?.();
   }
 
   async function enterWorkspace(ws, displayName, role) {
@@ -1768,7 +1813,10 @@
     $('landing-view').classList.add('hidden');
     $('workspace-view').classList.remove('hidden');
 
-    history.replaceState(null, '', '#room=' + encodeURIComponent(workspace.roomCode));
+    document.body.classList.add('ws-lock-scroll');
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, nofollow, noarchive');
+    window.__osCollabUI?.onEnterRoom?.(workspace.roomCode);
     await Storage.save(workspace);
     hydrateAllModules();
     renderParticipants();
@@ -1781,7 +1829,10 @@
     workspace = null;
     $('workspace-view').classList.add('hidden');
     $('landing-view').classList.remove('hidden');
-    history.replaceState(null, '', window.location.pathname);
+    document.body.classList.remove('ws-lock-scroll');
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) robotsMeta.setAttribute('content', 'index, follow');
+    window.__osCollabUI?.onLeaveRoom?.();
     refreshSavedList();
   }
 
@@ -1822,7 +1873,7 @@
   }
 
   function openInviteModal() {
-    const inviteUrl = `${window.location.origin}${window.location.pathname}#room=${encodeURIComponent(workspace.roomCode)}`;
+    const inviteUrl = window.__osCollabUI?.buildInviteUrl ? window.__osCollabUI.buildInviteUrl(workspace.roomCode) : `${window.location.origin}/opensign-collab/w/${encodeURIComponent(workspace.roomCode)}`;
     $('invite-link-input').value = inviteUrl;
     $('invite-code-input').value = workspace.roomCode;
     const qr = $('qr-container');
@@ -1898,7 +1949,7 @@
       const name = $('join-name').value.trim();
       let code = $('join-code').value.trim();
       if (!name) return showToast('Please enter a display name.');
-      const m = code.match(/room=([A-Za-z0-9-]+)/);
+      const m = code.match(/(?:room=|\/w\/)([A-Za-z0-9-]+)/);
       if (m) code = decodeURIComponent(m[1]);
       if (!code) return showToast('Enter a room code or invite link.');
       enterWorkspace(createDefaultWorkspace(code.toUpperCase(), 'Shared Workspace'), name, 'editor');
@@ -2021,6 +2072,36 @@
     initTasksModule();
     initMeetingsAndPolls();
     PDFMod.init();
+
+    // Expose safe internal hook for responsive workspace UI & routing enhancer
+    window.__osCollabCore = {
+      getWorkspace: () => workspace,
+      getMe: () => me,
+      setMeName: (newName) => {
+        if (!me) return;
+        me.name = newName;
+        localStorage.setItem('osc_display_name', newName);
+        sessionStorage.setItem('osc_me', JSON.stringify(me));
+        participants.set(me.id, me);
+        renderParticipants();
+        Sync.send({ type: 'presence', user: me });
+      },
+      getParticipants: () => Array.from(participants.values()),
+      canEdit,
+      Storage,
+      Sync,
+      WB,
+      enterWorkspace,
+      leaveWorkspace,
+      createDefaultWorkspace,
+      generateRoomCode,
+      scheduleAutosave,
+      showToast,
+      hydrateAllModules,
+      escapeHTML,
+      sanitizeHTML,
+    };
+    window.dispatchEvent(new CustomEvent('opensign:collab-ready'));
   }
 
   document.addEventListener('DOMContentLoaded', boot);

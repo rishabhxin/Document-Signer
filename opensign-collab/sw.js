@@ -1,15 +1,18 @@
-const CACHE_NAME = 'open-sign-collab-v1';
+const CACHE_NAME = 'open-sign-collab-v2';
 const ASSETS = [
-  './',
-  './index.html',
-  './style.css',
-  './app.js',
-  './manifest.json'
+  '/opensign-collab/',
+  '/opensign-collab/index.html',
+  '/opensign-collab/style.css',
+  '/opensign-collab/app.js',
+  '/opensign-collab/collab-enhance.js',
+  '/opensign-collab/manifest.json',
+  '/assets/open%20sign%20logo.png',
+  '/assets/fav.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
   );
   self.skipWaiting();
 });
