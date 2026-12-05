@@ -7,28 +7,28 @@
       "destination": "/articles/article.html"
     },
     {
-      "source": "/opensign-collab",
-      "destination": "/opensign-collab/index.html"
+      "source": "/ordinary",
+      "destination": "/ordinary/index.html"
     },
     {
-      "source": "/opensign-collab/workspace",
-      "destination": "/opensign-collab/index.html"
+      "source": "/ordinary/workspace",
+      "destination": "/ordinary/index.html"
     },
     {
-      "source": "/opensign-collab/workspace/",
-      "destination": "/opensign-collab/index.html"
+      "source": "/ordinary/workspace/",
+      "destination": "/ordinary/index.html"
     },
     {
-      "source": "/opensign-collab/w/:roomId",
-      "destination": "/opensign-collab/index.html"
+      "source": "/ordinary/w/:roomId",
+      "destination": "/ordinary/index.html"
     },
     {
-      "source": "/opensign-collab/w/:roomId/:module",
-      "destination": "/opensign-collab/index.html"
+      "source": "/ordinary/w/:roomId/:module",
+      "destination": "/ordinary/index.html"
     },
     {
-      "source": "/opensign-collab/w/:roomId/:module/:subId",
-      "destination": "/opensign-collab/index.html"
+      "source": "/ordinary/w/:roomId/:module/:subId",
+      "destination": "/ordinary/index.html"
     },
     {
       "source": "/sign/:token",
@@ -37,7 +37,7 @@
   ],
   "headers": [
     {
-      "source": "/opensign-collab/w/(.*)",
+      "source": "/ordinary/w/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -53,6 +53,33 @@
           "value": "noindex, nofollow, noarchive"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/opensign-collab",
+      "destination": "/ordinary",
+      "permanent": true
+    },
+    {
+      "source": "/opensign-collab/",
+      "destination": "/ordinary",
+      "permanent": true
+    },
+    {
+      "source": "/opensign-collab/index.html",
+      "destination": "/ordinary",
+      "permanent": true
+    },
+    {
+      "source": "/opensign-collab/w/:roomId",
+      "destination": "/ordinary/w/:roomId",
+      "permanent": true
+    },
+    {
+      "source": "/opensign-collab/w/:roomId/:module",
+      "destination": "/ordinary/w/:roomId/:module",
+      "permanent": true
     }
   ]
 }

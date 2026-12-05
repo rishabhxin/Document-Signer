@@ -273,6 +273,9 @@
       if (typeof msg.type === 'string' && msg.type.startsWith('chat:')) {
         if (window.__osTeamChat?.handleIncomingSync?.(msg)) return;
       }
+      if (typeof msg.type === 'string' && msg.type.startsWith('ord:')) {
+        if (window.__osOrdinary?.handleIncomingSync?.(msg)) return;
+      }
 
       switch (msg.type) {
         case 'presence:join': {
@@ -1336,6 +1339,7 @@
   function syncTasks() {
     Sync.send({ type: 'tasks:sync', tasks: workspace.tasks, project: workspace.project });
     scheduleAutosave();
+    window.__osOrdinary?.renderDashboardAll?.();
   }
 
   function renderProjectAndTasks() {
@@ -1597,7 +1601,7 @@
       if (!window.PDFLib) return showToast('pdf-lib is still loading or offline.');
       const doc = await PDFLib.PDFDocument.create();
       const page1 = doc.addPage([600, 780]);
-      page1.drawText('Open Sign Collab — Sample Local PDF', { x: 50, y: 720, size: 22 });
+      page1.drawText('Ordinary by Open Sign — Sample Local PDF', { x: 50, y: 720, size: 22 });
       page1.drawText('This PDF was generated 100% locally in your browser.', { x: 50, y: 685, size: 13 });
       page1.drawText('Use Highlight, Draw, Arrow, Text, or Comment tools above.', { x: 50, y: 655, size: 13 });
       const page2 = doc.addPage([600, 780]);
@@ -1796,6 +1800,7 @@
     PDFMod.renderAnnotations();
     window.__osCollabUI?.refreshAll?.();
     window.__osTeamChat?.onWorkspaceReady?.();
+    window.__osOrdinary?.renderDashboardAll?.();
   }
 
   async function enterWorkspace(ws, displayName, role) {
@@ -1878,7 +1883,7 @@
   }
 
   function openInviteModal() {
-    const inviteUrl = window.__osCollabUI?.buildInviteUrl ? window.__osCollabUI.buildInviteUrl(workspace.roomCode) : `${window.location.origin}/opensign-collab/w/${encodeURIComponent(workspace.roomCode)}`;
+    const inviteUrl = window.__osCollabUI?.buildInviteUrl ? window.__osCollabUI.buildInviteUrl(workspace.roomCode) : `${window.location.origin}/ordinary/w/${encodeURIComponent(workspace.roomCode)}`;
     $('invite-link-input').value = inviteUrl;
     $('invite-code-input').value = workspace.roomCode;
     const qr = $('qr-container');
@@ -1899,7 +1904,7 @@
       try {
         const parsed = JSON.parse(reader.result);
         if (!parsed || typeof parsed !== 'object' || !parsed.whiteboard || !parsed.document) {
-          return showToast('Invalid Open Sign Collab workspace file.');
+          return showToast('Invalid Ordinary workspace file.');
         }
         parsed.id = 'ws_' + cryptoRandomId(8);
         parsed.document.html = sanitizeHTML(parsed.document.html || '');

@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ordinary by Open Sign – One Workspace for Your Team</title>
+  <meta name="description" content="Bring your team's conversations, projects, documents, whiteboards and everyday work together with Ordinary by Open Sign. Create a workspace and collaborate directly in your browser." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#8176D9" />
+  <link rel="canonical" href="https://www.opensign.in/ordinary" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ordinary by Open Sign" />
+  <meta property="og:title" content="Ordinary by Open Sign – One Workspace for Your Team" />
+  <meta property="og:description" content="Make extraordinary work feel ordinary. Chat, create, plan, organise and collaborate in one browser-based workspace with no login required." />
+  <meta property="og:url" content="https://www.opensign.in/ordinary" />
+  <meta property="og:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ordinary by Open Sign – One Workspace for Your Team" />
+  <meta name="twitter:description" content="Everything your team needs. Nothing you don't. Browser-based team collaboration with no accounts required." />
+  <meta name="twitter:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <link rel="shortcut icon" href="/assets/fav.png" type="image/x-icon" />
+  <link rel="icon" href="../assets/fav.png" type="image/png" />
+  <link rel="manifest" href="/ordinary/manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/ordinary/style.css" onerror="this.href='./style.css'" />
+  <link rel="stylesheet" href="/ordinary/team-chat.css" onerror="this.href='./team-chat.css'" />
+  <link rel="stylesheet" href="/ordinary/ordinary.css" onerror="this.href='./ordinary.css'" />
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script defer src="/ordinary/app.js"></script>
+  <script defer src="/ordinary/collab-enhance.js"></script>
+  <script defer src="/ordinary/team-chat.js"></script>
+  <script defer src="/ordinary/ordinary-dashboard.js"></script>
+
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "znbq9f19tl");
+</script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Ordinary by Open Sign",
+    "url": "https://www.opensign.in/ordinary",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "description": "Browser-based productivity and team collaboration workspace combining Team Chat, Whiteboard, Documents, Projects, Calendar, Notes, Polls, Spreadsheets, Presentations and PDF Annotation with no login required.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Open Sign", "url": "https://www.opensign.in/" }
+  }
+  </script>
+</head>
+<body>
+  <!-- =====================================================================
+       PART C: ORDINARY BY OPEN SIGN — PUBLIC LANDING PAGE (/ordinary)
+       ===================================================================== -->
+  <div id="landing-view" class="landing-view">
+    <header class="ord-lp-header">
+      <div class="ord-lp-header-inner">
+        <a class="ord-brand" href="/ordinary" aria-label="Ordinary by Open Sign home">
+          <span class="ord-wordmark">ordinary<span class="ord-wordmark-dot">.</span></span>
+          <span class="ord-by-wrap"><span>by</span><img class="ord-by-logo" src="/assets/open sign logo.png" onerror="this.onerror=null;this.src='/assets/open sign logo.png'" alt="Open Sign" height="30" /></span>
+        </a>
+
+        <nav class="ord-lp-nav" aria-label="Primary">
+          <!-- Product Mega Menu -->
+          <div class="ord-drop">
+            <button type="button" class="ord-drop-btn" aria-expanded="false" aria-haspopup="true">
+              <span>Product</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="ord-drop-menu is-mega" role="menu">
+              <div class="ord-mega-col">
+                <span class="ord-mega-title">Workspace</span>
+                <a class="ord-drop-link" href="#showcase">Overview</a>
+                <a class="ord-drop-link" href="#story-comm">Team Chat</a>
+                <a class="ord-drop-link" href="#story-create">Whiteboard</a>
+                <a class="ord-drop-link" href="#story-create">Documents</a>
+              </div>
+              <div class="ord-mega-col">
+                <span class="ord-mega-title">Plan &amp; Decide</span>
+                <a class="ord-drop-link" href="#story-org">Projects &amp; Tasks</a>
+                <a class="ord-drop-link" href="#story-org">Calendar</a>
+                <a class="ord-drop-link" href="#story-collab">Notes &amp; Meetings</a>
+                <a class="ord-drop-link" href="#story-collab">Polls &amp; Voting</a>
+              </div>
+              <div class="ord-mega-col">
+                <span class="ord-mega-title">Create &amp; Review</span>
+                <a class="ord-drop-link" href="#story-collab">PDF Annotation</a>
+                <a class="ord-drop-link" href="#story-create">Spreadsheets</a>
+                <a class="ord-drop-link" href="#story-create">Presentations</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Solutions Dropdown -->
+          <div class="ord-drop">
+            <button type="button" class="ord-drop-btn" aria-expanded="false" aria-haspopup="true">
+              <span>Solutions</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="ord-drop-menu" role="menu">
+              <a class="ord-drop-link" href="#solutions">For Startups</a>
+              <a class="ord-drop-link" href="#solutions">For Small Teams</a>
+              <a class="ord-drop-link" href="#solutions">For Businesses</a>
+              <a class="ord-drop-link" href="#solutions">For Designers</a>
+              <a class="ord-drop-link" href="#solutions">For Developers</a>
+              <a class="ord-drop-link" href="#solutions">For Remote Teams</a>
+              <a class="ord-drop-link" href="#solutions">For Education</a>
+            </div>
+          </div>
+
+          <!-- Resources Dropdown -->
+          <div class="ord-drop">
+            <button type="button" class="ord-drop-btn" aria-expanded="false" aria-haspopup="true">
+              <span>Resources</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="ord-drop-menu" role="menu">
+              <a class="ord-drop-link" href="#whats-new">What's New</a>
+              <a class="ord-drop-link" href="#whats-new">Product Updates</a>
+              <a class="ord-drop-link" href="#how-it-works">Guides &amp; Tutorials</a>
+              <a class="ord-drop-link" href="../articles/index.html">Open Sign Articles</a>
+              <a class="ord-drop-link" href="../contact.html">Help Centre</a>
+            </div>
+          </div>
+
+          <!-- Company Dropdown -->
+          <div class="ord-drop">
+            <button type="button" class="ord-drop-btn" aria-expanded="false" aria-haspopup="true">
+              <span>Company</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="ord-drop-menu" role="menu">
+              <a class="ord-drop-link" href="#why-ordinary">About Ordinary</a>
+              <a class="ord-drop-link" href="../about.html">About Open Sign</a>
+              <a class="ord-drop-link" href="../about.html#security">Privacy &amp; Security</a>
+              <a class="ord-drop-link" href="../contact.html">Contact</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="lp-header-actions">
+          <span id="landing-offline-badge" class="pill pill-mint" style="display:none">Browser-First</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-lp-action="join">Join a Workspace</button>
+          <button type="button" class="btn btn-primary btn-sm" data-lp-action="create">Create Workspace</button>
+        </div>
+
+        <button type="button" id="lp-mob-menu-btn" class="icon-btn lp-mob-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Landing Drawer -->
+    <div id="lp-mob-drawer" class="lp-mob-drawer hidden" role="dialog" aria-label="Ordinary navigation">
+      <div class="lp-mob-drawer-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--ord-border)">
+          <a class="ord-brand" href="/ordinary"><span class="ord-wordmark">ordinary<span class="ord-wordmark-dot">.</span></span>
+          <span class="ord-by-wrap"><span>by</span><img class="ord-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" height="15" /></span></a>
+          <button type="button" id="lp-mob-close-btn" class="icon-btn-sm" aria-label="Close">&times;</button>
+        </div>
+        <a class="lp-nav-link" href="#showcase" data-lp-mob-link>Product Overview</a>
+        <a class="lp-nav-link" href="#story-comm" data-lp-mob-link>Communication &amp; Chat</a>
+        <a class="lp-nav-link" href="#story-create" data-lp-mob-link>Whiteboard, Docs &amp; Sheets</a>
+        <a class="lp-nav-link" href="#solutions" data-lp-mob-link>Solutions</a>
+        <a class="lp-nav-link" href="#whats-new" data-lp-mob-link>What's New</a>
+        <a class="lp-nav-link" href="../index.html">Open Sign Tools</a>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-secondary btn-full" data-lp-action="join">Join a Workspace</button>
+        <button type="button" class="btn btn-primary btn-full" data-lp-action="create">Create a Free Workspace</button>
+      </div>
+    </div>
+
+    <main class="ord-lp-container">
+      <!-- 1. HERO SECTION -->
+      <section class="ord-card-section" aria-labelledby="ord-hero-h1">
+        <div class="ord-hero-top">
+          <span class="lp-kicker">Ordinary by Open Sign · Make extraordinary work feel ordinary</span>
+          <h1 class="ord-hero-h1" id="ord-hero-h1">Work together. Make things happen.</h1>
+          <p class="ord-hero-p">
+            From conversations and ideas to projects and documents, Ordinary brings your team's everyday work together in one simple workspace. Everything your team needs. Nothing you don't.
+          </p>
+          <div class="btn-row" style="justify-content:center">
+            <button type="button" class="btn btn-primary btn-lg" data-lp-action="create">Create a Free Workspace</button>
+            <a class="btn btn-secondary btn-lg" href="#showcase">Explore Ordinary</a>
+          </div>
+          <ul class="ord-hero-pills">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>No account required</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Works in your browser</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Invite your team</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Start collaborating</li>
+          </ul>
+        </div>
+
+        <!-- Realistic Ordinary Dashboard Preview (TrackPro Composition) -->
+        <div class="ord-hero-mockup" aria-label="Ordinary workspace dashboard preview">
+          <div class="ord-mock-frame">
+            <div class="ord-mock-nav">
+              <span class="ord-wordmark" style="font-size:16px">ordinary<span class="ord-wordmark-dot">.</span></span>
+              <div class="ord-mock-pills">
+                <span class="ord-mock-pill on">Dashboard</span>
+                <span class="ord-mock-pill">Projects</span>
+                <span class="ord-mock-pill">Calendar</span>
+                <span class="ord-mock-pill">Documents</span>
+                <span class="ord-mock-pill">Whiteboard</span>
+                <span class="ord-mock-pill">Notes</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span class="pill pill-lavender" style="font-size:10px">Room A9F2</span>
+                <span class="pill pill-mint" style="font-size:10px">3 Online</span>
+              </div>
+            </div>
+
+            <div class="ord-mock-body">
+              <div class="ord-mock-upper">
+                <div class="ord-mock-spot">
+                  <div>
+                    <span style="font-size:10px;opacity:0.85;text-transform:uppercase;font-weight:700">Workspace Spotlight</span>
+                    <div style="font-family:var(--ord-font-head);font-size:16px;font-weight:800;margin-top:4px">What's happening today?</div>
+                  </div>
+                  <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.16);font-size:11.5px">
+                    <strong>Team Planning Meeting</strong>
+                    <div style="opacity:0.86;margin-top:2px">Today, 2:00 PM – 3:00 PM</div>
+                  </div>
+                  <span style="padding:6px 10px;border-radius:8px;background:#fff;color:#6E62C9;font-size:11px;font-weight:700;text-align:center">Open Meeting Notes</span>
+                </div>
+
+                <div class="ord-mock-box">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <strong style="font-size:12.5px">Project Timeline</strong>
+                    <span class="pill pill-neutral" style="font-size:10px">This Week</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+                    <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;font-size:11px">
+                      <strong>Q4 Product Launch</strong>
+                      <div style="height:22px;border-radius:999px;background:#EAE8FA;color:#6E62C9;padding:0 10px;display:flex;align-items:center;justify-content:space-between;width:72%;font-weight:700"><span>Planned</span><span>65%</span></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;font-size:11px">
+                      <strong>Brand Refresh</strong>
+                      <div style="height:22px;border-radius:999px;background:#FCEBF1;color:#A93860;padding:0 10px;display:flex;align-items:center;justify-content:space-between;width:54%;margin-left:18%;font-weight:700"><span>Review</span><span>80%</span></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;font-size:11px">
+                      <strong>Client Docs QA</strong>
+                      <div style="height:22px;border-radius:999px;background:#EAF7F3;color:#167960;padding:0 10px;display:flex;align-items:center;justify-content:space-between;width:44%;margin-left:38%;font-weight:700"><span>Completed</span><span>100%</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ord-mock-lower">
+                <div class="ord-mock-box">
+                  <strong style="font-size:12px">My Task Schedule</strong>
+                  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:10px;color:var(--ord-text-2)">
+                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span style="background:var(--ord-accent);color:#fff;border-radius:5px;font-weight:700">5</span><span>6</span><span>7</span>
+                    <span>8</span><span style="background:#EAF7F3;border-radius:5px;font-weight:700">9</span><span>10</span><span>11</span><span style="background:#FDF6E4;border-radius:5px;font-weight:700">12</span><span>13</span><span>14</span>
+                  </div>
+                </div>
+                <div class="ord-mock-box" style="align-items:center;justify-content:center;text-align:center">
+                  <strong style="font-size:12px">Project Progress</strong>
+                  <div style="width:66px;height:66px;border-radius:50%;border:7px solid #31B995;border-right-color:#8176D9;border-bottom-color:#EAC36C;display:grid;place-items:center;font-weight:800;font-size:14px">74%</div>
+                  <span style="font-size:10.5px;color:var(--ord-text-2)">Mint · Lav · Yellow</span>
+                </div>
+                <div class="ord-mock-box">
+                  <div style="display:flex;justify-content:space-between"><strong style="font-size:12px">Team Chat · #general</strong><span class="pill pill-mint" style="font-size:9.5px">Live</span></div>
+                  <div style="padding:7px 9px;border-radius:8px;background:#fff;border:1px solid var(--ord-border);font-size:11px"><strong>Priya:</strong> Shared the wireframe whiteboard &amp; updated task dates.</div>
+                  <div style="padding:7px 9px;border-radius:8px;background:#fff;border:1px solid var(--ord-border);font-size:11px"><strong>Alex:</strong> Looks clean — ready for the 2 PM review!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INSTANT CREATE / JOIN WORKSPACE & LOCAL SAVED BOARDS -->
+      <section class="ord-card-section lp-launch-section" id="launch-workspace" aria-label="Create or join an Ordinary workspace">
+        <div class="card-header-row" style="margin-bottom:0;flex-wrap:wrap">
+          <div>
+            <h2 style="font-family:var(--ord-font-head);font-size:21px;font-weight:800;letter-spacing:-0.02em">Start your Ordinary workspace in seconds</h2>
+            <p class="hint">No login or registration. Open a live workspace directly in your browser.</p>
+          </div>
+          <button id="btn-import-landing" class="btn btn-secondary btn-sm">Import Workspace JSON</button>
+        </div>
+
+        <div class="entry-grid">
+          <div class="entry-card" id="entry-create-card">
+            <h2>Create New Workspace</h2>
+            <div>
+              <label class="field-label" for="create-name">Your Display Name</label>
+              <input id="create-name" class="input" type="text" placeholder="e.g. Alex Rivera" maxlength="40" />
+            </div>
+            <div>
+              <label class="field-label" for="create-title">Workspace Title</label>
+              <input id="create-title" class="input" type="text" placeholder="e.g. Q4 Product Sprint" maxlength="60" />
+            </div>
+            <button id="btn-create-room" class="btn btn-primary btn-full mt-8">Create a Free Workspace</button>
+            <p class="hint">Creates a cryptographically random room ID &amp; opens your Ordinary Dashboard.</p>
+          </div>
+
+          <div class="entry-card" id="entry-join-card">
+            <h2>Join Existing Workspace</h2>
+            <div>
+              <label class="field-label" for="join-name">Your Display Name</label>
+              <input id="join-name" class="input" type="text" placeholder="e.g. Samira Patel" maxlength="40" />
+            </div>
+            <div>
+              <label class="field-label" for="join-code">Room Code or Invitation Link</label>
+              <input id="join-code" class="input" type="text" placeholder="e.g. A9F2-K4X8 or paste link" />
+            </div>
+            <button id="btn-join-room" class="btn btn-accent btn-full mt-8">Join Workspace</button>
+            <p class="hint">Temporary guest identity stored in sessionStorage. Existing Collab links work seamlessly.</p>
+          </div>
+        </div>
+
+        <div class="card" style="padding:18px">
+          <div class="card-header-row" style="margin-bottom:10px;flex-wrap:wrap">
+            <div>
+              <h3 style="font-size:15px">Saved Local Workspaces (IndexedDB)</h3>
+              <p class="hint">Saved locally on this browser for offline recovery. Not backed up to cloud servers.</p>
+            </div>
+            <button id="btn-clear-all-data" class="btn btn-ghost btn-sm text-danger">Clear Browser Data</button>
+          </div>
+          <div id="saved-workspaces-list" class="saved-list">
+            <div class="empty-state">No local workspaces saved yet. Create one above to get started.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE PRODUCT SHOWCASE -->
+      <section class="ord-card-section" id="showcase" aria-labelledby="ord-sc-h">
+        <div class="lp-sec-head">
+          <span class="lp-kicker">Interactive Product Showcase</span>
+          <h2 class="lp-sec-title" id="ord-sc-h">Everything comes together here.</h2>
+          <p class="lp-sec-sub">Explore every built-in Ordinary module before opening your workspace.</p>
+        </div>
+
+        <div class="ord-showcase-tabs" role="tablist" aria-label="Ordinary modules">
+          <button type="button" role="tab" class="ord-sc-tab is-active" data-sc-tab="chat" aria-selected="true">Team Chat</button>
+          <button type="button" role="tab" class="ord-sc-tab" data-sc-tab="whiteboard" aria-selected="false">Whiteboard</button>
+          <button type="button" role="tab" class="ord-sc-tab" data-sc-tab="documents" aria-selected="false">Documents</button>
+          <button type="button" role="tab" class="ord-sc-tab" data-sc-tab="projects" aria-selected="false">Projects &amp; Tasks</button>
+          <button type="button" role="tab" class="ord-sc-tab" data-sc-tab="notes" aria-selected="false">Notes &amp; Meetings</button>
+          <button type="button" role="tab" class="ord-sc-tab" data-sc-tab="polls" aria-selected="false">Polls</button>
+          <button type="button" role="tab" class="ord-sc-tab" data-sc-tab="pdf" aria-selected="false">PDF Annotation</button>
+          <button type="button" role="tab" class="ord-sc-tab" data-sc-tab="calendar" aria-selected="false">Calendar</button>
+        </div>
+
+        <div id="ord-showcase-stage" class="ord-showcase-stage"></div>
+      </section>
+
+      <!-- 4. SLACK-INSPIRED FEATURE STORYTELLING SECTIONS -->
+      <section class="ord-story-list" aria-label="Ordinary capabilities">
+        <!-- Section 1: Communication -->
+        <article class="ord-story-row" id="story-comm">
+          <div class="ord-story-copy">
+            <span class="ord-story-eyebrow">1 · Communication</span>
+            <h3>Conversations that move work forward.</h3>
+            <p>Keep project channels, private direct messages, threaded discussions, reactions, @mentions, and shared files right next to the work they reference.</p>
+            <div class="ord-story-chips">
+              <span class="ord-story-chip">Team Chat</span>
+              <span class="ord-story-chip">Channels &amp; DMs</span>
+              <span class="ord-story-chip">Threads</span>
+              <span class="ord-story-chip">Reactions &amp; @Mentions</span>
+              <span class="ord-story-chip">Shared Files</span>
+              <span class="ord-story-chip">Meetings</span>
+            </div>
+          </div>
+          <div class="ord-story-visual" aria-hidden="true">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><strong># product-sprint</strong><span class="pill pill-mint">Live Presence</span></div>
+            <div style="padding:10px;border-radius:10px;background:#fff;border:1px solid var(--ord-border);font-size:12.5px"><strong>Samira</strong> · Pinned Q4 release schedule to the channel and linked the Kanban board.</div>
+            <div style="padding:10px;border-radius:10px;background:#fff;border:1px solid var(--ord-border);font-size:12.5px"><strong>Alex</strong> · Replying in thread with updated PDF contract annotations.</div>
+          </div>
+        </article>
+
+        <!-- Section 2: Creation -->
+        <article class="ord-story-row is-reverse" id="story-create">
+          <div class="ord-story-copy">
+            <span class="ord-story-eyebrow is-mint">2 · Creation</span>
+            <h3>Turn ideas into something real.</h3>
+            <p>Move seamlessly from rough whiteboard sketches to structured documents, formula-powered spreadsheets, and slide presentations in one browser tab.</p>
+            <div class="ord-story-chips">
+              <span class="ord-story-chip">Collaborative Whiteboard</span>
+              <span class="ord-story-chip">Documents</span>
+              <span class="ord-story-chip">Spreadsheets</span>
+              <span class="ord-story-chip">Presentations</span>
+              <span class="ord-story-chip">Diagrams</span>
+            </div>
+          </div>
+          <div class="ord-story-visual" aria-hidden="true">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div style="padding:12px;border-radius:10px;background:#fff;border:1px solid var(--ord-border)">
+                <strong style="font-size:12px">Whiteboard</strong>
+                <div style="margin-top:6px;padding:8px;border-radius:8px;background:#FEF08A;font-size:11px;font-weight:600">Sketch → Shape → Export SVG</div>
+              </div>
+              <div style="padding:12px;border-radius:10px;background:#fff;border:1px solid var(--ord-border)">
+                <strong style="font-size:12px">Spreadsheets &amp; Slides</strong>
+                <div style="margin-top:6px;padding:8px;border-radius:8px;background:#EAE8FA;font-size:11px;font-weight:600">=SUM(E1:E5) · Slide Decks</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 3: Organisation -->
+        <article class="ord-story-row" id="story-org">
+          <div class="ord-story-copy">
+            <span class="ord-story-eyebrow is-warn">3 · Organisation</span>
+            <h3>Keep every project moving.</h3>
+            <p>Plan milestones, visualize timelines across weeks or months, manage Kanban stages, and monitor live completion progress from your Workspace Dashboard.</p>
+            <div class="ord-story-chips">
+              <span class="ord-story-chip">Projects</span>
+              <span class="ord-story-chip">Kanban Tasks</span>
+              <span class="ord-story-chip">Calendar</span>
+              <span class="ord-story-chip">Gantt Timeline</span>
+              <span class="ord-story-chip">Progress Tracking</span>
+            </div>
+          </div>
+          <div class="ord-story-visual" aria-hidden="true">
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+              <div style="padding:9px 12px;border-radius:999px;background:#EAE8FA;color:#6E62C9;font-weight:700;width:78%">Design &amp; Spec · Planned</div>
+              <div style="padding:9px 12px;border-radius:999px;background:#FDF6E4;color:#8A6112;font-weight:700;width:62%;margin-left:14%">QA Sign-off · At Risk</div>
+              <div style="padding:9px 12px;border-radius:999px;background:#EAF7F3;color:#167960;font-weight:700;width:56%;margin-left:34%">Launch Release · Completed</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 4: Collaboration -->
+        <article class="ord-story-row is-reverse" id="story-collab">
+          <div class="ord-story-copy">
+            <span class="ord-story-eyebrow is-pink">4 · Collaboration</span>
+            <h3>Make decisions together.</h3>
+            <p>Capture meeting minutes and action checklists, run anonymous team polls, share files, and annotate PDFs directly in browser memory.</p>
+            <div class="ord-story-chips">
+              <span class="ord-story-chip">Notes &amp; Meeting Minutes</span>
+              <span class="ord-story-chip">Polls &amp; Voting</span>
+              <span class="ord-story-chip">PDF Annotation</span>
+              <span class="ord-story-chip">Shared Files</span>
+            </div>
+          </div>
+          <div class="ord-story-visual" aria-hidden="true">
+            <div style="padding:12px;border-radius:10px;background:#fff;border:1px solid var(--ord-border);display:flex;flex-direction:column;gap:6px;font-size:12px">
+              <strong>Live Poll · Release Window</strong>
+              <div style="padding:6px 10px;border-radius:7px;background:#EAE8FA;font-weight:600;display:flex;justify-content:space-between"><span>Friday 4 PM</span><span>71%</span></div>
+              <div style="padding:6px 10px;border-radius:7px;background:var(--ord-bg-2);display:flex;justify-content:space-between"><span>Monday 10 AM</span><span>29%</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 5: Connected Workspace -->
+        <section class="ord-card-section" aria-labelledby="ord-conn-h">
+          <div class="lp-sec-head" style="margin-bottom:8px">
+            <span class="lp-kicker">5 · Connected Workspace</span>
+            <h2 class="lp-sec-title" id="ord-conn-h">Less switching. More doing.</h2>
+            <p class="lp-sec-sub">Every module inside Ordinary shares the same room, participants, and local IndexedDB backup.</p>
+          </div>
+          <div class="ord-flow-steps">
+            <div class="ord-flow-node"><strong>1. Discuss</strong><span>Align on a task in Team Chat</span></div>
+            <div class="ord-flow-node"><strong>2. Document</strong><span>Draft the brief in Documents</span></div>
+            <div class="ord-flow-node"><strong>3. Assign</strong><span>Add it to the Kanban Board</span></div>
+            <div class="ord-flow-node"><strong>4. Schedule</strong><span>Put the review on Calendar</span></div>
+            <div class="ord-flow-node"><strong>5. Vote</strong><span>Confirm decisions via Polls</span></div>
+            <div class="ord-flow-node"><strong>6. Annotate</strong><span>Mark up &amp; export the PDF</span></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 5. SOLUTIONS BY TEAM -->
+      <section class="ord-card-section" id="solutions" aria-labelledby="ord-sol-h">
+        <div class="lp-sec-head">
+          <span class="lp-kicker">Solutions</span>
+          <h2 class="lp-sec-title" id="ord-sol-h">Built for how modern teams actually work.</h2>
+        </div>
+        <div class="ord-solutions-grid">
+          <div class="ord-sol-card"><strong>For Startups</strong><span>Spin up a room in 5 seconds for sprint planning, decks, and specs without seat fees.</span></div>
+          <div class="ord-sol-card"><strong>For Small Teams</strong><span>Replace scattered chat apps, sticky tools, and task trackers with one calm workspace.</span></div>
+          <div class="ord-sol-card"><strong>For Designers &amp; Devs</strong><span>Brainstorm on the whiteboard, document specs, and track releases on the timeline.</span></div>
+          <div class="ord-sol-card"><strong>For Remote &amp; Education</strong><span>Invite guests or students with a room code or QR—no account onboarding required.</span></div>
+        </div>
+      </section>
+
+      <!-- 6. HOW ORDINARY WORKS & WHY ORDINARY -->
+      <section class="ord-card-section" id="how-it-works" aria-labelledby="ord-how-h">
+        <div class="lp-sec-head">
+          <span class="lp-kicker">How Ordinary Works</span>
+          <h2 class="lp-sec-title" id="ord-how-h">From idea to collaboration in three steps.</h2>
+        </div>
+        <div class="lp-steps-grid">
+          <div class="lp-step-card"><span class="lp-step-num">1</span><h3>Create</h3><p>Create a workspace directly in your browser with a display name.</p></div>
+          <div class="lp-step-card"><span class="lp-step-num">2</span><h3>Invite</h3><p>Share a room link, access code, or QR code with your team.</p></div>
+          <div class="lp-step-card"><span class="lp-step-num">3</span><h3>Collaborate</h3><p>Chat, create, organise and manage work together in one workspace.</p></div>
+        </div>
+      </section>
+
+      <section class="ord-card-section" id="why-ordinary" aria-labelledby="ord-why-h">
+        <div class="lp-sec-head">
+          <span class="lp-kicker">Why Ordinary</span>
+          <h2 class="lp-sec-title" id="ord-why-h">Simple by design. Private by default.</h2>
+        </div>
+        <div class="lp-why-grid">
+          <div class="lp-why-card"><h3>No Login Required</h3><p>Start without creating an account, password, or email verification.</p></div>
+          <div class="lp-why-card"><h3>Browser-Based</h3><p>Work directly in your browser with local IndexedDB autosave and JSON export.</p></div>
+          <div class="lp-why-card"><h3>One Connected Workspace</h3><p>Bring your team's chat, whiteboard, docs, projects, calendar, and PDFs together.</p></div>
+          <div class="lp-why-card"><h3>Simple Collaboration</h3><p>Invite teammates over a live connection when online, or keep editing locally.</p></div>
+        </div>
+      </section>
+
+      <!-- 7. WHAT'S NEW (REAL PRODUCT RELEASES — NO INVENTED CLAIMS) -->
+      <section class="ord-card-section" id="whats-new" aria-labelledby="ord-new-h">
+        <div class="lp-sec-head">
+          <span class="lp-kicker">What's New</span>
+          <h2 class="lp-sec-title" id="ord-new-h">Latest Ordinary by Open Sign updates.</h2>
+        </div>
+        <div class="ord-updates-grid">
+          <div class="ord-update-card">
+            <span class="pill pill-lavender" style="width:fit-content">Release · Dec 2026</span>
+            <strong>Unified Workspace Dashboard</strong>
+            <span class="hint">Horizontal pill navigation, Workspace Spotlight, Gantt Project Timeline, Monthly Schedule Calendar, Circular Progress chart, and customizable widgets.</span>
+          </div>
+          <div class="ord-update-card">
+            <span class="pill pill-mint" style="width:fit-content">New Modules</span>
+            <strong>Team Chat, Spreadsheets &amp; Slides</strong>
+            <span class="hint">Full 3-panel Team Chat with channels, DMs, threads &amp; search, plus browser-based Spreadsheets (with formulas) and Presentations.</span>
+          </div>
+          <div class="ord-update-card">
+            <span class="pill pill-neutral" style="width:fit-content">Open Sign Ecosystem</span>
+            <strong>Seamless Link Compatibility</strong>
+            <span class="hint">Previously saved local workspaces and /opensign-collab room URLs open directly inside Ordinary without losing data.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FINAL CTA -->
+      <section class="lp-cta-banner" aria-labelledby="ord-cta-h">
+        <h2 id="ord-cta-h" style="font-family:var(--ord-font-head)">Make work feel simpler.</h2>
+        <p>Bring your team together and get started with Ordinary by Open Sign.</p>
+        <div class="btn-row" style="justify-content:center;margin-top:6px">
+          <button type="button" class="btn btn-primary btn-lg" data-lp-action="create">Create Workspace</button>
+          <button type="button" class="btn btn-secondary btn-lg" data-lp-action="join">Join Workspace</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- STRUCTURED 4-COLUMN FOOTER -->
+    <footer class="lp-footer">
+      <div class="ord-footer-grid">
+        <div class="lp-footer-col">
+          <a class="ord-brand" href="/ordinary" aria-label="Ordinary by Open Sign"><span class="ord-wordmark">ordinary<span class="ord-wordmark-dot">.</span></span>
+          <span class="ord-by-wrap"><span>by</span><img class="ord-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" height="15" /></span></a>
+          <p class="hint" style="margin-top:8px;max-width:30ch">Make extraordinary work feel ordinary. Browser-based team workspace by Open Sign.</p>
+        </div>
+        <div class="lp-footer-col">
+          <span class="lp-footer-title">Product</span>
+          <a href="#story-comm">Team Chat</a>
+          <a href="#story-create">Whiteboard</a>
+          <a href="#story-create">Documents</a>
+          <a href="#story-org">Projects</a>
+          <a href="#story-org">Calendar</a>
+          <a href="#story-collab">Notes &amp; Polls</a>
+          <a href="#story-collab">PDF Annotation</a>
+        </div>
+        <div class="lp-footer-col">
+          <span class="lp-footer-title">Solutions</span>
+          <a href="#solutions">Startups</a>
+          <a href="#solutions">Small Teams</a>
+          <a href="#solutions">Businesses</a>
+          <a href="#solutions">Remote Teams</a>
+        </div>
+        <div class="lp-footer-col">
+          <span class="lp-footer-title">Resources</span>
+          <a href="#whats-new">What's New</a>
+          <a href="#how-it-works">Guides</a>
+          <a href="../articles/index.html">Articles</a>
+          <a href="../contact.html">Help Centre</a>
+        </div>
+        <div class="lp-footer-col">
+          <span class="lp-footer-title">Company</span>
+          <a href="#why-ordinary">About Ordinary</a>
+          <a href="../index.html">Open Sign</a>
+          <a href="../about.html">About Open Sign</a>
+          <a href="../about.html#security">Privacy &amp; Security</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="lp-footer-bottom">
+        <span>&copy; 2026 Ordinary by Open Sign. All rights reserved.</span>
+        <span>Browser-first local storage · Real-time sync requires network connectivity</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       PART D: TRACKPRO-INSPIRED ORDINARY WORKSPACE DASHBOARD & MODULES
+       ===================================================================== -->
+  <div id="workspace-view" class="ord-ws-shell hidden">
+    <div class="ord-ws-canvas">
+      <!-- HORIZONTAL PILL-SHAPED WORKSPACE TOP NAVIGATION -->
+      <header class="ord-top-nav">
+        <div class="ord-top-left">
+          <button type="button" id="btn-back-home" class="ord-brand" title="Back to Ordinary landing page">
+            <span class="ord-wordmark">ordinary<span class="ord-wordmark-dot">.</span></span>
+          <span class="ord-by-wrap"><span>by</span><img class="ord-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" height="15" /></span>
+          </button>
+          <input id="workspace-title-input" class="workspace-title-input" type="text" value="Untitled Workspace" aria-label="Workspace Title" />
+          <button type="button" id="room-code-badge" class="pill pill-lavender" style="border:0;cursor:pointer" title="Click to copy Room Code">CODE</button>
+          <span id="role-badge" class="pill pill-mint">Host</span>
+        </div>
+
+        <!-- Primary Rounded Pill Menu -->
+        <nav class="ord-pill-bar" aria-label="Workspace modules">
+          <button type="button" class="ord-pill-nav active" data-ws-nav="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="ord-pill-nav" data-ws-nav="tasks" data-route-alias="projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="6" height="18" rx="1"/><rect x="10" y="3" width="6" height="12" rx="1"/><rect x="17" y="3" width="4" height="15" rx="1"/></svg>
+            <span>Projects</span>
+          </button>
+          <button type="button" class="ord-pill-nav" data-ws-nav="calendar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Calendar</span>
+          </button>
+          <button type="button" class="ord-pill-nav" data-ws-nav="document">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+            <span>Documents</span>
+          </button>
+          <button type="button" class="ord-pill-nav" data-ws-nav="whiteboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>
+            <span>Whiteboard</span>
+          </button>
+          <button type="button" class="ord-pill-nav" data-ws-nav="meetings" data-route-alias="notes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+            <span>Notes</span>
+          </button>
+
+          <div style="position:relative">
+            <button type="button" class="ord-pill-nav" id="ord-more-pill-btn" aria-haspopup="true">
+              <span>More</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="ord-more-popover" class="ws-popover hidden" style="width:230px;right:0">
+              <div class="ord-mega-title">Create &amp; Collaborate</div>
+              <button type="button" class="ws-pop-item" data-ws-nav="chat"><span>Team Chat</span><span class="tc-unread-pill hidden" id="side-badge-chat">0</span></button>
+              <button type="button" class="ws-pop-item" data-ws-nav="spreadsheets"><span>Spreadsheets</span></button>
+              <button type="button" class="ws-pop-item" data-ws-nav="presentations"><span>Presentations</span></button>
+              <button type="button" class="ws-pop-item" data-ws-nav="polls"><span>Polls &amp; Voting</span><span class="ws-side-badge" id="side-badge-polls">0</span></button>
+              <button type="button" class="ws-pop-item" data-ws-nav="pdf"><span>PDF Annotation</span></button>
+              <button type="button" class="ws-pop-item" data-ws-nav="files"><span>Shared Files</span><span class="ws-side-badge" id="side-badge-files">0</span></button>
+              <button type="button" class="ws-pop-item" data-ws-nav="settings"><span>Workspace Settings</span></button>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Right Circular Action Buttons & Guest Identity -->
+        <div class="ord-top-right">
+          <div style="position:relative">
+            <button type="button" id="ws-notif-btn" class="ord-circle-btn" title="Notifications" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+            <div id="ws-notif-popover" class="ws-popover hidden">
+              <div style="padding:4px 8px;font-size:11.5px;font-weight:700;color:var(--ord-muted)">Session Activity</div>
+              <div id="ws-notif-list" style="display:flex;flex-direction:column;gap:4px"></div>
+            </div>
+          </div>
+
+          <button type="button" class="ord-circle-btn" data-ws-nav="chat" title="Team Chat" aria-label="Open Team Chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span id="top-badge-chat" class="tc-unread-pill hidden" style="position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;font-size:9.5px;padding:0 4px">0</span>
+          </button>
+
+          <button type="button" id="ord-help-btn" class="ord-circle-btn" title="Help &amp; Shortcuts" aria-label="Help">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.3 2.1-2.3 3.4"/><path d="M12 17h.01"/></svg>
+          </button>
+
+          <button type="button" id="ord-settings-top-btn" class="ord-circle-btn" data-ws-nav="settings" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </button>
+
+          <div id="conn-indicator" class="conn-indicator" style="display:none"><span class="conn-dot"></span><span id="conn-label">Local / P2P Ready</span></div>
+          <div id="participant-avatars" class="avatar-stack" style="display:none"></div>
+
+          <button id="btn-open-invite" class="btn btn-primary btn-sm">Share</button>
+          <button id="btn-open-storage" class="btn btn-secondary btn-sm">Backup</button>
+
+          <button type="button" class="ord-user-pill" data-ws-nav="settings" title="Temporary guest identity (click to edit)">
+            <span class="ord-user-av" id="ord-me-av">GU</span>
+            <span id="ord-me-name" style="max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Guest</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="status-banner" class="status-banner hidden"></div>
+
+      <!-- Hidden compatibility hooks for collab-enhance.js -->
+      <span id="side-badge-tasks" class="hidden">0</span>
+      <span id="ws-home-title" class="hidden"></span>
+
+      <!-- MAIN MODULE VIEWPORT -->
+      <main class="workspace-main">
+        <!-- ===============================================================
+             DASHBOARD (#tab-home) — TRACKPRO COMPOSITION
+             =============================================================== -->
+        <section id="tab-home" class="module-panel active" aria-label="Workspace Dashboard">
+          <div class="ord-dash-scroll">
+            <!-- Dashboard Header -->
+            <div class="ord-dash-head">
+              <div>
+                <span class="ord-dash-eyebrow">Your workspace at a glance.</span>
+                <h1 class="ord-dash-title">Workspace Dashboard</h1>
+                <p class="ord-dash-sub">See what's happening across your team.</p>
+              </div>
+              <div class="ord-dash-controls">
+                <div class="ws-search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <input id="ws-search-input" type="search" placeholder="Search workspace..." aria-label="Search workspace" />
+                  <div id="ws-search-popover" class="ws-popover hidden"></div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="ord-customize-btn">Customize</button>
+                <div style="position:relative">
+                  <button type="button" class="btn btn-primary btn-sm" id="ord-dash-add-btn">+ Add New</button>
+                  <div id="ord-add-popover" class="ws-popover hidden" style="width:200px">
+                    <button type="button" class="ws-pop-item" data-ord-add="project"><span>New Project</span></button>
+                    <button type="button" class="ws-pop-item" data-ord-add="task"><span>New Task</span></button>
+                    <button type="button" class="ws-pop-item" data-ord-add="document"><span>New Document</span></button>
+                    <button type="button" class="ws-pop-item" data-ord-add="whiteboard"><span>New Whiteboard</span></button>
+                    <button type="button" class="ws-pop-item" data-ord-add="note"><span>New Note</span></button>
+                    <button type="button" class="ws-pop-item" data-ord-add="meeting"><span>New Meeting</span></button>
+                    <button type="button" class="ws-pop-item" data-ord-add="poll"><span>New Poll</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Real-Data Summary Metrics -->
+            <div class="ord-kpi-row">
+              <button type="button" class="ord-kpi-card" data-ws-jump="tasks">
+                <div><span>Active Projects</span><strong id="ord-kpi-projects">0</strong></div>
+                <span class="ord-kpi-ic lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+              </button>
+              <button type="button" class="ord-kpi-card" data-ws-jump="tasks">
+                <div><span>Pending Tasks</span><strong id="ord-kpi-tasks">0</strong></div>
+                <span class="ord-kpi-ic warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              </button>
+              <button type="button" class="ord-kpi-card" data-ws-jump="calendar">
+                <div><span>Upcoming Meetings</span><strong id="ord-kpi-meetings">0</strong></div>
+                <span class="ord-kpi-ic mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+              </button>
+              <button type="button" class="ord-kpi-card" data-ws-jump="chat">
+                <div><span>Team Activity</span><strong id="ord-kpi-activity">0</strong></div>
+                <span class="ord-kpi-ic pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+              </button>
+            </div>
+
+            <!-- Main 2-Row TrackPro Dashboard Grid -->
+            <div class="ord-dash-mobile-stack" style="display:flex;flex-direction:column;gap:16px">
+              <!-- UPPER ROW (28% Spotlight / 72% Project Timeline) -->
+              <div class="ord-grid-upper">
+                <!-- Widget 1: Lavender Gradient Workspace Spotlight -->
+                <div class="ord-spotlight" id="ord-w-spotlight">
+                  <div>
+                    <span class="ord-spot-tag">Workspace Spotlight</span>
+                    <h2 class="ord-spot-h">What's happening today?</h2>
+                  </div>
+                  <div id="ord-spot-content" style="display:flex;flex-direction:column;gap:12px"></div>
+                </div>
+
+                <!-- Widget 2: Project Timeline -->
+                <div class="ord-widget" id="ord-w-timeline">
+                  <div class="ord-widget-head">
+                    <div>
+                      <span class="ord-widget-title">Project Timeline</span>
+                      <span class="hint" id="ord-tl-range-lbl" style="margin-left:8px"></span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                      <select id="ord-tl-owner-filter" class="select-sm" aria-label="Filter by owner"></select>
+                      <select id="ord-tl-mode" class="select-sm" aria-label="Timeline range">
+                        <option value="week" selected>This Week</option>
+                        <option value="month">This Month</option>
+                      </select>
+                      <button type="button" class="icon-btn-sm" id="ord-tl-prev" aria-label="Previous range">‹</button>
+                      <button type="button" class="icon-btn-sm" id="ord-tl-next" aria-label="Next range">›</button>
+                      <button type="button" class="btn btn-secondary btn-xs" data-ord-add="project">+ Project</button>
+                    </div>
+                  </div>
+                  <div class="ord-tl-scroll">
+                    <div id="ord-tl-grid" class="ord-tl-grid"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- LOWER ROW (36% Calendar / 22% Progress / 42% Team Chat) -->
+              <div class="ord-grid-lower">
+                <!-- Widget 3: My Task Schedule Calendar -->
+                <div class="ord-widget" id="ord-w-calendar">
+                  <div class="ord-widget-head">
+                    <span class="ord-widget-title">My Task Schedule</span>
+                    <div style="display:flex;align-items:center;gap:5px">
+                      <button type="button" class="icon-btn-sm" id="ord-cal-prev" aria-label="Previous month">‹</button>
+                      <strong id="ord-cal-month-lbl" style="font-size:12px;min-width:96px;text-align:center"></strong>
+                      <button type="button" class="icon-btn-sm" id="ord-cal-next" aria-label="Next month">›</button>
+                    </div>
+                  </div>
+                  <div class="ord-cal-weekdays"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+                  <div id="ord-cal-grid" class="ord-cal-days"></div>
+                  <div id="ord-cal-agenda" class="ord-cal-agenda"></div>
+                </div>
+
+                <!-- Widget 4: Project Progress Ring -->
+                <div class="ord-widget" id="ord-w-progress">
+                  <div class="ord-widget-head">
+                    <span class="ord-widget-title">Project Progress</span>
+                  </div>
+                  <div class="ord-ring-wrap" id="ord-progress-click" role="button" tabindex="0" title="Open Projects &amp; Tasks">
+                    <div class="ord-ring-box">
+                      <svg viewBox="0 0 140 140" aria-label="Task completion progress chart">
+                        <circle cx="70" cy="70" r="56" fill="none" stroke="#EFEFF7" stroke-width="13" />
+                        <circle id="ord-seg-done" cx="70" cy="70" r="56" fill="none" stroke="#31B995" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 352" />
+                        <circle id="ord-seg-prog" cx="70" cy="70" r="56" fill="none" stroke="#8176D9" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 352" />
+                        <circle id="ord-seg-pend" cx="70" cy="70" r="56" fill="none" stroke="#EAC36C" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 352" />
+                      </svg>
+                      <div class="ord-ring-center">
+                        <strong id="ord-ring-pct">0%</strong>
+                        <span id="ord-ring-sub">0/0 done</span>
+                      </div>
+                    </div>
+                    <div class="ord-ring-legend">
+                      <div class="ord-leg-row"><span class="ord-leg-left"><span class="ord-leg-dot" style="background:#31B995"></span>Completed</span><strong id="ord-leg-done">0</strong></div>
+                      <div class="ord-leg-row"><span class="ord-leg-left"><span class="ord-leg-dot" style="background:#8176D9"></span>In Progress</span><strong id="ord-leg-prog">0</strong></div>
+                      <div class="ord-leg-row"><span class="ord-leg-left"><span class="ord-leg-dot" style="background:#EAC36C"></span>Pending</span><strong id="ord-leg-pend">0</strong></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Widget 5: Integrated Live Team Chat -->
+                <div class="ord-widget" id="ord-w-chat">
+                  <div class="ord-widget-head">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <span class="ord-widget-title">Team Chat</span>
+                      <select id="ord-dchat-channel" class="select-sm" aria-label="Select chat channel"></select>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-xs" id="ord-dchat-expand">Expand</button>
+                  </div>
+                  <div id="ord-dchat-list" class="ord-dchat-list"></div>
+                  <div class="ord-dchat-composer">
+                    <input id="ord-dchat-input" class="input input-sm" type="text" placeholder="Message channel…" />
+                    <button type="button" class="btn btn-primary btn-sm" id="ord-dchat-send">Send</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customizable Extra Widgets Row -->
+            <div id="ord-extra-widgets" class="ord-extra-widgets"></div>
+          </div>
+        </section>
+
+        <!-- ALL EXISTING WORKING MODULES (PRESERVED 100%) -->
+<section id="tab-chat" class="module-panel" aria-label="Team Chat">
+          <div id="tc-shell" class="tc-shell" data-tc-screen="chat">
+            <!-- PANEL A: CHAT NAVIGATION -->
+            <aside id="tc-nav-panel" class="tc-nav-panel" aria-label="Channels and Direct Messages">
+              <div class="tc-nav-head">
+                <span class="tc-nav-title">Team Chat</span>
+                <div class="tc-nav-acts">
+                  <button type="button" id="tc-new-dm-btn" class="icon-btn" title="New Direct Message" aria-label="New message">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  </button>
+                  <button type="button" id="tc-open-search-btn" class="icon-btn" title="Search Chat" aria-label="Search chat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  </button>
+                  <button type="button" id="tc-nav-more-btn" class="icon-btn" title="Chat options" aria-label="More options">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                  </button>
+                  <div id="tc-nav-more-pop" class="ws-popover hidden" style="width:210px">
+                    <button type="button" class="ws-pop-item" id="tc-more-newch"><span>+ Create Channel</span></button>
+                    <button type="button" class="ws-pop-item" id="tc-more-saved"><span>★ Saved Messages</span></button>
+                    <button type="button" class="ws-pop-item" id="tc-more-notif"><span>🔔 Desktop Alerts</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tc-nav-search-wrap">
+                <input id="tc-nav-search" class="tc-nav-search" type="search" placeholder="Filter channels or people…" aria-label="Filter conversations" />
+              </div>
+
+              <div class="tc-nav-scroll">
+                <div class="tc-group">
+                  <div class="tc-group-head">
+                    <span>Channels</span>
+                    <button type="button" id="tc-new-channel-btn" class="tc-group-add" title="Create channel" aria-label="Create channel">+</button>
+                  </div>
+                  <div id="tc-channels-list"></div>
+                </div>
+
+                <div class="tc-group">
+                  <div class="tc-group-head">
+                    <span>Direct Messages</span>
+                  </div>
+                  <div id="tc-dms-list"></div>
+                </div>
+
+                <div class="tc-group hidden" id="tc-archived-wrap">
+                  <div class="tc-group-head"><span>Archived</span></div>
+                  <div id="tc-archived-list"></div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- PANEL B: MAIN CONVERSATION -->
+            <div id="tc-main-panel" class="tc-main-panel">
+              <header class="tc-conv-head">
+                <div class="tc-conv-head-left">
+                  <button type="button" id="tc-mob-back-btn" class="icon-btn tc-mob-back" aria-label="Back to conversations">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <button type="button" id="tc-toggle-nav-btn" class="icon-btn" title="Toggle channels panel" aria-label="Toggle channels panel">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                  </button>
+                  <div class="tc-conv-heading">
+                    <div class="tc-conv-title-row">
+                      <span id="tc-conv-title" class="tc-conv-title">#general</span>
+                    </div>
+                    <span id="tc-conv-desc" class="tc-conv-desc">General workspace conversations</span>
+                  </div>
+                </div>
+
+                <div class="tc-conv-head-right">
+                  <span id="tc-conn-chip" class="tc-conn-chip">Connected</span>
+                  <button type="button" id="tc-conv-search-btn" class="icon-btn" title="Search in conversation" aria-label="Search conversation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  </button>
+                  <button type="button" id="tc-conv-pinned-btn" class="icon-btn" title="Pinned messages" aria-label="Pinned messages">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                  </button>
+                  <button type="button" id="tc-conv-details-btn" class="icon-btn" title="Conversation details" aria-label="Conversation details">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  </button>
+                </div>
+              </header>
+
+              <!-- Pinned Strip -->
+              <div id="tc-pinned-strip" class="tc-pinned-strip hidden" role="button" tabindex="0">
+                <span id="tc-pinned-strip-txt"></span>
+                <span style="font-weight:600;flex-shrink:0">View pinned →</span>
+              </div>
+
+              <!-- Messages Feed -->
+              <div id="tc-messages" class="tc-messages" role="log" aria-live="polite"></div>
+
+              <!-- Message Composer -->
+              <div class="tc-composer-wrap">
+                <div id="tc-mention-pop" class="tc-mention-pop hidden" role="listbox" aria-label="Mention suggestions"></div>
+                <div id="tc-emoji-pop" class="tc-emoji-pop hidden" role="dialog" aria-label="Emoji picker"></div>
+
+                <div id="tc-composer-ctx" class="tc-composer-ctx hidden">
+                  <span id="tc-composer-ctx-txt"></span>
+                  <button type="button" id="tc-composer-ctx-close" class="icon-btn-sm" aria-label="Cancel">&times;</button>
+                </div>
+
+                <div id="tc-staged-files" class="tc-staged-files"></div>
+
+                <div class="tc-composer-box">
+                  <div id="tc-format-bar" class="tc-format-bar hidden" role="toolbar" aria-label="Text formatting">
+                    <button type="button" class="tool-btn" data-tc-fmt="bold" title="Bold"><b>B</b></button>
+                    <button type="button" class="tool-btn" data-tc-fmt="italic" title="Italic"><i>I</i></button>
+                    <button type="button" class="tool-btn" data-tc-fmt="strike" title="Strikethrough"><s>S</s></button>
+                    <button type="button" class="tool-btn" data-tc-fmt="code" title="Inline code">&lt;/&gt;</button>
+                    <button type="button" class="tool-btn" data-tc-fmt="block" title="Code block">{ }</button>
+                    <button type="button" class="tool-btn" data-tc-fmt="ul" title="Bulleted list">• List</button>
+                    <button type="button" class="tool-btn" data-tc-fmt="ol" title="Numbered list">1. List</button>
+                    <button type="button" class="tool-btn" data-tc-fmt="link" title="Insert link">Link</button>
+                  </div>
+
+                  <textarea id="tc-composer-input" class="tc-composer-input" rows="1" placeholder="Message #general… (Enter to send, Shift+Enter for new line)"></textarea>
+
+                  <div class="tc-composer-foot">
+                    <div class="tc-composer-tools">
+                      <label class="icon-btn file-btn" title="Attach file (PDF, images, DOCX, XLSX, CSV, TXT, ZIP)" aria-label="Attach file">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                        <input id="tc-attach-input" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.xlsx,.csv,.txt,.zip" class="hidden" />
+                      </label>
+                      <button type="button" id="tc-emoji-btn" class="icon-btn" title="Emoji" aria-label="Insert emoji">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+                      </button>
+                      <button type="button" id="tc-mention-btn" class="icon-btn" title="Mention participant (@)" aria-label="Mention">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+                      </button>
+                      <button type="button" id="tc-toggle-fmt-btn" class="icon-btn" title="Formatting toolbar" aria-label="Toggle formatting">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+                      </button>
+                    </div>
+
+                    <button type="button" id="tc-send-btn" class="btn btn-primary btn-sm">Send</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL C: COLLAPSIBLE RIGHT PANEL (Details / Thread / Search / Saved / Pinned) -->
+            <aside id="tc-right-panel" class="tc-right-panel hidden" aria-label="Conversation details and threads">
+              <div class="tc-right-head">
+                <strong id="tc-right-title" style="font-size:14px">Details</strong>
+                <button type="button" id="tc-right-close" class="icon-btn-sm" aria-label="Close panel">&times;</button>
+              </div>
+              <div id="tc-right-body" class="tc-right-body"></div>
+            </aside>
+          </div>
+        </section>
+
+<section id="tab-whiteboard" class="module-panel">
+          <div class="wb-toolbar" id="wb-toolbar">
+            <div class="tool-group">
+              <button class="tool-btn active" data-tool="select" title="Select / Move (V)">↖</button>
+              <button class="tool-btn" data-tool="pan" title="Pan Canvas (Space/H)">✋</button>
+              <button class="tool-btn" data-tool="pen" title="Pen (P)">✒</button>
+              <button class="tool-btn" data-tool="pencil" title="Pencil">✎</button>
+              <button class="tool-btn" data-tool="marker" title="Marker">▬</button>
+              <button class="tool-btn" data-tool="highlighter" title="Highlighter">▨</button>
+              <button class="tool-btn" data-tool="eraser" title="Object Eraser (E)">⌫</button>
+            </div>
+            <div class="tool-divider"></div>
+            <div class="tool-group">
+              <button class="tool-btn" data-tool="rect" title="Rectangle">▭</button>
+              <button class="tool-btn" data-tool="circle" title="Circle / Ellipse">◯</button>
+              <button class="tool-btn" data-tool="diamond" title="Diamond">◇</button>
+              <button class="tool-btn" data-tool="arrow" title="Arrow / Connector">↗</button>
+              <button class="tool-btn" data-tool="sticky" title="Sticky Note">Note</button>
+              <button class="tool-btn" data-tool="text" title="Text">T</button>
+              <button class="tool-btn" data-tool="image" title="Insert Image">Img</button>
+              <button class="tool-btn" data-tool="comment" title="Comment Pin">C</button>
+              <button class="tool-btn" data-tool="laser" title="Laser Pointer">•</button>
+            </div>
+            <div class="tool-divider"></div>
+            <div class="tool-group">
+              <input id="wb-color" type="color" value="#191925" title="Stroke / Fill Color" class="color-picker" />
+              <select id="wb-size" class="select-sm" title="Stroke Width">
+                <option value="2">Thin</option>
+                <option value="4" selected>Medium</option>
+                <option value="8">Thick</option>
+                <option value="16">Bold</option>
+              </select>
+              <button id="wb-grid-toggle" class="tool-btn" title="Toggle Background: Dots / Grid / Blank">⊞</button>
+            </div>
+            <div class="tool-divider"></div>
+            <div class="tool-group">
+              <button id="wb-undo" class="tool-btn" title="Undo (Ctrl+Z)">↩</button>
+              <button id="wb-redo" class="tool-btn" title="Redo (Ctrl+Y)">↪</button>
+              <button id="wb-copy" class="tool-btn" title="Duplicate Selected">⧉</button>
+              <button id="wb-delete" class="tool-btn" title="Delete Selected">Del</button>
+              <button id="wb-clear" class="tool-btn text-danger" title="Clear Board">✕</button>
+            </div>
+            <div class="tool-divider"></div>
+            <div class="tool-group">
+              <button id="wb-export-png" class="btn btn-secondary btn-xs">PNG</button>
+              <button id="wb-export-jpg" class="btn btn-secondary btn-xs">JPG</button>
+              <button id="wb-export-svg" class="btn btn-secondary btn-xs">SVG</button>
+            </div>
+          </div>
+
+          <div class="wb-stage" id="wb-stage">
+            <canvas id="wb-canvas"></canvas>
+            <div id="remote-cursors" class="remote-cursors"></div>
+            <div class="wb-zoom-controls">
+              <button id="wb-zoom-out" class="icon-btn-sm" aria-label="Zoom out">−</button>
+              <span id="wb-zoom-label">100%</span>
+              <button id="wb-zoom-in" class="icon-btn-sm" aria-label="Zoom in">+</button>
+              <button id="wb-zoom-reset" class="icon-btn-sm" title="Reset View" aria-label="Reset view">⌖</button>
+            </div>
+            <div class="wb-minimap-wrap" title="Canvas Mini-Map">
+              <canvas id="wb-minimap" width="150" height="96"></canvas>
+            </div>
+
+            <!-- Mobile Floating Whiteboard Quick Toolbar -->
+            <div class="wb-mob-dock" aria-label="Mobile drawing tools">
+              <button type="button" class="tool-btn" data-mob-wb-tool="select" aria-label="Select">↖</button>
+              <button type="button" class="tool-btn" data-mob-wb-tool="pen" aria-label="Draw">✒</button>
+              <button type="button" class="tool-btn" data-mob-wb-tool="sticky" aria-label="Sticky">Note</button>
+              <button type="button" class="tool-btn" id="wb-mob-undo" aria-label="Undo">↩</button>
+              <button type="button" class="tool-btn" id="wb-mob-redo" aria-label="Redo">↪</button>
+              <button type="button" class="btn btn-primary btn-xs" id="wb-mob-expand-tools">Tools</button>
+            </div>
+
+            <input id="wb-image-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+          </div>
+        </section>
+
+<section id="tab-document" class="module-panel">
+          <div class="doc-layout">
+            <div class="doc-main">
+              <div class="doc-toolbar">
+                <button class="tool-btn" data-cmd="formatBlock" data-val="H1">H1</button>
+                <button class="tool-btn" data-cmd="formatBlock" data-val="H2">H2</button>
+                <button class="tool-btn" data-cmd="formatBlock" data-val="P">P</button>
+                <div class="tool-divider"></div>
+                <button class="tool-btn" data-cmd="bold"><b>B</b></button>
+                <button class="tool-btn" data-cmd="italic"><i>I</i></button>
+                <button class="tool-btn" data-cmd="underline"><u>U</u></button>
+                <button class="tool-btn" data-cmd="insertUnorderedList">• List</button>
+                <button class="tool-btn" data-cmd="insertOrderedList">1. List</button>
+                <div class="tool-divider"></div>
+                <button id="doc-insert-table" class="btn btn-secondary btn-xs">+ Table</button>
+                <button id="doc-insert-link" class="btn btn-secondary btn-xs">+ Link</button>
+                <button id="doc-insert-img" class="btn btn-secondary btn-xs">+ Image</button>
+                <div class="spacer"></div>
+                <span id="doc-word-count" class="hint">0 words</span>
+                <button type="button" id="doc-toggle-comments" class="btn btn-secondary btn-xs">Comments</button>
+                <button id="doc-export-docx" class="btn btn-secondary btn-xs">DOC</button>
+                <button id="doc-export-pdf" class="btn btn-primary btn-xs">PDF</button>
+              </div>
+              <div class="doc-page-wrap">
+                <div id="doc-editor" class="doc-editor" contenteditable="true" spellcheck="true">
+                  <h1>Workspace Document</h1>
+                  <p>Start typing here. Edits are automatically saved to IndexedDB and synchronized across connected peers.</p>
+                </div>
+              </div>
+            </div>
+            <aside class="doc-sidebar" id="doc-sidebar">
+              <div class="sidebar-header">
+                <h3 style="font-size:14px">Comments</h3>
+                <button type="button" id="doc-close-comments" class="icon-btn-sm" aria-label="Close comments">&times;</button>
+              </div>
+              <div id="doc-comments-list" class="comments-list"></div>
+              <div class="comment-composer">
+                <input id="doc-comment-input" class="input input-sm" type="text" placeholder="Add a comment..." />
+                <button id="btn-add-doc-comment" class="btn btn-primary btn-sm">Post</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+<section id="tab-tasks" class="module-panel">
+          <div class="panel-scroll">
+            <div class="section-header-bar">
+              <div>
+                <h2 style="font-size:19px">Projects &amp; Kanban Tasks</h2>
+                <p class="hint">Track milestones, move tasks across stages, and assign to active participants.</p>
+              </div>
+              <div class="btn-row">
+                <button id="btn-new-milestone" class="btn btn-secondary btn-sm">+ Milestone</button>
+                <button id="btn-new-task" class="btn btn-primary btn-sm">+ New Task</button>
+              </div>
+            </div>
+
+            <div class="card project-overview-card">
+              <div class="project-meta-grid">
+                <div>
+                  <label class="field-label" for="proj-name">Project Name</label>
+                  <input id="proj-name" class="input input-sm" type="text" value="Browser-First Launch" />
+                </div>
+                <div>
+                  <label class="field-label" for="proj-status">Status</label>
+                  <select id="proj-status" class="input input-sm">
+                    <option value="Planning">Planning</option>
+                    <option value="In Progress" selected>In Progress</option>
+                    <option value="At Risk">At Risk</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="proj-date">Target Date</label>
+                  <input id="proj-date" class="input input-sm" type="date" />
+                </div>
+              </div>
+              <div class="milestones-bar" id="milestones-list"></div>
+            </div>
+
+            <div class="kanban-board" id="kanban-board">
+              <div class="kanban-col" data-status="backlog">
+                <div class="kanban-col-head"><span>Backlog</span><span class="count-badge" id="cnt-backlog">0</span></div>
+                <div class="kanban-cards" data-status="backlog"></div>
+              </div>
+              <div class="kanban-col" data-status="inprogress">
+                <div class="kanban-col-head"><span>In Progress</span><span class="count-badge" id="cnt-inprogress">0</span></div>
+                <div class="kanban-cards" data-status="inprogress"></div>
+              </div>
+              <div class="kanban-col" data-status="review">
+                <div class="kanban-col-head"><span>Review</span><span class="count-badge" id="cnt-review">0</span></div>
+                <div class="kanban-cards" data-status="review"></div>
+              </div>
+              <div class="kanban-col" data-status="done">
+                <div class="kanban-col-head"><span>Done</span><span class="count-badge" id="cnt-done">0</span></div>
+                <div class="kanban-cards" data-status="done"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+<section id="tab-meetings" class="module-panel">
+          <div class="panel-scroll">
+            <div class="card meeting-card" style="max-width:860px;margin:0 auto">
+              <div class="card-header-row" style="flex-wrap:wrap">
+                <div>
+                  <h2 style="font-size:19px">Notes &amp; Meeting Minutes</h2>
+                  <p class="hint">Shared agenda, live discussion notes, decisions, and action checklist.</p>
+                </div>
+                <button id="btn-export-notes" class="btn btn-secondary btn-sm">Export Markdown</button>
+              </div>
+              <div class="form-stack">
+                <label class="field-label" for="meet-agenda">Meeting Agenda</label>
+                <textarea id="meet-agenda" class="textarea" rows="3" placeholder="1. Review goals&#10;2. Blockers"></textarea>
+
+                <label class="field-label" for="meet-notes">Shared Notes</label>
+                <textarea id="meet-notes" class="textarea" rows="6" placeholder="Capture live discussion points..."></textarea>
+
+                <label class="field-label" for="meet-decisions">Key Decisions</label>
+                <textarea id="meet-decisions" class="textarea" rows="3" placeholder="Document agreed decisions..."></textarea>
+
+                <label class="field-label">Action Items</label>
+                <div id="action-items-list" class="action-items-list"></div>
+                <div class="inline-add">
+                  <input id="action-item-input" class="input input-sm" type="text" placeholder="Add action item (e.g. @Alex finalize deck)" />
+                  <button id="btn-add-action" class="btn btn-primary btn-sm">Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+<section id="tab-polls" class="module-panel">
+          <div class="panel-scroll">
+            <div class="card polls-card" style="max-width:760px;margin:0 auto">
+              <div class="card-header-row">
+                <div>
+                  <h2 style="font-size:19px">Polls &amp; Anonymous Voting</h2>
+                  <p class="hint">Collect team votes and priority scores in real time.</p>
+                </div>
+                <button id="btn-create-poll-toggle" class="btn btn-primary btn-sm">+ New Poll</button>
+              </div>
+
+              <div id="poll-creator" class="poll-creator hidden">
+                <input id="poll-question" class="input input-sm" type="text" placeholder="Poll question..." />
+                <select id="poll-type" class="input input-sm">
+                  <option value="single">Multiple Choice (Single Vote)</option>
+                  <option value="ranking">Ranking / Priority Score</option>
+                </select>
+                <input id="poll-options" class="input input-sm" type="text" placeholder="Options comma-separated (e.g. Option A, Option B, Option C)" />
+                <div class="btn-row">
+                  <button id="btn-save-poll" class="btn btn-primary btn-sm">Launch Poll</button>
+                  <button id="btn-cancel-poll" class="btn btn-ghost btn-sm">Cancel</button>
+                </div>
+              </div>
+
+              <div id="polls-list" class="polls-list"></div>
+            </div>
+          </div>
+        </section>
+
+<section id="tab-files" class="module-panel">
+          <div class="panel-scroll">
+            <div class="section-header-bar">
+              <div>
+                <h2 style="font-size:19px">Shared Workspace Files</h2>
+                <p class="hint">Store reference files locally in IndexedDB and share with connected peers (max 5 MB/file).</p>
+              </div>
+              <label class="btn btn-primary btn-sm file-btn">
+                + Upload File
+                <input id="ws-file-upload" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.svg,.txt,.csv,.json" class="hidden" />
+              </label>
+            </div>
+            <div id="ws-files-grid" class="files-grid">
+              <div class="empty-state" style="grid-column:1/-1">No files added to this workspace yet.</div>
+            </div>
+          </div>
+        </section>
+
+<section id="tab-pdf" class="module-panel">
+          <div class="pdf-toolbar">
+            <label class="btn btn-primary btn-xs file-btn">
+              Import Local PDF
+              <input id="pdf-file-input" type="file" accept="application/pdf" class="hidden" />
+            </label>
+            <button id="pdf-load-sample" class="btn btn-secondary btn-xs">Load Sample PDF</button>
+            <div class="tool-divider"></div>
+            <button class="tool-btn pdf-tool active" data-pdftool="highlight" title="Highlight">Hi</button>
+            <button class="tool-btn pdf-tool" data-pdftool="draw" title="Freehand Draw">✒</button>
+            <button class="tool-btn pdf-tool" data-pdftool="arrow" title="Arrow">↗</button>
+            <button class="tool-btn pdf-tool" data-pdftool="text" title="Text Note">T</button>
+            <button class="tool-btn pdf-tool" data-pdftool="comment" title="Comment">C</button>
+            <input id="pdf-color" type="color" value="#8176D9" class="color-picker" />
+            <button id="pdf-undo" class="tool-btn" title="Undo Annotation">↩</button>
+            <div class="spacer"></div>
+            <div class="pdf-pager">
+              <button id="pdf-prev" class="icon-btn-sm" aria-label="Previous page">‹</button>
+              <span id="pdf-page-label">0 / 0</span>
+              <button id="pdf-next" class="icon-btn-sm" aria-label="Next page">›</button>
+            </div>
+            <button id="pdf-export" class="btn btn-accent btn-xs">Export PDF</button>
+          </div>
+          <div class="pdf-stage" id="pdf-stage">
+            <div class="pdf-canvas-wrap" id="pdf-canvas-wrap">
+              <canvas id="pdf-render-canvas" width="0" height="0"></canvas>
+              <canvas id="pdf-annot-canvas" width="0" height="0"></canvas>
+              <div id="pdf-empty-msg" class="empty-state">
+                Import a local PDF file (never uploaded to any server) or click <b>Load Sample PDF</b> to start annotating.
+              </div>
+            </div>
+          </div>
+        </section>
+
+<section id="tab-settings" class="module-panel">
+          <div class="panel-scroll">
+            <div class="card" style="max-width:640px;margin:0 auto">
+              <h2 style="font-size:19px;margin-bottom:4px">Session &amp; Workspace Settings</h2>
+              <p class="hint" style="margin-bottom:16px">Temporary session identity, local IndexedDB storage, and export controls.</p>
+              <div class="form-stack">
+                <div>
+                  <label class="field-label" for="ws-set-display-name">Your Session Display Name</label>
+                  <div class="inline-add">
+                    <input id="ws-set-display-name" class="input input-sm" type="text" maxlength="40" />
+                    <button type="button" id="ws-set-save-name" class="btn btn-primary btn-sm">Update Name</button>
+                  </div>
+                </div>
+                <hr class="divider" />
+                <div class="btn-row">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('btn-open-invite').click()">Invite &amp; Room Permissions</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('btn-open-storage').click()">Export / Import Backup</button>
+                  <button type="button" class="btn btn-danger-soft btn-sm" onclick="document.getElementById('btn-delete-ws').click()">Delete Local Workspace</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEW MODULE: FULL WORKSPACE CALENDAR (#tab-calendar) -->
+        <section id="tab-calendar" class="module-panel" aria-label="Workspace Calendar">
+          <div class="panel-scroll">
+            <div class="card" style="max-width:920px;margin:0 auto">
+              <div class="card-header-row" style="flex-wrap:wrap">
+                <div>
+                  <h2 style="font-family:var(--ord-font-head);font-size:20px">Workspace Calendar</h2>
+                  <p class="hint">Track task deadlines and schedule team meetings on a shared monthly view.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <button type="button" class="icon-btn-sm" id="ord-fullcal-prev">‹</button>
+                  <strong id="ord-fullcal-lbl" style="min-width:130px;text-align:center"></strong>
+                  <button type="button" class="icon-btn-sm" id="ord-fullcal-next">›</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="ord-fullcal-add-meet">+ Schedule Meeting</button>
+                </div>
+              </div>
+              <div class="ord-cal-weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              <div id="ord-fullcal-grid" class="ord-cal-days" style="gap:8px;margin-top:6px"></div>
+              <div id="ord-fullcal-agenda" class="ord-cal-agenda" style="margin-top:16px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEW MODULE: COLLABORATIVE SPREADSHEETS (#tab-spreadsheets) -->
+        <section id="tab-spreadsheets" class="module-panel" aria-label="Spreadsheets">
+          <div class="panel-scroll" style="display:flex;flex-direction:column;gap:14px">
+            <div class="section-header-bar" style="margin-bottom:0">
+              <div>
+                <h2 style="font-family:var(--ord-font-head);font-size:20px">Workspace Spreadsheet</h2>
+                <p class="hint">Supports basic formulas like <code>=SUM(E1:E2)</code>, <code>=AVG(C1:C3)</code>, and <code>=C1*D1</code>.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="ord-sheet-add-row">+ Row</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="ord-sheet-add-col">+ Column</button>
+                <button type="button" class="btn btn-primary btn-sm" id="ord-sheet-export-csv">Export CSV</button>
+              </div>
+            </div>
+            <div class="ord-sheet-wrap">
+              <table id="ord-sheet-table" class="ord-sheet-table"></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEW MODULE: PRESENTATIONS (#tab-presentations) -->
+        <section id="tab-presentations" class="module-panel" aria-label="Presentations">
+          <div class="panel-scroll" style="display:flex;flex-direction:column;gap:14px">
+            <div class="section-header-bar" style="margin-bottom:0">
+              <div>
+                <h2 style="font-family:var(--ord-font-head);font-size:20px">Presentations</h2>
+                <p class="hint">Build clean slide decks directly inside your Ordinary workspace.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="ord-slide-add">+ New Slide</button>
+                <button type="button" class="btn btn-ghost btn-sm text-danger" id="ord-slide-del">Delete Slide</button>
+                <button type="button" class="btn btn-primary btn-sm" id="ord-slide-present">Present Fullscreen</button>
+              </div>
+            </div>
+            <div class="ord-slides-layout">
+              <div id="ord-slides-rail" class="ord-slides-rail"></div>
+              <div id="ord-slide-stage" class="ord-slide-stage">
+                <input id="ord-slide-title" class="input" type="text" placeholder="Slide heading…" style="font-family:var(--ord-font-head);font-size:24px;font-weight:800;height:48px" />
+                <input id="ord-slide-sub" class="input" type="text" placeholder="Subtitle or presenter note…" />
+                <textarea id="ord-slide-bullets" class="textarea" rows="7" placeholder="One talking point per line…"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- DEDICATED MOBILE BOTTOM NAVIGATION (5 DESTINATIONS: HOME, PROJECTS, CHAT, CALENDAR, MORE) -->
+    <nav class="ws-mobile-nav" aria-label="Mobile workspace navigation">
+      <button type="button" class="ws-mob-nav-btn active" data-ws-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="ws-mob-nav-btn" data-ws-nav="tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="6" height="18" rx="1"/><rect x="10" y="3" width="6" height="12" rx="1"/><rect x="17" y="3" width="4" height="15" rx="1"/></svg>
+        <span>Projects</span>
+      </button>
+      <button type="button" class="ws-mob-nav-btn" data-ws-nav="chat" style="position:relative">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        <span>Chat</span>
+        <span id="mob-badge-chat" class="tc-unread-pill hidden" style="position:absolute;top:2px;right:8px;min-width:16px;height:16px;font-size:9.5px;padding:0 4px">0</span>
+      </button>
+      <button type="button" class="ws-mob-nav-btn" data-ws-nav="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Calendar</span>
+      </button>
+      <button type="button" class="ws-mob-nav-btn" id="ws-mob-more-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg>
+        <span>More</span>
+      </button>
+    </nav>
+
+    <!-- MOBILE "MORE" BOTTOM SHEET (ALL SECONDARY MODULES) -->
+    <div id="ws-more-sheet" class="ws-sheet-overlay hidden" role="dialog" aria-label="More workspace modules">
+      <div class="ws-sheet-card">
+        <div class="ws-sheet-handle"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <strong style="font-size:15px">Ordinary Tools</strong>
+          <button type="button" id="ws-more-close" class="icon-btn-sm" aria-label="Close">&times;</button>
+        </div>
+        <div class="ws-more-grid">
+          <button type="button" class="ws-more-tile" data-ws-nav="whiteboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/></svg><span>Whiteboard</span></button>
+          <button type="button" class="ws-more-tile" data-ws-nav="document"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/></svg><span>Documents</span></button>
+          <button type="button" class="ws-more-tile" data-ws-nav="spreadsheets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Spreadsheets</span></button>
+          <button type="button" class="ws-more-tile" data-ws-nav="presentations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 21 4-4 4 4"/></svg><span>Slides</span></button>
+          <button type="button" class="ws-more-tile" data-ws-nav="meetings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/></svg><span>Notes</span></button>
+          <button type="button" class="ws-more-tile" data-ws-nav="polls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Polls</span></button>
+          <button type="button" class="ws-more-tile" data-ws-nav="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 19 7-7 3 3-7 7-3-3z"/></svg><span>PDF Review</span></button>
+          <button type="button" class="ws-more-tile" data-ws-nav="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/></svg><span>Files</span></button>
+          <button type="button" class="ws-more-tile" data-ws-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></button>
+          <button type="button" class="ws-more-tile" id="ws-more-storage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg><span>Backup</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW ORDINARY MODALS (NEW PROJECT, SCHEDULE MEETING, CUSTOMIZE DASHBOARD, HELP) -->
+  <div id="modal-ord-project" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>New Project</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-ord-project" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <div><label class="field-label" for="ord-prj-name">Project Name</label><input id="ord-prj-name" class="input input-sm" type="text" placeholder="e.g. Mobile App Revamp" /></div>
+        <div><label class="field-label" for="ord-prj-owner">Project Owner</label><input id="ord-prj-owner" class="input input-sm" type="text" placeholder="Owner name" /></div>
+        <div class="two-col">
+          <div><label class="field-label" for="ord-prj-start">Start Date</label><input id="ord-prj-start" class="input input-sm" type="date" /></div>
+          <div><label class="field-label" for="ord-prj-end">End Date</label><input id="ord-prj-end" class="input input-sm" type="date" /></div>
+        </div>
+        <div>
+          <label class="field-label" for="ord-prj-status">Status</label>
+          <select id="ord-prj-status" class="input input-sm">
+            <option value="Planned">Planned</option>
+            <option value="In Progress" selected>In Progress</option>
+            <option value="At Risk">At Risk</option>
+            <option value="Review">Review</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <button type="button" id="ord-prj-save-btn" class="btn btn-primary btn-full mt-8">Add to Project Timeline</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-ord-meeting" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Schedule Meeting</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-ord-meeting" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <div><label class="field-label" for="ord-meet-title">Meeting Title</label><input id="ord-meet-title" class="input input-sm" type="text" placeholder="e.g. Team Planning Meeting" /></div>
+        <div class="two-col">
+          <div><label class="field-label" for="ord-meet-date">Date</label><input id="ord-meet-date" class="input input-sm" type="date" /></div>
+          <div><label class="field-label" for="ord-meet-time">Time</label><input id="ord-meet-time" class="input input-sm" type="time" /></div>
+        </div>
+        <button type="button" id="ord-meet-save-btn" class="btn btn-primary btn-full mt-8">Add to Schedule</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-ord-customize" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Customize Dashboard Widgets</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-ord-customize" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body form-stack" id="ord-cust-list"></div>
+    </div>
+  </div>
+
+  <div id="modal-ord-help" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Ordinary by Open Sign — Quick Guide</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-ord-help" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <p class="hint"><strong>Local-First Storage:</strong> All boards, tasks, docs, notes, sheets, slides and chat messages autosave locally in your browser's IndexedDB.</p>
+        <p class="hint"><strong>Live Collaboration:</strong> Click <strong>Share</strong> to invite teammates with a room link, code, or QR code (BroadcastChannel across local tabs &amp; direct WebRTC P2P across devices).</p>
+        <p class="hint"><strong>Keyboard:</strong> Press <code>Enter</code> to send chat messages, <code>Shift+Enter</code> for a new line, and <code>Ctrl+Z</code> to undo on the Whiteboard.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-invite" class="modal-overlay hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>Invite &amp; Peer-to-Peer Room</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-invite" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="invite-grid">
+          <div>
+            <label class="field-label">Invitation Link (private content stays out of URL)</label>
+            <div class="inline-add">
+              <input id="invite-link-input" class="input input-sm" type="text" readonly />
+              <button id="btn-copy-link" class="btn btn-primary btn-sm">Copy</button>
+            </div>
+            <label class="field-label mt-12">Room Code</label>
+            <div class="inline-add">
+              <input id="invite-code-input" class="input input-sm" type="text" readonly />
+              <button id="btn-copy-code" class="btn btn-secondary btn-sm">Copy</button>
+            </div>
+            <div class="host-controls mt-12" id="host-controls">
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-lock-room" />
+                <span>Lock room (block new participants)</span>
+              </label>
+              <button id="btn-follow-toggle" class="btn btn-secondary btn-xs mt-8">Follow Host Viewport: Off</button>
+            </div>
+          </div>
+          <div class="qr-box">
+            <div id="qr-container"></div>
+            <span class="hint">Scan to join</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <h4 style="font-size:14px">Participants</h4>
+        <div id="participants-modal-list" class="participants-list"></div>
+        <hr class="divider" />
+
+        <details class="p2p-details">
+          <summary>Direct Cross-Device WebRTC P2P Handshake (Zero-Server Signaling)</summary>
+          <p class="hint mt-8">
+            Same-browser tabs sync automatically via <code>BroadcastChannel</code>. Connect two separate devices peer-to-peer by exchanging the SDP Offer/Answer below. No server relays or stores your workspace data.
+          </p>
+          <div class="p2p-grid mt-8">
+            <div class="btn-row">
+              <button id="btn-rtc-create-offer" class="btn btn-secondary btn-xs">1. Create Offer</button>
+              <button id="btn-rtc-accept-offer" class="btn btn-secondary btn-xs">2. Accept Offer &amp; Answer</button>
+              <button id="btn-rtc-accept-answer" class="btn btn-primary btn-xs">3. Connect</button>
+            </div>
+            <textarea id="rtc-sdp-box" class="textarea mt-8" rows="4" placeholder="Paste or copy WebRTC SDP Offer/Answer JSON here..."></textarea>
+            <div id="rtc-status-text" class="hint mt-8">WebRTC DataChannel: Idle</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-storage" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Local Storage &amp; Portability</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-storage" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">
+          Your workspace is saved locally in your browser's <b>IndexedDB</b>. Export a JSON file anytime for a portable backup.
+        </p>
+        <div class="storage-actions mt-12">
+          <button id="btn-save-now" class="btn btn-primary btn-sm">Save Snapshot Now</button>
+          <button id="btn-duplicate-ws" class="btn btn-secondary btn-sm">Duplicate Workspace</button>
+          <button id="btn-export-json" class="btn btn-accent btn-sm">Export Workspace (.json)</button>
+          <button id="btn-export-zip" class="btn btn-secondary btn-sm">Export Bundle (.zip)</button>
+          <label class="btn btn-secondary btn-sm file-btn">
+            Import Workspace (.json)
+            <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="btn-delete-ws" class="btn btn-ghost btn-sm text-danger">Delete Local Workspace</button>
+        </div>
+        <div id="last-saved-info" class="hint mt-12">Auto-save enabled.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-task" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create Task</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-task" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <label class="field-label" for="task-title-in">Title</label>
+        <input id="task-title-in" class="input input-sm" type="text" placeholder="Task title" />
+        <label class="field-label" for="task-desc-in">Description</label>
+        <textarea id="task-desc-in" class="textarea" rows="2" placeholder="Details..."></textarea>
+        <div class="two-col">
+          <div>
+            <label class="field-label" for="task-prio-in">Priority</label>
+            <select id="task-prio-in" class="input input-sm">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="task-due-in">Due Date</label>
+            <input id="task-due-in" class="input input-sm" type="date" />
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <label class="field-label" for="task-assignee-in">Assignee</label>
+            <input id="task-assignee-in" class="input input-sm" type="text" placeholder="Participant name" />
+          </div>
+          <div>
+            <label class="field-label" for="task-labels-in">Labels (comma-separated)</label>
+            <input id="task-labels-in" class="input input-sm" type="text" placeholder="design, urgent" />
+          </div>
+        </div>
+        <label class="field-label" for="task-check-in">Checklist Items (one per line)</label>
+        <textarea id="task-check-in" class="textarea" rows="3" placeholder="Subtask 1&#10;Subtask 2"></textarea>
+        <button id="btn-save-task" class="btn btn-primary btn-full mt-8">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="modal-chat-channel" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="tc-ch-modal-title">Create Channel</h3>
+        <button class="icon-btn-sm modal-close" data-close="modal-chat-channel" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <div>
+          <label class="field-label" for="tc-ch-name">Channel Name</label>
+          <input id="tc-ch-name" class="input input-sm" type="text" placeholder="e.g. design-review" maxlength="32" />
+        </div>
+        <div>
+          <label class="field-label" for="tc-ch-desc">Description</label>
+          <input id="tc-ch-desc" class="input input-sm" type="text" placeholder="What is this channel about?" maxlength="140" />
+        </div>
+        <div>
+          <label class="field-label" for="tc-ch-type">Channel Type</label>
+          <select id="tc-ch-type" class="input input-sm">
+            <option value="public" selected>Public — Visible to everyone in workspace</option>
+            <option value="private">Private — Invited participants only</option>
+            <option value="announcement">Announcement — Host posting only</option>
+          </select>
+        </div>
+        <button type="button" id="tc-ch-save-btn" class="btn btn-primary btn-full mt-8">Create Channel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

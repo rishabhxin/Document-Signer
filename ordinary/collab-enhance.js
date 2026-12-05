@@ -13,6 +13,14 @@
     polls: 'polls',
     files: 'files',
     pdf: 'pdf',
+    calendar: 'calendar',
+    spreadsheets: 'spreadsheets',
+    presentations: 'presentations',
+    dashboard: 'home',
+    calendar: 'calendar',
+    spreadsheets: 'spreadsheets',
+    presentations: 'presentations',
+    slides: 'presentations',
     settings: 'settings',
   };
 
@@ -49,40 +57,40 @@
 
   function parseRoute() {
     const path = window.location.pathname;
-    const mPath = path.match(/\/opensign-collab\/w\/([A-Za-z0-9-]+)(?:\/([a-z-]+))?/i);
+    const mPath = path.match(/\/(?:ordinary|opensign-collab)\/w\/([A-Za-z0-9-]+)(?:\/([a-z-]+))?/i);
     if (mPath) {
       return {
         roomCode: decodeURIComponent(mPath[1]).toUpperCase(),
-        module: SLUG_TO_MODULE[(mPath[2] || '').toLowerCase()] || 'whiteboard',
+        module: SLUG_TO_MODULE[(mPath[2] || '').toLowerCase()] || 'home',
       };
     }
     const mHash = window.location.hash.match(/room=([A-Za-z0-9-]+)(?:&tab=([a-z-]+))?/i);
     if (mHash) {
       return {
         roomCode: decodeURIComponent(mHash[1]).toUpperCase(),
-        module: SLUG_TO_MODULE[(mHash[2] || '').toLowerCase()] || 'whiteboard',
+        module: SLUG_TO_MODULE[(mHash[2] || '').toLowerCase()] || 'home',
       };
     }
     return { roomCode: null, module: null };
   }
 
   function buildRouteUrl(roomCode, mod) {
-    const slug = MODULE_TO_SLUG[mod] || 'whiteboard';
+    const slug = MODULE_TO_SLUG[mod] || 'home';
     if (isHttpCleanRouting()) {
-      return `/opensign-collab/w/${encodeURIComponent(roomCode)}/${slug}`;
+      return `/ordinary/w/${encodeURIComponent(roomCode)}/${slug}`;
     }
     return `${window.location.pathname}#room=${encodeURIComponent(roomCode)}&tab=${slug}`;
   }
 
   function buildInviteUrl(roomCode) {
     if (isHttpCleanRouting()) {
-      return `${window.location.origin}/opensign-collab/w/${encodeURIComponent(roomCode)}`;
+      return `${window.location.origin}/ordinary/w/${encodeURIComponent(roomCode)}`;
     }
     return `${window.location.origin}${window.location.pathname}#room=${encodeURIComponent(roomCode)}`;
   }
 
   function switchModule(modName, { pushUrl = true, routeAlias = null } = {}) {
-    const mod = SLUG_TO_MODULE[modName] || modName || 'whiteboard';
+    const mod = SLUG_TO_MODULE[modName] || modName || 'home';
     const targetPanel = $('tab-' + mod);
     if (!targetPanel) return;
 
@@ -101,6 +109,7 @@
     // Close overlays on navigation
     closeTabletDrawer();
     $('ws-more-sheet')?.classList.add('hidden');
+    $('ord-more-popover')?.classList.add('hidden');
 
     // Push clean URL if inside a room
     const core = window.__osCollabCore;
@@ -114,8 +123,9 @@
 
     if (mod === 'whiteboard') {
       setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
-    } else if (mod === 'home') {
+    } else if (mod === 'home' || mod === 'calendar' || mod === 'spreadsheets' || mod === 'presentations') {
       refreshHomeAndBadges();
+      window.__osOrdinary?.renderDashboardAll?.();
     } else if (mod === 'files') {
       renderFilesModule();
     } else if (mod === 'chat') {
@@ -291,16 +301,17 @@
     // Register UI callbacks used by app.js
     window.__osCollabUI = {
       buildInviteUrl,
+      switchModule,
       onEnterRoom: (roomCode) => {
         const parsed = parseRoute();
-        const startMod = parsed.module || 'whiteboard';
+        const startMod = parsed.module || 'home';
         const url = buildRouteUrl(roomCode, startMod);
         history.replaceState({ roomCode, module: startMod }, '', url);
         switchModule(startMod, { pushUrl: false });
         logActivity(`Joined workspace room ${roomCode}`);
       },
       onLeaveRoom: () => {
-        const base = isHttpCleanRouting() ? '/opensign-collab' : window.location.pathname;
+        const base = isHttpCleanRouting() ? '/ordinary' : window.location.pathname;
         history.replaceState({}, '', base);
       },
       refreshAll: () => {
@@ -465,11 +476,11 @@
     window.addEventListener('popstate', () => {
       const route = parseRoute();
       if (route.roomCode && core.getWorkspace()) {
-        switchModule(route.module || 'whiteboard', { pushUrl: false });
+        switchModule(route.module || 'home', { pushUrl: false });
       }
     });
 
-    // Auto-restore active room on browser refresh OR prefill invite code from /opensign-collab/w/:roomId
+    // Auto-restore active room on browser refresh OR prefill invite code from /ordinary/w/:roomId
     (async () => {
       const route = parseRoute();
       if (!route.roomCode) return;
@@ -487,7 +498,7 @@
           const match = allLocal.find((w) => (w.roomCode || '').toUpperCase() === route.roomCode);
           const wsObj = match || core.createDefaultWorkspace(route.roomCode, 'Shared Workspace');
           await core.enterWorkspace(wsObj, prevMe.name || 'Guest', prevMe.role || 'editor');
-          switchModule(route.module || 'whiteboard', { pushUrl: false });
+          switchModule(route.module || 'home', { pushUrl: false });
         } catch (_) {}
       } else {
         // Scroll directly to Join card so invited guest can type display name & join in 1 click

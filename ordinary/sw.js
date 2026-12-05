@@ -1,13 +1,15 @@
-const CACHE_NAME = 'open-sign-collab-v3';
+const CACHE_NAME = 'ordinary-by-opensign-v1';
 const ASSETS = [
-  '/opensign-collab/',
-  '/opensign-collab/index.html',
-  '/opensign-collab/style.css',
-  '/opensign-collab/app.js',
-  '/opensign-collab/collab-enhance.js',
-  '/opensign-collab/team-chat.css',
-  '/opensign-collab/team-chat.js',
-  '/opensign-collab/manifest.json',
+  '/ordinary/',
+  '/ordinary/index.html',
+  '/ordinary/style.css',
+  '/ordinary/team-chat.css',
+  '/ordinary/ordinary.css',
+  '/ordinary/app.js',
+  '/ordinary/collab-enhance.js',
+  '/ordinary/team-chat.js',
+  '/ordinary/ordinary-dashboard.js',
+  '/ordinary/manifest.json',
   '/assets/open%20sign%20logo.png',
   '/assets/fav.png'
 ];
