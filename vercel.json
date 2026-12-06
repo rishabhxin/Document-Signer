@@ -11,6 +11,10 @@
       "destination": "/ordinary/index.html"
     },
     {
+      "source": "/ordinary/whats-new",
+      "destination": "/ordinary/whats-new.html"
+    },
+    {
       "source": "/ordinary/workspace",
       "destination": "/ordinary/index.html"
     },

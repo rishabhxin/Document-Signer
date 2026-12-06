@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="/ordinary/style.css" onerror="this.href='./style.css'" />
   <link rel="stylesheet" href="/ordinary/team-chat.css" onerror="this.href='./team-chat.css'" />
   <link rel="stylesheet" href="/ordinary/ordinary.css" onerror="this.href='./ordinary.css'" />
+  <link rel="stylesheet" href="/ordinary/mega-menu.css" onerror="this.href='./mega-menu.css'" />
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -41,6 +42,7 @@
   <script defer src="/ordinary/collab-enhance.js"></script>
   <script defer src="/ordinary/team-chat.js"></script>
   <script defer src="/ordinary/ordinary-dashboard.js"></script>
+  <script defer src="/ordinary/mega-menu.js"></script>
 
     <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -76,120 +78,78 @@
        PART C: ORDINARY BY OPEN SIGN — PUBLIC LANDING PAGE (/ordinary)
        ===================================================================== -->
   <div id="landing-view" class="landing-view">
-    <header class="ord-lp-header">
-      <div class="ord-lp-header-inner">
-        <a class="ord-brand" href="/ordinary" aria-label="Ordinary by Open Sign home">
-          <span class="ord-wordmark">ordinary<span class="ord-wordmark-dot">.</span></span>
-          <span class="ord-by-wrap"><span>by</span><img class="ord-by-logo" src="/assets/open sign logo.png" onerror="this.onerror=null;this.src='/assets/open sign logo.png'" alt="Open Sign" height="30" /></span>
-        </a>
+    <header id="ord-mm-header" class="ord-mm-header">
+      <div class="ord-mm-header-inner">
+        <div class="ord-mm-left">
+          <a class="ord-brand" href="/ordinary" aria-label="Ordinary by Open Sign home">
+            <span class="ord-wordmark">ordinary<span class="ord-wordmark-dot">.</span></span>
+            <span class="ord-by-wrap"><span>by</span><img class="ord-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" height="15" /></span>
+          </a>
 
-        <nav class="ord-lp-nav" aria-label="Primary">
-          <!-- Product Mega Menu -->
-          <div class="ord-drop">
-            <button type="button" class="ord-drop-btn" aria-expanded="false" aria-haspopup="true">
-              <span>Product</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          <nav class="ord-mm-nav" aria-label="Primary">
+            <button type="button" class="ord-mm-trigger" data-mm-menu="product" aria-expanded="false" aria-haspopup="true" aria-controls="ord-mm-panel">
+              <span>Product</span><svg class="ord-mm-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
-            <div class="ord-drop-menu is-mega" role="menu">
-              <div class="ord-mega-col">
-                <span class="ord-mega-title">Workspace</span>
-                <a class="ord-drop-link" href="#showcase">Overview</a>
-                <a class="ord-drop-link" href="#story-comm">Team Chat</a>
-                <a class="ord-drop-link" href="#story-create">Whiteboard</a>
-                <a class="ord-drop-link" href="#story-create">Documents</a>
-              </div>
-              <div class="ord-mega-col">
-                <span class="ord-mega-title">Plan &amp; Decide</span>
-                <a class="ord-drop-link" href="#story-org">Projects &amp; Tasks</a>
-                <a class="ord-drop-link" href="#story-org">Calendar</a>
-                <a class="ord-drop-link" href="#story-collab">Notes &amp; Meetings</a>
-                <a class="ord-drop-link" href="#story-collab">Polls &amp; Voting</a>
-              </div>
-              <div class="ord-mega-col">
-                <span class="ord-mega-title">Create &amp; Review</span>
-                <a class="ord-drop-link" href="#story-collab">PDF Annotation</a>
-                <a class="ord-drop-link" href="#story-create">Spreadsheets</a>
-                <a class="ord-drop-link" href="#story-create">Presentations</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Solutions Dropdown -->
-          <div class="ord-drop">
-            <button type="button" class="ord-drop-btn" aria-expanded="false" aria-haspopup="true">
-              <span>Solutions</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            <button type="button" class="ord-mm-trigger" data-mm-menu="solutions" aria-expanded="false" aria-haspopup="true" aria-controls="ord-mm-panel">
+              <span>Solutions</span><svg class="ord-mm-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
-            <div class="ord-drop-menu" role="menu">
-              <a class="ord-drop-link" href="#solutions">For Startups</a>
-              <a class="ord-drop-link" href="#solutions">For Small Teams</a>
-              <a class="ord-drop-link" href="#solutions">For Businesses</a>
-              <a class="ord-drop-link" href="#solutions">For Designers</a>
-              <a class="ord-drop-link" href="#solutions">For Developers</a>
-              <a class="ord-drop-link" href="#solutions">For Remote Teams</a>
-              <a class="ord-drop-link" href="#solutions">For Education</a>
-            </div>
-          </div>
-
-          <!-- Resources Dropdown -->
-          <div class="ord-drop">
-            <button type="button" class="ord-drop-btn" aria-expanded="false" aria-haspopup="true">
-              <span>Resources</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            <button type="button" class="ord-mm-trigger" data-mm-menu="resources" aria-expanded="false" aria-haspopup="true" aria-controls="ord-mm-panel">
+              <span>Resources</span><svg class="ord-mm-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
-            <div class="ord-drop-menu" role="menu">
-              <a class="ord-drop-link" href="#whats-new">What's New</a>
-              <a class="ord-drop-link" href="#whats-new">Product Updates</a>
-              <a class="ord-drop-link" href="#how-it-works">Guides &amp; Tutorials</a>
-              <a class="ord-drop-link" href="../articles/index.html">Open Sign Articles</a>
-              <a class="ord-drop-link" href="../contact.html">Help Centre</a>
-            </div>
-          </div>
-
-          <!-- Company Dropdown -->
-          <div class="ord-drop">
-            <button type="button" class="ord-drop-btn" aria-expanded="false" aria-haspopup="true">
-              <span>Company</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            <button type="button" class="ord-mm-trigger" data-mm-menu="whatsNew" aria-expanded="false" aria-haspopup="true" aria-controls="ord-mm-panel">
+              <span>What's New</span><svg class="ord-mm-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
-            <div class="ord-drop-menu" role="menu">
-              <a class="ord-drop-link" href="#why-ordinary">About Ordinary</a>
-              <a class="ord-drop-link" href="../about.html">About Open Sign</a>
-              <a class="ord-drop-link" href="../about.html#security">Privacy &amp; Security</a>
-              <a class="ord-drop-link" href="../contact.html">Contact</a>
-            </div>
-          </div>
-        </nav>
+          </nav>
+        </div>
 
-        <div class="lp-header-actions">
+        <div class="ord-mm-right">
           <span id="landing-offline-badge" class="pill pill-mint" style="display:none">Browser-First</span>
-          <button type="button" class="btn btn-secondary btn-sm" data-lp-action="join">Join a Workspace</button>
-          <button type="button" class="btn btn-primary btn-sm" data-lp-action="create">Create Workspace</button>
+          <button type="button" id="ord-mm-search-btn" class="ord-mm-search-btn" title="Search Ordinary (Ctrl+K)" aria-label="Search Ordinary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button type="button" class="ord-mm-btn-join" data-lp-action="join">Join Workspace</button>
+          <button type="button" class="ord-mm-btn-create" data-lp-action="create">Create Workspace</button>
+          <button type="button" id="lp-mob-menu-btn" class="ord-mm-mob-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ord-mob-nav-overlay">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
         </div>
-
-        <button type="button" id="lp-mob-menu-btn" class="icon-btn lp-mob-toggle" aria-label="Open menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
       </div>
-    </header>
 
-    <!-- Mobile Landing Drawer -->
-    <div id="lp-mob-drawer" class="lp-mob-drawer hidden" role="dialog" aria-label="Ordinary navigation">
-      <div class="lp-mob-drawer-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--ord-border)">
-          <a class="ord-brand" href="/ordinary"><span class="ord-wordmark">ordinary<span class="ord-wordmark-dot">.</span></span>
-          <span class="ord-by-wrap"><span>by</span><img class="ord-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" height="15" /></span></a>
-          <button type="button" id="lp-mob-close-btn" class="icon-btn-sm" aria-label="Close">&times;</button>
+      <!-- Full-Width Mega Menu Dropdown Panel (Hydrated by mega-menu.js) -->
+      <div id="ord-mm-panel" class="ord-mm-panel" role="region" aria-label="Navigation menu panel"></div>
+    </header>
+    <div id="ord-mm-scrim" class="ord-mm-scrim" aria-hidden="true"></div>
+
+    <!-- Mobile Full-Screen Accordion Navigation Drawer -->
+    <div id="ord-mob-nav-overlay" class="ord-mob-nav-overlay hidden" role="dialog" aria-modal="true" aria-label="Ordinary mobile navigation">
+      <div class="ord-mob-nav-head">
+        <a class="ord-brand" href="/ordinary" aria-label="Ordinary by Open Sign">
+          <span class="ord-wordmark">ordinary<span class="ord-wordmark-dot">.</span></span>
+        </a>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button type="button" id="ord-mob-search-btn" class="ord-mm-search-btn" aria-label="Search Ordinary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button type="button" id="ord-mob-nav-close" class="icon-btn-sm" aria-label="Close navigation menu">&times;</button>
         </div>
-        <a class="lp-nav-link" href="#showcase" data-lp-mob-link>Product Overview</a>
-        <a class="lp-nav-link" href="#story-comm" data-lp-mob-link>Communication &amp; Chat</a>
-        <a class="lp-nav-link" href="#story-create" data-lp-mob-link>Whiteboard, Docs &amp; Sheets</a>
-        <a class="lp-nav-link" href="#solutions" data-lp-mob-link>Solutions</a>
-        <a class="lp-nav-link" href="#whats-new" data-lp-mob-link>What's New</a>
-        <a class="lp-nav-link" href="../index.html">Open Sign Tools</a>
-        <div class="spacer"></div>
-        <button type="button" class="btn btn-secondary btn-full" data-lp-action="join">Join a Workspace</button>
-        <button type="button" class="btn btn-primary btn-full" data-lp-action="create">Create a Free Workspace</button>
+      </div>
+      <div id="ord-mob-nav-scroll" class="ord-mob-nav-scroll"></div>
+      <div class="ord-mob-nav-foot">
+        <button type="button" class="ord-mm-btn-join" style="display:inline-flex;align-items:center;justify-content:center;width:100%" data-lp-action="join">Join Workspace</button>
+        <button type="button" class="ord-mm-btn-create" style="width:100%" data-lp-action="create">Create Workspace</button>
+      </div>
+    </div>
+
+    <!-- Search Overlay Modal -->
+    <div id="ord-search-overlay" class="ord-search-overlay hidden" role="dialog" aria-modal="true" aria-label="Search Ordinary">
+      <div class="ord-search-dialog">
+        <div class="ord-search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="ord-search-input" class="ord-search-input" type="search" placeholder="Search features, guides, updates, tools…" autocomplete="off" aria-label="Search Ordinary" />
+          <span class="ord-search-kbd">Esc</span>
+          <button type="button" id="ord-search-close" class="icon-btn-sm" aria-label="Close search">&times;</button>
+        </div>
+        <div id="ord-search-body" class="ord-search-body"></div>
       </div>
     </div>
 

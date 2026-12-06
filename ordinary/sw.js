@@ -1,14 +1,17 @@
-const CACHE_NAME = 'ordinary-by-opensign-v1';
+const CACHE_NAME = 'ordinary-by-opensign-v2';
 const ASSETS = [
   '/ordinary/',
   '/ordinary/index.html',
   '/ordinary/style.css',
   '/ordinary/team-chat.css',
   '/ordinary/ordinary.css',
+  '/ordinary/mega-menu.css',
   '/ordinary/app.js',
   '/ordinary/collab-enhance.js',
   '/ordinary/team-chat.js',
   '/ordinary/ordinary-dashboard.js',
+  '/ordinary/mega-menu.js',
+  '/ordinary/whats-new.html',
   '/ordinary/manifest.json',
   '/assets/open%20sign%20logo.png',
   '/assets/fav.png'

@@ -248,29 +248,6 @@
   };
 
   function initLandingInteractions() {
-    // Accessible Dropdowns on Desktop Header
-    const drops = document.querySelectorAll('.ord-drop');
-    const closeDrops = () => drops.forEach((d) => {
-      d.classList.remove('is-open');
-      d.querySelector('.ord-drop-btn')?.setAttribute('aria-expanded', 'false');
-    });
-
-    drops.forEach((drop) => {
-      const btn = drop.querySelector('.ord-drop-btn');
-      btn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const willOpen = !drop.classList.contains('is-open');
-        closeDrops();
-        if (willOpen) {
-          drop.classList.add('is-open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-
-    document.addEventListener('click', closeDrops);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrops(); });
-
     // Interactive Product Showcase Tabs
     const renderShowcase = (key) => {
       const item = SHOWCASE_DATA[key] || SHOWCASE_DATA.chat;
@@ -303,6 +280,7 @@
     document.querySelectorAll('.ord-sc-tab').forEach((btn) => {
       btn.addEventListener('click', () => renderShowcase(btn.dataset.scTab));
     });
+    window.__ordSelectShowcase = renderShowcase;
     renderShowcase('chat');
   }
 
