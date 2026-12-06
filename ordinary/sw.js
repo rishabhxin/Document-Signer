@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ordinary-by-opensign-v2';
+const CACHE_NAME = 'ordinary-by-opensign-v3';
 const ASSETS = [
   '/ordinary/',
   '/ordinary/index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   '/ordinary/team-chat.css',
   '/ordinary/ordinary.css',
   '/ordinary/mega-menu.css',
+  '/ordinary/ordinary-illustrations.js',
   '/ordinary/app.js',
   '/ordinary/collab-enhance.js',
   '/ordinary/team-chat.js',
