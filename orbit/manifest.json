@@ -1,0 +1,17 @@
+{
+  "name": "Orbit by Open Sign",
+  "short_name": "Orbit HR",
+  "description": "HR work, all in one orbit. Free browser-based HR workspace and 77 HR generators.",
+  "start_url": "/orbit",
+  "scope": "/orbit",
+  "display": "standalone",
+  "background_color": "#F8F6F2",
+  "theme_color": "#E88763",
+  "icons": [
+    {
+      "src": "/assets/fav.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

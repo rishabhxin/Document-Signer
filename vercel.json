@@ -37,6 +37,22 @@
     {
       "source": "/sign/:token",
       "destination": "/sign/index.html"
+    },
+    {
+      "source": "/orbit",
+      "destination": "/orbit/index.html"
+    },
+    {
+      "source": "/orbit/workspace",
+      "destination": "/orbit/index.html"
+    },
+    {
+      "source": "/orbit/generators",
+      "destination": "/orbit/index.html"
+    },
+    {
+      "source": "/orbit/generators/:slug",
+      "destination": "/orbit/index.html"
     }
   ],
   "headers": [

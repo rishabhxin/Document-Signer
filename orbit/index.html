@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Orbit by Open Sign | Free Browser-Based HR Workspace &amp; HR Generators</title>
+  <meta name="description" content="HR work, all in one orbit. Manage employee records, attendance, leave, payroll calculations and 77 HR document generators directly in your browser. Free, local-first, no login required." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#E88763" />
+  <link rel="canonical" href="https://www.opensign.in/orbit" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Orbit by Open Sign" />
+  <meta property="og:title" content="Orbit by Open Sign | Free Browser-Based HR Workspace" />
+  <meta property="og:description" content="All your HR work. One simple workspace. Free, browser-based employee records, attendance, leave, payroll calculations and 77 HR generators." />
+  <meta property="og:url" content="https://www.opensign.in/orbit" />
+  <meta property="og:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Orbit by Open Sign | Free Browser-Based HR Workspace" />
+  <meta name="twitter:description" content="HR work, all in one orbit. No sign-up, no employee logins, 100% free." />
+  <meta name="twitter:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <link rel="shortcut icon" href="/assets/fav.png" type="image/x-icon" />
+  <link rel="icon" href="../assets/fav.png" type="image/png" />
+  <link rel="manifest" href="/orbit/manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/orbit/orbit.css" onerror="this.href='./orbit.css'" />
+
+  <script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script defer src="/orbit/orbit-illustrations.js" onerror="this.src='./orbit-illustrations.js'"></script>
+  <script defer src="/orbit/orbit-engine.js" onerror="this.src='./orbit-engine.js'"></script>
+  <script defer src="/orbit/orbit-generators.js" onerror="this.src='./orbit-generators.js'"></script>
+  <script defer src="/orbit/orbit-mega-menu.js" onerror="this.src='./orbit-mega-menu.js'"></script>
+  <script defer src="/orbit/orbit-app.js" onerror="this.src='./orbit-app.js'"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Orbit by Open Sign",
+    "url": "https://www.opensign.in/orbit",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "description": "Free, browser-based HR workspace bringing employee records, attendance, leave, payroll calculations and 77 HR document generators together with no sign-up required.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Open Sign", "url": "https://www.opensign.in/" }
+  }
+  </script>
+</head>
+<body>
+  <!-- =====================================================================
+       PART A — PUBLIC LANDING PAGE (13 SECTIONS · ZERO LOGIN / ZERO PRICING)
+       ===================================================================== -->
+  <div id="orb-landing-view" class="orb-landing">
+    <header id="orb-mm-header" class="orb-mm-header">
+      <div class="orb-mm-inner-bar">
+        <div class="orb-mm-left">
+          <a class="orb-brand" href="/orbit" aria-label="Orbit by Open Sign home">
+          <span class="orb-wordmark">orbit<span class="orb-wordmark-dot">.</span></span>
+          <span class="orb-by-wrap"><span>by</span><img class="orb-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" height="15" /></span></a>
+
+          <nav class="orb-mm-nav" aria-label="Primary">
+            <button type="button" class="orb-mm-trigger" data-orb-menu="product" aria-expanded="false" aria-haspopup="true"><span>Product</span><svg class="orb-mm-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button type="button" class="orb-mm-trigger" data-orb-menu="tools" aria-expanded="false" aria-haspopup="true"><span>Tools</span><svg class="orb-mm-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button type="button" class="orb-mm-trigger" data-orb-menu="resources" aria-expanded="false" aria-haspopup="true"><span>Resources</span><svg class="orb-mm-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button type="button" class="orb-mm-trigger" data-orb-menu="about" aria-expanded="false" aria-haspopup="true"><span>About</span><svg class="orb-mm-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          </nav>
+        </div>
+
+        <div class="orb-mm-right">
+          <button type="button" class="btn btn-primary btn-sm" data-orb-open="open">Open Workspace</button>
+          <button type="button" id="orb-lp-mob-btn" class="orb-mm-mob-btn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="orb-mm-panel" class="orb-mm-panel" role="region" aria-label="Orbit navigation menu"></div>
+    </header>
+    <div id="orb-mm-scrim" class="orb-mm-scrim" aria-hidden="true"></div>
+
+    <!-- Mobile Landing Drawer -->
+    <div id="orb-mob-lp-drawer" class="orb-mob-lp-drawer hidden" role="dialog" aria-modal="true" aria-label="Mobile menu">
+      <div style="height:64px;padding:0 16px;border-bottom:1px solid var(--orb-border);display:flex;align-items:center;justify-content:space-between">
+        <a class="orb-brand" href="/orbit"><svg class="orb-symbol" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="11.5" stroke="#E88763" stroke-width="2.2"/>
+  <ellipse cx="16" cy="16" rx="14" ry="6" transform="rotate(-28 16 16)" stroke="#C96C4E" stroke-width="1.6"/>
+  <circle cx="16" cy="16" r="3.4" fill="#292722"/>
+  <circle cx="25.2" cy="10.8" r="2.6" fill="#E88763"/>
+</svg><span class="orb-wordmark">orbit<span class="orb-wordmark-dot">.</span></span></a>
+        <button type="button" id="orb-mob-lp-close" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="orb-mob-lp-scroll" style="flex:1;overflow-y:auto;padding:10px 16px"></div>
+      <div style="padding:12px 16px;border-top:1px solid var(--orb-border);background:var(--orb-ws-bg)">
+        <button type="button" class="btn btn-primary btn-full" data-orb-open="open">Open Orbit Workspace</button>
+      </div>
+    </div>
+
+    <main class="orb-lp-main">
+      <!-- SECTION 1: HERO -->
+      <section class="orb-section" id="sec-hero" aria-labelledby="orb-h1">
+        <div class="orb-hero-grid">
+          <div class="orb-hero-copy">
+            <h1 class="orb-h1" id="orb-h1">All your HR work. One simple workspace.</h1>
+            <p class="orb-sub">Manage employee records, attendance, leave, payroll calculations and HR documents without complicated software or employee logins.</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-lg" data-orb-open="open">Open Orbit Workspace</button>
+              <button type="button" class="btn btn-secondary btn-lg" data-orb-open="ws:generators">Explore HR Generators</button>
+            </div>
+            <p class="hint"><strong>Free. Browser-based. No sign-up required.</strong></p>
+          </div>
+          <div id="orb-hero-illus" class="orb-illus-frame"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: VALUE PROPOSITION -->
+      <section class="orb-section" id="sec-value" aria-labelledby="orb-val-h">
+        <h2 class="orb-h2" id="orb-val-h" style="margin-top:10px">Less HR paperwork. More organised work.</h2>
+        <div class="orb-grid-4" style="margin-top:20px">
+          <div class="orb-info-tile" data-orb-open="ws:employees"><strong>Manage employee information</strong><span>Maintain searchable profiles, departments, designations &amp; CSV imports locally.</span></div>
+          <div class="orb-info-tile" data-orb-open="ws:attendance"><strong>Organise attendance and leave</strong><span>Mark daily attendance, track shifts, record leave requests &amp; manage balances.</span></div>
+          <div class="orb-info-tile" data-orb-open="ws:payroll"><strong>Calculate payroll and salary</strong><span>Estimate Indian statutory EPF, ESI, PT, TDS, LOP &amp; download bulk PDF payslips.</span></div>
+          <div class="orb-info-tile" data-orb-open="ws:generators"><strong>Generate HR documents instantly</strong><span>Create offer, appointment, experience &amp; relieving letters in PDF or DOCX.</span></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRODUCT FEATURES (10 CARDS) -->
+      <section class="orb-section" id="sec-features" aria-labelledby="orb-feat-h">
+        <h2 class="orb-h2" id="orb-feat-h" style="margin-top:10px">Everything everyday HR requires under one roof.</h2>
+        <div class="orb-grid-5" style="margin-top:20px">
+          <button type="button" class="orb-info-tile" data-orb-open="ws:employees"><strong>1. Employee Management</strong><span>Directory, 5-tab profiles &amp; org chart</span></button>
+          <button type="button" class="orb-info-tile" data-orb-open="ws:attendance"><strong>2. Attendance Tracking</strong><span>Daily sheet, shifts &amp; overtime</span></button>
+          <button type="button" class="orb-info-tile" data-orb-open="ws:leave"><strong>3. Leave Management</strong><span>Balances, custom policies &amp; holidays</span></button>
+          <button type="button" class="orb-info-tile" data-orb-open="ws:payroll"><strong>4. Payroll Tools</strong><span>Salary runs, statutory &amp; ZIP payslips</span></button>
+          <button type="button" class="orb-info-tile" data-orb-open="ws:generators"><strong>5. HR Document Generators</strong><span>77 letters, forms &amp; calculators</span></button>
+          <button type="button" class="orb-info-tile" data-orb-open="ws:recruitment"><strong>6. Recruitment Tracking</strong><span>Openings &amp; 6-stage candidate board</span></button>
+          <button type="button" class="orb-info-tile" data-orb-open="ws:performance"><strong>7. Performance Management</strong><span>KPI, KRA, goals &amp; appraisals</span></button>
+          <button type="button" class="orb-info-tile" data-orb-open="ws:reports"><strong>8. HR Reports</strong><span>Clean CSV exports for every register</span></button>
+          <button type="button" class="orb-info-tile" data-orb-open="ws:employees"><strong>9. Employee Records</strong><span>Compensation, docs &amp; tenure history</span></button>
+          <button type="button" class="orb-info-tile" data-orb-open="ws:documents"><strong>10. HR Templates</strong><span>Policies, NDAs &amp; saved letters</span></button>
+        </div>
+      </section>
+
+      <!-- SECTION 4: HR GENERATORS (10 FEATURED CARDS + EXPLORE CTA) -->
+      <section class="orb-section" id="sec-generators" aria-labelledby="orb-gen-h">
+        <div class="orb-w-head" style="margin-bottom:18px">
+          <div>
+            <h2 class="orb-h2" id="orb-gen-h" style="margin-top:8px">Every HR document and calculation, ready when you need it.</h2>
+          </div>
+          <button type="button" class="btn btn-primary" data-orb-open="ws:generators">Explore HR Generators →</button>
+        </div>
+
+        <div class="orb-grid-5">
+          <button type="button" class="orb-gen-preview-card" data-orb-open="gen:payslip-generator"><div class="orb-gen-mini-ui"><span class="pill pill-pink" style="width:fit-content;font-size:9px">PDF</span><div style="height:5px;background:#EAE6DE;border-radius:3px;width:82%"></div></div><strong>Payslip Generator</strong><span class="hint">Salary slips with EPF/PT/TDS</span></button>
+          <button type="button" class="orb-gen-preview-card" data-orb-open="gen:bulk-payslip"><div class="orb-gen-mini-ui"><span class="pill pill-peach" style="width:fit-content;font-size:9px">CSV → ZIP</span><div style="height:5px;background:#EAE6DE;border-radius:3px;width:74%"></div></div><strong>Bulk Payslip Generator</strong><span class="hint">Batch PDF slips from CSV</span></button>
+          <button type="button" class="orb-gen-preview-card" data-orb-open="gen:salary-calculator"><div class="orb-gen-mini-ui"><span class="pill pill-sage" style="width:fit-content;font-size:9px">CALC</span><div style="height:5px;background:#E5EEE2;border-radius:3px;width:88%"></div></div><strong>Salary Calculator</strong><span class="hint">Gross, deductions &amp; net pay</span></button>
+          <button type="button" class="orb-gen-preview-card" data-orb-open="gen:ctc-calculator"><div class="orb-gen-mini-ui"><span class="pill pill-sage" style="width:fit-content;font-size:9px">FY 26-27</span><div style="height:5px;background:#E5EEE2;border-radius:3px;width:80%"></div></div><strong>CTC Calculator</strong><span class="hint">Annual CTC to monthly in-hand</span></button>
+          <button type="button" class="orb-gen-preview-card" data-orb-open="gen:offer-letter"><div class="orb-gen-mini-ui"><span class="pill pill-peach" style="width:fit-content;font-size:9px">LETTER</span><div style="height:5px;background:#F8E1D6;border-radius:3px;width:86%"></div></div><strong>Offer Letter Generator</strong><span class="hint">Branded PDF, DOCX &amp; eSign</span></button>
+          <button type="button" class="orb-gen-preview-card" data-orb-open="gen:appointment-letter"><div class="orb-gen-mini-ui"><span class="pill pill-peach" style="width:fit-content;font-size:9px">LETTER</span><div style="height:5px;background:#F8E1D6;border-radius:3px;width:78%"></div></div><strong>Appointment Letter</strong><span class="hint">Probation, terms &amp; CTC</span></button>
+          <button type="button" class="orb-gen-preview-card" data-orb-open="gen:experience-letter"><div class="orb-gen-mini-ui"><span class="pill pill-cream" style="width:fit-content;font-size:9px">CERT</span><div style="height:5px;background:#EAE6DE;border-radius:3px;width:84%"></div></div><strong>Experience Letter</strong><span class="hint">Role &amp; tenure confirmation</span></button>
+          <button type="button" class="orb-gen-preview-card" data-orb-open="gen:relieving-letter"><div class="orb-gen-mini-ui"><span class="pill pill-cream" style="width:fit-content;font-size:9px">EXIT</span><div style="height:5px;background:#EAE6DE;border-radius:3px;width:72%"></div></div><strong>Relieving Letter</strong><span class="hint">Formal handover &amp; LWD</span></button>
+          <button type="button" class="orb-gen-preview-card" data-orb-open="gen:increment-letter"><div class="orb-gen-mini-ui"><span class="pill pill-mustard" style="width:fit-content;font-size:9px">RAISE</span><div style="height:5px;background:#FBF3DE;border-radius:3px;width:80%"></div></div><strong>Increment Letter</strong><span class="hint">Revised CTC &amp; effective date</span></button>
+          <button type="button" class="orb-gen-preview-card" data-orb-open="gen:warning-letter"><div class="orb-gen-mini-ui"><span class="pill pill-danger" style="width:fit-content;font-size:9px">NOTICE</span><div style="height:5px;background:#FCECEB;border-radius:3px;width:76%"></div></div><strong>Warning Letter</strong><span class="hint">Structured HR notice draft</span></button>
+        </div>
+      </section>
+
+      <!-- SECTION 5: EMPLOYEE MANAGEMENT -->
+      <section class="orb-section" id="sec-people">
+        <div class="orb-story-row">
+          <div class="orb-story-copy">
+            <span class="orb-kicker">Employee Management</span>
+            <h2 class="orb-h2">Keep every employee record organised and searchable.</h2>
+            <p class="orb-sub">Store personal details, job roles, departments, compensation, generated documents and employment history locally, with bulk CSV import and export whenever you need it.</p>
+            <button type="button" class="btn btn-peach btn-sm" data-orb-open="ws:employees">Open Employee Directory →</button>
+          </div>
+          <div id="orb-illus-people" class="orb-illus-frame"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: ATTENDANCE & LEAVE -->
+      <section class="orb-section" id="sec-attendance">
+        <div class="orb-story-row is-rev">
+          <div class="orb-story-copy">
+            <span class="orb-kicker" style="background:var(--orb-sage-soft);color:var(--orb-sage-ink)">Attendance &amp; Leave</span>
+            <h2 class="orb-h2">Track daily attendance and leave without employee logins.</h2>
+            <p class="orb-sub">HR marks daily attendance in one clean table, logs shifts and overtime, records leave applications on behalf of staff, tracks balances automatically, and exports monthly sheets.</p>
+            <button type="button" class="btn btn-sage btn-sm" data-orb-open="ws:attendance">Open Attendance Sheet →</button>
+          </div>
+          <div id="orb-illus-att" class="orb-illus-frame"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: PAYROLL -->
+      <section class="orb-section" id="sec-payroll">
+        <div class="orb-story-row">
+          <div class="orb-story-copy">
+            <span class="orb-kicker" style="background:var(--orb-pink);color:var(--orb-pink-ink)">Payroll &amp; Payslips</span>
+            <h2 class="orb-h2">Run monthly salary calculations and export bulk PDF payslips.</h2>
+            <p class="orb-sub">Configure Indian statutory rules (EPF, ESI, PT, TDS, LWF), apply LOP and approved reimbursements, preview net pay estimates, and download individual or bundled ZIP PDF payslips directly.</p>
+            <button type="button" class="btn btn-primary btn-sm" data-orb-open="ws:payroll">Open Payroll Tools →</button>
+          </div>
+          <div id="orb-illus-pay" class="orb-illus-frame"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: CONNECTED HR WORKFLOW -->
+      <section class="orb-section is-cream" id="sec-workflow">
+        <span class="orb-kicker">Connected HR Workflow</span>
+        <h2 class="orb-h2" style="margin-top:10px">One employee record flows across every tool.</h2>
+        <div class="orb-flow-6">
+          <div class="orb-flow-step"><strong>1. Employee Record →</strong><span>Add profile &amp; CTC once</span></div>
+          <div class="orb-flow-step"><strong>2. Attendance →</strong><span>Mark daily shift &amp; OT</span></div>
+          <div class="orb-flow-step"><strong>3. Leave →</strong><span>Update balances &amp; LOP</span></div>
+          <div class="orb-flow-step"><strong>4. Payroll →</strong><span>Calculate net salary</span></div>
+          <div class="orb-flow-step"><strong>5. Payslip →</strong><span>Download PDF / ZIP</span></div>
+          <div class="orb-flow-step"><strong>6. HR Document ✓</strong><span>Generate &amp; eSign letter</span></div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: WHO CAN USE ORBIT? (6 CARDS) -->
+      <section class="orb-section" id="sec-who">
+        <span class="orb-kicker">Built For</span>
+        <h2 class="orb-h2" style="margin-top:10px">Who can use Orbit?</h2>
+        <div class="orb-grid-3" style="margin-top:18px">
+          <div class="orb-info-tile"><strong>HR Professionals</strong><span>Keep employee files, attendance registers and all 77 letter &amp; salary generators in one tab.</span></div>
+          <div class="orb-info-tile"><strong>Small Businesses</strong><span>Run clean monthly payroll estimates and issue formal HR letters with zero software overhead.</span></div>
+          <div class="orb-info-tile"><strong>Startups</strong><span>Create offer letters, appointment contracts and payslips in seconds without seat fees.</span></div>
+          <div class="orb-info-tile"><strong>Founders</strong><span>Manage a growing team cleanly before committing to complex enterprise HR suites.</span></div>
+          <div class="orb-info-tile"><strong>HR Consultants</strong><span>Switch between multiple local client workspaces and export portable JSON backups.</span></div>
+          <div class="orb-info-tile"><strong>Office Administrators</strong><span>Track daily attendance, holidays, leave approvals and expense reimbursements effortlessly.</span></div>
+        </div>
+      </section>
+
+      <!-- SECTION 10: HOW IT WORKS (4 STEPS) -->
+      <section class="orb-section" id="sec-how">
+        <span class="orb-kicker">How It Works</span>
+        <h2 class="orb-h2" style="margin-top:10px">Start managing HR work in under a minute.</h2>
+        <div class="orb-grid-4" style="margin-top:18px">
+          <div class="orb-info-tile"><span class="pill pill-peach" style="width:fit-content">Step 1</span><strong>Open Orbit</strong><span>Launch directly in your browser, no login or email verification.</span></div>
+          <div class="orb-info-tile"><span class="pill pill-peach" style="width:fit-content">Step 2</span><strong>Create your workspace</strong><span>Enter your organisation name, currency and optional logo.</span></div>
+          <div class="orb-info-tile"><span class="pill pill-peach" style="width:fit-content">Step 3</span><strong>Add employee records</strong><span>Add staff individually or import an existing CSV roster.</span></div>
+          <div class="orb-info-tile"><span class="pill pill-sage" style="width:fit-content">Step 4</span><strong>Start managing HR work</strong><span>Mark attendance, run payroll and generate PDF/DOCX documents.</span></div>
+        </div>
+      </section>
+
+      <!-- SECTION 11: BROWSER-FIRST BENEFITS -->
+      <section class="orb-section" id="sec-benefits">
+        <span class="orb-kicker">Browser-First &amp; Transparent</span>
+        <h2 class="orb-h2" style="margin-top:10px">Private, free, and under your control.</h2>
+        <p class="orb-sub" style="margin-top:6px">All employee records, attendance logs, payroll runs and generated documents stay in your browser's local IndexedDB storage. Local storage does not automatically sync across devices, use Export &amp; Restore JSON Backup anytime to move or safeguard your data.</p>
+        <div class="orb-grid-3" style="margin-top:18px">
+          <div class="orb-info-tile"><strong>No Account Required</strong><span>Zero passwords, zero onboarding friction, zero employee accounts.</span></div>
+          <div class="orb-info-tile"><strong>Completely Free</strong><span>All HR modules and all 77 HR generators are unlocked with no paid restrictions.</span></div>
+          <div class="orb-info-tile"><strong>Portable Exports</strong><span>Export CSV registers, PDF/DOCX letters, ZIP payslips and full JSON workspace backups.</span></div>
+        </div>
+      </section>
+
+      <!-- SECTION 12: FAQ (10 EXACT QUESTIONS) -->
+      <section class="orb-section" id="sec-faq">
+        <span class="orb-kicker">Frequently Asked Questions</span>
+        <h2 class="orb-h2" style="margin:10px 0 18px">Common questions about Orbit.</h2>
+        <div class="orb-faq-grid">
+          <details class="orb-faq-item"><summary>Is Orbit free?</summary><p>Yes. Orbit by Open Sign is completely free to use with no subscriptions, upgrade prompts, or locked HR generators.</p></details>
+          <details class="orb-faq-item"><summary>Do I need to sign up?</summary><p>No. Click Open Workspace, enter your organisation name, and start working immediately without creating an account.</p></details>
+          <details class="orb-faq-item"><summary>Can employees log in?</summary><p>No. Orbit is built specifically for HR managers, founders and administrators without the complexity of employee login portals. HR generates and shares payslips and letters directly.</p></details>
+          <details class="orb-faq-item"><summary>Where is my HR data stored?</summary><p>All workspace records are stored locally inside your browser's IndexedDB. Because it is not a cloud server, clearing site data removes local records unless you export a JSON backup first.</p></details>
+          <details class="orb-faq-item"><summary>Can I generate bulk payslips?</summary><p>Yes. Use the Payroll module or the Bulk Payslip Generator to import a CSV or load workspace employees and download individual PDFs or a single ZIP archive.</p></details>
+          <details class="orb-faq-item"><summary>Can I export employee records?</summary><p>Yes. Export Employee Rosters, Attendance Registers, Leave Summaries, Payroll Sheets and full JSON workspace backups with one click.</p></details>
+          <details class="orb-faq-item"><summary>Can I manage multiple departments?</summary><p>Yes. Create unlimited departments and designations, filter the directory by department, and view your Organisation Chart automatically.</p></details>
+          <details class="orb-faq-item"><summary>Does Orbit support Indian payroll calculations?</summary><p>Yes. Orbit provides configurable, date-versioned estimates for EPF, ESI, state Professional Tax, LWF and New/Old regime TDS slabs. Always verify statutory filings before submission.</p></details>
+          <details class="orb-faq-item"><summary>Can I import employee data?</summary><p>Yes. Import employees in bulk via CSV from the Employee Directory, or restore an entire workspace from a previously exported Orbit JSON backup.</p></details>
+          <details class="orb-faq-item"><summary>Can I use Orbit on mobile?</summary><p>Yes. Orbit includes a dedicated mobile bottom navigation bar (Home, Employees, Attendance, Leave, More) with touch-friendly forms and generators.</p></details>
+        </div>
+      </section>
+
+      <!-- SECTION 13: FINAL CTA -->
+      <section class="orb-section is-cream" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px">
+        <span class="orb-kicker">Orbit by Open Sign</span>
+        <h2 class="orb-h2">Your HR workspace is ready.</h2>
+        <p class="orb-sub">Free, browser-based HR management and 77 ready-to-use HR generators, no sign-up required.</p>
+        <button type="button" class="btn btn-primary btn-lg" data-orb-open="open">Open Orbit</button>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="orb-footer">
+      <div class="orb-footer-inner">
+        <div class="orb-footer-col">
+          <a class="orb-brand" href="/orbit">
+          <span class="orb-wordmark">orbit<span class="orb-wordmark-dot">.</span></span>
+          <span class="orb-by-wrap"><span>by</span><img class="orb-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" height="15" /></span></a>
+          <p class="hint" style="margin-top:8px;max-width:30ch">HR work, all in one orbit. Free, local-first browser HR workspace within the Open Sign ecosystem.</p>
+        </div>
+        <div class="orb-footer-col">
+          <span class="orb-footer-title">Workspace</span>
+          <button type="button" data-orb-open="ws:dashboard">HR Dashboard</button>
+          <button type="button" data-orb-open="ws:employees">Employee Management</button>
+          <button type="button" data-orb-open="ws:attendance">Attendance &amp; Shifts</button>
+          <button type="button" data-orb-open="ws:leave">Leave Management</button>
+          <button type="button" data-orb-open="ws:payroll">Payroll Tools</button>
+        </div>
+        <div class="orb-footer-col">
+          <span class="orb-footer-title">HR Generators</span>
+          <button type="button" data-orb-open="gen:payslip-generator">Payslip Generator</button>
+          <button type="button" data-orb-open="gen:bulk-payslip">Bulk Payslip Generator</button>
+          <button type="button" data-orb-open="gen:ctc-calculator">CTC &amp; Salary Calculator</button>
+          <button type="button" data-orb-open="gen:offer-letter">Offer &amp; Appointment Letters</button>
+          <button type="button" data-orb-open="ws:generators">All 77 HR Generators →</button>
+        </div>
+        <div class="orb-footer-col">
+          <span class="orb-footer-title">Resources</span>
+          <a href="../articles/index.html">HR Guides &amp; Articles</a>
+          <a href="../ordinary/index.html">Ordinary by Open Sign</a>
+          <a href="../index.html">Open Sign eSignature</a>
+          <a href="#sec-faq">FAQs</a>
+        </div>
+        <div class="orb-footer-col">
+          <span class="orb-footer-title">Open Sign</span>
+          <a href="../about.html">About Open Sign</a>
+          <a href="../about.html#security">Privacy &amp; Terms</a>
+          <a href="../contact.html">Contact Us</a>
+        </div>
+      </div>
+      <div class="orb-footer-bottom">
+        <span>&copy; 2026 Orbit by Open Sign. Free browser-based HR workspace.</span>
+        <span>Local IndexedDB storage · Export JSON backups anytime</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       FIRST-VISIT LOCAL WORKSPACE SETUP PANEL (NO LOGIN / NO SIGN-UP)
+       ===================================================================== -->
+  <div id="orb-setup-overlay" class="orb-setup-overlay hidden" role="dialog" aria-modal="true" aria-label="Create local Orbit HR workspace">
+    <form id="orb-setup-form" class="orb-setup-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="orb-brand">
+          <span class="orb-wordmark">orbit<span class="orb-wordmark-dot">.</span></span>
+          <span class="orb-by-wrap"><span>by</span><img class="orb-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" height="15" /></span></div>
+        <button type="button" id="setup-cancel-btn" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <div>
+        <h2 style="font-family:var(--orb-font-head);font-size:22px;font-weight:800">Create your local HR workspace</h2>
+        <p class="hint" style="margin-top:4px">No account or login needed. Everything stays privately in this browser's IndexedDB.</p>
+      </div>
+      <div class="two-col">
+        <div><label class="field-label" for="setup-org-name">Organisation Name *</label><input id="setup-org-name" class="input" placeholder="e.g. Studio Kora Pvt. Ltd." required /></div>
+        <div><label class="field-label" for="setup-hr-name">HR Manager / Display Name</label><input id="setup-hr-name" class="input" placeholder="e.g. Meera Kulkarni" /></div>
+        <div><label class="field-label" for="setup-country">Country (Optional)</label><input id="setup-country" class="input" value="India" /></div>
+        <div>
+          <label class="field-label" for="setup-currency">Currency (Optional)</label>
+          <select id="setup-currency" class="select">
+            <option value="INR" selected>INR (₹)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="AED">AED</option>
+            <option value="SGD">SGD (S$)</option>
+          </select>
+        </div>
+        <div><label class="field-label" for="setup-fy">Financial Year (Optional)</label><input id="setup-fy" class="input" value="FY 2026-27" /></div>
+        <div>
+          <label class="field-label">Organisation Logo (Optional)</label>
+          <label class="btn btn-secondary btn-full" style="cursor:pointer;height:38px">Upload PNG / JPG<input type="file" id="setup-logo-in" accept="image/png,image/jpeg" class="hidden" /></label>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:space-between;margin-top:4px">
+        <button type="button" id="setup-sample-btn" class="btn btn-peach">Explore Sample Workspace</button>
+        <button type="submit" class="btn btn-primary btn-lg">Create Workspace</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- =====================================================================
+       PART B — ORBIT WORKSPACE SHELL (11 SIDEBAR GROUPS + MOBILE BOTTOM NAV)
+       ===================================================================== -->
+  <div id="orb-workspace-view" class="orb-ws-shell hidden">
+    <div class="orb-ws-frame">
+      <div id="orb-sb-backdrop" class="orb-sb-backdrop hidden"></div>
+
+      <!-- LEFT VERTICAL COLLAPSIBLE SIDEBAR (ALL 11 REQUESTED GROUPS) -->
+      <aside id="orb-sidebar" class="orb-sidebar" aria-label="Orbit HR workspace navigation">
+        <div class="orb-sb-head">
+          <button type="button" id="orb-back-landing" class="orb-brand" title="Back to Orbit landing"><svg class="orb-symbol" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="11.5" stroke="#E88763" stroke-width="2.2"/>
+  <ellipse cx="16" cy="16" rx="14" ry="6" transform="rotate(-28 16 16)" stroke="#C96C4E" stroke-width="1.6"/>
+  <circle cx="16" cy="16" r="3.4" fill="#292722"/>
+  <circle cx="25.2" cy="10.8" r="2.6" fill="#E88763"/>
+</svg>
+          <span class="orb-wordmark">orbit<span class="orb-wordmark-dot">.</span></span>
+          <span class="orb-by-wrap"><span>by</span><img class="orb-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" height="15" /></span></button>
+          <button type="button" id="orb-sb-collapse" class="icon-btn" title="Collapse sidebar" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          </button>
+        </div>
+
+        <!-- Local Organisation Switcher -->
+        <div class="orb-sb-org-box">
+          <label class="sr-only" for="orb-org-switcher">Switch local workspace</label>
+          <select id="orb-org-switcher" class="select select-sm" style="width:100%;font-weight:700"></select>
+        </div>
+
+        <nav class="orb-sb-scroll" aria-label="HR workspace modules">
+          <div class="orb-sb-group">
+            <button type="button" class="orb-sb-ghead"><span>OVERVIEW</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="orb-sb-gitems">
+              <button type="button" class="orb-sb-item active" data-mod="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg><span class="orb-sb-lbl">Dashboard</span></button>
+              <button type="button" class="orb-sb-item" data-mod="company"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg><span class="orb-sb-lbl">Company Profile</span></button>
+              <button type="button" class="orb-sb-item" data-mod="orgchart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg><span class="orb-sb-lbl">Organisation Chart</span></button>
+            </div>
+          </div>
+
+          <div class="orb-sb-group">
+            <button type="button" class="orb-sb-ghead"><span>PEOPLE</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="orb-sb-gitems">
+              <button type="button" class="orb-sb-item" data-mod="employees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="orb-sb-lbl">Employee Directory</span><span class="orb-sb-badge" id="orb-b-emp">0</span></button>
+              <button type="button" class="orb-sb-item" data-mod="add-emp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 5v14M5 12h14"/></svg><span class="orb-sb-lbl">Add Employee</span></button>
+              <button type="button" class="orb-sb-item" data-mod="departments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span class="orb-sb-lbl">Departments &amp; Roles</span></button>
+            </div>
+          </div>
+
+          <div class="orb-sb-group">
+            <button type="button" class="orb-sb-ghead"><span>ATTENDANCE</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="orb-sb-gitems">
+              <button type="button" class="orb-sb-item" data-mod="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="orb-sb-lbl">Daily Attendance</span></button>
+              <button type="button" class="orb-sb-item" data-mod="shifts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="orb-sb-lbl">Shift Management</span></button>
+              <button type="button" class="orb-sb-item" data-mod="timesheets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="orb-sb-lbl">Timesheets &amp; OT</span></button>
+            </div>
+          </div>
+
+          <div class="orb-sb-group">
+            <button type="button" class="orb-sb-ghead"><span>LEAVE</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="orb-sb-gitems">
+              <button type="button" class="orb-sb-item" data-mod="leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 2v4M16 2v4M3 10h18M5 6h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg><span class="orb-sb-lbl">Leave &amp; Holidays</span><span class="orb-sb-badge" id="orb-b-leave">0</span></button>
+            </div>
+          </div>
+
+          <div class="orb-sb-group">
+            <button type="button" class="orb-sb-ghead"><span>PAYROLL</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="orb-sb-gitems">
+              <button type="button" class="orb-sb-item" data-mod="payroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="orb-sb-lbl">Payroll &amp; Salary Runs</span></button>
+            </div>
+          </div>
+
+          <div class="orb-sb-group">
+            <button type="button" class="orb-sb-ghead"><span>HR GENERATORS</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="orb-sb-gitems">
+              <button type="button" class="orb-sb-item" data-mod="generators"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg><span class="orb-sb-lbl">All HR Generators</span><span class="orb-sb-badge" id="orb-b-gen">77</span></button>
+              <button type="button" class="orb-sb-item" data-mod="generators" data-gen-id="payslip-generator"><span class="orb-sb-lbl" style="padding-left:24px">Payslip Generator</span></button>
+              <button type="button" class="orb-sb-item" data-mod="generators" data-gen-id="bulk-payslip"><span class="orb-sb-lbl" style="padding-left:24px">Bulk Payslips (ZIP)</span></button>
+              <button type="button" class="orb-sb-item" data-mod="generators" data-gen-id="ctc-calculator"><span class="orb-sb-lbl" style="padding-left:24px">CTC Calculator</span></button>
+              <button type="button" class="orb-sb-item" data-mod="generators" data-gen-id="offer-letter"><span class="orb-sb-lbl" style="padding-left:24px">Offer Letter</span></button>
+              <button type="button" class="orb-sb-item" data-mod="generators" data-gen-id="experience-letter"><span class="orb-sb-lbl" style="padding-left:24px">Experience Letter</span></button>
+              <button type="button" class="orb-sb-item" data-mod="generators" data-gen-id="fnf-calculator"><span class="orb-sb-lbl" style="padding-left:24px">F&amp;F Settlement</span></button>
+            </div>
+          </div>
+
+          <div class="orb-sb-group">
+            <button type="button" class="orb-sb-ghead"><span>RECRUITMENT &amp; GROWTH</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="orb-sb-gitems">
+              <button type="button" class="orb-sb-item" data-mod="recruitment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span class="orb-sb-lbl">Recruitment</span><span class="orb-sb-badge" id="orb-b-rec">0</span></button>
+              <button type="button" class="orb-sb-item" data-mod="performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="orb-sb-lbl">Performance (KPI/KRA)</span></button>
+            </div>
+          </div>
+
+          <div class="orb-sb-group">
+            <button type="button" class="orb-sb-ghead"><span>DOCUMENTS &amp; REPORTS</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="orb-sb-gitems">
+              <button type="button" class="orb-sb-item" data-mod="documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg><span class="orb-sb-lbl">Document Library</span></button>
+              <button type="button" class="orb-sb-item" data-mod="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span class="orb-sb-lbl">HR Reports (CSV)</span></button>
+              <button type="button" class="orb-sb-item" data-mod="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg><span class="orb-sb-lbl">Settings &amp; Backup</span></button>
+            </div>
+          </div>
+        </nav>
+
+        <div class="orb-sb-foot">
+          <div class="orb-sb-foot-meta hint" style="font-size:11px;padding:0 4px">Stored locally in IndexedDB · Free forever</div>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN WORKSPACE COLUMN -->
+      <div class="orb-ws-main">
+        <!-- Isolated Sample Workspace Banner -->
+        <div id="orb-sample-banner" class="orb-sample-banner hidden">
+          <span><strong>Sample Workspace:</strong> You are exploring sample records. Sample data is kept separate from your real workspaces.</span>
+          <button type="button" id="orb-sample-new-btn" class="btn btn-primary btn-xs">+ Create Clean Workspace</button>
+        </div>
+
+        <header class="orb-ws-topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <button type="button" id="orb-tablet-menu" class="icon-btn orb-tablet-menu-btn" aria-label="Open menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="orb-mob-top-brand"><svg class="orb-symbol" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="11.5" stroke="#E88763" stroke-width="2.2"/>
+  <ellipse cx="16" cy="16" rx="14" ry="6" transform="rotate(-28 16 16)" stroke="#C96C4E" stroke-width="1.6"/>
+  <circle cx="16" cy="16" r="3.4" fill="#292722"/>
+  <circle cx="25.2" cy="10.8" r="2.6" fill="#E88763"/>
+</svg><strong id="orb-mob-org-name" style="font-size:14px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Orbit</strong></div>
+            <div class="orb-ws-greeting-wrap">
+              <div id="orb-ws-greeting" class="orb-ws-greeting">Good morning, HR Manager.</div>
+              <div class="hint">Here's your organisation's HR overview · <strong id="orb-ws-date" style="color:var(--orb-text)"></strong></div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <div id="orb-top-search-wrap"><input id="orb-top-search" class="input input-sm" type="search" style="width:205px" placeholder="Search 77 HR tools (Enter)…" aria-label="Search HR generators" /></div>
+            <span id="orb-storage-chip" class="pill pill-sage" title="Data is saved locally in browser IndexedDB">Local Saved</span>
+            <div style="position:relative">
+              <button type="button" id="orb-notif-btn" class="icon-btn" title="Notifications" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span id="orb-notif-dot" class="hidden" style="position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--orb-accent)"></span>
+              </button>
+              <div id="orb-notif-pop" class="orb-popover hidden">
+                <div style="padding:4px 8px;font-size:11px;font-weight:700;color:var(--orb-muted)">WORKSPACE NOTICES</div>
+                <div id="orb-notif-list" style="display:flex;flex-direction:column;gap:5px"></div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-mod="generators">HR Generators</button>
+            <button type="button" class="icon-btn" data-mod="settings" title="Backup &amp; Settings" aria-label="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <main id="orb-ws-viewport" class="orb-ws-viewport"></main>
+      </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION (5 DESTINATIONS: HOME, EMPLOYEES, ATTENDANCE, LEAVE, MORE) -->
+    <nav class="orb-mob-nav" aria-label="Mobile HR navigation">
+      <button type="button" class="orb-mob-nav-btn active" data-mod="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></button>
+      <button type="button" class="orb-mob-nav-btn" data-mod="employees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg><span>Employees</span></button>
+      <button type="button" class="orb-mob-nav-btn" data-mod="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Attendance</span></button>
+      <button type="button" class="orb-mob-nav-btn" data-mod="leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Leave</span></button>
+      <button type="button" class="orb-mob-nav-btn" id="orb-mob-more-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg><span>More</span></button>
+    </nav>
+
+    <div id="orb-mob-more-sheet" class="orb-sheet-overlay hidden" role="dialog" aria-label="More Orbit tools">
+      <div class="orb-sheet-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>More HR Tools</strong><button type="button" id="orb-mob-more-close" class="icon-btn">&times;</button></div>
+        <div class="orb-more-grid">
+          <button type="button" class="orb-more-tile" data-mod="payroll"><span>Payroll</span></button>
+          <button type="button" class="orb-more-tile" data-mod="generators"><span>HR Generators</span></button>
+          <button type="button" class="orb-more-tile" data-mod="documents"><span>Documents</span></button>
+          <button type="button" class="orb-more-tile" data-mod="recruitment"><span>Recruitment</span></button>
+          <button type="button" class="orb-more-tile" data-mod="reports"><span>Reports</span></button>
+          <button type="button" class="orb-more-tile" data-mod="settings"><span>Settings</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKSPACE MODALS (ADD/EDIT EMPLOYEE, PROFILE, LEAVE, STATUTORY CONFIG) -->
+  <div id="orb-modal-employee" class="orb-modal-overlay hidden">
+    <div class="orb-modal-card orb-modal-lg">
+      <div class="orb-modal-head"><h3 id="m-emp-title">Add New Employee</h3><button type="button" class="icon-btn" data-close-modal="orb-modal-employee">&times;</button></div>
+      <form id="orb-emp-form" class="orb-modal-body">
+        <div class="two-col">
+          <div><label class="field-label">First Name *</label><input id="m-emp-fn" class="input" required /></div>
+          <div><label class="field-label">Last Name</label><input id="m-emp-ln" class="input" /></div>
+          <div><label class="field-label">Email</label><input id="m-emp-email" class="input" type="email" /></div>
+          <div><label class="field-label">Phone</label><input id="m-emp-phone" class="input" /></div>
+          <div><label class="field-label">Department</label><select id="m-emp-dept" class="select"></select></div>
+          <div><label class="field-label">Designation</label><input id="m-emp-desig" class="input" placeholder="e.g. Designer" /></div>
+          <div><label class="field-label">Date of Birth</label><input id="m-emp-dob" class="input" type="date" /></div>
+          <div><label class="field-label">Joining Date</label><input id="m-emp-join" class="input" type="date" /></div>
+          <div><label class="field-label">Annual CTC</label><input id="m-emp-ctc" class="input" type="number" min="0" value="900000" /></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Save Employee Locally</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="orb-modal-profile" class="orb-modal-overlay hidden">
+    <div class="orb-modal-card orb-modal-lg">
+      <div class="orb-modal-head"><h3>Employee Profile</h3><button type="button" class="icon-btn" data-close-modal="orb-modal-profile">&times;</button></div>
+      <div id="m-prof-body" class="orb-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="orb-modal-leave" class="orb-modal-overlay hidden">
+    <div class="orb-modal-card">
+      <div class="orb-modal-head"><h3>Record Leave Request</h3><button type="button" class="icon-btn" data-close-modal="orb-modal-leave">&times;</button></div>
+      <form id="orb-leave-form" class="orb-modal-body">
+        <div><label class="field-label">Employee</label><select id="m-lv-emp" class="select"></select></div>
+        <div><label class="field-label">Leave Category</label><select id="m-lv-type" class="select"></select></div>
+        <div class="two-col">
+          <div><label class="field-label">Start Date</label><input id="m-lv-start" class="input" type="date" required /></div>
+          <div><label class="field-label">End Date</label><input id="m-lv-end" class="input" type="date" required /></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="checkbox" id="m-lv-half" /><span>Half-day leave (0.5 day)</span></label>
+        <div><label class="field-label">Reason / Notes</label><textarea id="m-lv-reason" class="textarea" rows="2"></textarea></div>
+        <button type="submit" class="btn btn-primary btn-full">Save Leave Request</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="orb-modal-tax" class="orb-modal-overlay hidden">
+    <div class="orb-modal-card">
+      <div class="orb-modal-head"><h3>Configurable Statutory Settings (Estimates)</h3><button type="button" class="icon-btn" data-close-modal="orb-modal-tax">&times;</button></div>
+      <form id="orb-tax-form" class="orb-modal-body">
+        <p class="hint">Statutory calculations are estimates based on your configured rules and financial year. Verify with your chartered accountant before statutory filing.</p>
+        <div class="two-col">
+          <div><label class="field-label">Financial Year</label><input id="m-tax-fy" class="input" /></div>
+          <div><label class="field-label">Tax Regime</label><select id="m-tax-regime" class="select"><option value="new">New Regime</option><option value="old">Old Regime</option></select></div>
+          <div><label class="field-label">State (PT)</label><input id="m-tax-state" class="input" /></div>
+          <div><label class="field-label">Monthly PT</label><input id="m-tax-pt" class="input" type="number" min="0" /></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="checkbox" id="m-tax-epf" /><span>Include EPF Estimate (12% capped at wage ceiling)</span></label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="checkbox" id="m-tax-esi" /><span>Include ESI Estimate (for eligible wages)</span></label>
+        <button type="submit" class="btn btn-primary btn-full">Save Statutory Settings</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="orb-toast" class="orb-toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
