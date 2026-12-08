@@ -60,6 +60,7 @@
     }
     await E.saveWorkspace(state.ws);
     state.allWorkspaces = await E.listWorkspaces();
+    window.__orbitSearch?.onWorkspaceChanged?.(state.ws);
   }
 
   function dlCsv(filename, lines) {
@@ -103,6 +104,7 @@
     $('orb-workspace-view')?.classList.remove('hidden');
     document.body.classList.add('orb-ws-lock');
 
+    window.__orbitSearch?.onWorkspaceChanged?.(ws);
     syncWorkspaceChrome();
     renderActiveView();
   }
@@ -158,6 +160,10 @@
     $('orb-sidebar')?.classList.remove('is-tablet-open');
     $('orb-sb-backdrop')?.classList.add('hidden');
     $('orb-mob-more-sheet')?.classList.add('hidden');
+    if (mod === 'generators' && genId && state.ws?.id) {
+      const g = G.GENERATORS.find((x) => x.id === genId);
+      if (g) window.__orbitSearch?.recordUsage?.(state.ws.id, { id: `gen:${g.id}`, title: g.name, category: 'generators', action: { type: 'generator', genId: g.id } });
+    }
     syncWorkspaceChrome();
     renderActiveView();
   }
@@ -185,6 +191,7 @@
     else if (m === 'documents') renderDocuments(vp);
     else if (m === 'reports') renderReports(vp);
     else if (m === 'settings') renderSettings(vp);
+    else if (m === 'search') window.__orbitSearch?.renderFullResultsPage?.(vp);
     else renderDashboard(vp);
   }
 
@@ -1332,13 +1339,17 @@
     $('orb-back-landing')?.addEventListener('click', backToLanding);
     $('orb-sample-new-btn')?.addEventListener('click', openFirstVisitSetup);
 
-    // Quick Search & Notifications
-    $('orb-top-search')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && e.target.value.trim()) {
-        state.genSearch = e.target.value.trim();
-        switchMod('generators');
-      }
-    });
+    // Expose App Bridge for Universal Search (orbit-search.js)
+    window.__orbitAppBridge = {
+      getWorkspace: () => state.ws,
+      switchMod: (mod, genId = null) => switchMod(mod, genId),
+      openEmployeeProfile: (empId, tab = 'personal') => openEmployeeProfile(empId, tab),
+      setAttendanceDate: (dateIso) => { if (dateIso) state.attDate = dateIso; },
+      openPayrollCfgModal: () => openPayrollCfgModal(),
+      openEmployeeModal: (empId = null) => openEmployeeModal(empId),
+      openLeaveModal: () => openLeaveModal(),
+      toast,
+    };
     $('orb-notif-btn')?.addEventListener('click', (e) => {
       e.stopPropagation();
       const pop = $('orb-notif-pop');

@@ -30,6 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/orbit/orbit.css" onerror="this.href='./orbit.css'" />
+  <link rel="stylesheet" href="/orbit/orbit-search.css" onerror="this.href='./orbit-search.css'" />
 
   <script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -38,6 +39,7 @@
   <script defer src="/orbit/orbit-generators.js" onerror="this.src='./orbit-generators.js'"></script>
   <script defer src="/orbit/orbit-mega-menu.js" onerror="this.src='./orbit-mega-menu.js'"></script>
   <script defer src="/orbit/orbit-app.js" onerror="this.src='./orbit-app.js'"></script>
+  <script defer src="/orbit/orbit-search.js" onerror="this.src='./orbit-search.js'"></script>
 
   <script type="application/ld+json">
   {
@@ -510,7 +512,11 @@
           </div>
 
           <div class="btn-row">
-            <div id="orb-top-search-wrap"><input id="orb-top-search" class="input input-sm" type="search" style="width:205px" placeholder="Search 77 HR tools (Enter)…" aria-label="Search HR generators" /></div>
+            <button type="button" id="orb-search-trigger" class="orb-us-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="orb-us-overlay" aria-label="Search anything in Orbit">
+              <svg class="orb-us-trigger-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="orb-us-trigger-lbl">Search anything...</span>
+              <kbd id="orb-search-kbd" class="orb-us-kbd">Ctrl + K</kbd>
+            </button>
             <span id="orb-storage-chip" class="pill pill-sage" title="Data is saved locally in browser IndexedDB">Local Saved</span>
             <div style="position:relative">
               <button type="button" id="orb-notif-btn" class="icon-btn" title="Notifications" aria-label="Notifications">
@@ -617,6 +623,33 @@
         <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="checkbox" id="m-tax-esi" /><span>Include ESI Estimate (for eligible wages)</span></label>
         <button type="submit" class="btn btn-primary btn-full">Save Statutory Settings</button>
       </form>
+    </div>
+  </div>
+
+
+  <!-- UNIVERSAL SEARCH COMMAND PALETTE (DESKTOP PALETTE / FULL-SCREEN MOBILE) -->
+  <div id="orb-us-overlay" class="orb-us-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Universal Search in Orbit">
+    <div class="orb-us-dialog">
+      <div class="orb-us-head">
+        <button type="button" id="orb-us-back" class="orb-us-back-btn" aria-label="Close search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <svg class="orb-us-head-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="orb-us-input" class="orb-us-input" type="search" placeholder="Search employees, tools, documents..." autocomplete="off" spellcheck="false" aria-label="Search employees, tools, documents" />
+        <button type="button" id="orb-us-clear" class="orb-us-clear-btn hidden" aria-label="Clear search">Clear</button>
+        <button type="button" id="orb-us-close" class="orb-us-close-btn" aria-label="Close search" title="Close (Esc)">&times;</button>
+      </div>
+      <div id="orb-us-chips-bar" class="orb-us-chips-bar hidden" role="tablist" aria-label="Filter search categories"></div>
+      <div id="orb-us-body" class="orb-us-body" role="listbox" aria-label="Search results"></div>
+      <div class="orb-us-foot">
+        <div class="orb-us-foot-hints">
+          <span><kbd class="orb-us-kbd">↑</kbd><kbd class="orb-us-kbd">↓</kbd> Navigate</span>
+          <span><kbd class="orb-us-kbd">↵</kbd> Open</span>
+          <span><kbd class="orb-us-kbd">Shift + ↵</kbd> All results</span>
+          <span><kbd class="orb-us-kbd">Esc</kbd> Close</span>
+        </div>
+        <button type="button" id="orb-us-view-all" class="orb-us-sec-more hidden">View all results →</button>
+      </div>
     </div>
   </div>
 
