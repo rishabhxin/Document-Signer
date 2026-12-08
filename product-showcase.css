@@ -1,0 +1,602 @@
+/* =========================================================================
+   Open Sign Homepage — Orbit & Ordinary Product Ecosystem Showcase
+   Responsive behaviour:
+     - Desktop (1440px / 1280px / 1024px): 2 equal 50/50 side-by-side columns
+     - Tablet  (768px):                    2 equal 50/50 side-by-side columns
+     - Mobile  (<= 720px: 430 / 390 / 320): 1 column stacked (Orbit first)
+   ========================================================================= */
+
+.eco-showcase-band {
+  width: 100%;
+  background: var(--bg, #ffffff);
+  border-bottom: 1px solid var(--line, #e2e8f0);
+  padding: clamp(48px, 6.5vh, 76px) clamp(20px, 4vw, 56px);
+}
+
+.eco-showcase-inner {
+  gap: 24px;
+}
+
+/* Compact Section Header */
+.eco-showcase-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.eco-showcase-title {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(22px, 2.4vw, 29px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink, #0b132b);
+}
+
+/* Unified White Outer Showcase Container */
+.eco-showcase-frame {
+  width: 100%;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 20px;
+  box-shadow: 0 18px 44px -32px rgba(11, 19, 43, 0.14);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+/* Shared Product Card Structure (Equal Width, Equal Height, Aligned Hierarchy) */
+.eco-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(26px, 3.2vw, 40px);
+  min-width: 0;
+  transition: background-color 0.2s var(--ease, ease), box-shadow 0.2s var(--ease, ease);
+}
+
+.eco-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+}
+
+/* Subtle Vertical Divider on Desktop & Tablet */
+.eco-card--orbit {
+  background: #F8F6F2;
+  border-right: 1px solid var(--line, #e2e8f0);
+}
+
+.eco-card--orbit:hover {
+  background: #F5F1E9;
+}
+
+.eco-card--ordinary {
+  background: #F4F3FC;
+}
+
+.eco-card--ordinary:hover {
+  background: #EFEFFB;
+}
+
+/* 1. Category Label */
+.eco-cat-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.eco-cat-label--orbit {
+  background: #F8E1D6;
+  color: #B45638;
+}
+
+.eco-cat-label--ordinary {
+  background: #E7DDFB;
+  color: #5B4BC4;
+}
+
+/* 2. Authentic Product Brand Lockup (Existing Wordmark + Unmodified Open Sign Logo) */
+.eco-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 30px;
+}
+
+.eco-wordmark {
+  font-family: "Manrope", var(--font);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.eco-wordmark--orbit {
+  color: #292722;
+}
+
+.eco-wordmark--orbit .eco-wordmark-dot {
+  color: #E88763;
+}
+
+.eco-wordmark--ordinary {
+  color: #191925;
+}
+
+.eco-wordmark--ordinary .eco-wordmark-dot {
+  color: #8176D9;
+}
+
+.eco-by-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(41, 39, 34, 0.16);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #77736D;
+  white-space: nowrap;
+}
+
+.eco-card--ordinary .eco-by-wrap {
+  border-left-color: rgba(25, 25, 37, 0.15);
+  color: #77788A;
+}
+
+.eco-by-logo {
+  height: 20px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* 3. Product Headline */
+.eco-card-headline {
+  margin: 2px 0 0;
+  font-family: var(--font);
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.024em;
+}
+
+.eco-card--orbit .eco-card-headline {
+  color: #292722;
+}
+
+.eco-card--ordinary .eco-card-headline {
+  color: #191925;
+}
+
+/* 4. Short Description */
+.eco-card-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  max-width: 48ch;
+}
+
+.eco-card--orbit .eco-card-desc {
+  color: #5F5B55;
+}
+
+.eco-card--ordinary .eco-card-desc {
+  color: #5C5D70;
+}
+
+/* 5. Action Row + Identical-Proportion CTAs */
+.eco-card-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.eco-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.eco-cta:focus-visible {
+  outline: 2px solid var(--accent, #056cb8);
+  outline-offset: 3px;
+}
+
+.eco-cta-arrow {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.eco-cta:hover .eco-cta-arrow,
+.eco-cta:focus-visible .eco-cta-arrow {
+  transform: translateX(4px);
+}
+
+.eco-cta--orbit {
+  background: #C96C4E;
+  border-color: #C96C4E;
+  color: #FFFFFF;
+}
+
+.eco-cta--orbit:hover {
+  background: #B35A3D;
+  border-color: #B35A3D;
+  box-shadow: 0 8px 20px -10px rgba(201, 108, 78, 0.55);
+}
+
+.eco-cta--ordinary {
+  background: #6E62C9;
+  border-color: #6E62C9;
+  color: #FFFFFF;
+}
+
+.eco-cta--ordinary:hover {
+  background: #5B4EB8;
+  border-color: #5B4EB8;
+  box-shadow: 0 8px 20px -10px rgba(110, 98, 201, 0.55);
+}
+
+/* 6. Subtle, Accurate Miniature Workspace UI Previews */
+.eco-preview {
+  width: 100%;
+  border-radius: 13px;
+  background: #FFFFFF;
+  border: 1px solid #EAE6DE;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  min-height: 132px;
+  box-shadow: 0 10px 26px -20px rgba(25, 25, 37, 0.18);
+  transition: transform 0.22s var(--ease, ease), border-color 0.22s ease;
+}
+
+.eco-card:hover .eco-preview {
+  transform: translateY(-2px);
+}
+
+.eco-card--orbit:hover .eco-preview {
+  border-color: #DFC7BA;
+}
+
+.eco-card--ordinary .eco-preview {
+  border-color: #E3E0F2;
+}
+
+.eco-card--ordinary:hover .eco-preview {
+  border-color: #C9C2EC;
+}
+
+.eco-pv-side {
+  padding: 12px 10px;
+  background: #FFFFFF;
+  border-right: 1px solid #EAE6DE;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.eco-card--ordinary .eco-pv-side {
+  border-right-color: #EAE8F4;
+}
+
+.eco-pv-brand {
+  font-family: "Manrope", var(--font);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  padding: 0 5px 5px;
+  color: #292722;
+}
+
+.eco-card--ordinary .eco-pv-brand {
+  color: #191925;
+}
+
+.eco-pv-nav {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 4px 7px;
+  border-radius: 6px;
+  color: #77736D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eco-card--ordinary .eco-pv-nav {
+  color: #77788A;
+}
+
+.eco-pv-nav.is-on-orbit {
+  background: #F8E1D6;
+  color: #9C462A;
+  font-weight: 700;
+}
+
+.eco-pv-nav.is-on-ordinary {
+  background: #E7DDFB;
+  color: #5243B8;
+  font-weight: 700;
+}
+
+.eco-pv-main {
+  padding: 12px;
+  background: #F5F3EF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  min-width: 0;
+}
+
+.eco-card--ordinary .eco-pv-main {
+  background: #F5F7F8;
+}
+
+.eco-pv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eco-pv-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #292722;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eco-card--ordinary .eco-pv-title {
+  color: #191925;
+}
+
+.eco-pv-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.eco-pv-badge--sage {
+  background: #E5EEE2;
+  color: #345431;
+}
+
+.eco-pv-badge--mint {
+  background: #DDF4EB;
+  color: #167960;
+}
+
+.eco-pv-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.eco-pv-tile {
+  padding: 7px 8px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.eco-pv-tile span {
+  font-size: 9.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eco-pv-tile strong {
+  font-size: 12px;
+  font-weight: 800;
+  color: #292722;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eco-card--ordinary .eco-pv-tile strong {
+  color: #191925;
+}
+
+.eco-pv-tile--peach { background: #F8E1D6; color: #9C462A; }
+.eco-pv-tile--sage { background: #E5EEE2; color: #345431; }
+.eco-pv-tile--cream { background: #FFFFFF; border: 1px solid #EAE6DE; color: #77736D; }
+
+.eco-pv-tile--lav { background: #E7DDFB; color: #5243B8; }
+.eco-pv-tile--blue { background: #DCEBFB; color: #1E5493; }
+.eco-pv-tile--mint { background: #DDF4EB; color: #167960; }
+
+.eco-pv-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid #EAE6DE;
+  font-size: 10.5px;
+  color: #5F5B55;
+}
+
+.eco-card--ordinary .eco-pv-bar {
+  border-color: #E8E7EF;
+  color: #5C5D70;
+}
+
+.eco-pv-bar strong {
+  color: #292722;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eco-card--ordinary .eco-pv-bar strong {
+  color: #191925;
+}
+
+/* =========================================================================
+   TABLET (721px – 1024px): RETAIN 50/50 SIDE-BY-SIDE TWO-COLUMN LAYOUT
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .eco-showcase-band {
+    padding: 44px clamp(16px, 3vw, 28px);
+  }
+
+  .eco-card {
+    padding: 24px 22px;
+    gap: 18px;
+  }
+
+  .eco-wordmark {
+    font-size: 22px;
+  }
+
+  .eco-by-logo {
+    height: 17px;
+  }
+
+  .eco-card-headline {
+    font-size: 19px;
+  }
+
+  .eco-card-desc {
+    font-size: 13.5px;
+  }
+
+  .eco-preview {
+    grid-template-columns: 90px minmax(0, 1fr);
+    min-height: 120px;
+  }
+
+  .eco-pv-side {
+    padding: 10px 8px;
+  }
+
+  .eco-pv-main {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 820px) {
+  .eco-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eco-pv-side {
+    display: none;
+  }
+}
+
+/* =========================================================================
+   MOBILE (<= 720px: 430px / 390px / 320px): STACK VERTICALLY (ORBIT FIRST)
+   ========================================================================= */
+@media (max-width: 720px) {
+  .eco-showcase-band {
+    padding: 36px max(16px, env(safe-area-inset-left)) 36px max(16px, env(safe-area-inset-right));
+  }
+
+  .eco-showcase-frame {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 16px;
+  }
+
+  .eco-card {
+    padding: 24px 20px;
+    gap: 18px;
+  }
+
+  .eco-card--orbit {
+    border-right: 0;
+    border-bottom: 1px solid var(--line, #e2e8f0);
+  }
+
+  .eco-card-actions {
+    width: 100%;
+  }
+
+  .eco-cta {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .eco-pv-tiles {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .eco-card {
+    padding: 20px 16px;
+  }
+
+  .eco-wordmark {
+    font-size: 21px;
+  }
+
+  .eco-by-logo {
+    height: 16px;
+  }
+
+  .eco-pv-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eco-pv-tile:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-card,
+  .eco-cta,
+  .eco-cta-arrow,
+  .eco-preview {
+    transition: none !important;
+  }
+
+  .eco-card:hover .eco-preview,
+  .eco-cta:hover .eco-cta-arrow {
+    transform: none !important;
+  }
+}
