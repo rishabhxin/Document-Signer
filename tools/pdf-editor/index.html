@@ -519,116 +519,80 @@
         </div>
       </section>
 
-      <!-- ============ 2. FULL INTERACTIVE PDF EDITOR WORKSPACE ============ -->
-      <section class="pe-workspace-shell" id="peWorkspaceShell" hidden aria-label="PDF editor workspace">
-        <!-- Top Application Bar -->
+      <!-- ============ 2. FULL INTERACTIVE IN-PLACE PDF CONTENT EDITOR WORKSPACE ============ -->
+      <section class="pe-workspace-shell" id="peWorkspaceShell" hidden aria-label="In-place PDF editor workspace">
+        <!-- A. Top Toolbar -->
         <div class="pe-top-bar">
           <div class="pe-top-group">
-            <div class="pe-file-pill" title="Current PDF filename"><span id="peFileNameLbl">Document.pdf</span></div>
+            <a class="pe-back-link" href="../../index.html#all-suites" title="Back to Open Sign PDF Tools">← PDF Tools</a>
+            <div class="pe-file-pill" title="Current PDF filename">
+              <span id="peFileNameLbl">Document.pdf</span>
+            </div>
+            <span class="pe-dirty-badge" id="peDirtyBadge" hidden>Unsaved changes</span>
+            <span class="pe-page-type-badge" id="pePageTypeBadge" data-ptype="digital" title="Detected page structure">Digital PDF</span>
             <button type="button" class="pe-tool-btn" id="peOpenNewBtn" title="Open another PDF">Open PDF</button>
-            <span class="pe-sep"></span>
+          </div>
+
+          <div class="pe-top-group" aria-label="History and zoom controls">
             <button type="button" class="pe-tool-btn" id="peUndoBtn" disabled title="Undo (Ctrl+Z)">Undo</button>
-            <button type="button" class="pe-tool-btn" id="peRedoBtn" disabled title="Redo (Ctrl+Y)">Redo</button>
-            <button type="button" class="pe-tool-btn" id="peToggleSearchBtn" title="Search document text">Search</button>
+            <button type="button" class="pe-tool-btn" id="peRedoBtn" disabled title="Redo (Ctrl+Shift+Z)">Redo</button>
+            <span class="pe-sep"></span>
+            <button type="button" class="pe-tool-btn" id="peZoomOutBtn" title="Zoom out" aria-label="Zoom out">−</button>
+            <strong id="peZoomLbl" style="color:var(--ink);min-width:44px;text-align:center;font-size:12.5px">100%</strong>
+            <button type="button" class="pe-tool-btn" id="peZoomInBtn" title="Zoom in" aria-label="Zoom in">+</button>
+            <button type="button" class="pe-tool-btn" id="peFitPageBtn" title="Fit page to viewport">Fit Page</button>
+            <button type="button" class="pe-tool-btn" id="peFitWidthBtn" title="Fit page width">Fit Width</button>
           </div>
 
           <div class="pe-top-group">
-            <button type="button" class="pe-tool-btn" id="pePrintBtn" title="Print edited PDF">Print</button>
-            <button type="button" class="pe-tool-btn" id="peDownloadFlatBtn" title="Flatten forms and download copy">Save Flattened</button>
+            <button type="button" class="pe-tool-btn" id="pePreviewCompareBtn" title="Compare Before & After changes">Preview</button>
             <button type="button" class="pe-tool-btn primary" id="peDownloadBtn" title="Download Edited PDF (Ctrl+S)">Download PDF</button>
+            <div class="pe-more-wrap">
+              <button type="button" class="pe-tool-btn" id="peMoreOptionsBtn" aria-expanded="false" aria-haspopup="true" title="More export and document options">More ▾</button>
+              <div class="pe-more-menu" id="peMoreOptionsMenu" hidden>
+                <button type="button" class="pe-more-item" id="peSaveAsNewBtn">Save as New File…</button>
+                <button type="button" class="pe-more-item" id="peDownloadFlatBtn">Save Flattened PDF</button>
+                <button type="button" class="pe-more-item" id="peRestoreOrigBtn">Restore Original Document</button>
+                <button type="button" class="pe-more-item" id="pePrintBtn">Print Document</button>
+                <button type="button" class="pe-more-item" id="peToggleSearchBtn">Find Text in PDF</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Categorized Ribbon Toolbar -->
-        <div class="pe-ribbon">
-          <div class="pe-ribbon-tabs" role="tablist" aria-label="Editor tool categories">
-            <button type="button" role="tab" class="pe-tab-btn active" data-tab="edit">Edit &amp; Select</button>
-            <button type="button" role="tab" class="pe-tab-btn" data-tab="annotate">Annotate &amp; Draw</button>
-            <button type="button" role="tab" class="pe-tab-btn" data-tab="insert">Insert &amp; Forms</button>
-            <button type="button" role="tab" class="pe-tab-btn" data-tab="organize">Organize Pages</button>
-            <button type="button" role="tab" class="pe-tab-btn" data-tab="document">Document &amp; Security</button>
+        <!-- Secondary Context Ribbon (Insert, Shapes, OCR, Page Organize & Document Tools) -->
+        <div class="pe-sub-ribbon">
+          <div class="pe-top-group">
+            <button type="button" class="pe-tool-btn" data-tool="pan" title="Hand / Pan canvas">Pan</button>
+            <button type="button" class="pe-tool-btn" data-tool="rect" title="Insert Rectangle">Rectangle</button>
+            <button type="button" class="pe-tool-btn" data-tool="circle" title="Insert Circle / Ellipse">Circle</button>
+            <button type="button" class="pe-tool-btn" data-tool="line" title="Insert Line">Line</button>
+            <button type="button" class="pe-tool-btn" data-tool="arrow" title="Insert Arrow">Arrow</button>
+            <button type="button" class="pe-tool-btn" data-tool="highlight" title="Highlight region">Highlight</button>
+            <button type="button" class="pe-tool-btn" data-tool="draw" title="Freehand pen">Draw</button>
+            <button type="button" class="pe-tool-btn" data-tool="whiteout" title="Whiteout / cover patch">Whiteout</button>
+            <button type="button" class="pe-tool-btn" id="peInsertStampBtn" title="Insert approval or status stamp">Stamp</button>
+            <button type="button" class="pe-tool-btn" id="peInsertPageNumBtn" title="Insert page number onto current page">Page #</button>
+            <button type="button" class="pe-tool-btn" id="peOcrBtn" title="Run browser OCR on scanned or flattened page">OCR (Scanned)</button>
           </div>
 
-          <div class="pe-ribbon-tools">
-            <!-- Group 1: Edit & Select -->
-            <div class="pe-tool-group active" data-group="edit">
-              <button type="button" class="pe-tool-btn active" data-tool="select" title="Select, Move, Resize, Rotate">Select</button>
-              <button type="button" class="pe-tool-btn" data-tool="pan" title="Hand / Pan tool">Pan</button>
-              <span class="pe-sep"></span>
-              <button type="button" class="pe-tool-btn" data-tool="edit_text" title="Click existing PDF text to cover and replace visually">Edit Existing Text</button>
-              <button type="button" class="pe-tool-btn" data-tool="text" title="Click anywhere on page to add text">Add Text</button>
-              <label class="pe-tool-btn" for="peAddImageInput" title="Insert PNG, JPG, or WebP image/logo">
-                Add Image
-                <input type="file" id="peAddImageInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
-              </label>
-              <button type="button" class="pe-tool-btn" data-tool="whiteout" title="Visual whiteout / cover rectangle">Whiteout</button>
-              <button type="button" class="pe-tool-btn" data-tool="eraser" title="Click drawings or added objects to erase">Eraser</button>
-              <span class="pe-sep"></span>
-              <button type="button" class="pe-tool-btn" id="peOcrBtn" title="Run optional browser OCR on scanned page">Run OCR (Scanned)</button>
-            </div>
-
-            <!-- Group 2: Annotate & Draw -->
-            <div class="pe-tool-group" data-group="annotate">
-              <button type="button" class="pe-tool-btn" data-tool="highlight" title="Drag to highlight area">Highlight</button>
-              <button type="button" class="pe-tool-btn" data-tool="underline" title="Drag to add underline">Underline</button>
-              <button type="button" class="pe-tool-btn" data-tool="strike" title="Drag to add strikethrough">Strikethrough</button>
-              <button type="button" class="pe-tool-btn" data-tool="draw" title="Freehand drawing">Draw</button>
-              <button type="button" class="pe-tool-btn" data-tool="eraser" title="Erase drawings">Erase</button>
-              <span class="pe-sep"></span>
-              <button type="button" class="pe-tool-btn" data-tool="comment" title="Add text comment">Comment</button>
-              <button type="button" class="pe-tool-btn" data-tool="sticky" title="Add movable sticky note">Sticky Note</button>
-              <span class="pe-sep"></span>
-              <button type="button" class="pe-tool-btn" data-tool="rect" title="Draw rectangle / area annotation">Rectangle</button>
-              <button type="button" class="pe-tool-btn" data-tool="circle" title="Draw circle / ellipse">Circle</button>
-              <button type="button" class="pe-tool-btn" data-tool="line" title="Draw straight line">Line</button>
-              <button type="button" class="pe-tool-btn" data-tool="arrow" title="Draw arrow">Arrow</button>
-              <button type="button" class="pe-tool-btn" data-tool="polygon" title="Draw polygon / triangle">Polygon</button>
-            </div>
-
-            <!-- Group 3: Insert & Forms -->
-            <div class="pe-tool-group" data-group="insert">
-              <button type="button" class="pe-tool-btn primary" id="peOpenSigBtn" title="Draw, type, or upload visual signature">Signature</button>
-              <button type="button" class="pe-tool-btn" id="peInsertDateBtn" title="Insert today's date">Date</button>
-              <button type="button" class="pe-tool-btn" id="peInsertNameBtn" title="Insert name field">Name</button>
-              <button type="button" class="pe-tool-btn" id="peInsertInitialsBtn" title="Insert initials">Initials</button>
-              <span class="pe-sep"></span>
-              <button type="button" class="pe-tool-btn" id="peFormsBtn" title="Fill detected AcroForm fields">Fill Forms</button>
-              <button type="button" class="pe-tool-btn" data-tool="form_text" title="Add interactive PDF Text Field">+ Text Field</button>
-              <button type="button" class="pe-tool-btn" data-tool="form_check" title="Add interactive PDF Checkbox">+ Checkbox</button>
-              <button type="button" class="pe-tool-btn" data-tool="form_radio" title="Add interactive Radio Button">+ Radio</button>
-              <button type="button" class="pe-tool-btn" data-tool="form_select" title="Add interactive Dropdown">+ Dropdown</button>
-              <button type="button" class="pe-tool-btn" data-tool="form_date" title="Add Date Field">+ Date Field</button>
-            </div>
-
-            <!-- Group 4: Organize Pages -->
-            <div class="pe-tool-group" data-group="organize">
-              <button type="button" class="pe-tool-btn" id="peAddBlankBtn">+ Blank Page</button>
-              <button type="button" class="pe-tool-btn" id="peDupPageBtn">Duplicate Page</button>
-              <button type="button" class="pe-tool-btn danger" id="peDelPageBtn">Delete Page(s)</button>
-              <span class="pe-sep"></span>
-              <button type="button" class="pe-tool-btn" id="peRotCwBtn">Rotate CW</button>
-              <button type="button" class="pe-tool-btn" id="peRotCcwBtn">Rotate CCW</button>
-              <button type="button" class="pe-tool-btn" id="peCropPageBtn">Crop Page</button>
-              <span class="pe-sep"></span>
-              <label class="pe-tool-btn" for="peMergePdfInput">Merge PDF<input type="file" id="peMergePdfInput" class="sr-only" accept="application/pdf,.pdf" /></label>
-              <label class="pe-tool-btn" for="peInsertPdfInput">Insert PDF<input type="file" id="peInsertPdfInput" class="sr-only" accept="application/pdf,.pdf" /></label>
-              <label class="pe-tool-btn" for="peReplacePdfInput">Replace Page<input type="file" id="peReplacePdfInput" class="sr-only" accept="application/pdf,.pdf" /></label>
-              <button type="button" class="pe-tool-btn" id="peExtractPagesBtn" disabled>Extract Selected</button>
-              <button type="button" class="pe-tool-btn" id="peSplitZipBtn">Split All (ZIP)</button>
-            </div>
-
-            <!-- Group 5: Document & Security -->
-            <div class="pe-tool-group" data-group="document">
-              <button type="button" class="pe-tool-btn" id="peWatermarkBtn">Watermark</button>
-              <button type="button" class="pe-tool-btn" id="peHfBtn">Header, Footer &amp; Page Numbers</button>
-              <button type="button" class="pe-tool-btn" id="peMetaBtn">Metadata &amp; Security Info</button>
-            </div>
+          <div class="pe-top-group">
+            <button type="button" class="pe-tool-btn" id="peFormsBtn" title="Fill detected AcroForm fields">Fill Forms</button>
+            <button type="button" class="pe-tool-btn" id="peWatermarkBtn" title="Add document watermark">Watermark</button>
+            <button type="button" class="pe-tool-btn" id="peHfBtn" title="Configure headers, footers and page numbers">Header &amp; Footer</button>
+            <button type="button" class="pe-tool-btn" id="peMetaBtn" title="Edit PDF metadata">Metadata</button>
           </div>
         </div>
 
         <!-- Export Progress Strip -->
         <div class="pe-export-progress" id="peExportProgress" hidden>
           <span id="peExportStatus">Exporting PDF...</span>
+        </div>
+
+        <!-- Layout / Collision / Font Warning Banner -->
+        <div class="pe-layout-banner" id="peLayoutWarningBar" role="status" aria-live="polite" hidden>
+          <span id="peLayoutWarningMsg"></span>
+          <div class="pe-top-group" id="peLayoutWarningActions"></div>
         </div>
 
         <!-- Find & Search Bar -->
@@ -648,49 +612,106 @@
           <button type="button" class="pe-tool-btn" data-mob-pane="props" style="flex:1">Properties</button>
         </div>
 
-        <!-- Main Three-Pane Body -->
+        <!-- Main Workspace Body: Left Tool Sidebar + Pages Thumbnails + Center Canvas + Right Properties -->
         <div class="pe-body" id="peBody" data-mob-pane="canvas">
-          <!-- Left Sidebar: Page Management & Thumbnails -->
-          <aside class="pe-left-pane" aria-label="Page thumbnails">
+          <!-- B. Compact Left Tool Sidebar (10 Tools per Section 10B) -->
+          <nav class="pe-tool-rail" aria-label="PDF editing tools">
+            <button type="button" class="pe-rail-btn active" data-tool="select" title="Select, move, resize & rotate elements">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m4 4 7 17 2.5-7.5L21 11 4 4Z"/></svg>
+              <span>Select</span>
+            </button>
+            <button type="button" class="pe-rail-btn" data-tool="edit_text" title="Click existing PDF text or table cells to edit in place">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+              <span>Edit Text</span>
+            </button>
+            <button type="button" class="pe-rail-btn" data-tool="edit_image" title="Click existing PDF images or logos to replace, crop & resize">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>Edit Image</span>
+            </button>
+            <button type="button" class="pe-rail-btn" data-tool="text" title="Click anywhere on page to insert new text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>Add Text</span>
+            </button>
+            <label class="pe-rail-btn" for="peAddImageInput" title="Upload and insert new PNG, JPG, or WebP image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Add Image</span>
+              <input type="file" id="peAddImageInput" class="sr-only" accept="image/png,image/jpeg,image/webp" />
+            </label>
+            <button type="button" class="pe-rail-btn" data-tool="shapes" title="Select or insert vector shapes and borders">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="8" height="8" rx="1"/><circle cx="17.5" cy="17.5" r="4.5"/><path d="M14 4h7v7h-7z"/></svg>
+              <span>Shapes</span>
+            </button>
+            <button type="button" class="pe-rail-btn" id="peOpenSigBtn" title="Draw, type, or upload visual signature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 17c2.5-5 4.2-7 5.5-5.8 1.4 1.3-1.8 6.3.4 6.3 2 0 2.7-4.2 4.4-4.2 1.4 0 1.4 2.5 3.7 1"/><path d="M3 20h18"/></svg>
+              <span>Signature</span>
+            </button>
+            <button type="button" class="pe-rail-btn" data-tool="link" title="Insert clickable hyperlink on page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>Links</span>
+            </button>
+            <button type="button" class="pe-rail-btn" data-tool="comment" title="Add inline comment or sticky note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              <span>Comments</span>
+            </button>
+            <button type="button" class="pe-rail-btn active" id="peTogglePagesBtn" title="Toggle page thumbnails and page organization">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+              <span>Pages</span>
+            </button>
+          </nav>
+
+          <!-- Page Thumbnails & Organize Sidebar -->
+          <aside class="pe-pages-pane" id="pePagesPane" aria-label="Page thumbnails">
             <div class="pe-pane-head">
               <span>Pages</span>
-              <input type="range" id="peThumbZoom" min="84" max="170" value="120" style="width:74px" title="Zoom thumbnails" />
+              <div style="display:flex;gap:4px">
+                <button type="button" class="pe-ft-btn" id="peAddBlankBtn" title="Add blank A4 page">+ Page</button>
+                <button type="button" class="pe-ft-btn" id="peDupPageBtn" title="Duplicate current page">Dup</button>
+                <button type="button" class="pe-ft-btn danger" id="peDelPageBtn" title="Delete page">Del</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--ecru)">
+              <button type="button" class="pe-ft-btn" id="peRotCwBtn" title="Rotate clockwise">↻ 90°</button>
+              <button type="button" class="pe-ft-btn" id="peRotCcwBtn" title="Rotate counterclockwise">↺ 90°</button>
+              <button type="button" class="pe-ft-btn" id="peCropPageBtn" title="Crop page margins">Crop</button>
+              <label class="pe-ft-btn" for="peMergePdfInput" title="Merge another PDF">Merge<input type="file" id="peMergePdfInput" class="sr-only" accept="application/pdf,.pdf" /></label>
+              <button type="button" class="pe-ft-btn" id="peExtractPagesBtn" disabled title="Extract checked pages">Extract</button>
+              <button type="button" class="pe-ft-btn" id="peSplitZipBtn" title="Split all pages into ZIP">Split ZIP</button>
             </div>
             <div class="pe-thumb-list" id="peThumbList"></div>
           </aside>
 
-          <!-- Center Editing Canvas -->
+          <!-- C. Center Document Canvas -->
           <div class="pe-center-pane" id="peCenterPane">
             <div class="pe-page-stage" id="pePageStage">
               <canvas class="pe-pdf-canvas" id="pePdfCanvas"></canvas>
-              <div class="pe-text-layer" id="peTextLayer"></div>
+              <div class="pe-mask-layer" id="peMaskLayer"></div>
+              <div class="pe-detected-layer" id="peDetectedLayer"></div>
               <svg class="pe-svg-layer" id="peSvgLayer"></svg>
               <div class="pe-obj-layer" id="peObjLayer"></div>
+              <div class="pe-snap-layer" id="peSnapLayer"></div>
               <div class="pe-doc-overlay" id="peDocOverlay"></div>
+              <!-- F. Contextual Floating Toolbar -->
+              <div class="pe-floating-toolbar" id="peFloatingToolbar" role="toolbar" aria-label="Selected element formatting" hidden></div>
             </div>
           </div>
 
-          <!-- Right Sidebar: Properties Panel -->
-          <aside class="pe-right-pane" aria-label="Object properties">
+          <!-- D. Right Properties Panel -->
+          <aside class="pe-right-pane" aria-label="Element and document properties">
             <div class="pe-pane-head"><span>Properties</span></div>
             <div class="pe-props-scroll" id="pePropsBody"></div>
           </aside>
         </div>
 
-        <!-- Bottom Navigation & Zoom Bar -->
+        <!-- E. Bottom Page Navigation -->
         <div class="pe-bottom-bar">
           <div class="pe-top-group">
-            <button type="button" class="pe-tool-btn" id="pePrevPageBtn">← Prev</button>
+            <button type="button" class="pe-tool-btn" id="pePrevPageBtn">← Previous Page</button>
             <strong id="pePageIndicator" style="color:var(--ink)">Page 1 of 1</strong>
-            <button type="button" class="pe-tool-btn" id="peNextPageBtn">Next →</button>
+            <button type="button" class="pe-tool-btn" id="peNextPageBtn">Next Page →</button>
           </div>
 
           <div class="pe-top-group">
-            <button type="button" class="pe-tool-btn" id="peZoomOutBtn">−</button>
-            <strong id="peZoomLbl" style="color:var(--ink);min-width:46px;text-align:center">100%</strong>
-            <button type="button" class="pe-tool-btn" id="peZoomInBtn">+</button>
-            <button type="button" class="pe-tool-btn" id="peFitWidthBtn">Fit Width</button>
-            <button type="button" class="pe-tool-btn" id="peFitPageBtn">Fit Page</button>
+            <span id="peCanvasHint" style="font-size:12px;color:var(--muted)">Tip: Click any text or image on the PDF to edit in place</span>
           </div>
         </div>
       </section>
@@ -1173,9 +1194,40 @@
     </div>
   </footer>
 
+
+  <!-- ============ MODAL: BEFORE / AFTER LAYOUT COMPARISON ============ -->
+  <dialog id="peCompareDialog" class="pe-modal pe-modal-wide" aria-labelledby="peCompareTitle">
+    <div class="dlg-head">
+      <div>
+        <h2 id="peCompareTitle">Before &amp; After Document Comparison</h2>
+        <p class="dlg-sub">Compare the original PDF page with your edited PDF output before downloading.</p>
+      </div>
+      <button class="icon-btn" id="peCompareCloseTop" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    </div>
+    <div id="peCompareSummary" style="font-size:12.5px;color:var(--muted);margin-bottom:8px"></div>
+    <div class="pe-compare-grid">
+      <div class="pe-compare-col">
+        <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)">Original PDF (Before)</strong>
+        <canvas id="peBeforeCanvas"></canvas>
+      </div>
+      <div class="pe-compare-col">
+        <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent)">Edited PDF (After)</strong>
+        <canvas id="peAfterCanvas"></canvas>
+      </div>
+    </div>
+  </dialog>
+
+  <input type="file" id="peInsertPdfInput" class="sr-only" accept="application/pdf,.pdf" />
+  <input type="file" id="peReplacePdfInput" class="sr-only" accept="application/pdf,.pdf" />
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="../../nav.js"></script>
+  <script src="modules/pdf-coordinate-mapper.js"></script>
+  <script src="modules/pdf-content-extractor.js"></script>
+  <script src="modules/pdf-layout-engine.js"></script>
+  <script src="modules/pdf-element-editors.js"></script>
+  <script src="modules/pdf-export-engine.js"></script>
   <script src="pdf-editor.js"></script>
 </body>
 </html>
