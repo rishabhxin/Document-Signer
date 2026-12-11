@@ -61,6 +61,22 @@
     {
       "source": "/tools/jpg-to-pdf/",
       "destination": "/tools/jpg-to-pdf/index.html"
+    },
+    {
+      "source": "/e-signature",
+      "destination": "/e-sign/index.html"
+    },
+    {
+      "source": "/e-signature/",
+      "destination": "/e-sign/index.html"
+    },
+    {
+      "source": "/e-sign",
+      "destination": "/e-sign/index.html"
+    },
+    {
+      "source": "/e-sign/",
+      "destination": "/e-sign/index.html"
     }
   ],
   "headers": [
