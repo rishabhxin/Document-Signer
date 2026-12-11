@@ -1,0 +1,1307 @@
+/* =========================================================================
+   Open Sign — Free Online JPG to PDF Converter (/tools/jpg-to-pdf)
+   Inherits Open Sign Cobalt (#056CB8), Ink (#0B132B), Ecru (#F8F9FB),
+   and Surface Tint (#F3F5F9) design tokens from /style.css.
+   ========================================================================= */
+
+body[data-view="jpg-to-pdf"] {
+  background: var(--bg);
+}
+
+.jp-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Hero & Main Workspace Band ---------- */
+.jp-hero-band {
+  width: 100%;
+  background: linear-gradient(180deg, var(--ecru) 0%, #ffffff 68%);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(18px, 3vh, 32px) clamp(16px, 4vw, 56px) clamp(44px, 6.5vh, 72px);
+}
+
+.jp-container {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Compact Semantic Breadcrumb */
+.jp-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.jp-breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.jp-breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.jp-breadcrumb [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.jp-bc-sep {
+  opacity: 0.45;
+}
+
+/* Tool Heading & Benefit Row */
+.jp-hero-head {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.jp-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.09;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.jp-sub {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: clamp(14.5px, 1.3vw, 16.5px);
+  line-height: 1.6;
+}
+
+.jp-benefits {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+}
+
+.jp-benefits li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.jp-benefits svg {
+  width: 15px;
+  height: 15px;
+  color: var(--zoho-green, #089949);
+  flex-shrink: 0;
+}
+
+/* Main White Converter Card */
+.jp-tool-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(18px, 2.8vw, 30px);
+  box-shadow: 0 18px 46px -34px rgba(11, 19, 43, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Validation / Error Alert */
+.jp-alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(217, 45, 32, 0.28);
+  background: #fef3f2;
+  color: #b42318;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.jp-alert[data-tone="warn"] {
+  border-color: rgba(180, 83, 9, 0.28);
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.jp-alert-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.jp-alert-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Drag-and-Drop Upload Area ---------- */
+.jp-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: clamp(34px, 5vw, 56px) 20px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 14px;
+  background: var(--ecru);
+  cursor: pointer;
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.jp-dropzone:hover,
+.jp-dropzone:focus-within {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.jp-dropzone.is-dragover {
+  border-color: var(--accent);
+  background: #eaf3fc;
+  box-shadow: 0 0 0 4px rgba(5, 108, 184, 0.12);
+}
+
+.jp-dz-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px -10px rgba(5, 108, 184, 0.35);
+}
+
+.jp-dz-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.jp-dz-title {
+  margin: 2px 0 0;
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jp-dz-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 48ch;
+}
+
+.jp-dz-formats {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.jp-dz-limits {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Workspace Layout (Left: Images + Preview | Right: Settings + Convert) ---------- */
+.jp-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.jp-ws-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.jp-ws-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--header-h, 72px) + 16px);
+}
+
+/* Workspace Toolbar */
+.jp-ws-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.jp-ws-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.jp-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.jp-ws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-btn-sm {
+  min-height: 36px;
+  padding: 0 13px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.jp-btn-danger-ghost {
+  color: var(--danger);
+  border-color: transparent;
+  background: transparent;
+}
+
+.jp-btn-danger-ghost:hover {
+  background: #fef3f2;
+  border-color: rgba(217, 45, 32, 0.25);
+}
+
+/* ---------- Uploaded Image List (Drag & Drop + Move Up/Down) ---------- */
+.jp-image-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.jp-image-item {
+  display: grid;
+  grid-template-columns: 22px 58px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s;
+}
+
+.jp-image-item:hover {
+  border-color: var(--line-strong);
+  background: var(--ecru);
+}
+
+.jp-image-item.is-selected {
+  border-color: var(--accent);
+  background: #f3f8fe;
+}
+
+.jp-image-item.is-dragging {
+  opacity: 0.48;
+  border-style: dashed;
+}
+
+.jp-image-item.is-drag-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(5, 108, 184, 0.2);
+}
+
+.jp-drag-handle {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  cursor: grab;
+  padding: 4px 0;
+}
+
+.jp-drag-handle:active {
+  cursor: grabbing;
+}
+
+.jp-drag-handle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.jp-thumb-wrap {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-tint);
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.jp-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.jp-page-badge {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgba(11, 19, 43, 0.82);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jp-img-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.jp-img-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jp-img-meta {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.jp-img-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jp-mini-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s, background-color 0.14s;
+}
+
+.jp-mini-icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.jp-mini-icon-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.jp-mini-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.jp-mini-icon-btn.is-remove:hover:not(:disabled) {
+  border-color: rgba(217, 45, 32, 0.4);
+  color: var(--danger);
+  background: #fef3f2;
+}
+
+/* Compact Inline Add-More Drop Strip */
+.jp-add-drop-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--line-strong);
+  background: var(--ecru);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.jp-add-drop-strip:hover,
+.jp-add-drop-strip.is-dragover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------- Live PDF Page Preview Panel ---------- */
+.jp-preview-panel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-tint);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.jp-preview-head {
+  padding: 11px 15px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jp-preview-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jp-preview-spec {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.jp-preview-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jp-preview-counter {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 78px;
+  text-align: center;
+}
+
+.jp-preview-stage {
+  padding: 20px 16px;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 1px 1px, #d7dee8 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.jp-preview-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 4px;
+  box-shadow: 0 12px 28px -12px rgba(11, 19, 43, 0.28), 0 0 0 1px rgba(11, 19, 43, 0.08);
+  background: #ffffff;
+}
+
+/* ---------- PDF Configuration Panel ---------- */
+.jp-settings-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ecru);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.jp-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jp-settings-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jp-mob-settings-toggle {
+  display: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jp-settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jp-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.jp-help {
+  margin: 0;
+  font-size: 11.8px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.jp-input,
+.jp-select {
+  width: 100%;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.jp-input:focus,
+.jp-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(5, 108, 184, 0.14);
+}
+
+.jp-seg-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.jp-seg-btn {
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.jp-seg-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.jp-seg-btn[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.jp-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Collapsible Advanced Settings */
+.jp-adv-details {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.jp-adv-details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.jp-adv-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.jp-adv-chev {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  transition: transform 0.16s ease;
+}
+
+.jp-adv-details[open] .jp-adv-chev {
+  transform: rotate(180deg);
+}
+
+.jp-adv-body {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jp-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-color-swatch {
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.jp-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.jp-check-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+/* Primary Convert Action + Real Progress Bar */
+.jp-convert-cta {
+  width: 100%;
+  min-height: 48px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.jp-progress-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jp-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.jp-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  overflow: hidden;
+}
+
+.jp-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+/* ---------- Conversion Success & Download Screen ---------- */
+.jp-result-card {
+  border: 1px solid rgba(8, 153, 73, 0.28);
+  border-radius: 14px;
+  background: #f5fbf7;
+  padding: clamp(22px, 3.2vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.jp-result-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #e6f6ec;
+  color: var(--zoho-green, #089949);
+  display: grid;
+  place-items: center;
+}
+
+.jp-result-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.jp-result-title {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jp-result-desc {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.jp-result-meta {
+  width: min(680px, 100%);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.jp-result-stat {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  min-width: 0;
+}
+
+.jp-result-stat span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.jp-result-stat strong {
+  font-size: 13.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jp-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ---------- Educational Sections: How-To, FAQ Accordion, Related PDF Tools ---------- */
+.jp-section {
+  width: 100%;
+  padding: clamp(44px, 6.5vh, 72px) clamp(16px, 4vw, 56px);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.jp-section.is-tinted {
+  background: var(--ecru);
+}
+
+.jp-sec-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-sec-head h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  color: var(--ink);
+}
+
+.jp-sec-head p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.58;
+}
+
+/* 5-Step Horizontal How-To Grid */
+.jp-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.jp-step-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jp-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jp-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.jp-step-ic {
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+
+.jp-step-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jp-step-card p {
+  margin: 0;
+  font-size: 13.2px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Accessible FAQ Accordion */
+.jp-faq-list {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.jp-faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.jp-faq-item:last-child {
+  border-bottom: 0;
+}
+
+.jp-faq-btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 15px 20px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  transition: background-color 0.14s, color 0.14s;
+}
+
+.jp-faq-btn:hover {
+  background: var(--ecru);
+  color: var(--accent);
+}
+
+.jp-faq-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.jp-faq-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease);
+}
+
+.jp-faq-btn[aria-expanded="true"] .jp-faq-icon {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.jp-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.22s var(--ease);
+}
+
+.jp-faq-panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.jp-faq-panel-inner {
+  overflow: hidden;
+}
+
+.jp-faq-panel-inner p {
+  margin: 0;
+  padding: 0 20px 18px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* Related PDF Tools Grid (Native Open Sign Card Language) */
+.jp-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.jp-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.16s, transform 0.16s var(--ease), box-shadow 0.16s;
+}
+
+.jp-related-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -20px rgba(5, 108, 184, 0.35);
+}
+
+.jp-related-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jp-related-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.jp-related-ic svg {
+  width: 20px;
+  height: 20px;
+}
+
+.jp-related-card h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jp-related-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.jp-related-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Image Inspection Modal */
+.jp-modal {
+  width: min(760px, calc(100vw - 24px));
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 28px 70px -24px rgba(11, 19, 43, 0.35);
+  overflow: hidden;
+}
+
+.jp-modal::backdrop {
+  background: rgba(11, 19, 43, 0.52);
+}
+
+.jp-modal-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jp-modal-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jp-modal-body {
+  padding: 16px;
+  background: var(--surface-tint);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-height: calc(90dvh - 68px);
+  overflow: auto;
+}
+
+.jp-modal-body img {
+  max-width: 100%;
+  max-height: 68dvh;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px -12px rgba(11, 19, 43, 0.25);
+  display: block;
+}
+
+/* ---------- Responsive Breakpoints (1024px / 768px / 430px / 390px / 320px) ---------- */
+@media (max-width: 1024px) {
+  .jp-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jp-ws-right {
+    position: static;
+  }
+
+  .jp-steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .jp-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .jp-result-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jp-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .jp-hero-band,
+  .jp-section {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .jp-tool-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .jp-mob-settings-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .jp-settings-card.is-mob-collapsed .jp-settings-body {
+    display: none;
+  }
+
+  .jp-image-item {
+    grid-template-columns: 18px 48px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .jp-thumb-wrap {
+    width: 48px;
+    height: 48px;
+  }
+
+  .jp-img-controls {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  .jp-mini-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .jp-steps-grid,
+  .jp-related-grid,
+  .jp-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jp-result-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .jp-result-actions .btn {
+    width: 100%;
+  }
+
+  .jp-faq-btn {
+    padding: 14px 15px;
+    font-size: 14px;
+  }
+
+  .jp-faq-panel-inner p {
+    padding: 0 15px 15px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .jp-seg-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jp-result-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-dropzone,
+  .jp-image-item,
+  .jp-related-card,
+  .jp-faq-icon,
+  .jp-faq-panel,
+  .jp-progress-fill {
+    transition: none !important;
+  }
+}

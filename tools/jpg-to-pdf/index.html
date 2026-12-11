@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#056CB8" />
+  <title>JPG to PDF Converter – Convert Images to PDF Free | Open Sign</title>
+  <meta name="description" content="Convert JPG and JPEG images to PDF online for free. Combine multiple images, rearrange pages, customise PDF settings and download your document securely." />
+  <link rel="canonical" href="https://www.opensign.in/tools/jpg-to-pdf" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Open Sign" />
+  <meta property="og:title" content="JPG to PDF Converter – Convert Images to PDF Free | Open Sign" />
+  <meta property="og:description" content="Convert your JPG images into a single PDF in seconds. Upload multiple images, arrange their order, customise page settings and download your document for free." />
+  <meta property="og:url" content="https://www.opensign.in/tools/jpg-to-pdf" />
+  <meta property="og:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <!-- Twitter / X Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JPG to PDF Converter – Convert Images to PDF Free | Open Sign" />
+  <meta name="twitter:description" content="Free browser-based JPG to PDF converter. Combine multiple JPG/JPEG images into one PDF with custom page sizes, orientation, margins and quality." />
+  <meta name="twitter:image" content="https://www.opensign.in/assets/open%20sign%20logo.png" />
+
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+
+  <link rel="stylesheet" href="/style.css" onerror="this.href='../../style.css'" />
+  <link rel="stylesheet" href="/contact.css" onerror="this.href='../../contact.css'" />
+  <link rel="stylesheet" href="/tools/jpg-to-pdf/jpg-to-pdf.css" onerror="this.href='./jpg-to-pdf.css'" />
+  <link rel="shortcut icon" href="/assets/fav.png" type="image/x-icon" />
+
+  <script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "znbq9f19tl");
+  </script>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Open Sign JPG to PDF Converter",
+        "url": "https://www.opensign.in/tools/jpg-to-pdf",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "description": "Free browser-based JPG to PDF converter. Upload multiple JPG/JPEG images, arrange page order, customise page size, orientation, margins and quality, preview pages and download your PDF locally.",
+        "publisher": { "@type": "Organization", "name": "Open Sign", "url": "https://www.opensign.in/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.opensign.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.opensign.in/#all-suites" },
+          { "@type": "ListItem", "position": 3, "name": "PDF & Document Tools", "item": "https://www.opensign.in/#all-suites" },
+          { "@type": "ListItem", "position": 4, "name": "JPG to PDF Converter", "item": "https://www.opensign.in/tools/jpg-to-pdf" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-view="jpg-to-pdf">
+  <input type="file" id="jpFileInput" class="sr-only" accept=".jpg,.jpeg,image/jpeg" multiple />
+
+  <!-- 1. EXISTING OPEN SIGN HEADER -->
+  <header class="site-header">
+    <a class="brand" href="/" data-nav="home" aria-label="Open Sign home">
+      <img class="brand-logo" src="/assets/open sign logo.png" alt="Open Sign" width="164" height="34" />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link" href="/" data-nav="home">Home</a>
+      <a class="nav-link" href="/about.html">About Us</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>E-Signature</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="/" data-nav="home" role="menuitem"><span>Sign PDF Online</span></a>
+          <a class="nav-drop-item" href="/index.html#features" role="menuitem"><span>Smart Sign Auto-Detect</span></a>
+          <a class="nav-drop-item" href="/signature-generator.html" role="menuitem"><span>Signature Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>PDF &amp; Document</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="/tools/pdf-editor/index.html" role="menuitem"><span>PDF Editor</span></a>
+          <a class="nav-drop-item" href="/tools/pdf-merger/index.html" role="menuitem"><span>PDF Merger</span></a>
+          <a class="nav-drop-item" href="/tools/pdf-compressor/index.html" role="menuitem"><span>PDF Compressor</span></a>
+          <a class="nav-drop-item" href="/tools/pdf-splitter/index.html" role="menuitem"><span>PDF Splitter</span></a>
+          <a class="nav-drop-item" href="/tools/pdf-to-jpg/index.html" role="menuitem"><span>PDF to JPG Converter</span></a>
+          <a class="nav-drop-item" href="/compare-pdfs/index.html" role="menuitem"><span>Compare PDF</span></a>
+          <a class="nav-drop-item" href="/tools/jpg-to-pdf" aria-current="page" role="menuitem"><span>JPG to PDF Converter</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Watermark Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Page Number Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Metadata Editor</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Orbit</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu is-hr-mega" role="menu" aria-label="Orbit by Open Sign HR workspace and generators">
+          <div class="hr-mega-head">
+            <span class="hr-mega-title">Orbit by Open Sign</span>
+            <a class="hr-mega-rec" href="/orbit/index.html" target="_blank" style="text-decoration:none">Open Orbit →</a>
+          </div>
+          <div class="hr-mega-grid">
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><span>HR Workspace</span></p>
+              <a class="nav-drop-item" href="/orbit/index.html" target="_blank" role="menuitem"><span>Orbit Overview</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?workspace=1" target="_blank" role="menuitem"><span>Open HR Dashboard</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=payslip-generator" role="menuitem"><span>HR Generator Library (77)</span></a>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><span>Salary &amp; Payroll</span></p>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=payslip-generator" role="menuitem"><span>Payslip Generator</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=bulk-payslip" role="menuitem"><span>Bulk Payslip Generator</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=ctc-calculator" role="menuitem"><span>CTC &amp; Salary Calculator</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=gratuity-calculator" role="menuitem"><span>Gratuity &amp; F&amp;F Calculator</span></a>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><span>Employee Letters</span></p>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=offer-letter" role="menuitem"><span>Offer Letter Generator</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=appointment-letter" role="menuitem"><span>Appointment Letter</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=experience-letter" role="menuitem"><span>Experience Letter</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=relieving-letter" role="menuitem"><span>Relieving &amp; Increment Letters</span></a>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><span>Attendance &amp; Leave</span></p>
+              <a class="nav-drop-item" href="/tools/attendance-sheet-generator/index.html" role="menuitem"><span>Attendance Sheet Generator</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=leave-balance-calc" role="menuitem"><span>Leave &amp; Working Days Calc</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=notice-period-calc" role="menuitem"><span>Notice Period Calculator</span></a>
+            </div>
+            <div class="hr-mega-card">
+              <p class="hr-mega-cat-title"><span>Forms &amp; Performance</span></p>
+              <a class="nav-drop-item" href="/tools/kpi-kra-calculator/index.html" role="menuitem"><span>KPI &amp; KRA Calculator</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=jd-generator" role="menuitem"><span>Job Description Generator</span></a>
+              <a class="nav-drop-item" href="/orbit/index.html?gen=emp-id-card" role="menuitem"><span>Employee ID Card &amp; Forms</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Business</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="/invoice-generator.html" role="menuitem"><span>Invoice Generator</span></a>
+          <a class="nav-drop-item" href="/tools/quotation-generator/index.html" role="menuitem"><span>Quotation Generator</span></a>
+          <a class="nav-drop-item" href="/tools/google-business-profile-qr-code-generator/index.html" role="menuitem"><span>Google Review Generator</span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>SEO &amp; Marketing</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Sitemap Generator</span><span class="nav-soon-badge">Soon</span></span>
+          <a class="nav-drop-item" href="/tools/robots-txt-generator/index.html" role="menuitem"><span>Robots.txt Generator</span></a>
+          <a class="nav-drop-item" href="/tools/meta-tag-generator/index.html" role="menuitem"><span>Meta Tag Generator</span></a>
+          <a class="nav-drop-item" href="/tools/open-graph-generator/index.html" role="menuitem"><span>Open Graph Generator</span></a>
+          <a class="nav-drop-item" href="/tools/schema-markup-generator/index.html" role="menuitem"><span>Schema Markup Generator</span></a>
+          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>UTM Link Builder</span><span class="nav-soon-badge">Soon</span></span>
+        </div>
+      </div>
+
+      <div class="nav-dropdown is-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          <span>Developer &amp; Utility</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a class="nav-drop-item" href="/tools/json-xml-formatter/index.html" role="menuitem"><span>JSON &amp; XML Formatter</span></a>
+          <a class="nav-drop-item" href="/tools/qr-code-generator/index.html" role="menuitem"><span>QR Code Generator</span></a>
+          <a class="nav-drop-item" href="/tools/ai-metadata-remover/index.html" role="menuitem"><span>AI &amp; Metadata Remover</span></a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="/articles/index.html">Articles</a>
+      <a class="nav-link" href="/contact.html">Contact</a>
+    </nav>
+
+    <div class="doc-meta" id="docMeta">
+      <span class="doc-sep" aria-hidden="true">/</span>
+      <span class="doc-name" id="docName"></span>
+      <span class="doc-pages" id="docPages"></span>
+    </div>
+
+    <div class="header-actions">
+      <a class="btn primary nav-cta" href="/ordinary/index.html" target="_blank">Ordinary</a></label>
+
+      <button class="menu-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sideNav">
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <button class="btn primary" id="downloadBtn" type="button" data-state="idle" disabled>
+        <svg class="dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+        </svg>
+        <svg class="dl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" />
+        </svg>
+        <span id="dlLabel">Download</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE & TABLET SIDE NAVIGATION DRAWER ============ -->
+  <div class="side-nav-backdrop" id="sideNavBackdrop" hidden></div>
+  <aside class="side-nav" id="sideNav" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+    <div class="side-nav-head">
+      <a class="brand" href="/" data-nav="home" aria-label="Open Sign home">
+        <img class="brand-logo" src="/assets/open sign logo.png" alt="Open Sign" width="146" height="30" />
+      </a>
+      <button class="side-nav-close" id="sideNavClose" type="button" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="side-nav-body">
+      <div class="side-nav-group">
+        <p class="side-nav-label">E-Signature</p>
+        <nav class="side-nav-list" aria-label="Mobile E-Signature navigation">
+          <a class="side-nav-link" href="/tools/pdf-editor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>PDF Editor</span>
+          </a>
+          <a class="side-nav-link" href="/" data-nav="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20l4-1 11-11a2 2 0 0 0-3-3L5 16l-1 4Z" />
+              <path d="M14 7l3 3" />
+            </svg>
+            <span>Home / Sign PDF</span>
+          </a>
+          <a class="side-nav-link" href="/signature-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17c2.5-5 4.2-7 5.5-5.8 1.4 1.3-1.8 6.3.4 6.3 2 0 2.7-4.2 4.4-4.2 1.4 0 1.4 2.5 3.7 1" />
+              <path d="M4 20h16" />
+            </svg>
+            <span>Signature Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">PDF &amp; Document</p>
+        <nav class="side-nav-list" aria-label="Mobile PDF tools navigation">
+          <a class="side-nav-link" href="/tools/pdf-merger/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M9 15h6M12 12v6" />
+            </svg>
+            <span>PDF Merger</span>
+          </a>
+          <a class="side-nav-link" href="/tools/pdf-compressor/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+            </svg>
+            <span>PDF Compressor</span>
+          </a>
+          <a class="side-nav-link" href="/tools/pdf-splitter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5M8 3H3v5M21 3l-7 7v11M3 3l7 7" />
+            </svg>
+            <span>PDF Splitter</span>
+          </a>
+          <a class="side-nav-link" href="/tools/pdf-to-jpg/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>PDF to JPG Converter</span>
+          </a>
+          <a class="side-nav-link" href="/compare-pdfs/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="8" height="16" rx="1.5" />
+              <rect x="13" y="4" width="8" height="16" rx="1.5" />
+            </svg>
+            <span>Compare PDF</span>
+          </a>
+          <a class="side-nav-link" href="/tools/jpg-to-pdf" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 14l2.5-2.5L13 14l2-2 2 2" />
+            </svg>
+            <span>JPG to PDF Converter</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Watermark Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Page Number Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>PDF Metadata Editor</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Orbit by Open Sign (HR)</p>
+        <nav class="side-nav-list" aria-label="Mobile Orbit HR navigation">
+          <a class="side-nav-link" href="/orbit/index.html"><span>Orbit HR Workspace</span></a>
+          <a class="side-nav-link" href="/orbit/index.html?gen=payslip-generator"><span>Payslip &amp; Bulk Payslips</span></a>
+          <a class="side-nav-link" href="/orbit/index.html?gen=ctc-calculator"><span>CTC &amp; Salary Calculators</span></a>
+          <a class="side-nav-link" href="/orbit/index.html?gen=offer-letter"><span>Offer &amp; HR Letter Generators</span></a>
+          <a class="side-nav-link" href="/tools/attendance-sheet-generator/index.html"><span>Attendance Sheet Generator</span></a>
+          <a class="side-nav-link" href="/tools/kpi-kra-calculator/index.html"><span>KPI &amp; KRA Calculator</span></a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Business</p>
+        <nav class="side-nav-list" aria-label="Mobile Business navigation">
+          <a class="side-nav-link" href="/invoice-generator.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5M8 9h2" />
+            </svg>
+            <span>Invoice Generator</span>
+          </a>
+          <a class="side-nav-link" href="/tools/quotation-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6M8 13h8M8 17h6M8 9h3" />
+            </svg>
+            <span>Quotation Generator</span>
+          </a>
+          <a class="side-nav-link" href="/tools/google-business-profile-qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 15l1.5 1.5L19 13" />
+            </svg>
+            <span>Google Review Generator</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">SEO &amp; Marketing</p>
+        <nav class="side-nav-list" aria-label="Mobile SEO &amp; Marketing navigation">
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>Sitemap Generator</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+          <a class="side-nav-link" href="/tools/robots-txt-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="12" rx="2" />
+              <path d="M9 11h.01M15 11h.01M9 15h6M12 2v4" />
+            </svg>
+            <span>Robots.txt Generator</span>
+          </a>
+          <a class="side-nav-link" href="/tools/meta-tag-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>Meta Tag Generator</span>
+          </a>
+          <a class="side-nav-link" href="/tools/open-graph-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+            </svg>
+            <span>Open Graph Generator</span>
+          </a>
+          <a class="side-nav-link" href="/tools/schema-markup-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            <span>Schema Markup Generator</span>
+          </a>
+          <span class="side-nav-link is-disabled" aria-disabled="true">
+            <span class="side-nav-link-inner"><span>UTM Link Builder</span></span>
+            <span class="nav-soon-badge">Soon</span>
+          </span>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Developer &amp; Utility</p>
+        <nav class="side-nav-list" aria-label="Mobile developer &amp; utility navigation">
+          <a class="side-nav-link" href="/tools/json-xml-formatter/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>JSON &amp; XML Formatter</span>
+          </a>
+          <a class="side-nav-link" href="/tools/qr-code-generator/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" />
+            </svg>
+            <span>QR Code Generator</span>
+          </a>
+          <a class="side-nav-link" href="/tools/ai-metadata-remover/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" />
+              <path d="M9.5 12l1.8 1.8L15 10" />
+            </svg>
+            <span>AI &amp; Metadata Remover</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-nav-group">
+        <p class="side-nav-label">Company</p>
+        <nav class="side-nav-list" aria-label="Mobile company navigation">
+          <a class="side-nav-link" href="/about.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 10v6M12 7h.01" />
+            </svg>
+            <span>About Us</span>
+          </a>
+          <a class="side-nav-link" href="/articles/index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            </svg>
+            <span>Articles</span>
+          </a>
+          <a class="side-nav-link" href="/contact.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+            <span>Contact Us</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="side-nav-foot">
+      <a class="btn primary full-w" href="/ordinary/index.html">Ordinary</a>
+      <p class="side-nav-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
+          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+        </svg>
+        Zero-retention local processing
+      </p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="view jp-page enter">
+      <section class="jp-hero-band" aria-labelledby="jpHeroTitle">
+        <div class="jp-container">
+          <!-- 2. BREADCRUMB NAVIGATION -->
+          <nav class="jp-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="jp-bc-sep" aria-hidden="true">/</span>
+            <a href="/index.html#all-suites">Tools</a>
+            <span class="jp-bc-sep" aria-hidden="true">/</span>
+            <a href="/index.html#all-suites">PDF &amp; Document Tools</a>
+            <span class="jp-bc-sep" aria-hidden="true">/</span>
+            <span aria-current="page">JPG to PDF Converter</span>
+          </nav>
+
+          <!-- 3. TOOL HEADING & DESCRIPTION -->
+          <div class="jp-hero-head">
+            <h1 class="jp-title" id="jpHeroTitle">JPG to PDF Converter</h1>
+            <p class="jp-sub">
+              Convert your JPG images into a single PDF. Upload multiple images, arrange their order, customise page settings and download your document in seconds.
+            </p>
+            <ul class="jp-benefits">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free to use</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No registration required</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Multiple images supported</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Browser-based processing</li>
+            </ul>
+          </div>
+
+          <!-- CONVERTER WORKSPACE CARD -->
+          <div class="jp-tool-card" role="region" aria-label="JPG to PDF Converter workspace">
+            <div class="jp-alert" id="jpAlert" role="alert" aria-live="assertive" hidden>
+              <span id="jpAlertMsg"></span>
+              <button type="button" class="jp-alert-close" id="jpAlertClose" aria-label="Dismiss error message">&times;</button>
+            </div>
+
+            <!-- 4. JPG IMAGE UPLOAD SECTION -->
+            <label class="jp-dropzone" id="jpDropzone" for="jpFileInput">
+              <span class="jp-dz-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </span>
+              <p class="jp-dz-title">Upload JPG Images</p>
+              <p class="jp-dz-sub">Drag and drop your images here or browse files.</p>
+              <span class="btn primary">Browse Files</span>
+              <span class="jp-dz-formats">Supported formats: JPG, JPEG.</span>
+              <span class="jp-dz-limits">Up to 25 MB per image · Max 60 images · 150 MB combined batch · Processed locally in your browser</span>
+            </label>
+
+            <!-- 5, 6, 7, 8. ACTIVE WORKSPACE -->
+            <div class="jp-workspace" id="jpWorkspace" hidden>
+              <div class="jp-ws-left">
+                <div class="jp-ws-bar">
+                  <div class="jp-ws-stats">
+                    <span class="jp-stat-pill" id="jpCountStat">0 images</span>
+                    <span class="jp-stat-pill" id="jpPagesStat">0 PDF pages</span>
+                    <span id="jpTotalSizeStat">0 KB</span>
+                  </div>
+                  <div class="jp-ws-actions">
+                    <button type="button" class="btn jp-btn-sm" id="jpAddMoreBtn">+ Add More Images</button>
+                    <button type="button" class="btn jp-btn-sm jp-btn-danger-ghost" id="jpClearAllBtn">Clear All</button>
+                  </div>
+                </div>
+
+                <ul class="jp-image-list" id="jpImageList" aria-label="Uploaded JPG images in PDF page order"></ul>
+
+                <label class="jp-add-drop-strip" id="jpAddDropStrip" for="jpFileInput">
+                  <span>Drop additional JPG/JPEG images here or click to add another batch</span>
+                </label>
+
+                <!-- 7. LIVE PDF PREVIEW -->
+                <div class="jp-preview-panel" aria-label="PDF page layout preview">
+                  <div class="jp-preview-head">
+                    <div>
+                      <h2 class="jp-preview-title">PDF Page Preview</h2>
+                      <span class="jp-preview-spec" id="jpPreviewSpec">A4 · Auto</span>
+                    </div>
+                    <div class="jp-preview-nav">
+                      <button type="button" class="jp-mini-icon-btn" id="jpPrevPageBtn" aria-label="Previous preview page" title="Previous page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                      </button>
+                      <span class="jp-preview-counter" id="jpPreviewCounter">Page 1 of 1</span>
+                      <button type="button" class="jp-mini-icon-btn" id="jpNextPageBtn" aria-label="Next preview page" title="Next page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="jp-preview-stage">
+                    <canvas id="jpPreviewCanvas" class="jp-preview-canvas" aria-label="Live preview of the current PDF page"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6 & 8. PDF SETTINGS + CONVERT CTA -->
+              <aside class="jp-ws-right" aria-label="PDF settings and conversion">
+                <div class="jp-settings-card" id="jpSettingsCard">
+                  <div class="jp-settings-head">
+                    <h2>PDF Settings</h2>
+                    <button type="button" class="jp-mob-settings-toggle" id="jpMobSettingsToggle" aria-expanded="true">Hide Settings</button>
+                  </div>
+
+                  <div class="jp-settings-body">
+                    <div class="jp-field">
+                      <label class="jp-label" for="jpPageSize">Page Size</label>
+                      <select id="jpPageSize" class="jp-select">
+                        <option value="a4" selected>A4 (210 × 297 mm)</option>
+                        <option value="a3">A3 (297 × 420 mm)</option>
+                        <option value="a5">A5 (148 × 210 mm)</option>
+                        <option value="letter">Letter (8.5 × 11 in)</option>
+                        <option value="legal">Legal (8.5 × 14 in)</option>
+                        <option value="fit">Fit to Image</option>
+                      </select>
+                    </div>
+
+                    <div class="jp-field" id="jpOrientField">
+                      <span class="jp-label">Page Orientation</span>
+                      <div class="jp-seg-group" id="jpOrientGroup" role="radiogroup" aria-label="Page orientation">
+                        <button type="button" class="jp-seg-btn" data-val="auto" role="radio" aria-checked="true">Auto</button>
+                        <button type="button" class="jp-seg-btn" data-val="portrait" role="radio" aria-checked="false">Portrait</button>
+                        <button type="button" class="jp-seg-btn" data-val="landscape" role="radio" aria-checked="false">Landscape</button>
+                      </div>
+                      <p class="jp-help">Auto selects portrait or landscape individually for each image.</p>
+                    </div>
+
+                    <div class="jp-field">
+                      <label class="jp-label" for="jpMarginPreset">Page Margins</label>
+                      <select id="jpMarginPreset" class="jp-select">
+                        <option value="none">No Margin (0 mm)</option>
+                        <option value="small" selected>Small (10 mm)</option>
+                        <option value="medium">Medium (20 mm)</option>
+                        <option value="large">Large (32 mm)</option>
+                        <option value="custom">Custom Margin</option>
+                      </select>
+                    </div>
+
+                    <div class="jp-field" id="jpCustomMarginWrap" hidden>
+                      <label class="jp-label" for="jpCustomMarginMm">Custom Margin (mm)</label>
+                      <input type="number" id="jpCustomMarginMm" class="jp-input" min="0" max="80" step="1" value="12" />
+                    </div>
+
+                    <div class="jp-field">
+                      <span class="jp-label">Image Scaling</span>
+                      <div class="jp-seg-group" id="jpScalingGroup" role="radiogroup" aria-label="Image scaling mode">
+                        <button type="button" class="jp-seg-btn" data-val="fit" role="radio" aria-checked="true">Fit to Page</button>
+                        <button type="button" class="jp-seg-btn" data-val="fill" role="radio" aria-checked="false">Fill Page</button>
+                        <button type="button" class="jp-seg-btn" data-val="original" role="radio" aria-checked="false">Original Size</button>
+                      </div>
+                      <p class="jp-help" id="jpScalingHelp">Fit to Page: Preserves the complete image within page boundaries without cropping.</p>
+                    </div>
+
+                    <div class="jp-field">
+                      <span class="jp-label">Image Quality</span>
+                      <div class="jp-seg-group" id="jpQualityGroup" role="radiogroup" aria-label="Image quality">
+                        <button type="button" class="jp-seg-btn" data-val="standard" role="radio" aria-checked="false">Standard</button>
+                        <button type="button" class="jp-seg-btn" data-val="high" role="radio" aria-checked="true">High</button>
+                        <button type="button" class="jp-seg-btn" data-val="original" role="radio" aria-checked="false">Original</button>
+                      </div>
+                    </div>
+
+                    <details class="jp-adv-details">
+                      <summary>
+                        <span>Advanced Settings</span>
+                        <svg class="jp-adv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </summary>
+                      <div class="jp-adv-body">
+                        <div class="jp-field">
+                          <label class="jp-label" for="jpFilename">PDF Filename</label>
+                          <input type="text" id="jpFilename" class="jp-input" value="converted-images.pdf" maxlength="100" />
+                        </div>
+
+                        <div class="jp-two-col">
+                          <div class="jp-field">
+                            <label class="jp-label" for="jpBgHex">Page Background</label>
+                            <div class="jp-color-row">
+                              <input type="color" id="jpBgColor" class="jp-color-swatch" value="#ffffff" aria-label="Choose page background colour" />
+                              <input type="text" id="jpBgHex" class="jp-input" value="#FFFFFF" maxlength="7" aria-label="Page background hex code" />
+                            </div>
+                          </div>
+                          <div class="jp-field">
+                            <label class="jp-label" for="jpPageSpacingMm">Extra Page Spacing (mm)</label>
+                            <input type="number" id="jpPageSpacingMm" class="jp-input" min="0" max="40" step="1" value="0" />
+                          </div>
+                        </div>
+
+                        <label class="jp-check-row">
+                          <input type="checkbox" id="jpAddPageNumbers" />
+                          <span>Add page numbers to PDF</span>
+                        </label>
+
+                        <div class="jp-field" id="jpPageNumPosWrap" hidden>
+                          <label class="jp-label" for="jpPageNumPos">Page Number Position</label>
+                          <select id="jpPageNumPos" class="jp-select">
+                            <option value="bottom-center" selected>Bottom Centre</option>
+                            <option value="bottom-right">Bottom Right</option>
+                            <option value="bottom-left">Bottom Left</option>
+                            <option value="top-right">Top Right</option>
+                          </select>
+                        </div>
+
+                        <div class="jp-field">
+                          <label class="jp-label" for="jpFooterText">Optional Footer Text</label>
+                          <input type="text" id="jpFooterText" class="jp-input" placeholder="e.g. Prepared with Open Sign" maxlength="90" />
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+
+                <div class="jp-progress-box" id="jpProgressBox" role="status" aria-live="polite" hidden>
+                  <div class="jp-progress-top">
+                    <span id="jpProgressStage">Preparing images...</span>
+                    <span id="jpProgressPct">0%</span>
+                  </div>
+                  <div class="jp-progress-track">
+                    <div class="jp-progress-fill" id="jpProgressFill"></div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn primary jp-convert-cta" id="jpConvertBtn">Convert to PDF</button>
+              </aside>
+            </div>
+
+            <!-- 9. CONVERSION SUCCESS & DOWNLOAD AREA -->
+            <div class="jp-result-card" id="jpResultCard" role="status" aria-live="polite" hidden>
+              <span class="jp-result-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <div>
+                <h2 class="jp-result-title">Your PDF is ready!</h2>
+                <p class="jp-result-desc">Your images have been successfully converted into a PDF document.</p>
+              </div>
+
+              <div class="jp-result-meta">
+                <div class="jp-result-stat">
+                  <span>PDF Filename</span>
+                  <strong id="jpResFilename">converted-images.pdf</strong>
+                </div>
+                <div class="jp-result-stat">
+                  <span>Pages</span>
+                  <strong id="jpResPages">1 page</strong>
+                </div>
+                <div class="jp-result-stat">
+                  <span>Final File Size</span>
+                  <strong id="jpResSize">0 KB</strong>
+                </div>
+                <div class="jp-result-stat">
+                  <span>Page Size · Status</span>
+                  <strong id="jpResPageSize">A4 · Completed</strong>
+                </div>
+              </div>
+
+              <div class="jp-result-actions">
+                <button type="button" class="btn primary" id="jpDownloadBtn">Download PDF</button>
+                <button type="button" class="btn" id="jpConvertAnotherBtn">Convert Another Set</button>
+                <button type="button" class="btn ghost" id="jpStartOverBtn">Start Over</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. HOW TO CONVERT JPG TO PDF SECTION -->
+      <section class="jp-section" id="how-to-convert" aria-labelledby="jpHowTitle">
+        <div class="jp-container">
+          <div class="jp-sec-head">
+            <h2 id="jpHowTitle">How to Convert JPG to PDF Online</h2>
+            <p>Turn your JPG images into a single PDF document in a few simple steps.</p>
+          </div>
+
+          <ol class="jp-steps-grid" style="list-style:none;margin:0;padding:0">
+            <li class="jp-step-card">
+              <div class="jp-step-top">
+                <span class="jp-step-num">1</span>
+                <svg class="jp-step-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <h3>Upload JPG Images</h3>
+              <p>Select one or multiple JPG or JPEG images from your device. You can also drag and drop files into the upload area.</p>
+            </li>
+            <li class="jp-step-card">
+              <div class="jp-step-top">
+                <span class="jp-step-num">2</span>
+                <svg class="jp-step-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+              </div>
+              <h3>Arrange Your Images</h3>
+              <p>Reorder your uploaded images to decide how they should appear in the final PDF document.</p>
+            </li>
+            <li class="jp-step-card">
+              <div class="jp-step-top">
+                <span class="jp-step-num">3</span>
+                <svg class="jp-step-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51"/></svg>
+              </div>
+              <h3>Customise PDF Settings</h3>
+              <p>Choose the page size, orientation, margins and image quality according to your requirements.</p>
+            </li>
+            <li class="jp-step-card">
+              <div class="jp-step-top">
+                <span class="jp-step-num">4</span>
+                <svg class="jp-step-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+              </div>
+              <h3>Convert to PDF</h3>
+              <p>Click the Convert to PDF button to generate your document.</p>
+            </li>
+            <li class="jp-step-card">
+              <div class="jp-step-top">
+                <span class="jp-step-num">5</span>
+                <svg class="jp-step-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <h3>Download Your PDF</h3>
+              <p>Once the conversion is complete, download your PDF file directly to your device.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 11. FREQUENTLY ASKED QUESTIONS (12 ACCESSIBLE ITEMS) -->
+      <section class="jp-section is-tinted" id="faq" aria-labelledby="jpFaqTitle">
+        <div class="jp-container">
+          <div class="jp-sec-head">
+            <h2 id="jpFaqTitle">Frequently Asked Questions</h2>
+            <p>Everything you need to know about converting JPG images into PDF documents.</p>
+          </div>
+
+          <div class="jp-faq-list">
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn1" aria-expanded="false" aria-controls="jpFaqPanel1">
+                <span>1. How do I convert JPG to PDF online?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel1" role="region" aria-labelledby="jpFaqBtn1">
+                <div class="jp-faq-panel-inner">
+                  <p>Upload your JPG images to the converter, arrange them in your preferred order, select your PDF settings and click Convert to PDF. Once the conversion is complete, download your PDF file.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn2" aria-expanded="false" aria-controls="jpFaqPanel2">
+                <span>2. Can I convert multiple JPG images into one PDF?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel2" role="region" aria-labelledby="jpFaqBtn2">
+                <div class="jp-faq-panel-inner">
+                  <p>Yes. You can upload multiple JPG or JPEG images and combine them into a single PDF document. Each image will be placed on a separate PDF page.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn3" aria-expanded="false" aria-controls="jpFaqPanel3">
+                <span>3. Can I change the order of images before converting them?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel3" role="region" aria-labelledby="jpFaqBtn3">
+                <div class="jp-faq-panel-inner">
+                  <p>Yes. You can drag and drop images to rearrange their order before conversion. The final PDF pages will follow the order you selected.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn4" aria-expanded="false" aria-controls="jpFaqPanel4">
+                <span>4. Can I choose the PDF page size?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel4" role="region" aria-labelledby="jpFaqBtn4">
+                <div class="jp-faq-panel-inner">
+                  <p>Yes. You can choose from supported page sizes such as A4, A3, A5, Letter and Legal. You can also use Fit to Image where available.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn5" aria-expanded="false" aria-controls="jpFaqPanel5">
+                <span>5. Can I convert JPEG files to PDF?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel5" role="region" aria-labelledby="jpFaqBtn5">
+                <div class="jp-faq-panel-inner">
+                  <p>Yes. The converter supports both JPG and JPEG image formats.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn6" aria-expanded="false" aria-controls="jpFaqPanel6">
+                <span>6. Can I choose portrait or landscape orientation?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel6" role="region" aria-labelledby="jpFaqBtn6">
+                <div class="jp-faq-panel-inner">
+                  <p>Yes. You can select portrait, landscape or automatic orientation. Automatic orientation adjusts the page based on the image dimensions.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn7" aria-expanded="false" aria-controls="jpFaqPanel7">
+                <span>7. Will converting JPG to PDF reduce image quality?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel7" role="region" aria-labelledby="jpFaqBtn7">
+                <div class="jp-faq-panel-inner">
+                  <p>Image quality depends on the selected conversion settings. Choose Original Quality to preserve image detail as closely as possible. The resulting PDF may be larger.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn8" aria-expanded="false" aria-controls="jpFaqPanel8">
+                <span>8. Is the JPG to PDF converter free?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel8" role="region" aria-labelledby="jpFaqBtn8">
+                <div class="jp-faq-panel-inner">
+                  <p>Yes. Open Sign's JPG to PDF Converter is free to use without requiring an account or registration.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn9" aria-expanded="false" aria-controls="jpFaqPanel9">
+                <span>9. Are my uploaded images stored on a server?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel9" role="region" aria-labelledby="jpFaqBtn9">
+                <div class="jp-faq-panel-inner">
+                  <p>Images are processed locally in your browser when using the browser-based conversion implementation. They are not sent to an external conversion service.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn10" aria-expanded="false" aria-controls="jpFaqPanel10">
+                <span>10. Can I use the JPG to PDF converter on my mobile phone?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel10" role="region" aria-labelledby="jpFaqBtn10">
+                <div class="jp-faq-panel-inner">
+                  <p>Yes. The converter is responsive and designed to work on smartphones, tablets and desktop computers.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn11" aria-expanded="false" aria-controls="jpFaqPanel11">
+                <span>11. Can I add margins to my PDF pages?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel11" role="region" aria-labelledby="jpFaqBtn11">
+                <div class="jp-faq-panel-inner">
+                  <p>Yes. You can choose from available margin settings to control the spacing around your images.</p>
+                </div>
+              </div>
+            </div>
+            <div class="jp-faq-item">
+              <button type="button" class="jp-faq-btn" id="jpFaqBtn12" aria-expanded="false" aria-controls="jpFaqPanel12">
+                <span>12. Can I convert images into separate PDF files?</span>
+                <svg class="jp-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="jp-faq-panel" id="jpFaqPanel12" role="region" aria-labelledby="jpFaqBtn12">
+                <div class="jp-faq-panel-inner">
+                  <p>The current tool combines uploaded images into one PDF document. Separate PDF generation is not included in the current workflow.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. RELATED PDF TOOLS SECTION (6 LIVE OPEN SIGN PDF TOOLS) -->
+      <section class="jp-section" id="related-tools" aria-labelledby="jpRelatedTitle">
+        <div class="jp-container">
+          <div class="jp-sec-head">
+            <h2 id="jpRelatedTitle">Explore More Free PDF Tools</h2>
+            <p>Discover more tools to manage, edit and convert your documents.</p>
+          </div>
+
+          <div class="jp-related-grid">
+            <a class="jp-related-card" href="/tools/pdf-to-jpg/index.html">
+              <div class="jp-related-top">
+                <span class="jp-related-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+                <span class="nav-live-badge">Live</span>
+              </div>
+              <h3>PDF to JPG Converter</h3>
+              <p>Convert PDF pages into high-resolution JPG images with custom DPI and ZIP download.</p>
+              <span class="jp-related-link">Explore Tool →</span>
+            </a>
+
+            <a class="jp-related-card" href="/tools/pdf-merger/index.html">
+              <div class="jp-related-top">
+                <span class="jp-related-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 15h6M12 12v6"/></svg></span>
+                <span class="nav-live-badge">Live</span>
+              </div>
+              <h3>PDF Merger</h3>
+              <p>Combine multiple PDF documents in your chosen sequence directly in your browser.</p>
+              <span class="jp-related-link">Explore Tool →</span>
+            </a>
+
+            <a class="jp-related-card" href="/tools/pdf-splitter/index.html">
+              <div class="jp-related-top">
+                <span class="jp-related-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7v11M3 3l7 7"/></svg></span>
+                <span class="nav-live-badge">Live</span>
+              </div>
+              <h3>PDF Splitter</h3>
+              <p>Extract specific pages or divide a PDF into separate documents by page ranges.</p>
+              <span class="jp-related-link">Explore Tool →</span>
+            </a>
+
+            <a class="jp-related-card" href="/tools/pdf-compressor/index.html">
+              <div class="jp-related-top">
+                <span class="jp-related-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span>
+                <span class="nav-live-badge">Live</span>
+              </div>
+              <h3>PDF Compressor</h3>
+              <p>Reduce PDF file size locally with configurable quality presets and zero uploads.</p>
+              <span class="jp-related-link">Explore Tool →</span>
+            </a>
+
+            <a class="jp-related-card" href="/tools/pdf-editor/index.html">
+              <div class="jp-related-top">
+                <span class="jp-related-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+                <span class="nav-live-badge">Live</span>
+              </div>
+              <h3>PDF Editor</h3>
+              <p>Add text, highlights, shapes, images and signatures to your PDF pages online.</p>
+              <span class="jp-related-link">Explore Tool →</span>
+            </a>
+
+            <a class="jp-related-card" href="/compare-pdfs/index.html">
+              <div class="jp-related-top">
+                <span class="jp-related-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg></span>
+                <span class="nav-live-badge">Live</span>
+              </div>
+              <h3>Compare PDF</h3>
+              <p>Spot text and visual differences side by side between two PDF revisions locally.</p>
+              <span class="jp-related-link">Explore Tool →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- IMAGE INSPECTION MODAL -->
+  <dialog id="jpInspectModal" class="jp-modal" aria-labelledby="jpModalTitle">
+    <div class="jp-modal-head">
+      <h2 id="jpModalTitle">Image Preview</h2>
+      <button type="button" class="jp-mini-icon-btn" id="jpModalClose" aria-label="Close image preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="jp-modal-body">
+      <img id="jpModalImg" src="" alt="Uploaded JPG image preview" />
+      <span id="jpModalMeta" style="font-size:12.5px;color:var(--muted)"></span>
+    </div>
+  </dialog>
+
+  <!-- 13. EXISTING OPEN SIGN FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Brand & Social Column -->
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="/" data-nav="home" aria-label="Open Sign home">
+            <img class="footer-logo" src="/assets/open sign logo.png" alt="Open Sign logo" width="156" height="42" />
+          </a>
+          <p class="footer-tagline">
+            Enterprise-grade eSignature, smart PDF utilities, and business document tools engineered for speed, precision, and zero-retention browser privacy.
+          </p>
+          <div class="footer-socials" aria-label="Open Sign social media">
+            <a class="footer-social-btn" href="https://www.linkedin.com/company/opensignin/" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="footer-social-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 1: E-Signature -->
+        <div class="footer-col">
+          <p class="footer-col-title">E-Signature</p>
+          <nav class="footer-links" aria-label="Footer E-Signature tools">
+            <a href="/" data-nav="home">Sign PDF Online</a>
+            <a href="/index.html#features">Smart Sign Auto-Detect</a>
+            <a href="/signature-generator.html">Signature Generator</a>
+            <a href="/index.html#workflow">How It Works</a>
+          </nav>
+        </div>
+
+        <!-- Column 2: PDF & Document -->
+        <div class="footer-col">
+          <p class="footer-col-title">PDF &amp; Document</p>
+          <nav class="footer-links" aria-label="Footer PDF and Document tools">
+            <a href="/tools/pdf-editor/index.html">PDF Editor</a>
+            <a href="/tools/pdf-merger/index.html">PDF Merger</a>
+            <a href="/tools/pdf-compressor/index.html">PDF Compressor</a>
+            <a href="/tools/pdf-splitter/index.html">PDF Splitter</a>
+            <a href="/tools/pdf-to-jpg/index.html">PDF to JPG Converter</a>
+            <a href="/compare-pdfs/index.html">Compare PDF</a>
+            <a href="/tools/jpg-to-pdf" aria-current="page">JPG to PDF Converter</a>
+            <span class="footer-soon-item" aria-disabled="true">PDF Watermark Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Page Number Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">PDF Metadata Editor <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 3: Human Resource -->
+        <div class="footer-col">
+          <p class="footer-col-title">Orbit by Open Sign</p>
+          <nav class="footer-links" aria-label="Footer Orbit HR tools">
+            <a href="/orbit/index.html">Orbit HR Workspace</a>
+            <a href="/orbit/index.html?gen=payslip-generator">Payslip Generator</a>
+            <a href="/orbit/index.html?gen=bulk-payslip">Bulk Payslip Generator</a>
+            <a href="/orbit/index.html?gen=ctc-calculator">CTC &amp; Salary Calculator</a>
+            <a href="/orbit/index.html?gen=offer-letter">HR Letter Generators</a>
+            <a href="/tools/attendance-sheet-generator/index.html">Attendance Sheet</a>
+            <a href="/tools/kpi-kra-calculator/index.html">KPI &amp; KRA Calculator</a>
+          </nav>
+        </div>
+
+        <!-- Column 4: Business -->
+        <div class="footer-col">
+          <p class="footer-col-title">Business</p>
+          <nav class="footer-links" aria-label="Footer Business tools">
+            <a href="/invoice-generator.html">Invoice Generator</a>
+            <a href="/tools/quotation-generator/index.html">Quotation Generator</a>
+            <a href="/tools/google-business-profile-qr-code-generator/index.html">Google Review Generator</a>
+          </nav>
+        </div>
+
+        <!-- Column 5: SEO & Marketing -->
+        <div class="footer-col">
+          <p class="footer-col-title">SEO &amp; Marketing</p>
+          <nav class="footer-links" aria-label="Footer SEO and Marketing tools">
+            <a href="/tools/robots-txt-generator/index.html">Robots.txt Generator</a>
+            <a href="/tools/meta-tag-generator/index.html">Meta Tag Generator</a>
+            <a href="/tools/open-graph-generator/index.html">Open Graph Generator</a>
+            <a href="/tools/schema-markup-generator/index.html">Schema Markup Generator</a>
+            <span class="footer-soon-item" aria-disabled="true">Sitemap Generator <span class="footer-soon-tag">Soon</span></span>
+            <span class="footer-soon-item" aria-disabled="true">UTM Link Builder <span class="footer-soon-tag">Soon</span></span>
+          </nav>
+        </div>
+
+        <!-- Column 6: Developer & Utility -->
+        <div class="footer-col">
+          <p class="footer-col-title">Developer &amp; Utility</p>
+          <nav class="footer-links" aria-label="Footer Developer and Utility tools">
+            <a href="/tools/json-xml-formatter/index.html">JSON &amp; XML Formatter</a>
+            <a href="/tools/qr-code-generator/index.html">QR Code Generator</a>
+            <a href="/tools/ai-metadata-remover/index.html">AI &amp; Metadata Remover</a>
+          </nav>
+        </div>
+
+        <!-- Column 7: Company -->
+        <div class="footer-col">
+          <p class="footer-col-title">Company</p>
+          <nav class="footer-links" aria-label="Footer Company navigation">
+            <a href="/" data-nav="home">Home</a>
+            <a href="/about.html">About Us</a>
+            <a href="/articles/index.html">Articles</a>
+            <a href="/about.html#security">Security &amp; Privacy</a>
+            <a href="/contact.html">Contact Us</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Open Sign. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="/about.html">About Us</a>
+          <span aria-hidden="true">·</span>
+          <a href="/about.html#security">Privacy &amp; Security</a>
+          <span aria-hidden="true">·</span>
+          <a href="/contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/nav.js" onerror="this.src='../../nav.js'"></script>
+  <script src="/tools/jpg-to-pdf/utils/imageValidation.js" onerror="this.src='./utils/imageValidation.js'"></script>
+  <script src="/tools/jpg-to-pdf/utils/pdfLayout.js" onerror="this.src='./utils/pdfLayout.js'"></script>
+  <script src="/tools/jpg-to-pdf/utils/imageProcessing.js" onerror="this.src='./utils/imageProcessing.js'"></script>
+  <script src="/tools/jpg-to-pdf/utils/pdfGenerator.js" onerror="this.src='./utils/pdfGenerator.js'"></script>
+  <script src="/tools/jpg-to-pdf/jpg-to-pdf.js" onerror="this.src='./jpg-to-pdf.js'"></script>
+</body>
+</html>

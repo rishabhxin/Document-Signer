@@ -272,6 +272,7 @@
   }
   SEARCH_INDEX.push(
     { title: 'Sign PDF Online', desc: 'Open Sign privacy-first browser PDF signing tool.', category: 'Open Sign', href: '../index.html', showcase: null },
+    { title: 'JPG to PDF Converter', desc: 'Convert one or multiple JPG/JPEG images into a single PDF free in your browser.', category: 'Open Sign', href: '/tools/jpg-to-pdf', showcase: null },
     { title: 'Compare PDF', desc: 'Find word-level and visual differences between two PDFs.', category: 'Open Sign', href: '../compare-pdfs/index.html', showcase: null },
     { title: 'Smart Sign Engineering Guide', desc: 'How local layout analysis detects signature fields in browser memory.', category: 'Article', href: '../articles/behind-opensign-smart-sign-engineering.html', showcase: null }
   );

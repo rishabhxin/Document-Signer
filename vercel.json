@@ -53,6 +53,14 @@
     {
       "source": "/orbit/generators/:slug",
       "destination": "/orbit/index.html"
+    },
+    {
+      "source": "/tools/jpg-to-pdf",
+      "destination": "/tools/jpg-to-pdf/index.html"
+    },
+    {
+      "source": "/tools/jpg-to-pdf/",
+      "destination": "/tools/jpg-to-pdf/index.html"
     }
   ],
   "headers": [
