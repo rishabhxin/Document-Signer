@@ -109,6 +109,14 @@
     {
       "source": "/open-docs/document/:id",
       "destination": "/open-docs/index.html"
+    },
+    {
+      "source": "/tools/wordpress-to-html",
+      "destination": "/tools/wordpress-to-html/index.html"
+    },
+    {
+      "source": "/tools/wordpress-to-html/",
+      "destination": "/tools/wordpress-to-html/index.html"
     }
   ],
   "headers": [
