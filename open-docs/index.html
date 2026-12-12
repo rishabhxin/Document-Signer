@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101010" />
+  <title>Free Online Document Editor – OpenDocs by Open Sign</title>
+  <meta name="description" content="Create, edit and collaborate on documents online with OpenDocs by Open Sign. Format text, insert images and tables, use templates and export DOCX or PDF files." />
+  <link rel="canonical" href="https://www.opensign.in/open-docs" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OpenDocs by Open Sign" />
+  <meta property="og:title" content="Free Online Document Editor – OpenDocs by Open Sign" />
+  <meta property="og:description" content="Ideas, meet documents. Create, edit and collaborate in one beautifully simple workspace." />
+  <meta property="og:url" content="https://www.opensign.in/open-docs" />
+  <meta property="og:image" content="https://www.opensign.in/open-docs/assets/og-opendocs.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Online Document Editor – OpenDocs by Open Sign" />
+  <meta name="twitter:description" content="Ideas, meet documents. Create, edit and collaborate in one beautifully simple workspace." />
+  <meta name="twitter:image" content="https://www.opensign.in/open-docs/assets/og-opendocs.png" />
+
+  <link rel="shortcut icon" href="/assets/fav.png" type="image/x-icon" />
+  <link rel="manifest" href="/open-docs/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Manrope:wght@600;700;800&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" />
+
+  <!-- Modular Scoped OpenDocs Stylesheets -->
+  <link rel="stylesheet" href="/open-docs/styles/tokens.css" onerror="this.href='./styles/tokens.css'" />
+  <link rel="stylesheet" href="/open-docs/styles/landing.css" onerror="this.href='./styles/landing.css'" />
+  <link rel="stylesheet" href="/open-docs/styles/workspace.css" onerror="this.href='./styles/workspace.css'" />
+  <link rel="stylesheet" href="/open-docs/styles/editor.css" onerror="this.href='./styles/editor.css'" />
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <!-- Existing Open Sign Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.opensign.in/#organization",
+      "name": "Open Sign",
+      "url": "https://www.opensign.in/",
+      "logo": "https://www.opensign.in/assets/open%20sign%20logo.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.opensign.in/#website",
+      "name": "Open Sign",
+      "url": "https://www.opensign.in/",
+      "publisher": {
+        "@id": "https://www.opensign.in/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "OpenDocs by Open Sign",
+      "url": "https://www.opensign.in/open-docs",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "description": "Create, edit and collaborate on documents online with OpenDocs by Open Sign. Format text, insert images and tables, use templates and export DOCX or PDF files.",
+      "publisher": {
+        "@id": "https://www.opensign.in/#organization"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <input type="file" id="odImportDocInput" class="sr-only" accept=".docx,.txt,.html,.htm,.rtf" />
+  <input type="file" id="odImgFileInput" class="sr-only" accept="image/png,image/jpeg,image/webp,image/gif" />
+
+  <!-- =========================================================================
+       PART A — FUTURISTIC MINIMAL LANDING PAGE (/open-docs)
+       ========================================================================= -->
+  <div id="odLandingView" class="od-lp-shell">
+    <header class="od-lp-header" id="odLpHeader">
+      <div class="od-lp-header-in">
+        <a class="od-brand" href="/open-docs" data-od-nav="/open-docs" aria-label="OpenDocs by Open Sign home">
+          <span class="od-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+          <span class="od-wordmark">opendocs<span class="od-wordmark-dot">.</span></span>
+          <span class="od-by-wrap">
+            <span>by</span>
+            <img class="od-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" width="70" height="18" />
+          </span>
+        </a>
+
+        <nav class="od-lp-nav" aria-label="OpenDocs navigation">
+          <a href="/open-docs" data-od-nav="/open-docs" class="is-active">Home</a>
+          <a href="/open-docs/features" data-od-nav="/open-docs/features">Features</a>
+          <a href="/open-docs/templates" data-od-nav="/open-docs/templates">Templates</a>
+          <a href="/articles/index.html">Resources</a>
+          <a href="/open-docs/about" data-od-nav="/open-docs/about">About</a>
+        </nav>
+
+        <div class="od-lp-actions">
+          <a href="/open-docs/workspace" data-od-nav="/open-docs/workspace" class="od-btn od-btn-primary od-lp-cta-desktop">Open Workspace</a>
+          <button type="button" id="odLpMobBtn" class="od-lp-mob-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="odLpMobDrawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-Out Mobile & Tablet Navigation Drawer -->
+    <div id="odLpMobBackdrop" class="od-lp-mob-backdrop" hidden></div>
+    <aside id="odLpMobDrawer" class="od-lp-mob-drawer" role="dialog" aria-modal="true" aria-label="OpenDocs mobile menu" hidden>
+      <div class="od-lp-mob-head">
+        <a class="od-brand" href="/open-docs" data-od-nav="/open-docs"><span class="od-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span class="od-wordmark">opendocs<span class="od-wordmark-dot">.</span></span></a>
+        <button type="button" id="odLpMobClose" class="od-lp-mob-close" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <nav class="od-lp-mob-links" aria-label="Mobile navigation">
+        <a href="/open-docs" data-od-nav="/open-docs">Home</a>
+        <a href="/open-docs/features" data-od-nav="/open-docs/features">Features</a>
+        <a href="/open-docs/templates" data-od-nav="/open-docs/templates">Templates</a>
+        <a href="/articles/index.html">Resources</a>
+        <a href="/open-docs/about" data-od-nav="/open-docs/about">About</a>
+      </nav>
+      <div class="od-lp-mob-foot">
+        <a href="/open-docs/workspace" data-od-nav="/open-docs/workspace" class="od-btn od-btn-primary od-lp-mob-cta">Open Workspace</a>
+      </div>
+    </aside>
+
+    <main>
+      <!-- 4.2 Hero Section + Floating SETO-Style OpenDocs Window -->
+      <section class="od-lp-hero" aria-labelledby="odLpH1">
+        <div class="od-container">
+          <div class="od-lp-hero-head">
+            <span class="od-kicker">OPENDOCS BY OPEN SIGN</span>
+            <h1 class="od-lp-h1" id="odLpH1">Ideas, meet documents.</h1>
+            <p class="od-lp-sub">Create, edit and collaborate in one beautifully simple workspace.</p>
+            <div class="od-lp-cta-row">
+              <a href="/open-docs/workspace" data-od-nav="/open-docs/workspace" class="od-btn od-btn-primary od-btn-lg">Open Workspace</a>
+              <a href="/open-docs/features" data-od-nav="/open-docs/features" class="od-btn od-btn-lg">Explore Features</a>
+            </div>
+          </div>
+
+          <!-- Realistic Floating OpenDocs Application Window -->
+          <div class="od-hero-window" role="img" aria-label="Preview of OpenDocs workspace showing left sidebar, clean document editor with formatting toolbar and table, and right activity panel">
+            <div class="od-hw-side" aria-hidden="true">
+              <div class="od-hw-brand">opendocs<span style="color:var(--od-accent)">.</span></div>
+              <div class="od-hw-nav is-active">Home</div>
+              <div class="od-hw-nav">My Documents</div>
+              <div class="od-hw-nav">Recent</div>
+              <div class="od-hw-nav">Shared With Me</div>
+              <div class="od-hw-nav">Templates</div>
+              <div class="od-hw-nav">Trash</div>
+            </div>
+
+            <div class="od-hw-center">
+              <div class="od-hw-toolbar">
+                <div class="od-hw-tools">
+                  <span>H1</span><span>Inter</span><span>B</span><span>I</span><span>Table</span><span class="is-accent">Saved</span>
+                </div>
+                <span style="color:var(--od-muted);font-weight:600">A4 · 100%</span>
+              </div>
+
+              <div class="od-hw-paper">
+                <h3>Product Strategy Brief</h3>
+                <p>Write structured notes, build clean tables, invite teammates to comment, and export print-ready DOCX or PDF documents in seconds.</p>
+                <table class="od-hw-table">
+                  <thead><tr><th>Section</th><th>Format</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Executive Summary</td><td>Rich Text</td><td>Ready</td></tr>
+                    <tr><td>Sign-off Block</td><td>Open Sign PDF</td><td style="color:#4f46e5;font-weight:600">Prepared</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="od-hw-right" aria-hidden="true">
+              <div class="od-hw-rhead">Recent activity</div>
+              <div class="od-hw-card">
+                <strong>Product Strategy Brief</strong>
+                <span>Edited formatting &amp; table</span>
+              </div>
+              <div class="od-hw-card">
+                <strong>Offer Letter Template</strong>
+                <span>Exported to PDF · Open Sign</span>
+              </div>
+              <div class="od-hw-card">
+                <strong>Meeting Notes</strong>
+                <span>Version snapshot saved</span>
+              </div>
+              <a class="od-hw-pill-dark" href="/open-docs/workspace/new" data-od-nav="/open-docs/workspace/new">New document</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.1 Write Without Limits -->
+      <section class="od-lp-sec" id="od-lp-features" aria-labelledby="odSecWrite">
+        <div class="od-container">
+          <div class="od-editorial-row">
+            <div class="od-ed-copy">
+              <span class="od-kicker">WRITE WITHOUT LIMITS</span>
+              <h2 id="odSecWrite">Everything starts with a blank page.</h2>
+              <p>A focused editor for ideas, notes and professional documents.</p>
+            </div>
+            <div class="od-ed-visual">
+              <img src="/open-docs/assets/illustrations/illus-write.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-write.svg'" alt="Monochrome editorial illustration of a blank document page with typography and active cursor" width="460" height="320" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.2 Make It Yours -->
+      <section class="od-lp-sec is-soft" aria-labelledby="odSecFormat">
+        <div class="od-container">
+          <div class="od-editorial-row is-reverse">
+            <div class="od-ed-copy">
+              <span class="od-kicker">MAKE IT YOURS</span>
+              <h2 id="odSecFormat">Your words. Your style.</h2>
+              <p>Format text, build tables and bring images into your documents.</p>
+            </div>
+            <div class="od-ed-visual">
+              <img src="/open-docs/assets/illustrations/illus-format.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-format.svg'" alt="Monochrome illustration of typography controls, structured table, and image block" width="460" height="320" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.3 Work Together -->
+      <section class="od-lp-sec" aria-labelledby="odSecCollab">
+        <div class="od-container">
+          <div class="od-editorial-row">
+            <div class="od-ed-copy">
+              <span class="od-kicker">WORK TOGETHER</span>
+              <h2 id="odSecCollab">Better work happens together.</h2>
+              <p>Share documents, add comments and collaborate.</p>
+            </div>
+            <div class="od-ed-visual">
+              <img src="/open-docs/assets/illustrations/illus-collaborate.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-collaborate.svg'" alt="Monochrome illustration of people collaborating around a document with comment bubbles and cursors" width="460" height="320" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.4 Keep Everything Organised -->
+      <section class="od-lp-sec is-soft" aria-labelledby="odSecOrg">
+        <div class="od-container">
+          <div class="od-editorial-row is-reverse">
+            <div class="od-ed-copy">
+              <span class="od-kicker">KEEP EVERYTHING ORGANISED</span>
+              <h2 id="odSecOrg">Everything in its place.</h2>
+              <p>Find your documents, templates and recent work in one space.</p>
+            </div>
+            <div class="od-ed-visual">
+              <img src="/open-docs/assets/illustrations/illus-organise.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-organise.svg'" alt="Monochrome illustration of neatly arranged folders and document sheets" width="460" height="320" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.5 Export and Share -->
+      <section class="od-lp-sec" id="od-lp-about" aria-labelledby="odSecExport">
+        <div class="od-container">
+          <div class="od-editorial-row">
+            <div class="od-ed-copy">
+              <span class="od-kicker">EXPORT AND SHARE</span>
+              <h2 id="odSecExport">Ready when you are.</h2>
+              <p>Download your work or send it for an Open Sign signature.</p>
+            </div>
+            <div class="od-ed-visual">
+              <img src="/open-docs/assets/illustrations/illus-export.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-export.svg'" alt="Monochrome illustration showing a document exporting into DOCX, PDF, and Open Sign signature" width="460" height="320" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. Monochrome Templates Preview -->
+      <section class="od-lp-sec is-soft" id="od-lp-templates" aria-labelledby="odTplTitle">
+        <div class="od-container">
+          <div class="od-sec-head">
+            <span class="od-kicker">TEMPLATES</span>
+            <h2 id="odTplTitle">Structured starting points.</h2>
+            <p>Business, HR, Legal, Education and Personal templates ready to edit.</p>
+          </div>
+          <div class="od-tpl-grid" id="odLpTplGrid"></div>
+          <div style="text-align:center;margin-top:24px">
+            <a href="/open-docs/workspace/templates" data-od-nav="/open-docs/workspace/templates" class="od-btn">Browse All Templates →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.6 Final CTA -->
+      <section class="od-lp-sec">
+        <div class="od-container">
+          <div class="od-lp-final">
+            <h2>Start with an idea.</h2>
+            <a href="/open-docs/workspace" data-od-nav="/open-docs/workspace" class="od-btn od-btn-primary od-btn-lg">Open OpenDocs</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="od-lp-footer">
+      <div class="od-container od-lp-footer-in">
+        <span>&copy; 2026 OpenDocs by Open Sign.</span>
+        <nav class="od-lp-footer-links" aria-label="OpenDocs footer links">
+          <a href="/">Open Sign</a>
+          <a href="/e-sign/index.html">E-Signature</a>
+          <a href="/tools/pdf-editor/index.html">PDF Editor</a>
+          <a href="/ordinary">Ordinary</a>
+          <a href="/orbit">Orbit</a>
+          <a href="/about.html">About</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       PART B — SETO-INSPIRED 3-PANEL ROUNDED WORKSPACE (/open-docs/workspace/*)
+       ========================================================================= -->
+  <div id="odWorkspaceView" class="od-ws-backdrop od-hidden">
+    <div id="odWsDrawerScrim" class="od-ws-drawer-scrim" hidden></div>
+    <div id="odWsFrame" class="od-ws-frame">
+      <!-- 8. Left Collapsible Sidebar -->
+      <aside id="odWsSide" class="od-ws-side" aria-label="OpenDocs workspace navigation">
+        <div class="od-ws-side-top">
+          <a class="od-brand" href="/open-docs" data-od-nav="/open-docs" aria-label="OpenDocs landing page">
+            <span class="od-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+            <span class="od-wordmark">opendocs<span class="od-wordmark-dot">.</span></span>
+          </a>
+          <button type="button" id="odWsCollapseBtn" class="od-icon-btn" title="Collapse sidebar" aria-label="Collapse sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+          </button>
+        </div>
+
+        <nav class="od-ws-nav-list" aria-label="Main document views">
+          <button type="button" class="od-ws-nav-btn is-active" data-ws-tab="recent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg>
+            <span class="od-ws-side-label">Home</span>
+          </button>
+          <button type="button" class="od-ws-nav-btn" data-ws-tab="my-documents">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+            <span class="od-ws-side-label">My Documents</span>
+          </button>
+          <button type="button" class="od-ws-nav-btn" data-ws-tab="recent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span class="od-ws-side-label">Recent</span>
+          </button>
+          <button type="button" class="od-ws-nav-btn" data-ws-tab="shared">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="od-ws-side-label">Shared With Me</span>
+          </button>
+          <button type="button" class="od-ws-nav-btn" data-ws-tab="starred">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="od-ws-side-label">Starred</span>
+          </button>
+          <button type="button" class="od-ws-nav-btn" data-ws-tab="templates">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span class="od-ws-side-label">Templates</span>
+          </button>
+          <button type="button" class="od-ws-nav-btn" data-ws-tab="trash">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+            <span class="od-ws-side-label">Trash</span>
+          </button>
+        </nav>
+
+        <div class="od-ws-divider"></div>
+        <p class="od-ws-sec-title">Workspace</p>
+        <div class="od-ws-folder-list">
+          <button type="button" id="odWsCreateFolderBtn" class="od-ws-nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            <span class="od-ws-side-label">Create Folder</span>
+          </button>
+          <div id="odWsFoldersList"></div>
+        </div>
+
+        <div class="od-ws-side-bottom">
+          <button type="button" class="od-ws-nav-btn" data-ws-tab="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span class="od-ws-side-label">Settings</span>
+          </button>
+          <a href="/contact.html" class="od-ws-nav-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+            <span class="od-ws-side-label">Help</span>
+          </a>
+          <button type="button" id="odWsProfileBtn" class="od-ws-profile-card" title="Account & workspace settings">
+            <span class="od-ws-avatar" id="odProfileAv">GW</span>
+            <span class="od-ws-profile-meta">
+              <strong id="odProfileName">Guest Writer</strong>
+              <span id="odProfileSub">Sign in to sync</span>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- 9. Central Document Dashboard -->
+      <main class="od-ws-center">
+        <div class="od-ws-top-controls">
+          <button type="button" id="odWsMobNavBtn" class="od-icon-btn od-ws-mob-only" aria-label="Open workspace sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <div class="od-ws-search-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="odWsSearch" placeholder="Search your documents..." aria-label="Search your documents" />
+          </div>
+
+          <button type="button" id="odWsActToggleBtn" class="od-btn od-btn-sm" title="Toggle Recent Activity panel">Activity</button>
+        </div>
+
+        <div class="od-ws-greeting" id="odWsGreetingWrap">
+          <h1 id="odWsGreetingTitle">Good morning, there.</h1>
+          <p>What would you like to create?</p>
+        </div>
+
+        <!-- 3 Minimal Quick Action Cards -->
+        <div class="od-quick-grid" id="odWsQuickGrid">
+          <button type="button" class="od-quick-card" id="odQuickBlankBtn">
+            <span class="od-quick-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span>
+            <div><strong>Blank Document</strong><br/><span>Start writing on a clean page</span></div>
+          </button>
+          <button type="button" class="od-quick-card" id="odQuickTplBtn">
+            <span class="od-quick-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+            <div><strong>From Template</strong><br/><span>Choose from 23 ready layouts</span></div>
+          </button>
+          <button type="button" class="od-quick-card" id="odQuickImportBtn">
+            <span class="od-quick-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+            <div><strong>Import DOCX</strong><br/><span>Open Word, TXT, HTML or RTF</span></div>
+          </button>
+        </div>
+
+        <div class="od-ws-sec-bar">
+          <h2 id="odWsHeading">Recent documents</h2>
+          <div class="od-ws-filters" id="odWsFilterBar">
+            <select id="odWsSort" class="od-select" style="width:auto;min-width:160px;height:32px;padding:0 10px;border-radius:999px" aria-label="Sort documents">
+              <option value="modified">Recently modified</option>
+              <option value="created">Recently created</option>
+              <option value="alpha">Alphabetical</option>
+              <option value="owner">Owner</option>
+            </select>
+            <button type="button" id="odWsGridBtn" class="od-btn od-btn-sm">Grid</button>
+            <button type="button" id="odWsListBtn" class="od-btn od-btn-sm">List</button>
+          </div>
+        </div>
+
+        <div id="odWsContentArea"></div>
+      </main>
+
+      <!-- 10. Right Floating Activity Panel -->
+      <aside id="odWsActivity" class="od-ws-activity" aria-label="Recent document activity">
+        <div class="od-act-card-shell">
+          <div class="od-act-head">
+            <h2>Recent activity</h2>
+          </div>
+          <input type="search" id="odActivitySearch" class="od-input" style="border-radius:999px;background:var(--od-canvas)" placeholder="Filter activity..." aria-label="Filter recent activity" />
+          <div id="odActivityList" class="od-act-list"></div>
+          <button type="button" id="odActNewDocBtn" class="od-btn od-btn-primary" style="width:100%">New document</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PART C — FUTURISTIC DOCUMENT EDITOR (/open-docs/document/:id)
+       ========================================================================= -->
+  <div id="odEditorView" class="od-ed-shell od-hidden">
+    <div class="od-ed-topbar">
+      <div class="od-ed-top-left">
+        <button type="button" id="odBackWsBtn" class="od-btn od-btn-sm" title="Back to OpenDocs workspace">← Workspace</button>
+        <input type="text" id="odDocTitleInput" class="od-doc-title-input" value="Untitled document" aria-label="Document title" />
+        <button type="button" id="odStarDocBtn" class="od-tb-btn" title="Star document" aria-label="Star document">☆</button>
+        <span class="od-save-pill" id="odSaveStatus" data-state="saved">Saved</span>
+      </div>
+
+      <div class="od-ed-top-right">
+        <div class="od-presence-row" id="odPresenceRow" aria-label="Active collaborators"></div>
+        <button type="button" id="odUndoBtn" class="od-tb-btn" title="Undo (Ctrl+Z)">↶</button>
+        <button type="button" id="odRedoBtn" class="od-tb-btn" title="Redo (Ctrl+Y)">↷</button>
+        <button type="button" id="odHistoryBtn" class="od-btn od-btn-sm" title="Version history">History</button>
+        <button type="button" id="odCommentsBtn" class="od-btn od-btn-sm" title="Comments and suggestions">Comments</button>
+        <button type="button" id="odSendSignBtn" class="od-btn od-btn-accent od-btn-sm" title="Export PDF and open Open Sign">Send for Signature</button>
+        <button type="button" id="odShareBtn" class="od-btn od-btn-primary od-btn-sm">Share</button>
+      </div>
+    </div>
+
+    <!-- 6-Menu Bar -->
+    <div class="od-ed-menubar" role="menubar" aria-label="Document menus">
+      <div class="od-menu-wrap">
+        <button type="button" class="od-menu-btn" aria-expanded="false">File</button>
+        <div class="od-menu-drop" hidden>
+          <button type="button" class="od-menu-item" data-menu-act="new-doc">New document</button>
+          <button type="button" class="od-menu-item" data-menu-act="open-ws">Open from workspace</button>
+          <button type="button" class="od-menu-item" data-menu-act="rename">Rename</button>
+          <button type="button" class="od-menu-item" data-menu-act="copy-doc">Make a copy</button>
+          <button type="button" class="od-menu-item" data-menu-act="save-template">Save as Template</button>
+          <div class="od-menu-sep"></div>
+          <button type="button" class="od-menu-item" data-menu-act="import">Import (DOCX, TXT, HTML, RTF)</button>
+          <button type="button" class="od-menu-item" data-menu-act="dl-docx">Download as Word (.docx)</button>
+          <button type="button" class="od-menu-item" data-menu-act="dl-pdf">Download as PDF (.pdf)</button>
+          <button type="button" class="od-menu-item" data-menu-act="dl-txt">Download as Plain Text (.txt)</button>
+          <button type="button" class="od-menu-item" data-menu-act="dl-html">Download as HTML (.html)</button>
+          <button type="button" class="od-menu-item" data-menu-act="dl-rtf">Download as RTF (.rtf)</button>
+          <div class="od-menu-sep"></div>
+          <button type="button" class="od-menu-item" data-menu-act="open-pdf-editor">Open PDF in PDF Editor ↗</button>
+          <button type="button" class="od-menu-item" data-menu-act="print">Print / Print Preview</button>
+          <button type="button" class="od-menu-item" data-menu-act="versions">Version history</button>
+          <button type="button" class="od-menu-item" data-menu-act="page-setup">Page setup &amp; settings</button>
+        </div>
+      </div>
+
+      <div class="od-menu-wrap">
+        <button type="button" class="od-menu-btn" aria-expanded="false">Edit</button>
+        <div class="od-menu-drop" hidden>
+          <button type="button" class="od-menu-item" data-menu-act="undo">Undo</button>
+          <button type="button" class="od-menu-item" data-menu-act="redo">Redo</button>
+          <div class="od-menu-sep"></div>
+          <button type="button" class="od-menu-item" data-menu-act="cut">Cut</button>
+          <button type="button" class="od-menu-item" data-menu-act="copy">Copy</button>
+          <button type="button" class="od-menu-item" data-menu-act="paste-plain">Paste without formatting</button>
+          <button type="button" class="od-menu-item" data-menu-act="select-all">Select all</button>
+          <div class="od-menu-sep"></div>
+          <button type="button" class="od-menu-item" data-menu-act="find-replace">Find and replace…</button>
+        </div>
+      </div>
+
+      <div class="od-menu-wrap">
+        <button type="button" class="od-menu-btn" aria-expanded="false">View</button>
+        <div class="od-menu-drop" hidden>
+          <button type="button" class="od-menu-item" data-menu-act="page-setup">Print layout &amp; page setup</button>
+          <button type="button" class="od-menu-item" data-menu-act="focus-mode">Toggle Focus mode</button>
+          <button type="button" class="od-menu-item" data-menu-act="fullscreen">Full screen</button>
+          <button type="button" class="od-menu-item" data-menu-act="toggle-ruler">Toggle ruler</button>
+          <button type="button" class="od-menu-item" data-menu-act="toggle-outline">Toggle document outline</button>
+          <button type="button" class="od-menu-item" data-menu-act="toggle-comments">Comments &amp; suggestions</button>
+        </div>
+      </div>
+
+      <div class="od-menu-wrap">
+        <button type="button" class="od-menu-btn" aria-expanded="false">Insert</button>
+        <div class="od-menu-drop" hidden>
+          <button type="button" class="od-menu-item" data-menu-act="ins-table">Table (3×3)</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-image">Image from device</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-link">Hyperlink</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-pagebreak">Page break</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-hr">Horizontal line</button>
+          <div class="od-menu-sep"></div>
+          <button type="button" class="od-menu-item" data-menu-act="ins-date">Today's date</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-checklist">Checklist</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-callout">Callout block</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-textbox">Text box</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-code">Code block</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-footnote">Footnote</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-equation">Equation</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-symbol">Special character</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-drawing">Drawing pad…</button>
+        </div>
+      </div>
+
+      <div class="od-menu-wrap">
+        <button type="button" class="od-menu-btn" aria-expanded="false">Format</button>
+        <div class="od-menu-drop" hidden>
+          <button type="button" class="od-menu-item" data-cmd="bold">Bold</button>
+          <button type="button" class="od-menu-item" data-cmd="italic">Italic</button>
+          <button type="button" class="od-menu-item" data-cmd="underline">Underline</button>
+          <button type="button" class="od-menu-item" data-cmd="strikeThrough">Strikethrough</button>
+          <div class="od-menu-sep"></div>
+          <button type="button" class="od-menu-item" data-menu-act="dir-ltr">Left-to-Right (LTR)</button>
+          <button type="button" class="od-menu-item" data-menu-act="dir-rtl">Right-to-Left (RTL)</button>
+          <button type="button" class="od-menu-item" data-menu-act="page-setup">Page borders &amp; shading</button>
+          <button type="button" class="od-menu-item" data-menu-act="clear-fmt">Clear formatting</button>
+        </div>
+      </div>
+
+      <div class="od-menu-wrap">
+        <button type="button" class="od-menu-btn" aria-expanded="false">Tools</button>
+        <div class="od-menu-drop" hidden>
+          <button type="button" class="od-menu-item" data-menu-act="word-count">Word count &amp; statistics</button>
+          <button type="button" class="od-menu-item" data-menu-act="a11y-check">Accessibility checker</button>
+          <button type="button" class="od-menu-item" data-menu-act="toggle-spell">Toggle spell check</button>
+          <button type="button" class="od-menu-item" data-menu-act="set-lang">Document language…</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Formatting Toolbar -->
+    <div class="od-ed-toolbar" role="toolbar" aria-label="Text formatting toolbar">
+      <select id="odBlockStyle" class="od-tb-select" title="Paragraph style" aria-label="Paragraph style">
+        <option value="p">Normal</option>
+        <option value="h1">Title / H1</option>
+        <option value="subtitle">Subtitle</option>
+        <option value="h2">Heading 2</option>
+        <option value="h3">Heading 3</option>
+        <option value="h4">Heading 4</option>
+        <option value="h5">Heading 5</option>
+        <option value="h6">Heading 6</option>
+        <option value="blockquote">Quote</option>
+        <option value="pre">Code</option>
+      </select>
+
+      <select id="odFontFamily" class="od-tb-select" title="Font family" aria-label="Font family">
+        <option value="Inter">Inter</option>
+        <option value="Arial">Arial</option>
+        <option value="Calibri">Calibri</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Georgia">Georgia</option>
+        <option value="Verdana">Verdana</option>
+        <option value="Roboto">Roboto</option>
+        <option value="Open Sans">Open Sans</option>
+        <option value="Lato">Lato</option>
+      </select>
+
+      <select id="odFontSize" class="od-tb-select" title="Font size (pt)" aria-label="Font size">
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11" selected>11</option>
+        <option value="12">12</option>
+        <option value="14">14</option>
+        <option value="16">16</option>
+        <option value="18">18</option>
+        <option value="24">24</option>
+        <option value="32">32</option>
+      </select>
+
+      <span class="od-tb-sep"></span>
+      <button type="button" class="od-tb-btn" data-cmd="bold" title="Bold"><strong>B</strong></button>
+      <button type="button" class="od-tb-btn" data-cmd="italic" title="Italic"><em>I</em></button>
+      <button type="button" class="od-tb-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+      <button type="button" class="od-tb-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <button type="button" class="od-tb-btn" data-cmd="superscript" title="Superscript">x²</button>
+      <button type="button" class="od-tb-btn" data-cmd="subscript" title="Subscript">x₂</button>
+      <input type="color" id="odTextColor" class="od-tb-color" value="#151515" title="Text colour" aria-label="Text colour" />
+      <input type="color" id="odHiliteColor" class="od-tb-color" value="#f0eeff" title="Highlight colour" aria-label="Highlight colour" />
+
+      <span class="od-tb-sep"></span>
+      <button type="button" class="od-tb-btn" data-cmd="justifyLeft" title="Align left">L</button>
+      <button type="button" class="od-tb-btn" data-cmd="justifyCenter" title="Align centre">C</button>
+      <button type="button" class="od-tb-btn" data-cmd="justifyRight" title="Align right">R</button>
+      <button type="button" class="od-tb-btn" data-cmd="justifyFull" title="Justify">J</button>
+
+      <select id="odLineSpacing" class="od-tb-select" title="Line spacing" aria-label="Line spacing">
+        <option value="1.15">1.15×</option>
+        <option value="1.5">1.5×</option>
+        <option value="1.65" selected>1.65×</option>
+        <option value="2">2.0×</option>
+      </select>
+
+      <span class="od-tb-sep"></span>
+      <button type="button" class="od-tb-btn" data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
+      <button type="button" class="od-tb-btn" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+      <button type="button" class="od-tb-btn" data-cmd="outdent" title="Decrease indent">⇤</button>
+      <button type="button" class="od-tb-btn" data-cmd="indent" title="Increase indent">⇥</button>
+
+      <span class="od-tb-sep"></span>
+      <button type="button" class="od-tb-btn" data-menu-act="ins-table" title="Insert table">Table</button>
+      <button type="button" class="od-tb-btn" data-menu-act="ins-image" title="Insert image">Image</button>
+      <button type="button" class="od-tb-btn" data-menu-act="ins-link" title="Insert hyperlink">Link</button>
+      <button type="button" class="od-tb-btn" data-menu-act="clear-fmt" title="Clear formatting">Clear</button>
+
+      <select id="odZoomSelect" class="od-tb-select" title="Zoom" aria-label="Zoom">
+        <option value="75">75%</option>
+        <option value="90">90%</option>
+        <option value="100" selected>100%</option>
+        <option value="115">115%</option>
+        <option value="125">125%</option>
+      </select>
+    </div>
+
+    <div class="od-context-bar" id="odContextBar" hidden></div>
+
+    <!-- Main Editor Canvas (Right panel starts collapsed so the document stays primary focus) -->
+    <div class="od-ed-body no-side" id="odEdBody">
+      <aside class="od-ed-outline" aria-label="Document outline">
+        <div class="od-panel-head"><span>Outline</span></div>
+        <div class="od-outline-list" id="odOutlineList"></div>
+      </aside>
+
+      <div class="od-ed-center">
+        <div class="od-ed-ruler" id="odEdRuler" aria-hidden="true">
+          <div class="od-ruler-track" id="odRulerTrack"></div>
+        </div>
+        <div class="od-page-viewport" id="odPageViewport">
+          <div class="od-paper-sheet" id="odPaperSheet">
+            <div class="od-page-header" id="odPageHeader" contenteditable="true" aria-label="Page header"></div>
+            <div class="od-editor-surface" id="odEditorSurface" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document editor content"></div>
+            <div class="od-page-footer" id="odPageFooter">
+              <div id="odFooterEditable" contenteditable="true" aria-label="Page footer" style="flex:1;outline:none">OpenDocs by Open Sign</div>
+              <span id="odPageNumPreview">Page 1 of 1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="od-ed-side" aria-label="Document tools sidebar">
+        <div class="od-panel-head">
+          <span id="odSidePanelTitle">Comments &amp; Suggestions</span>
+          <button type="button" id="odCloseSideBtn" class="od-tb-btn" aria-label="Close panel">&times;</button>
+        </div>
+        <div id="odSidePanelBody"></div>
+      </aside>
+    </div>
+
+    <div class="od-ed-statusbar">
+      <span id="odStatusWords">0 words · 0 chars · ~1 page</span>
+      <span>OpenDocs by Open Sign</span>
+    </div>
+  </div>
+
+  <!-- ============ MODALS: SHARE, FIND & REPLACE, DRAWING PAD, ACCOUNT AUTH ============ -->
+  <dialog id="odShareDialog" class="od-dialog" aria-labelledby="odShareDlgTitle">
+    <div class="od-dlg-head">
+      <h2 id="odShareDlgTitle">Share &amp; Permissions</h2>
+      <button type="button" id="odShareCloseBtn" class="od-icon-btn" aria-label="Close">&times;</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input type="email" id="odInviteEmail" class="od-input" placeholder="teammate@company.com" />
+      <select id="odInviteRole" class="od-select" style="width:130px">
+        <option value="editor">Editor</option>
+        <option value="commenter">Commenter</option>
+        <option value="viewer">Viewer</option>
+      </select>
+      <button type="button" id="odInviteBtn" class="od-btn od-btn-primary od-btn-sm">Invite</button>
+    </div>
+    <div id="odCollabList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px"></div>
+    <div class="od-ws-divider" style="margin:12px 0"></div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:8px">
+      <input type="checkbox" id="odShareLinkToggle" /> Enable shared link access
+    </label>
+    <div id="odShareLinkBox" hidden style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:8px">
+        <select id="odShareLinkRole" class="od-select" style="width:150px">
+          <option value="viewer">Link: Viewer</option>
+          <option value="commenter">Link: Commenter</option>
+          <option value="editor">Link: Editor</option>
+        </select>
+        <input type="text" id="odShareLinkOut" class="od-input" readonly />
+        <button type="button" id="odCopyShareLinkBtn" class="od-btn od-btn-sm od-btn-primary">Copy</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="odFindDialog" class="od-dialog" aria-labelledby="odFindTitle">
+    <div class="od-dlg-head">
+      <h2 id="odFindTitle">Find and Replace</h2>
+      <button type="button" id="odFindCloseBtn" class="od-icon-btn" aria-label="Close">&times;</button>
+    </div>
+    <div class="od-field"><label for="odFindInp">Find</label><input type="text" id="odFindInp" class="od-input" /></div>
+    <div class="od-field"><label for="odReplaceInp">Replace with</label><input type="text" id="odReplaceInp" class="od-input" /></div>
+    <button type="button" id="odReplaceAllBtn" class="od-btn od-btn-primary">Replace All</button>
+  </dialog>
+
+  <dialog id="odDrawDialog" class="od-dialog" aria-labelledby="odDrawTitle">
+    <div class="od-dlg-head">
+      <h2 id="odDrawTitle">Insert Freehand Drawing</h2>
+      <button type="button" id="odDrawCloseBtn" class="od-icon-btn" aria-label="Close">&times;</button>
+    </div>
+    <canvas id="odDrawCanvas" width="500" height="220" style="width:100%;height:220px;border:1.5px dashed var(--od-grey-soft);border-radius:12px;background:#ffffff;touch-action:none;cursor:crosshair"></canvas>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button type="button" id="odDrawClearBtn" class="od-btn od-btn-sm">Clear</button>
+      <button type="button" id="odDrawInsertBtn" class="od-btn od-btn-sm od-btn-primary">Insert Drawing</button>
+    </div>
+  </dialog>
+
+  <dialog id="odAuthDialog" class="od-dialog" aria-labelledby="odAuthTitle">
+    <div class="od-dlg-head">
+      <h2 id="odAuthTitle">OpenDocs Account</h2>
+      <button type="button" id="odAuthCloseBtn" class="od-icon-btn" aria-label="Close">&times;</button>
+    </div>
+    <div class="od-field">
+      <label for="odAuthMode">Action</label>
+      <select id="odAuthMode" class="od-select">
+        <option value="signup">Create Free Account</option>
+        <option value="login">Sign In</option>
+      </select>
+    </div>
+    <div class="od-field"><label for="odAuthName">Full Name</label><input type="text" id="odAuthName" class="od-input" placeholder="e.g. Aarav Sharma" /></div>
+    <div class="od-field"><label for="odAuthEmail">Email Address</label><input type="email" id="odAuthEmail" class="od-input" placeholder="you@company.com" /></div>
+    <div class="od-field"><label for="odAuthPass">Password (min 6 chars)</label><input type="password" id="odAuthPass" class="od-input" /></div>
+    <button type="button" id="odAuthSubmitBtn" class="od-btn od-btn-primary" style="width:100%">Continue</button>
+  </dialog>
+
+  <div class="od-toast" id="odToast" role="status" aria-live="polite"></div>
+
+  <script defer src="/open-docs/data/templates.js" onerror="this.src='./data/templates.js'"></script>
+  <script defer src="/open-docs/services/storage.js" onerror="this.src='./services/storage.js'"></script>
+  <script defer src="/open-docs/services/docx-io.js" onerror="this.src='./services/docx-io.js'"></script>
+  <script defer src="/open-docs/services/collab.js" onerror="this.src='./services/collab.js'"></script>
+  <script defer src="/open-docs/scripts/opendocs-editor.js" onerror="this.src='./scripts/opendocs-editor.js'"></script>
+  <script defer src="/open-docs/scripts/opendocs-app.js" onerror="this.src='./scripts/opendocs-app.js'"></script>
+</body>
+</html>

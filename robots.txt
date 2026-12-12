@@ -3,5 +3,7 @@
 
 User-agent: *
 Allow: /
+Disallow: /open-docs/workspace
+Disallow: /open-docs/document/
 
 Sitemap: https://www.opensign.in/sitemap.xml

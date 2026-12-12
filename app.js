@@ -1236,4 +1236,20 @@
       }
     }
   } catch (_) {}
+
+  /* ---------- Preload Signing-Ready PDF from OpenDocs by Open Sign ---------- */
+  try {
+    const rawOd = sessionStorage.getItem("opensign:openDocsPdf");
+    if (rawOd) {
+      sessionStorage.removeItem("opensign:openDocsPdf");
+      const parsed = JSON.parse(rawOd);
+      if (parsed && typeof parsed.base64 === "string" && parsed.base64.length > 50) {
+        const bin = atob(parsed.base64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const odFile = new File([bytes], parsed.fileName || "opendocs-document.pdf", { type: "application/pdf" });
+        loadFile(odFile);
+      }
+    }
+  } catch (_) {}
 })();

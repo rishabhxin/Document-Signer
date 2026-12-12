@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" fill="none" role="img" aria-label="Monochrome illustration of a document transitioning into DOCX, PDF, and Open Sign e-signature formats">
+  <rect x="24" y="20" width="412" height="280" rx="20" fill="#F7F7F5" stroke="#E5E5E3" stroke-width="1.5"/>
+  <!-- Source OpenDocs Sheet on Left -->
+  <rect x="54" y="72" width="144" height="176" rx="14" fill="#FFFFFF" stroke="#151515" stroke-width="1.6"/>
+  <rect x="74" y="96" width="76" height="9" rx="4.5" fill="#151515"/>
+  <rect x="74" y="116" width="104" height="6" rx="3" fill="#DADAD7"/>
+  <rect x="74" y="130" width="92" height="6" rx="3" fill="#DADAD7"/>
+  <rect x="74" y="144" width="104" height="6" rx="3" fill="#E5E5E3"/>
+  <rect x="74" y="172" width="104" height="44" rx="8" fill="#F3F3F1" stroke="#E5E5E3" stroke-width="1.2"/>
+  <path d="M88 202c10-14 18-16 24-8 6 8 10-8 20-6 10 2 14 10 28 4" stroke="#151515" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Clean Connecting Flow Lines -->
+  <path d="M198 160h38c14 0 14-66 36-66h14" stroke="#151515" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M198 160h88" stroke="#151515" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M198 160h38c14 0 14 66 36 66h14" stroke="#8C83FF" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Output 1: DOCX -->
+  <rect x="286" y="64" width="120" height="56" rx="12" fill="#FFFFFF" stroke="#151515" stroke-width="1.5"/>
+  <rect x="300" y="78" width="44" height="28" rx="6" fill="#F3F3F1"/>
+  <text x="307" y="96" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#151515">DOCX</text>
+  <rect x="354" y="85" width="38" height="6" rx="3" fill="#151515"/>
+  <rect x="354" y="96" width="28" height="5" rx="2.5" fill="#777777"/>
+
+  <!-- Output 2: PDF -->
+  <rect x="286" y="132" width="120" height="56" rx="12" fill="#FFFFFF" stroke="#151515" stroke-width="1.5"/>
+  <rect x="300" y="146" width="44" height="28" rx="6" fill="#101010"/>
+  <text x="311" y="164" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">PDF</text>
+  <rect x="354" y="153" width="38" height="6" rx="3" fill="#151515"/>
+  <rect x="354" y="164" width="28" height="5" rx="2.5" fill="#777777"/>
+
+  <!-- Output 3: Open Sign Signature -->
+  <rect x="286" y="200" width="120" height="56" rx="12" fill="#FFFFFF" stroke="#8C83FF" stroke-width="1.6"/>
+  <rect x="300" y="214" width="44" height="28" rx="6" fill="#F0EEFF"/>
+  <path d="M308 232c5-8 9-9 12-4 3 5 6-5 11-4 4 1 5 4 7 2" stroke="#8C83FF" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="352" y="226" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#151515">Sign</text>
+  <text x="352" y="239" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#777777">Open Sign</text>
+</svg>

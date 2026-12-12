@@ -77,6 +77,38 @@
     {
       "source": "/e-sign/",
       "destination": "/e-sign/index.html"
+    },
+    {
+      "source": "/open-docs",
+      "destination": "/open-docs/index.html"
+    },
+    {
+      "source": "/open-docs/",
+      "destination": "/open-docs/index.html"
+    },
+    {
+      "source": "/open-docs/features",
+      "destination": "/open-docs/index.html"
+    },
+    {
+      "source": "/open-docs/templates",
+      "destination": "/open-docs/index.html"
+    },
+    {
+      "source": "/open-docs/about",
+      "destination": "/open-docs/index.html"
+    },
+    {
+      "source": "/open-docs/workspace",
+      "destination": "/open-docs/index.html"
+    },
+    {
+      "source": "/open-docs/workspace/:tab",
+      "destination": "/open-docs/index.html"
+    },
+    {
+      "source": "/open-docs/document/:id",
+      "destination": "/open-docs/index.html"
     }
   ],
   "headers": [
@@ -91,6 +123,33 @@
     },
     {
       "source": "/sign/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/open-docs/workspace",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/open-docs/workspace/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/open-docs/document/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

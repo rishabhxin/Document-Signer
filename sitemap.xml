@@ -152,4 +152,24 @@
        <lastmod>2026-12-12T05:07:12+00:00</lastmod>
        <priority>0.2621</priority>
   </url>
+  <url>
+       <loc>https://www.opensign.in/open-docs</loc>
+       <lastmod>2026-12-12T13:45:00+00:00</lastmod>
+       <priority>0.8500</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/open-docs/features</loc>
+       <lastmod>2026-12-12T13:45:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/open-docs/templates</loc>
+       <lastmod>2026-12-12T13:45:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://www.opensign.in/open-docs/about</loc>
+       <lastmod>2026-12-12T13:45:00+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
 </urlset>

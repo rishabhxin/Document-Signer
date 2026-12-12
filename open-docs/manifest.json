@@ -1,0 +1,16 @@
+{
+  "name": "OpenDocs by Open Sign",
+  "short_name": "OpenDocs",
+  "description": "Free online document editor to create, format, collaborate, and export DOCX or PDF files.",
+  "start_url": "/open-docs/workspace",
+  "display": "standalone",
+  "background_color": "#F7F7F5",
+  "theme_color": "#101010",
+  "icons": [
+    {
+      "src": "/assets/fav.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
