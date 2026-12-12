@@ -84,6 +84,47 @@
     ]
   }
   </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between a quotation and an invoice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A quotation is a formal price estimate sent before work begins, specifying scope, pricing, taxes, and validity dates. An invoice is a payment request issued after goods are delivered or services are completed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this Quotation Generator support Indian GST (CGST, SGST, and IGST)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can choose GST, Custom Tax, or No Tax, apply 0%, 5%, 12%, 18%, 28%, or custom rates per item, and split GST into CGST + SGST (intra-state) or IGST (inter-state)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save quotations and edit or duplicate them later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Save Quotation to store a quote locally in your browser&#39;s IndexedDB history. You can search by quotation number or customer name, edit, duplicate, update its status, or re-download the PDF anytime on the same browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I create quotations in USD, EUR, GBP, AED, or SGD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. INR (₹) is selected by default with Indian numbering words (Lakhs & Crores), and you can switch to USD, EUR, GBP, AED, or SGD with appropriate currency symbols and amount-in-words formatting."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body data-view="quotation-generator">
   <!-- ============ HEADER ============ -->
