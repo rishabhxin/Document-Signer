@@ -1,6 +1,9 @@
 (() => {
   'use strict';
 
+  if (window.__osNavInitialized) return;
+  window.__osNavInitialized = true;
+
   /* Configurable Desktop Interaction Timings */
   const CONFIG = {
     openDelayMs: 120,
@@ -216,12 +219,44 @@
     closeAllMega({ restoreFocus: false });
   });
 
-  /* ---------- Dedicated Mobile & Tablet Accordion Drawer (Single Expanded State) ---------- */
+  /* ---------- Dedicated Mobile & Tablet Accordion Drawer (Smooth, Scroll-Locked, Focus-Trapped) ---------- */
   const mobToggle = document.getElementById('navToggle');
   const mobDrawer = document.getElementById('sideNav');
   const mobBackdrop = document.getElementById('sideNavBackdrop');
   const mobClose = document.getElementById('sideNavClose');
   const mobGroups = Array.from(mobDrawer?.querySelectorAll('.os-mob-group') || []);
+  const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  let savedScrollY = 0;
+  let mobCloseTimer = null;
+  let lastToggleAt = 0;
+
+  function lockBodyScroll() {
+    if (document.body.classList.contains('os-nav-locked')) return;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add('os-nav-locked');
+    document.body.classList.add('os-nav-locked');
+    document.body.style.top = `-${savedScrollY}px`;
+  }
+
+  function unlockBodyScroll() {
+    if (!document.body.classList.contains('os-nav-locked')) return;
+    document.documentElement.classList.remove('os-nav-locked');
+    document.body.classList.remove('os-nav-locked');
+    document.body.style.top = '';
+    window.scrollTo({ top: savedScrollY, left: 0, behavior: 'auto' });
+  }
+
+  // Assign deterministic IDs and aria-controls to every accordion panel for screen readers
+  mobGroups.forEach((grp) => {
+    const gKey = grp.dataset.mobGroup || 'group';
+    const sub = grp.querySelector('.os-mob-sub');
+    if (sub && !sub.id) sub.id = `osMobSub-${gKey}`;
+    if (sub) {
+      grp.querySelector('.os-mob-expand-btn')?.setAttribute('aria-controls', sub.id);
+      grp.querySelector('.os-mob-parent-btn')?.setAttribute('aria-controls', sub.id);
+    }
+  });
 
   function syncMobileAccordion() {
     mobGroups.forEach((grp) => {
@@ -233,38 +268,79 @@
     });
   }
 
-  function closeMobile({ restoreFocus = false } = {}) {
+  function closeMobile({ restoreFocus = false, immediate = false } = {}) {
     if (!state.isMobileMenuOpen || !mobDrawer) return;
+    clearTimeout(mobCloseTimer);
     state.isMobileMenuOpen = false;
-    mobDrawer.hidden = true;
-    if (mobBackdrop) mobBackdrop.hidden = true;
+
+    mobDrawer.classList.remove('is-open');
+    mobBackdrop?.classList.remove('is-open');
     mobToggle?.setAttribute('aria-expanded', 'false');
     mobToggle?.classList.remove('is-open');
-    document.body.classList.remove('os-nav-locked');
+
+    // Only unlock body scroll if search modal is not currently open
+    const searchEl = document.getElementById('osSearchModal');
+    if (!searchEl || searchEl.hidden) unlockBodyScroll();
+
+    const finishHide = () => {
+      if (!state.isMobileMenuOpen) {
+        mobDrawer.hidden = true;
+        if (mobBackdrop) mobBackdrop.hidden = true;
+      }
+    };
+
+    const reduceMotion = immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) finishHide();
+    else mobCloseTimer = setTimeout(finishHide, 220);
+
     if (restoreFocus) mobToggle?.focus({ preventScroll: true });
   }
 
   function openMobile() {
     if (!mobDrawer || state.isMobileMenuOpen) return;
+    clearTimeout(mobCloseTimer);
     closeAllMega({ restoreFocus: false });
     state.isMobileMenuOpen = true;
+
     mobDrawer.hidden = false;
     if (mobBackdrop) mobBackdrop.hidden = false;
     mobToggle?.setAttribute('aria-expanded', 'true');
     mobToggle?.classList.add('is-open');
-    document.body.classList.add('os-nav-locked');
+    lockBodyScroll();
     syncMobileAccordion();
-    mobClose?.focus({ preventScroll: true });
+
+    // Force layout flush so CSS slide-in transition always runs reliably
+    void mobDrawer.offsetWidth;
+    mobDrawer.classList.add('is-open');
+    mobBackdrop?.classList.add('is-open');
+
+    setTimeout(() => {
+      if (state.isMobileMenuOpen) mobClose?.focus({ preventScroll: true });
+    }, 40);
   }
 
   mobToggle?.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
+    // Guard against accidental 150ms double-taps on touch devices
+    const now = Date.now();
+    if (now - lastToggleAt < 180) return;
+    lastToggleAt = now;
+
     if (state.isMobileMenuOpen) closeMobile({ restoreFocus: false });
     else openMobile();
   });
-  mobClose?.addEventListener('click', () => closeMobile({ restoreFocus: true }));
-  mobBackdrop?.addEventListener('click', () => closeMobile({ restoreFocus: false }));
+
+  mobClose?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    closeMobile({ restoreFocus: true });
+  });
+
+  mobBackdrop?.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeMobile({ restoreFocus: false });
+  });
 
   mobGroups.forEach((grp) => {
     const gKey = grp.dataset.mobGroup;
@@ -272,6 +348,7 @@
     const parentBtn = grp.querySelector('.os-mob-parent-btn');
     const toggleGroup = (e) => {
       e.preventDefault();
+      e.stopPropagation();
       state.expandedMobileCategory = state.expandedMobileCategory === gKey ? null : gKey;
       syncMobileAccordion();
     };
@@ -279,10 +356,34 @@
     parentBtn?.addEventListener('click', toggleGroup);
   });
 
+  // Clicking a link inside the mobile drawer closes cleanly without blocking navigation
   mobDrawer?.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href]');
-    if (a) {
-      setTimeout(() => closeMobile({ restoreFocus: false }), 40);
+    e.stopPropagation();
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.includes('#') || link.target === '_blank') {
+      setTimeout(() => closeMobile({ restoreFocus: false, immediate: true }), 40);
+    } else {
+      unlockBodyScroll();
+    }
+  });
+
+  // Keyboard Focus Trap inside Mobile Drawer (Tab / Shift+Tab)
+  mobDrawer?.addEventListener('keydown', (e) => {
+    if (!state.isMobileMenuOpen || e.key !== 'Tab') return;
+    const focusables = Array.from(mobDrawer.querySelectorAll(FOCUSABLE_SEL)).filter(
+      (el) => el.offsetParent !== null && !el.closest('[hidden]')
+    );
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
     }
   });
 
@@ -353,7 +454,7 @@
     closeAllMega({ restoreFocus: false });
     closeMobile({ restoreFocus: false });
     searchModal.hidden = false;
-    document.body.classList.add('os-nav-locked');
+    lockBodyScroll();
     renderSearch(searchInput?.value || '');
     setTimeout(() => {
       searchInput?.focus();
@@ -364,7 +465,7 @@
   function closeSearch() {
     if (!searchModal || searchModal.hidden) return;
     searchModal.hidden = true;
-    document.body.classList.remove('os-nav-locked');
+    if (!state.isMobileMenuOpen) unlockBodyScroll();
     searchBtn?.focus({ preventScroll: true });
   }
 
