@@ -219,7 +219,7 @@
     closeAllMega({ restoreFocus: false });
   });
 
-  /* ---------- Dedicated Mobile & Tablet Accordion Drawer (Smooth, Scroll-Locked, Focus-Trapped) ---------- */
+  /* ---------- Dedicated Mobile & Tablet Accordion Drawer (Reliable, Smooth, Scroll-Safe) ---------- */
   const mobToggle = document.getElementById('navToggle');
   const mobDrawer = document.getElementById('sideNav');
   const mobBackdrop = document.getElementById('sideNavBackdrop');
@@ -227,27 +227,27 @@
   const mobGroups = Array.from(mobDrawer?.querySelectorAll('.os-mob-group') || []);
   const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-  let savedScrollY = 0;
   let mobCloseTimer = null;
   let lastToggleAt = 0;
 
   function lockBodyScroll() {
-    if (document.body.classList.contains('os-nav-locked')) return;
-    savedScrollY = window.scrollY || window.pageYOffset || 0;
     document.documentElement.classList.add('os-nav-locked');
     document.body.classList.add('os-nav-locked');
-    document.body.style.top = `-${savedScrollY}px`;
   }
 
   function unlockBodyScroll() {
-    if (!document.body.classList.contains('os-nav-locked')) return;
+    const searchEl = document.getElementById('osSearchModal');
+    if (state.isMobileMenuOpen || (searchEl && !searchEl.hidden)) return;
     document.documentElement.classList.remove('os-nav-locked');
     document.body.classList.remove('os-nav-locked');
-    document.body.style.top = '';
-    window.scrollTo({ top: savedScrollY, left: 0, behavior: 'auto' });
   }
 
-  // Assign deterministic IDs and aria-controls to every accordion panel for screen readers
+  // Prevent touch scroll bleed on the dimmed backdrop while allowing scroll inside .os-mob-body
+  mobBackdrop?.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+  }, { passive: false });
+
+  // Wire aria-controls on every accordion button cleanly
   mobGroups.forEach((grp) => {
     const gKey = grp.dataset.mobGroup || 'group';
     const sub = grp.querySelector('.os-mob-sub');
@@ -277,10 +277,7 @@
     mobBackdrop?.classList.remove('is-open');
     mobToggle?.setAttribute('aria-expanded', 'false');
     mobToggle?.classList.remove('is-open');
-
-    // Only unlock body scroll if search modal is not currently open
-    const searchEl = document.getElementById('osSearchModal');
-    if (!searchEl || searchEl.hidden) unlockBodyScroll();
+    unlockBodyScroll();
 
     const finishHide = () => {
       if (!state.isMobileMenuOpen) {
@@ -309,7 +306,7 @@
     lockBodyScroll();
     syncMobileAccordion();
 
-    // Force layout flush so CSS slide-in transition always runs reliably
+    // Force layout flush so CSS slide-in transition runs consistently every time
     void mobDrawer.offsetWidth;
     mobDrawer.classList.add('is-open');
     mobBackdrop?.classList.add('is-open');
@@ -322,9 +319,8 @@
   mobToggle?.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    // Guard against accidental 150ms double-taps on touch devices
     const now = Date.now();
-    if (now - lastToggleAt < 180) return;
+    if (now - lastToggleAt < 150) return;
     lastToggleAt = now;
 
     if (state.isMobileMenuOpen) closeMobile({ restoreFocus: false });
@@ -356,7 +352,7 @@
     parentBtn?.addEventListener('click', toggleGroup);
   });
 
-  // Clicking a link inside the mobile drawer closes cleanly without blocking navigation
+  // Never block real link navigation; cleanly close drawer for same-page hash & new-tab links
   mobDrawer?.addEventListener('click', (e) => {
     e.stopPropagation();
     const link = e.target.closest('a[href]');
@@ -365,11 +361,12 @@
     if (href.includes('#') || link.target === '_blank') {
       setTimeout(() => closeMobile({ restoreFocus: false, immediate: true }), 40);
     } else {
+      state.isMobileMenuOpen = false;
       unlockBodyScroll();
     }
   });
 
-  // Keyboard Focus Trap inside Mobile Drawer (Tab / Shift+Tab)
+  // Keyboard Focus Trap inside Open Mobile Drawer
   mobDrawer?.addEventListener('keydown', (e) => {
     if (!state.isMobileMenuOpen || e.key !== 'Tab') return;
     const focusables = Array.from(mobDrawer.querySelectorAll(FOCUSABLE_SEL)).filter(
@@ -465,7 +462,7 @@
   function closeSearch() {
     if (!searchModal || searchModal.hidden) return;
     searchModal.hidden = true;
-    if (!state.isMobileMenuOpen) unlockBodyScroll();
+    unlockBodyScroll();
     searchBtn?.focus({ preventScroll: true });
   }
 

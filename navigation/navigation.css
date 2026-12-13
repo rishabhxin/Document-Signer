@@ -56,14 +56,6 @@ body.os-nav-locked {
   overscroll-behavior: none;
 }
 
-body.os-nav-locked {
-  position: fixed;
-  left: 0;
-  right: 0;
-  width: 100%;
-  touch-action: none;
-}
-
 /* ---------- Sticky Global Header (Continuous Interactive Height) ---------- */
 .site-header.os-hdr {
   position: sticky;
@@ -719,7 +711,7 @@ body[data-view="processing"] .os-mega-portal {
 }
 
 /* =========================================================================
-   MOBILE & TABLET ACCORDION DRAWER (<= 1023px, Zero Hover / Zero Overlap)
+   MOBILE & TABLET ACCORDION DRAWER (<= 1023px, Clean Grid & Touch Scroll)
    ========================================================================= */
 .os-mob-backdrop {
   position: fixed;
@@ -753,7 +745,6 @@ body[data-view="processing"] .os-mega-portal {
   overflow: hidden;
   transform: translateX(100%);
   transition: transform 0.22s var(--os-nav-ease);
-  will-change: transform;
 }
 
 .os-mob-drawer.is-open {
@@ -781,7 +772,7 @@ body[data-view="processing"] .os-mega-portal {
   display: inline-flex;
   align-items: center;
   min-width: 0;
-  flex-shrink: 1;
+  flex: 0 1 auto;
 }
 
 .os-mob-head .brand-logo {
@@ -825,7 +816,7 @@ body[data-view="processing"] .os-mega-portal {
   display: block;
 }
 
-/* Scrollable body: min-height: 0 + non-shrinking children prevents ANY vertical crushing or overlap */
+/* Independent vertical scroll area: min-height: 0 + non-shrinking items prevent overlap */
 .os-mob-body {
   flex: 1 1 auto;
   min-height: 0;
@@ -833,6 +824,7 @@ body[data-view="processing"] .os-mega-portal {
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   padding: 12px 14px 24px;
   display: flex;
   flex-direction: column;
@@ -848,7 +840,7 @@ body[data-view="processing"] .os-mega-portal {
   overflow: hidden;
 }
 
-/* CSS Grid guarantees parent label & expand button NEVER collide or overlap */
+/* Explicit 2-column grid separates navigable parent label from 48px chevron control */
 .os-mob-group-bar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 48px;
@@ -933,9 +925,7 @@ body[data-view="processing"] .os-mega-portal {
   color: var(--os-nav-accent);
 }
 
-.os-mob-drawer,
-  .os-mob-backdrop,
-  .os-mob-expand-btn svg {
+.os-mob-expand-btn svg {
   width: 16px;
   height: 16px;
   display: block;
@@ -946,14 +936,12 @@ body[data-view="processing"] .os-mega-portal {
   background: #ffffff;
 }
 
-.os-mob-group.is-open .os-mob-drawer,
-  .os-mob-backdrop,
-  .os-mob-expand-btn svg {
+.os-mob-group.is-open .os-mob-expand-btn svg {
   transform: rotate(180deg);
   color: var(--os-nav-accent);
 }
 
-/* Clearly indented, non-overlapping nested submenu container */
+/* Indented, non-overlapping nested submenu list */
 .os-mob-sub {
   display: none;
   padding: 8px 10px 12px 14px;
@@ -982,7 +970,6 @@ body[data-view="processing"] .os-mega-portal {
   padding-top: 2px;
 }
 
-/* 2-track grid for each submenu item + inner 2-track grid for icon + wrapped text */
 .os-mob-sub a {
   flex: 0 0 auto;
   display: grid;
@@ -1278,7 +1265,7 @@ body[data-view="processing"] .os-mega-portal {
   }
 }
 
-/* Mobile (<= 599px): Comfortable header touch targets & safe margins down to 320px */
+/* Mobile (<= 599px): Touch-friendly header sizing down to 320px */
 @media (max-width: 599px) {
   :root {
     --os-nav-h: 60px;
@@ -1308,7 +1295,7 @@ body[data-view="processing"] .os-mega-portal {
   }
 }
 
-/* Small Mobile (<= 430px): Full-width drawer so even long titles never crowd at 320px */
+/* Small Mobile (<= 430px): Full-width drawer so long titles wrap with zero clipping */
 @media (max-width: 430px) {
   .os-mob-drawer {
     width: 100vw;
@@ -1321,7 +1308,7 @@ body[data-view="processing"] .os-mega-portal {
   }
 }
 
-/* Landscape Mobile (short viewport height): Compact drawer header & footer for scroll space */
+/* Landscape Mobile (short height): Maximize vertical scroll space inside drawer */
 @media (max-width: 1023px) and (max-height: 500px) {
   .os-mob-head {
     min-height: 52px;
