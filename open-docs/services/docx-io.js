@@ -308,7 +308,187 @@ ${rels.map((r) => `  <Relationship Id="${r.id}" Type="${r.type}" Target="${r.tar
   /* =========================================================================
      2. GENUINE DOCX / TXT / HTML / RTF IMPORTER
      ========================================================================= */
+
+  function htmlToMarkdown(html) {
+    const div = document.createElement('div');
+    div.innerHTML = sanitizeHtml(html || '');
+    const out = [];
+    function inline(node) {
+      if (node.nodeType === 3) return node.nodeValue || '';
+      if (node.nodeType !== 1) return '';
+      const tag = node.tagName.toLowerCase();
+      const inner = Array.from(node.childNodes).map(inline).join('');
+      if (tag === 'strong' || tag === 'b') return `**${inner}**`;
+      if (tag === 'em' || tag === 'i') return `*${inner}*`;
+      if (tag === 's' || tag === 'strike' || tag === 'del') return `~~${inner}~~`;
+      if (tag === 'code') return `\`${inner}\``;
+      if (tag === 'a') return `[${inner}](${node.getAttribute('href') || ''})`;
+      if (tag === 'br') return '\n';
+      if (tag === 'img') return `![${node.getAttribute('alt') || 'image'}](${node.getAttribute('src') || ''})`;
+      return inner;
+    }
+    for (const el of Array.from(div.children)) {
+      const tag = el.tagName.toLowerCase();
+      if (/^h([1-6])$/.test(tag)) out.push(`${'#'.repeat(Number(RegExp.$1))} ${inline(el).trim()}`);
+      else if (tag === 'blockquote') out.push(inline(el).trim().split('\n').map((l) => `> ${l}`).join('\n'));
+      else if (tag === 'pre') out.push(`\`\`\`\n${el.textContent || ''}\n\`\`\``);
+      else if (tag === 'hr') out.push('---');
+      else if (tag === 'ul') {
+        const isChk = el.classList.contains('od-checklist');
+        out.push(Array.from(el.querySelectorAll(':scope > li')).map((li) => {
+          const cb = li.querySelector('input[type="checkbox"]');
+          if (isChk || cb) return `- [${cb?.checked ? 'x' : ' '}] ${li.textContent.trim()}`;
+          return `- ${inline(li).trim()}`;
+        }).join('\n'));
+      } else if (tag === 'ol') {
+        out.push(Array.from(el.querySelectorAll(':scope > li')).map((li, i) => `${i + 1}. ${inline(li).trim()}`).join('\n'));
+      } else if (tag === 'table') {
+        const rows = Array.from(el.querySelectorAll('tr')).map((tr) =>
+          Array.from(tr.children).map((td) => td.textContent.replace(/\|/g, '\\|').trim())
+        );
+        if (rows.length) {
+          out.push(`| ${rows[0].join(' | ')} |`);
+          out.push(`| ${rows[0].map(() => '---').join(' | ')} |`);
+          rows.slice(1).forEach((r) => out.push(`| ${r.join(' | ')} |`));
+        }
+      } else {
+        const txt = inline(el).trim();
+        if (txt) out.push(txt);
+      }
+    }
+    return out.join('\n\n') + '\n';
+  }
+
+  function markdownToHtml(md) {
+    const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+    const html = [];
+    let inCode = false, codeBuf = [], inUl = false, inOl = false;
+    const closeLists = () => {
+      if (inUl) { html.push('</ul>'); inUl = false; }
+      if (inOl) { html.push('</ol>'); inOl = false; }
+    };
+    const inlineMd = (s) => s
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/~~([^~]+)~~/g, '<s>$1</s>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+    for (const raw of lines) {
+      if (raw.trim().startsWith('```')) {
+        closeLists();
+        if (!inCode) { inCode = true; codeBuf = []; }
+        else { inCode = false; html.push(`<pre>${codeBuf.join('\n').replace(/</g, '&lt;')}</pre>`); }
+        continue;
+      }
+      if (inCode) { codeBuf.push(raw); continue; }
+      const trimmed = raw.trim();
+      if (!trimmed) { closeLists(); continue; }
+      if (/^---+$/.test(trimmed)) { closeLists(); html.push('<hr />'); continue; }
+      const hm = trimmed.match(/^(#{1,6})\s+(.+)$/);
+      if (hm) { closeLists(); html.push(`<h${hm[1].length}>${inlineMd(hm[2])}</h${hm[1].length}>`); continue; }
+      if (trimmed.startsWith('> ')) { closeLists(); html.push(`<blockquote>${inlineMd(trimmed.slice(2))}</blockquote>`); continue; }
+      const chkM = trimmed.match(/^[-*]\s+\[( |x|X)\]\s+(.+)$/);
+      if (chkM) {
+        if (!inUl) { html.push('<ul class="od-checklist">'); inUl = true; }
+        html.push(`<li><input type="checkbox"${chkM[1].toLowerCase() === 'x' ? ' checked' : ''} /> <span>${inlineMd(chkM[2])}</span></li>`);
+        continue;
+      }
+      const ulM = trimmed.match(/^[-*+]\s+(.+)$/);
+      if (ulM) {
+        if (inOl) { html.push('</ol>'); inOl = false; }
+        if (!inUl) { html.push('<ul>'); inUl = true; }
+        html.push(`<li>${inlineMd(ulM[1])}</li>`);
+        continue;
+      }
+      const olM = trimmed.match(/^\d+\.\s+(.+)$/);
+      if (olM) {
+        if (inUl) { html.push('</ul>'); inUl = false; }
+        if (!inOl) { html.push('<ol>'); inOl = true; }
+        html.push(`<li>${inlineMd(olM[1])}</li>`);
+        continue;
+      }
+      closeLists();
+      html.push(`<p>${inlineMd(trimmed)}</p>`);
+    }
+    closeLists();
+    return sanitizeHtml(html.join('\n') || '<p></p>');
+  }
+
+  function exportMarkdown(docObj) {
+    const md = htmlToMarkdown(docObj.html || '');
+    return { blob: new Blob([md], { type: 'text/markdown;charset=utf-8' }), filename: safeFilename(docObj.title, 'md') };
+  }
+
+  async function exportOdt(docObj) {
+    if (!root.JSZip) throw new Error('JSZip library not loaded.');
+    const zip = new root.JSZip();
+    const div = document.createElement('div');
+    div.innerHTML = sanitizeHtml(docObj.html || '<p></p>');
+    const bodyNodes = [];
+    for (const el of Array.from(div.children)) {
+      const tag = el.tagName.toLowerCase();
+      if (/^h([1-6])$/.test(tag)) {
+        bodyNodes.push(`<text:h text:outline-level="${RegExp.$1}">${xmlEsc(el.textContent || '')}</text:h>`);
+      } else if (tag === 'ul' || tag === 'ol') {
+        const items = Array.from(el.querySelectorAll(':scope > li')).map((li) => `<text:list-item><text:p>${xmlEsc(li.textContent || '')}</text:p></text:list-item>`).join('');
+        bodyNodes.push(`<text:list>${items}</text:list>`);
+      } else if (tag === 'table') {
+        const rows = Array.from(el.querySelectorAll('tr')).map((tr) => {
+          const cells = Array.from(tr.children).map((td) => `<table:table-cell office:value-type="string"><text:p>${xmlEsc(td.textContent || '')}</text:p></table:table-cell>`).join('');
+          return `<table:table-row>${cells}</table:table-row>`;
+        }).join('');
+        bodyNodes.push(`<table:table>${rows}</table:table>`);
+      } else {
+        bodyNodes.push(`<text:p>${xmlEsc(el.textContent || '')}</text:p>`);
+      }
+    }
+    const contentXml = `<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" office:version="1.2"><office:body><office:text>${bodyNodes.join('')}</office:text></office:body></office:document-content>`;
+    const manifestXml = `<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/></manifest:manifest>`;
+    zip.file('mimetype', 'application/vnd.oasis.opendocument.text', { compression: 'STORE' });
+    zip.file('META-INF/manifest.xml', manifestXml);
+    zip.file('content.xml', contentXml);
+    const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.oasis.opendocument.text' });
+    return { blob, filename: safeFilename(docObj.title, 'odt') };
+  }
+
+  async function importOdt(file) {
+    if (!root.JSZip) throw new Error('JSZip library not loaded.');
+    const zip = await root.JSZip.loadAsync(await file.arrayBuffer());
+    const contentEntry = zip.file('content.xml');
+    if (!contentEntry) throw new Error('Invalid ODT file: missing content.xml');
+    const xmlStr = (await contentEntry.async('string')).replace(/<!DOCTYPE[\s\S]*?>/gi, '');
+    const xmlDoc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+    const blocks = [];
+    const textRoot = xmlDoc.getElementsByTagNameNS('*', 'text')[0] || xmlDoc.documentElement;
+    for (const node of Array.from(textRoot.childNodes)) {
+      if (node.nodeType !== 1) continue;
+      const ln = (node.localName || '').toLowerCase();
+      if (ln === 'h') {
+        const lvl = Math.min(6, Math.max(1, parseInt(node.getAttribute('text:outline-level') || '2', 10) || 2));
+        blocks.push(`<h${lvl}>${xmlEsc(node.textContent || '')}</h${lvl}>`);
+      } else if (ln === 'p') {
+        const t = (node.textContent || '').trim();
+        if (t) blocks.push(`<p>${xmlEsc(t)}</p>`);
+      } else if (ln === 'list') {
+        const lis = Array.from(node.getElementsByTagNameNS('*', 'list-item')).map((li) => `<li>${xmlEsc((li.textContent || '').trim())}</li>`).join('');
+        if (lis) blocks.push(`<ul>${lis}</ul>`);
+      } else if (ln === 'table') {
+        const rows = Array.from(node.getElementsByTagNameNS('*', 'table-row')).map((tr) => {
+          const tds = Array.from(tr.getElementsByTagNameNS('*', 'table-cell')).map((tc) => `<td>${xmlEsc((tc.textContent || '').trim())}</td>`).join('');
+          return `<tr>${tds}</tr>`;
+        }).join('');
+        if (rows) blocks.push(`<table><tbody>${rows}</tbody></table>`);
+      }
+    }
+    return { title: file.name.replace(/\.odt$/i, ''), html: sanitizeHtml(blocks.join('\n') || '<p></p>'), warnings: [] };
+  }
+
   async function importFile(file) {
+    const __ext = (file?.name?.split('.').pop() || '').toLowerCase();
+    if (__ext === 'md' || __ext === 'markdown') { return { title: file.name.replace(/\.(md|markdown)$/i, ''), html: markdownToHtml(await file.text()), warnings: [] }; }
+    if (__ext === 'odt') { return await importOdt(file); }
     if (!file) throw new Error('No file selected.');
     const name = file.name || 'Imported Document';
     const ext = (name.split('.').pop() || '').toLowerCase();
@@ -720,6 +900,10 @@ ${rels.map((r) => `  <Relationship Id="${r.id}" Type="${r.type}" Target="${r.tar
     exportTxt,
     exportHtml,
     exportRtf,
+    exportMarkdown,
+    exportOdt,
+    htmlToMarkdown,
+    markdownToHtml,
     importFile,
     handoffToOpenSign: (docObj) => handoffPdf(docObj, '/?handoff=opendocs'),
     handoffToPdfEditor: (docObj) => handoffPdf(docObj, '/tools/pdf-editor/?handoff=opendocs'),

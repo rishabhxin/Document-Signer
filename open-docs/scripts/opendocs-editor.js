@@ -59,6 +59,17 @@
     sheet.style.width = `${wPx}px`;
     sheet.style.minHeight = `${hPx}px`;
     sheet.style.backgroundColor = setup.pageColor || '#ffffff';
+    let wm = sheet.querySelector('.od-page-watermark');
+    if (setup.watermark && setup.watermark.trim()) {
+      if (!wm) {
+        wm = document.createElement('div');
+        wm.className = 'od-page-watermark';
+        sheet.prepend(wm);
+      }
+      wm.textContent = setup.watermark.trim();
+    } else if (wm) {
+      wm.remove();
+    }
     sheet.classList.toggle('has-border', Boolean(setup.pageBorder));
 
     const padT = Math.round((Number(setup.marginTopMm) || 22) * MM_TO_PX);
@@ -97,7 +108,21 @@
     const readMin = Math.max(1, Math.ceil(words / 220));
     const estPages = Math.max(1, Math.ceil(surf.scrollHeight / 980));
 
-    if ($('odStatusWords')) $('odStatusWords').textContent = `${words} words · ${chars} chars · ~${estPages} page${estPages === 1 ? '' : 's'} · ${readMin} min read`;
+    const paras = Math.max(1, surf.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, blockquote').length);
+    const selTxt = (window.getSelection()?.toString() || '').trim();
+    const selWords = selTxt ? selTxt.split(/\s+/).length : 0;
+    const selPart = selWords > 0 ? ` (${selWords} sel)` : '';
+    if ($('odStatusWords')) $('odStatusWords').textContent = `${words} words${selPart} · ${chars} chars · ${paras} blocks · ~${estPages}p · ${readMin}m read`;
+    const goal = Number(currentDoc?.wordGoal) || 0;
+    const goalWrap = $('odGoalWrap');
+    if (goalWrap) {
+      goalWrap.hidden = goal <= 0;
+      if (goal > 0) {
+        const pct = Math.min(100, Math.round((words / goal) * 100));
+        if ($('odGoalFill')) $('odGoalFill').style.width = `${pct}%`;
+        if ($('odGoalLbl')) $('odGoalLbl').textContent = `${words}/${goal} (${pct}%)`;
+      }
+    }
     if ($('odPageNumPreview')) $('odPageNumPreview').textContent = `Page 1 of ${estPages}`;
 
     const outList = $('odOutlineList');
@@ -351,6 +376,18 @@
       }
     } else if (act === 'shade') {
       td.style.backgroundColor = td.style.backgroundColor ? '' : '#f0fdfa';
+    } else if (act === 'calc-sum') {
+      let sum = 0; let nums = 0;
+      tbl.querySelectorAll('tr').forEach((row) => {
+        const cell = row.children[colIdx];
+        if (!cell || cell === td) return;
+        const val = parseFloat((cell.textContent || '').replace(/[^0-9.-]/g, ''));
+        if (!Number.isNaN(val)) { sum += val; nums++; }
+      });
+      if (nums > 0) {
+        td.textContent = sum.toLocaleString(undefined, { maximumFractionDigits: 2 });
+        onToast(`Inserted column SUM (${sum.toFixed(2)} across ${nums} cells).`);
+      } else onToast('No numeric cells found in this column.');
     } else if (act === 'valign') {
       const cur = td.style.verticalAlign || 'top';
       td.style.verticalAlign = cur === 'top' ? 'middle' : cur === 'middle' ? 'bottom' : 'top';
@@ -508,10 +545,7 @@
         b.addEventListener('click', () => {
           const v = currentDoc.versions[Number(b.dataset.vCompare)];
           if (!v) return;
-          const oldW = root.OpenDocsStorage.countWords(root.OpenDocsStorage.stripHtml(v.html));
-          const curW = root.OpenDocsStorage.countWords(root.OpenDocsStorage.stripHtml($('odEditorSurface').innerHTML));
-          const delta = curW - oldW;
-          onToast(`Version "${v.name || 'Snapshot'}": ${oldW} words vs current ${curW} words (${delta >= 0 ? '+' : ''}${delta} words).`);
+          root.OpenDocsUpgrades?.openDiffModal?.(v, $('odEditorSurface').innerHTML);
         });
       });
       box.querySelectorAll('[data-v-restore]').forEach((b) => {
@@ -562,6 +596,7 @@
             <div class="od-field"><label>Right Margin (mm)</label><input type="number" id="psMR" class="od-input" value="${s.marginRightMm}" min="8" max="60" /></div>
           </div>
           <div class="od-field"><label>Page Colour</label><input type="color" id="psBg" class="od-input" style="height:36px;padding:3px" value="${s.pageColor || '#ffffff'}" /></div>
+          <div class="od-field"><label>Watermark Text (optional)</label><input type="text" id="psWatermark" class="od-input" placeholder="e.g. CONFIDENTIAL or DRAFT" value="${esc(s.watermark || '')}" /></div>
           <label style="font-size:12.5px;display:flex;align-items:center;gap:8px"><input type="checkbox" id="psBorder" ${s.pageBorder ? 'checked' : ''} /> Show Page Border</label>
           <label style="font-size:12.5px;display:flex;align-items:center;gap:8px"><input type="checkbox" id="psHdr" ${s.showHeader !== false ? 'checked' : ''} /> Show Header</label>
           <label style="font-size:12.5px;display:flex;align-items:center;gap:8px"><input type="checkbox" id="psFtr" ${s.showFooter !== false ? 'checked' : ''} /> Show Footer</label>
@@ -581,6 +616,7 @@
           marginLeftMm: Number($('psML').value) || 22,
           marginRightMm: Number($('psMR').value) || 22,
           pageColor: $('psBg').value,
+          watermark: ($('psWatermark')?.value || '').trim(),
           pageBorder: $('psBorder').checked,
           showHeader: $('psHdr').checked,
           showFooter: $('psFtr').checked,
@@ -747,6 +783,7 @@
       }
     });
     surf.addEventListener('input', onEditorInput);
+    document.addEventListener('selectionchange', () => { if (!$('odEditorView')?.classList.contains('od-hidden')) updateOutlineAndStats(); });
 
     surf.addEventListener('click', (e) => {
       const img = e.target.closest('img');
@@ -824,15 +861,14 @@
       $('odEdBody')?.classList.remove('mob-side-open');
     });
 
-    // Open Sign E-Signature & PDF Editor Handoff
+    // Open Sign E-Signature Workflow Modal
     $('odSendSignBtn')?.addEventListener('click', async () => {
       if (!currentDoc) return;
       await persistNow();
-      onToast('Preparing signing-ready PDF for Open Sign...');
-      try {
+      if (root.OpenDocsUpgrades?.openSendSignModal) {
+        root.OpenDocsUpgrades.openSendSignModal();
+      } else {
         await root.OpenDocsIO.handoffToOpenSign(currentDoc);
-      } catch (err) {
-        onToast(err.message || 'Could not export PDF for signing.');
       }
     });
 
@@ -935,6 +971,43 @@
         } else if (act === 'dl-rtf') {
           const { blob, filename } = root.OpenDocsIO.exportRtf(currentDoc);
           root.OpenDocsIO.triggerDownload(blob, filename);
+        } else if (act === 'dl-md') {
+          await persistNow();
+          const { blob, filename } = root.OpenDocsIO.exportMarkdown(currentDoc);
+          root.OpenDocsIO.triggerDownload(blob, filename);
+          onToast(`Downloaded ${filename}`);
+        } else if (act === 'dl-odt') {
+          await persistNow();
+          const { blob, filename } = await root.OpenDocsIO.exportOdt(currentDoc);
+          root.OpenDocsIO.triggerDownload(blob, filename);
+          onToast(`Downloaded ${filename}`);
+        } else if (act === 'reading-mode') {
+          const sh = $('odEditorView');
+          const reading = sh.classList.toggle('is-reading');
+          $('odEditorSurface').contentEditable = reading ? 'false' : (canEditCurrent() ? 'true' : 'false');
+          onToast(reading ? 'Reading mode enabled (View → Reading Mode to edit).' : 'Editing mode restored.');
+        } else if (act === 'dark-mode') {
+          root.OpenDocsUpgrades?.toggleDarkMode();
+        } else if (act === 'ins-toc') {
+          insertHtmlAtCursor(root.OpenDocsSmart.buildTocHtml($('odEditorSurface')));
+          onToast('Inserted automatic Table of Contents.');
+        } else if (act === 'ins-cover') {
+          insertHtmlAtCursor(`<div class="od-cover-block"><h1>${esc(currentDoc.title || 'Document Title')}</h1><p class="od-subtitle">Prepared by {{name}} · {{company}} · {{date}}</p></div><div class="od-page-break" contenteditable="false">Page Break</div><p></p>`);
+        } else if (act === 'ins-secbreak') {
+          insertHtmlAtCursor('<div class="od-page-break" contenteditable="false">Section Break</div><p></p>');
+        } else if (act === 'ins-chart') {
+          root.OpenDocsUpgrades?.promptInsertChart();
+        } else if (act === 'smart-vars') {
+          root.OpenDocsUpgrades?.openVariablesModal();
+        } else if (act === 'reusable-blocks') {
+          root.OpenDocsUpgrades?.openBlocksModal();
+        } else if (act === 'local-assistant') {
+          root.OpenDocsUpgrades?.openAssistantModal();
+        } else if (act === 'word-goal') {
+          const val = window.prompt('Target word count goal (0 to disable):', String(currentDoc.wordGoal || 500));
+          if (val !== null) { currentDoc.wordGoal = Math.max(0, parseInt(val, 10) || 0); updateOutlineAndStats(); await persistNow(); }
+        } else if (act === 'shortcuts') {
+          $('odShortcutsDialog')?.showModal();
         } else if (act === 'open-pdf-editor') {
           await persistNow();
           onToast('Exporting PDF to Open Sign PDF Editor...');
@@ -1014,15 +1087,41 @@
 
     // Find & Replace Dialog
     $('odFindCloseBtn')?.addEventListener('click', () => $('odFindDialog').close());
+    const updateFindCount = () => {
+      const f = $('odFindInp')?.value || '';
+      const out = $('odFindMatchCount');
+      if (!out) return;
+      if (!f) { out.textContent = ''; return; }
+      const cs = Boolean($('odFindCase')?.checked);
+      const ww = Boolean($('odFindWhole')?.checked);
+      const escF = f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(ww ? `\\b${escF}\\b` : escF, cs ? 'g' : 'gi');
+      const hits = ((surf.innerText || '').match(re) || []).length;
+      out.textContent = `${hits} match${hits === 1 ? '' : 'es'} found`;
+    };
+    $('odFindInp')?.addEventListener('input', updateFindCount);
+    $('odFindCase')?.addEventListener('change', updateFindCount);
+    $('odFindWhole')?.addEventListener('change', updateFindCount);
     $('odReplaceAllBtn')?.addEventListener('click', () => {
       const f = $('odFindInp').value;
       const r = $('odReplaceInp').value;
       if (!f) return;
-      const re = new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      const cs = Boolean($('odFindCase')?.checked);
+      const ww = Boolean($('odFindWhole')?.checked);
+      const escF = f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(ww ? `\\b${escF}\\b` : escF, cs ? 'g' : 'gi');
+      const walker = document.createTreeWalker(surf, NodeFilter.SHOW_TEXT);
       let count = 0;
-      const walk = (node) => {
-        if (node.nodeType === 3) {
-          const next = node.nodeValue.replace(re, () => { count++; return r; });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((tn) => {
+        const m = tn.nodeValue.match(re);
+        if (m) { count += m.length; tn.nodeValue = tn.nodeValue.replace(re, r); }
+      });
+      onEditorInput();
+      $('odFindDialog').close();
+      onToast(`Replaced ${count} match(es).`);
+    });
           if (next !== node.nodeValue) node.nodeValue = next;
         } else if (node.nodeType === 1) {
           Array.from(node.childNodes).forEach(walk);
@@ -1110,5 +1209,13 @@
     openDocument,
     persistNow,
     openShareDialog,
+    getCurrentDoc: () => currentDoc,
+    exec,
+    insertHtmlAtCursor,
+    applyParagraphStyle,
+    openSideTab,
+    onEditorInput,
+    applyPageSetup,
+    updateOutlineAndStats,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

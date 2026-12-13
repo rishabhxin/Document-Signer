@@ -638,3 +638,72 @@
     padding: 14px;
   }
 }
+
+/* ---------- Bulk Selection, Tags, Signing Status, Tablet 2-Col & Mobile 5-Tab App Bar ---------- */
+.od-bulk-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-radius: 12px; background: var(--od-accent-bg);
+  border: 1px solid rgba(140, 131, 255, 0.35); font-size: 13px; font-weight: 600;
+}
+.od-sign-chip {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  font-size: 10px; font-weight: 700; background: var(--od-panel-sec); color: var(--od-muted); border: 1px solid var(--od-border);
+}
+.od-sign-chip[data-sign="Sent"], .od-sign-chip[data-sign="Pending"], .od-sign-chip[data-sign="Partially signed"] { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.od-sign-chip[data-sign="Completed"] { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+.od-sign-chip[data-sign="Declined"], .od-sign-chip[data-sign="Expired"] { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.od-tag-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.od-tag-pill {
+  padding: 4px 10px; border-radius: 999px; border: 1px solid var(--od-border); background: var(--od-panel);
+  color: var(--od-muted); font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+.od-tag-pill.is-active, .od-tag-pill:hover { border-color: var(--od-accent); background: var(--od-accent-bg); color: var(--od-accent); }
+.od-doc-card.is-selected { border-color: var(--od-accent); box-shadow: 0 0 0 2px var(--od-accent-bg); }
+.od-doc-select-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.od-mob-ws-cats, .od-mob-bottom-nav { display: none; }
+.od-mob-more-sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 210;
+  background: var(--od-panel); border-top: 1px solid var(--od-border); border-radius: 20px 20px 0 0;
+  box-shadow: 0 -20px 48px -18px rgba(0, 0, 0, 0.28);
+  padding: 12px 16px max(18px, env(safe-area-inset-bottom, 0px));
+  max-height: 78vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+}
+.od-sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: var(--od-grey-soft); margin: 0 auto 8px; }
+
+@media (max-width: 1023px) and (min-width: 600px) {
+  .od-doc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .od-quick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .od-ws-center { padding: 14px 14px calc(86px + env(safe-area-inset-bottom, 0px)); gap: 16px; }
+  .od-ws-greeting { text-align: left; align-items: flex-start; padding: 4px 0 0; }
+  .od-ws-greeting h1 { font-size: 1.45rem; }
+  .od-mob-ws-cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .od-mob-ws-cats .od-btn { flex-shrink: 0; min-height: 34px; font-size: 12.5px; }
+  .od-doc-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .od-doc-thumb { height: 76px; padding: 10px 12px; }
+  .od-doc-actions .od-btn-sm { min-height: 36px; padding: 0 11px; }
+  .od-mob-bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+    min-height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 8px max(8px, env(safe-area-inset-bottom, 0px));
+    background: var(--od-panel); border-top: 1px solid var(--od-border);
+    box-shadow: 0 -8px 24px -14px rgba(16, 16, 16, 0.16);
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; gap: 2px;
+  }
+  .od-mob-tab {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 48px; padding: 4px 2px; border: 0; border-radius: 12px; background: transparent;
+    color: var(--od-muted); font-family: inherit; font-size: 10.5px; font-weight: 600; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .od-mob-tab svg { width: 20px; height: 20px; }
+  .od-mob-tab.is-active { color: var(--od-ink); }
+  .od-mob-tab.is-active svg { color: var(--od-accent); }
+  .od-mob-create-fab {
+    width: 44px; height: 44px; border-radius: 14px; background: var(--od-black); color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px -10px rgba(16, 16, 16, 0.55);
+  }
+  body.od-dark .od-mob-create-fab { background: #ffffff; color: #101010; }
+}

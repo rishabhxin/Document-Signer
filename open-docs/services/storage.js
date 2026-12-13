@@ -142,6 +142,7 @@
       showFooter: true,
       showPageNumbers: true,
       differentFirstPage: false,
+      watermark: '',
     };
   }
 
@@ -206,6 +207,11 @@
       wordCount: countWords(plain),
       starred: false,
       trashed: false,
+      archived: false,
+      tags: [],
+      variables: {},
+      wordGoal: 0,
+      signing: { status: 'Draft', recipients: [], fields: ['Signature', 'Date'], updatedAt: null },
       folder,
       templateId,
       fileType: 'OpenDocs',
@@ -384,7 +390,68 @@
     return list;
   }
 
+
+  const BLOCKS_KEY = 'opendocs:reusableBlocks';
+  const THEMES_KEY = 'opendocs:savedThemes';
+
+  function getReusableBlocks() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(BLOCKS_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch (_) {}
+    return [
+      {
+        id: 'blk-sig',
+        name: 'Dual Signature Block',
+        html: '<table><thead><tr><th>Party A</th><th>Party B</th></tr></thead><tbody><tr><td>Name: {{name}}<br/>Signature: __________________<br/>Date: {{date}}</td><td>Company: {{company}}<br/>Signature: __________________<br/>Date: {{date}}</td></tr></tbody></table>',
+      },
+      {
+        id: 'blk-conf',
+        name: 'Confidentiality Notice',
+        html: '<div class="od-callout"><strong>Confidential:</strong> This document contains proprietary information intended solely for {{company}}.</div>',
+      },
+      {
+        id: 'blk-exec',
+        name: 'Executive Summary Box',
+        html: '<div class="od-textbox"><h3>Executive Summary</h3><p>Key objective, timeline ({{date}}), and budget allocation ({{amount}}).</p></div>',
+      },
+    ];
+  }
+
+  function saveReusableBlock({ name, html }) {
+    const cleanName = String(name || 'Saved Block').trim().slice(0, 60);
+    const list = getReusableBlocks();
+    list.unshift({ id: `blk_${Date.now().toString(36)}`, name: cleanName, html: String(html || '') });
+    try { localStorage.setItem(BLOCKS_KEY, JSON.stringify(list.slice(0, 30))); } catch (_) {}
+    return list;
+  }
+
+  function deleteReusableBlock(id) {
+    const list = getReusableBlocks().filter((b) => b.id !== id);
+    try { localStorage.setItem(BLOCKS_KEY, JSON.stringify(list)); } catch (_) {}
+    return list;
+  }
+
+  function getSavedThemes() {
+    try {
+      const t = JSON.parse(localStorage.getItem(THEMES_KEY) || '[]');
+      return Array.isArray(t) ? t : [];
+    } catch (_) { return []; }
+  }
+
+  function saveCustomTheme(theme) {
+    const list = getSavedThemes();
+    list.unshift({ id: `thm_${Date.now().toString(36)}`, ...theme });
+    try { localStorage.setItem(THEMES_KEY, JSON.stringify(list.slice(0, 12))); } catch (_) {}
+    return list;
+  }
+
   root.OpenDocsStorage = {
+    getReusableBlocks,
+    saveReusableBlock,
+    deleteReusableBlock,
+    getSavedThemes,
+    saveCustomTheme,
     getFolders,
     createFolder,
     genId,

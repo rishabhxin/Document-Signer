@@ -367,3 +367,45 @@ img {
     animation-duration: 0.001ms !important;
   }
 }
+
+/* ---------- Clean Monochrome Dark Mode (body.od-dark) & Command Palette ---------- */
+body.od-dark {
+  --od-bg-outer: #0d0f14;
+  --od-canvas: #14171f;
+  --od-panel: #1b1f2a;
+  --od-panel-sec: #161a23;
+  --od-ink: #f1f5f9;
+  --od-text: #e2e8f0;
+  --od-muted: #94a3b8;
+  --od-border: #2a3040;
+  --od-black: #f8fafc;
+  --od-grey-soft: #3b4256;
+  --od-accent: #a29bff;
+  --od-accent-bg: rgba(140, 131, 255, 0.16);
+}
+body.od-dark .od-btn-primary,
+body.od-dark .od-btn-dark { background: #ffffff; border-color: #ffffff; color: #101010; }
+body.od-dark .od-btn-primary:hover:not(:disabled) { background: #e2e8f0; color: #101010; }
+body.od-dark .od-brand-mark,
+body.od-dark .od-ws-avatar,
+body.od-dark .od-act-mini-av { background: #ffffff; color: #101010; }
+
+.od-cmd-modal {
+  position: fixed; inset: 0; z-index: 320;
+  background: rgba(16, 16, 16, 0.42); backdrop-filter: blur(3px);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: clamp(44px, 10vh, 110px) 16px 24px;
+}
+.od-cmd-box {
+  width: min(580px, 100%); background: var(--od-panel); border: 1px solid var(--od-border);
+  border-radius: 16px; box-shadow: 0 28px 64px -22px rgba(0, 0, 0, 0.35); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.od-cmd-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--od-border); }
+.od-cmd-input { flex: 1; border: 0; outline: none; background: transparent; color: var(--od-ink); font-family: inherit; font-size: 14.5px; }
+.od-cmd-results { max-height: min(380px, 56vh); overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 3px; }
+.od-cmd-row {
+  width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--od-ink);
+  font-family: inherit; font-size: 13.5px; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+}
+.od-cmd-row:hover, .od-cmd-row:focus-visible { background: var(--od-accent-bg); color: var(--od-accent); outline: none; }

@@ -320,6 +320,84 @@
 <p>I hope this letter finds you well. Write your personal update, thank-you note, or formal request clearly in this spacious single-column layout.</p>
 <p>With warm regards,<br/><strong>[Your Name]</strong></p>`
     },
+    {
+      id: 'tpl-warning-letter',
+      category: 'HR',
+      title: 'Employee Warning Letter',
+      desc: 'Formal written warning documenting policy or performance expectations.',
+      html: `<h1>Written Warning Notice</h1>
+<p class="od-subtitle">Date: {{date}} &middot; Confidential HR Record</p>
+<p><strong>To:</strong> {{name}} ({{designation}})<br/><strong>Company:</strong> {{company}}</p>
+<h2>1. Purpose of Notice</h2>
+<p>This written warning documents ongoing concerns regarding performance/attendance expectations previously discussed on {{date}}.</p>
+<h2>2. Expected Corrective Action</h2>
+<ul><li>Meet agreed deliverables and attendance standards immediately.</li><li>Participate in a 30-day review check-in with your reporting manager.</li></ul>
+<h2>3. Acknowledgment</h2>
+<table><thead><tr><th>Role</th><th>Name</th><th>Signature &amp; Date</th></tr></thead><tbody><tr><td>Employee</td><td>{{name}}</td><td></td></tr><tr><td>HR / Manager</td><td></td><td></td></tr></tbody></table>`
+    },
+    {
+      id: 'tpl-rental-agreement',
+      category: 'Legal',
+      title: 'Residential Rental Agreement',
+      desc: 'Standard lease agreement covering rent, deposit, term and obligations.',
+      html: `<h1>Residential Rental Agreement</h1>
+<p class="od-subtitle">Executed on {{date}} &middot; Property: {{address}}</p>
+<p>This Rental Agreement is entered into between <strong>{{company}}</strong> ("Landlord") and <strong>{{name}}</strong> ("Tenant").</p>
+<h2>1. Premises &amp; Term</h2>
+<p>The Landlord agrees to lease the residential premises located at <strong>{{address}}</strong> for a fixed term of 11 months commencing on {{date}}.</p>
+<h2>2. Rent &amp; Security Deposit</h2>
+<table><thead><tr><th>Item</th><th>Amount</th><th>Due Schedule</th></tr></thead><tbody><tr><td>Monthly Rent</td><td>{{amount}}</td><td>5th of every month</td></tr><tr><td>Refundable Security Deposit</td><td>{{amount}}</td><td>Upon execution</td></tr></tbody></table>
+<h2>3. Signatures</h2>
+<p>Landlord Signature: _______________________ &nbsp;&nbsp; Tenant Signature: _______________________</p>`
+    },
+    {
+      id: 'tpl-thesis',
+      category: 'Education',
+      title: 'Academic Thesis Outline',
+      desc: 'Structured thesis manuscript with abstract, literature review and methodology.',
+      html: `<h1>Thesis Title: Investigating Modern Digital Systems</h1>
+<p class="od-subtitle">Submitted by {{name}} &middot; {{company}} &middot; {{date}}</p>
+<h2>Abstract</h2>
+<p>Provide a concise 200-word summary of your research problem, methodology, primary findings, and scholarly contribution.</p>
+<h2>1. Introduction</h2>
+<p>Establish the research context, problem statement, and primary hypotheses addressed in this thesis.</p>
+<h2>2. Literature Review</h2>
+<p>Synthesise prior peer-reviewed research and identify the empirical gap your study fills.</p>
+<h2>3. Methodology &amp; Data Analysis</h2>
+<table><thead><tr><th>Phase</th><th>Method</th><th>Sample / Dataset</th></tr></thead><tbody><tr><td>Phase 1</td><td>Quantitative Baseline</td><td>n = 120</td></tr><tr><td>Phase 2</td><td>Comparative Evaluation</td><td>Controlled cohort</td></tr></tbody></table>
+<h2>4. Results &amp; Conclusion</h2>
+<p>Summarise empirical findings, limitations, and recommendations for future research.</p>`
+    },
+    {
+      id: 'tpl-lab-report',
+      category: 'Education',
+      title: 'Scientific Lab Report',
+      desc: 'Experiment report with objective, apparatus, observations and conclusion.',
+      html: `<h1>Laboratory Experiment Report</h1>
+<p class="od-subtitle">Researcher: {{name}} &middot; Institution: {{company}} &middot; Date: {{date}}</p>
+<h2>1. Objective</h2>
+<p>State the scientific hypothesis and measurable objective of the laboratory experiment.</p>
+<h2>2. Apparatus &amp; Materials</h2>
+<ul><li>Primary instrument / analytical balance</li><li>Standard reagents and control sample</li></ul>
+<h2>3. Observation Table</h2>
+<table><thead><tr><th>Trial</th><th>Input Value</th><th>Observed Measurement</th><th>Notes</th></tr></thead><tbody><tr><td>Trial 1</td><td>10.0 mL</td><td>24.2 °C</td><td>Control</td></tr><tr><td>Trial 2</td><td>20.0 mL</td><td>26.8 °C</td><td>Replicate</td></tr></tbody></table>
+<h2>4. Conclusion &amp; Error Analysis</h2>
+<p>Interpret observed trends, quantify experimental uncertainty, and state whether results support the hypothesis.</p>`
+    },
+    {
+      id: 'tpl-application-letter',
+      category: 'Personal',
+      title: 'Formal Application Letter',
+      desc: 'Clean formal letter for academic, leave, or job applications.',
+      html: `<h1>Formal Application Letter</h1>
+<p>{{date}}</p>
+<p><strong>To,</strong><br/>The Hiring / Admissions Committee<br/>{{company}}<br/>{{address}}</p>
+<p><strong>Subject:</strong> Application for {{designation}}</p>
+<p>Dear Sir / Madam,</p>
+<p>I am writing to formally submit my application for the position of <strong>{{designation}}</strong> at <strong>{{company}}</strong>. With a strong track record of delivery and relevant experience, I am confident in my ability to contribute meaningfully from day one.</p>
+<p>Please find my supporting credentials attached for your review. I welcome the opportunity to discuss my candidacy at your convenience.</p>
+<p>Sincerely,<br/><strong>{{name}}</strong></p>`
+    },
   ];
 
   root.OpenDocsTemplates = {

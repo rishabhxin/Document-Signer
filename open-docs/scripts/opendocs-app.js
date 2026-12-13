@@ -11,6 +11,9 @@
     activityQuery: '',
     sort: 'modified',
     tplCat: 'All',
+    tplQuery: '',
+    activeTag: null,
+    selectedIds: new Set(),
     docs: [],
   };
 
@@ -274,6 +277,7 @@
       shared: 'Shared With Me',
       starred: 'Starred',
       templates: 'Templates',
+      archive: 'Archive',
       trash: 'Trash',
       settings: 'Workspace Settings',
       folder: `Folder: ${wsState.activeFolder || 'My Folders'}`,
@@ -286,18 +290,27 @@
 
     if (wsState.tab === 'templates') {
       if (filterBar) filterBar.hidden = true;
+      if ($('odBulkBar')) $('odBulkBar').hidden = true;
+      if ($('odTagFilterBar')) $('odTagFilterBar').hidden = true;
       const customTpls = await root.OpenDocsStorage.listCustomTemplates();
       const allTpls = [...customTpls, ...root.OpenDocsTemplates.TEMPLATES];
-      const filtered = wsState.tplCat === 'All' ? allTpls : allTpls.filter((t) => t.category === wsState.tplCat);
+      const tq = (wsState.tplQuery || '').trim().toLowerCase();
+      const filtered = allTpls.filter((t) =>
+        (wsState.tplCat === 'All' || t.category === wsState.tplCat) &&
+        (!tq || `${t.title} ${t.category} ${t.desc || ''}`.toLowerCase().includes(tq))
+      );
 
       mainArea.innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
-          ${root.OpenDocsTemplates.CATEGORIES.map((cat) => `<button type="button" class="od-btn od-btn-sm ${wsState.tplCat === cat ? 'od-btn-primary' : ''}" data-tpl-cat="${cat}">${cat}</button>`).join('')}
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${root.OpenDocsTemplates.CATEGORIES.map((cat) => `<button type="button" class="od-btn od-btn-sm ${wsState.tplCat === cat ? 'od-btn-primary' : ''}" data-tpl-cat="${cat}">${cat}</button>`).join('')}
+          </div>
+          <input type="search" id="odTplSearchInp" class="od-input" style="max-width:240px;height:34px;border-radius:999px" placeholder="Search 28 templates..." value="${esc(wsState.tplQuery)}" />
         </div>
         <div class="od-tpl-grid">
           ${filtered.map((t) => `
             <article class="od-tpl-card">
-              <div class="od-tpl-thumb" aria-hidden="true">
+              <div class="od-tpl-thumb" data-preview-tpl="${esc(t.id)}" style="cursor:pointer" title="Preview template">
                 <i class="is-title"></i>
                 <i style="width:92%"></i>
                 <i style="width:84%"></i>
@@ -308,12 +321,33 @@
                   <span class="od-tpl-cat">${esc(t.category)}${t.custom ? ' · Custom' : ''}</span>
                   <h3>${esc(t.title)}</h3>
                 </div>
-                <button type="button" class="od-btn od-btn-sm od-btn-primary" data-use-tpl="${esc(t.id)}">Use</button>
+                <div style="display:flex;gap:5px">
+                  <button type="button" class="od-btn od-btn-sm" data-preview-tpl="${esc(t.id)}">Preview</button>
+                  <button type="button" class="od-btn od-btn-sm od-btn-primary" data-use-tpl="${esc(t.id)}">Use</button>
+                </div>
               </div>
             </article>
           `).join('')}
         </div>
       `;
+      $('odTplSearchInp')?.addEventListener('input', (e) => { wsState.tplQuery = e.target.value; renderWorkspace(); });
+      mainArea.querySelectorAll('[data-preview-tpl]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const tpl = allTpls.find((t) => t.id === b.dataset.previewTpl);
+          if (!tpl) return;
+          if ($('odTplPrevTitle')) $('odTplPrevTitle').textContent = `${tpl.title} (${tpl.category})`;
+          if ($('odTplPrevBody')) $('odTplPrevBody').innerHTML = root.OpenDocsIO.sanitizeHtml(tpl.html || '<p></p>');
+          const useBtn = $('odTplPrevUseBtn');
+          if (useBtn) {
+            useBtn.onclick = async () => {
+              $('odTplPrevDialog').close();
+              const doc = await root.OpenDocsStorage.createDocument({ title: tpl.title, html: tpl.html, templateId: tpl.id });
+              navigate(`/open-docs/document/${doc.id}`);
+            };
+          }
+          $('odTplPrevDialog')?.showModal();
+        });
+      });
       mainArea.querySelectorAll('[data-tpl-cat]').forEach((b) => {
         b.addEventListener('click', () => { wsState.tplCat = b.dataset.tplCat; renderWorkspace(); });
       });
@@ -395,16 +429,49 @@
 
     if (filterBar) filterBar.hidden = false;
 
+    // Sync Mobile Bottom Bar active tab state
+    document.querySelectorAll('[data-mob-tab]').forEach((b) => {
+      const mTab = b.dataset.mobTab;
+      const isAct = (mTab === 'recent' && wsState.tab === 'recent') ||
+        (mTab === 'my-documents' && (wsState.tab === 'my-documents' || wsState.tab === 'folder')) ||
+        (mTab === 'templates' && wsState.tab === 'templates');
+      b.classList.toggle('is-active', isAct);
+    });
+
+    // Collect all user tags for quick tag-pill filtering
+    const allTags = Array.from(new Set(wsState.docs.filter((d) => !d.trashed).flatMap((d) => d.tags || []))).sort();
+    const tagBar = $('odTagFilterBar');
+    if (tagBar) {
+      tagBar.hidden = !allTags.length;
+      if (allTags.length) {
+        tagBar.innerHTML = `<button type="button" class="od-tag-pill${!wsState.activeTag ? ' is-active' : ''}" data-filter-tag="">All tags</button>` +
+          allTags.map((tg) => `<button type="button" class="od-tag-pill${wsState.activeTag === tg ? ' is-active' : ''}" data-filter-tag="${esc(tg)}">#${esc(tg)}</button>`).join('');
+        tagBar.querySelectorAll('[data-filter-tag]').forEach((b) => b.addEventListener('click', () => {
+          wsState.activeTag = b.dataset.filterTag || null;
+          renderWorkspace();
+        }));
+      }
+    }
+
     const sessEmail = root.OpenDocsStorage.getAuthSession()?.user?.email || null;
     let items = wsState.docs.filter((d) => {
       if (wsState.tab === 'trash') return Boolean(d.trashed);
       if (d.trashed) return false;
+      if (wsState.tab === 'archive') return Boolean(d.archived);
+      if (d.archived) return false;
+      if (wsState.activeTag && !(d.tags || []).includes(wsState.activeTag)) return false;
       if (wsState.tab === 'folder' && wsState.activeFolder) return (d.folder || 'My Documents') === wsState.activeFolder;
       if (wsState.tab === 'starred') return Boolean(d.starred);
       if (wsState.tab === 'shared') return Boolean(d.shared || (sessEmail && d.ownerEmail && d.ownerEmail !== sessEmail));
       if (wsState.tab === 'my-documents') return !sessEmail || !d.ownerEmail || d.ownerEmail === sessEmail;
       return true;
     });
+
+    const bulkBar = $('odBulkBar');
+    if (bulkBar) {
+      bulkBar.hidden = wsState.selectedIds.size === 0;
+      if ($('odBulkCount')) $('odBulkCount').textContent = `${wsState.selectedIds.size} selected`;
+    }
 
     if (wsState.query) {
       const q = wsState.query.toLowerCase();
@@ -437,34 +504,88 @@
 
     mainArea.innerHTML = `
       <div class="od-doc-grid${wsState.viewMode === 'list' ? ' is-list' : ''}">
-        ${items.map((d) => `
-          <article class="od-doc-card">
+        ${items.map((d) => {
+          const isSel = wsState.selectedIds.has(d.id);
+          const signSt = d.signing?.status && d.signing.status !== 'Draft' ? d.signing.status : '';
+          return `
+          <article class="od-doc-card${isSel ? ' is-selected' : ''}">
             <div class="od-doc-thumb" data-open-doc="${esc(d.id)}">${esc(d.previewText || 'Blank page — click to write.')}</div>
             <div class="od-doc-meta">
-              <div class="od-doc-title" data-open-doc="${esc(d.id)}" title="${esc(d.title)}">${esc(d.title || 'Untitled document')}</div>
+              <div class="od-doc-select-row">
+                <div class="od-doc-title" data-open-doc="${esc(d.id)}" title="${esc(d.title)}">${esc(d.title || 'Untitled document')}</div>
+                <input type="checkbox" data-sel-doc="${esc(d.id)}" ${isSel ? 'checked' : ''} aria-label="Select ${esc(d.title)}" />
+              </div>
               <div class="od-doc-sub">
                 <span>${fmtDate(d.updatedAt)}</span>
                 <span>${esc(d.ownerName || 'You')}</span>
                 ${d.folder && d.folder !== 'My Documents' ? `<span>${esc(d.folder)}</span>` : ''}
                 ${d.shared ? '<span class="od-chip">Shared</span>' : ''}
+                ${signSt ? `<span class="od-sign-chip" data-sign="${esc(signSt)}">${esc(signSt)}</span>` : ''}
+                ${(d.tags || []).map((tg) => `<span class="od-sign-chip">#${esc(tg)}</span>`).join('')}
               </div>
             </div>
             <div class="od-doc-actions">
               ${wsState.tab === 'trash'
                 ? `<button type="button" class="od-btn od-btn-sm od-btn-primary" data-act-restore="${esc(d.id)}">Restore</button>
                    <button type="button" class="od-btn od-btn-sm od-btn-danger" data-act-purge="${esc(d.id)}">Delete</button>`
-                : `<button type="button" class="od-btn od-btn-sm" data-open-doc="${esc(d.id)}">Open</button>
-                   <button type="button" class="od-btn od-btn-sm" data-act-star="${esc(d.id)}" title="Star">${d.starred ? '★' : '☆'}</button>
-                   <button type="button" class="od-btn od-btn-sm" data-act-rename="${esc(d.id)}">Rename</button>
-                   <button type="button" class="od-btn od-btn-sm" data-act-move="${esc(d.id)}">Move</button>
-                   <button type="button" class="od-btn od-btn-sm" data-act-dup="${esc(d.id)}">Duplicate</button>
-                   <button type="button" class="od-btn od-btn-sm" data-act-dl="${esc(d.id)}">DOCX</button>
-                   <button type="button" class="od-btn od-btn-sm od-btn-danger" data-act-trash="${esc(d.id)}">Trash</button>`}
+                : wsState.tab === 'archive'
+                  ? `<button type="button" class="od-btn od-btn-sm od-btn-primary" data-act-unarchive="${esc(d.id)}">Unarchive</button>
+                     <button type="button" class="od-btn od-btn-sm" data-open-doc="${esc(d.id)}">Open</button>
+                     <button type="button" class="od-btn od-btn-sm od-btn-danger" data-act-trash="${esc(d.id)}">Trash</button>`
+                  : `<button type="button" class="od-btn od-btn-sm" data-open-doc="${esc(d.id)}">Open</button>
+                     <button type="button" class="od-btn od-btn-sm" data-act-star="${esc(d.id)}" title="Star">${d.starred ? '★' : '☆'}</button>
+                     <button type="button" class="od-btn od-btn-sm" data-act-tag="${esc(d.id)}">Tag</button>
+                     <button type="button" class="od-btn od-btn-sm" data-act-archive="${esc(d.id)}">Archive</button>
+                     <button type="button" class="od-btn od-btn-sm" data-act-rename="${esc(d.id)}">Rename</button>
+                     <button type="button" class="od-btn od-btn-sm" data-act-move="${esc(d.id)}">Move</button>
+                     <button type="button" class="od-btn od-btn-sm" data-act-dup="${esc(d.id)}">Copy</button>
+                     <button type="button" class="od-btn od-btn-sm" data-act-dl="${esc(d.id)}">DOCX</button>
+                     <button type="button" class="od-btn od-btn-sm od-btn-danger" data-act-trash="${esc(d.id)}">Trash</button>`}
             </div>
-          </article>
-        `).join('')}
+          </article>`;
+        }).join('')}
       </div>
     `;
+
+    mainArea.querySelectorAll('[data-sel-doc]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) wsState.selectedIds.add(cb.dataset.selDoc);
+        else wsState.selectedIds.delete(cb.dataset.selDoc);
+        renderWorkspace();
+      });
+    });
+    mainArea.querySelectorAll('[data-act-tag]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const d = await root.OpenDocsStorage.getDocument(b.dataset.actTag);
+        if (!d) return;
+        const raw = window.prompt('Enter comma-separated tags (e.g. legal, q4, client):', (d.tags || []).join(', '));
+        if (raw === null) return;
+        d.tags = raw.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+        await root.OpenDocsStorage.saveDocument(d);
+        toast('Updated document tags.');
+        renderWorkspace();
+      });
+    });
+    mainArea.querySelectorAll('[data-act-archive]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const d = await root.OpenDocsStorage.getDocument(b.dataset.actArchive);
+        if (!d) return;
+        d.archived = true;
+        await root.OpenDocsStorage.saveDocument(d);
+        toast('Moved to Archive.');
+        renderWorkspace();
+      });
+    });
+    mainArea.querySelectorAll('[data-act-unarchive]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const d = await root.OpenDocsStorage.getDocument(b.dataset.actUnarchive);
+        if (!d) return;
+        d.archived = false;
+        await root.OpenDocsStorage.saveDocument(d);
+        toast('Restored from Archive.');
+        renderWorkspace();
+      });
+    });
 
     mainArea.querySelectorAll('[data-open-doc]').forEach((el) => {
       el.addEventListener('click', () => navigate(`/open-docs/document/${el.dataset.openDoc}`));
@@ -741,6 +862,52 @@
     });
     window.addEventListener('resize', () => {
       if (window.innerWidth >= 1024 && mobDrawer && !mobDrawer.hidden) closeMobMenu(false);
+    });
+
+    // Bulk Actions Bar
+    const runBulk = async (fn, msg) => {
+      for (const id of Array.from(wsState.selectedIds)) {
+        const d = await root.OpenDocsStorage.getDocument(id);
+        if (d) { fn(d); await root.OpenDocsStorage.saveDocument(d); }
+      }
+      wsState.selectedIds.clear();
+      toast(msg);
+      renderWorkspace();
+    };
+    $('odBulkStarBtn')?.addEventListener('click', () => runBulk((d) => { d.starred = true; }, 'Starred selected documents.'));
+    $('odBulkArchiveBtn')?.addEventListener('click', () => runBulk((d) => { d.archived = true; }, 'Archived selected documents.'));
+    $('odBulkTrashBtn')?.addEventListener('click', () => runBulk((d) => { d.trashed = true; }, 'Moved selected documents to Trash.'));
+    $('odBulkClearBtn')?.addEventListener('click', () => { wsState.selectedIds.clear(); renderWorkspace(); });
+
+    // Mobile 5-Tab Bottom Navigation & More Sheet
+    const closeMoreSheet = () => {
+      if ($('odMobMoreSheet')) $('odMobMoreSheet').hidden = true;
+      if ($('odMobMoreBackdrop')) $('odMobMoreBackdrop').hidden = true;
+    };
+    document.querySelectorAll('[data-mob-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        closeMoreSheet();
+        const t = b.dataset.mobTab;
+        if (t === 'create') navigate('/open-docs/workspace/new');
+        else if (t === 'more') {
+          if ($('odMobMoreSheet')) $('odMobMoreSheet').hidden = false;
+          if ($('odMobMoreBackdrop')) $('odMobMoreBackdrop').hidden = false;
+        } else {
+          navigate(`/open-docs/workspace/${t}`);
+        }
+      });
+    });
+    $('odMobMoreBackdrop')?.addEventListener('click', closeMoreSheet);
+    $('odMobMoreClose')?.addEventListener('click', closeMoreSheet);
+    document.querySelectorAll('[data-more-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        closeMoreSheet();
+        navigate(`/open-docs/workspace/${b.dataset.moreTab}`);
+      });
+    });
+    $('odMobMoreActivityBtn')?.addEventListener('click', () => {
+      closeMoreSheet();
+      $('odWsActToggleBtn')?.click();
     });
 
     window.addEventListener('popstate', () => handleRoute());

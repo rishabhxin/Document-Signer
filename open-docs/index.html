@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#101010" />
-  <title>Free Online Document Editor – OpenDocs by Open Sign</title>
-  <meta name="description" content="Create, edit and collaborate on documents online with OpenDocs by Open Sign. Format text, insert images and tables, use templates and export DOCX or PDF files." />
+  <title>OpenDocs – Free Online Document Editor | Open Sign</title>
+  <meta name="description" content="Create, edit, format and manage documents online with OpenDocs. Use professional templates, collaborate, export documents and send them for e-signature with Open Sign." />
   <link rel="canonical" href="https://www.opensign.in/open-docs" />
   <meta name="robots" content="index, follow" />
 
@@ -89,7 +89,7 @@
   </script>
 </head>
 <body>
-  <input type="file" id="odImportDocInput" class="sr-only" accept=".docx,.txt,.html,.htm,.rtf" />
+  <input type="file" id="odImportDocInput" class="sr-only" accept=".docx,.odt,.md,.markdown,.txt,.html,.htm,.rtf" />
   <input type="file" id="odImgFileInput" class="sr-only" accept="image/png,image/jpeg,image/webp,image/gif" />
 
   <!-- =========================================================================
@@ -377,6 +377,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             <span class="od-ws-side-label">Templates</span>
           </button>
+          <button type="button" class="od-ws-nav-btn" data-ws-tab="archive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg>
+            <span class="od-ws-side-label">Archive</span>
+          </button>
           <button type="button" class="od-ws-nav-btn" data-ws-tab="trash">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
             <span class="od-ws-side-label">Trash</span>
@@ -424,7 +428,11 @@
             <input type="search" id="odWsSearch" placeholder="Search your documents..." aria-label="Search your documents" />
           </div>
 
-          <button type="button" id="odWsActToggleBtn" class="od-btn od-btn-sm" title="Toggle Recent Activity panel">Activity</button>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" id="odCmdBtn" class="od-btn od-btn-sm od-ed-hide-mob" title="Quick Search &amp; Commands (Ctrl/Cmd+K)">⌘K</button>
+            <button type="button" id="odDarkToggleBtn" class="od-btn od-btn-sm" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">◐</button>
+            <button type="button" id="odWsActToggleBtn" class="od-btn od-btn-sm" title="Toggle Recent Activity panel">Activity</button>
+          </div>
         </div>
 
         <div class="od-ws-greeting" id="odWsGreetingWrap">
@@ -462,6 +470,26 @@
           </div>
         </div>
 
+        <div class="od-mob-ws-cats" aria-label="Quick categories">
+          <button type="button" class="od-btn od-btn-sm" data-ws-tab="recent">Recent</button>
+          <button type="button" class="od-btn od-btn-sm" data-ws-tab="starred">★ Starred</button>
+          <button type="button" class="od-btn od-btn-sm" data-ws-tab="shared">Shared</button>
+          <button type="button" class="od-btn od-btn-sm" data-ws-tab="archive">Archive</button>
+          <button type="button" class="od-btn od-btn-sm" data-ws-tab="trash">Trash</button>
+        </div>
+
+        <div id="odTagFilterBar" class="od-tag-pills" hidden></div>
+
+        <div id="odBulkBar" class="od-bulk-bar" hidden>
+          <span id="odBulkCount">0 selected</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" id="odBulkStarBtn" class="od-btn od-btn-sm">★ Star</button>
+            <button type="button" id="odBulkArchiveBtn" class="od-btn od-btn-sm">Archive</button>
+            <button type="button" id="odBulkTrashBtn" class="od-btn od-btn-sm od-btn-danger">Trash</button>
+            <button type="button" id="odBulkClearBtn" class="od-btn od-btn-sm">Clear</button>
+          </div>
+        </div>
+
         <div id="odWsContentArea"></div>
       </main>
 
@@ -476,6 +504,46 @@
           <button type="button" id="odActNewDocBtn" class="od-btn od-btn-primary" style="width:100%">New document</button>
         </div>
       </aside>
+    </div>
+
+    <!-- Mobile App 5-Tab Bottom Navigation Bar (<= 767px) -->
+    <nav class="od-mob-bottom-nav" aria-label="Mobile workspace navigation">
+      <button type="button" class="od-mob-tab is-active" data-mob-tab="recent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="od-mob-tab" data-mob-tab="my-documents">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+        <span>Files</span>
+      </button>
+      <button type="button" class="od-mob-tab is-create" data-mob-tab="create" aria-label="Create new document">
+        <span class="od-mob-create-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <button type="button" class="od-mob-tab" data-mob-tab="templates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Templates</span>
+      </button>
+      <button type="button" class="od-mob-tab" data-mob-tab="more">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>More</span>
+      </button>
+    </nav>
+
+    <!-- Mobile More Sheet -->
+    <div id="odMobMoreBackdrop" class="od-mob-sheet-backdrop" hidden></div>
+    <div id="odMobMoreSheet" class="od-mob-more-sheet" role="dialog" aria-modal="true" aria-label="More workspace options" hidden>
+      <div class="od-sheet-handle" aria-hidden="true"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <strong style="font-size:15px">More Workspace Options</strong>
+        <button type="button" id="odMobMoreClose" class="od-btn od-btn-sm">&times;</button>
+      </div>
+      <button type="button" class="od-btn" style="justify-content:flex-start" data-more-tab="shared">Shared With Me</button>
+      <button type="button" class="od-btn" style="justify-content:flex-start" data-more-tab="starred">★ Starred Documents</button>
+      <button type="button" class="od-btn" style="justify-content:flex-start" data-more-tab="archive">Archive</button>
+      <button type="button" class="od-btn" style="justify-content:flex-start" data-more-tab="trash">Trash</button>
+      <button type="button" class="od-btn" style="justify-content:flex-start" id="odMobMoreActivityBtn">Recent Activity</button>
+      <button type="button" class="od-btn" style="justify-content:flex-start" data-more-tab="settings">Workspace Settings</button>
+      <a href="/contact.html" class="od-btn" style="justify-content:flex-start">Help &amp; Support</a>
     </div>
   </div>
 
@@ -495,9 +563,9 @@
         <div class="od-presence-row" id="odPresenceRow" aria-label="Active collaborators"></div>
         <button type="button" id="odUndoBtn" class="od-tb-btn" title="Undo (Ctrl+Z)">↶</button>
         <button type="button" id="odRedoBtn" class="od-tb-btn" title="Redo (Ctrl+Y)">↷</button>
-        <button type="button" id="odHistoryBtn" class="od-btn od-btn-sm" title="Version history">History</button>
-        <button type="button" id="odCommentsBtn" class="od-btn od-btn-sm" title="Comments and suggestions">Comments</button>
-        <button type="button" id="odSendSignBtn" class="od-btn od-btn-accent od-btn-sm" title="Export PDF and open Open Sign">Send for Signature</button>
+        <button type="button" id="odHistoryBtn" class="od-btn od-btn-sm od-ed-hide-mob" title="Version history">History</button>
+        <button type="button" id="odCommentsBtn" class="od-btn od-btn-sm od-ed-hide-mob" title="Comments and suggestions">Comments</button>
+        <button type="button" id="odSendSignBtn" class="od-btn od-btn-accent od-btn-sm od-ed-hide-mob" title="Prepare PDF and send via Open Sign">Send for Signature</button>
         <button type="button" id="odShareBtn" class="od-btn od-btn-primary od-btn-sm">Share</button>
       </div>
     </div>
@@ -518,6 +586,8 @@
           <button type="button" class="od-menu-item" data-menu-act="dl-pdf">Download as PDF (.pdf)</button>
           <button type="button" class="od-menu-item" data-menu-act="dl-txt">Download as Plain Text (.txt)</button>
           <button type="button" class="od-menu-item" data-menu-act="dl-html">Download as HTML (.html)</button>
+          <button type="button" class="od-menu-item" data-menu-act="dl-odt">Download as OpenDocument (.odt)</button>
+          <button type="button" class="od-menu-item" data-menu-act="dl-md">Download as Markdown (.md)</button>
           <button type="button" class="od-menu-item" data-menu-act="dl-rtf">Download as RTF (.rtf)</button>
           <div class="od-menu-sep"></div>
           <button type="button" class="od-menu-item" data-menu-act="open-pdf-editor">Open PDF in PDF Editor ↗</button>
@@ -547,6 +617,8 @@
         <div class="od-menu-drop" hidden>
           <button type="button" class="od-menu-item" data-menu-act="page-setup">Print layout &amp; page setup</button>
           <button type="button" class="od-menu-item" data-menu-act="focus-mode">Toggle Focus mode</button>
+          <button type="button" class="od-menu-item" data-menu-act="reading-mode">Toggle Reading mode</button>
+          <button type="button" class="od-menu-item" data-menu-act="dark-mode">Toggle Dark mode</button>
           <button type="button" class="od-menu-item" data-menu-act="fullscreen">Full screen</button>
           <button type="button" class="od-menu-item" data-menu-act="toggle-ruler">Toggle ruler</button>
           <button type="button" class="od-menu-item" data-menu-act="toggle-outline">Toggle document outline</button>
@@ -571,6 +643,12 @@
           <button type="button" class="od-menu-item" data-menu-act="ins-footnote">Footnote</button>
           <button type="button" class="od-menu-item" data-menu-act="ins-equation">Equation</button>
           <button type="button" class="od-menu-item" data-menu-act="ins-symbol">Special character</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-toc">Automatic Table of Contents</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-cover">Cover Page</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-secbreak">Section Break</button>
+          <button type="button" class="od-menu-item" data-menu-act="ins-chart">Data Chart (SVG)…</button>
+          <button type="button" class="od-menu-item" data-menu-act="smart-vars">Smart Variables ({{name}})…</button>
+          <button type="button" class="od-menu-item" data-menu-act="reusable-blocks">Reusable Content Blocks…</button>
           <button type="button" class="od-menu-item" data-menu-act="ins-drawing">Drawing pad…</button>
         </div>
       </div>
@@ -596,6 +674,9 @@
           <button type="button" class="od-menu-item" data-menu-act="word-count">Word count &amp; statistics</button>
           <button type="button" class="od-menu-item" data-menu-act="a11y-check">Accessibility checker</button>
           <button type="button" class="od-menu-item" data-menu-act="toggle-spell">Toggle spell check</button>
+          <button type="button" class="od-menu-item" data-menu-act="local-assistant">Local Writing Assistant…</button>
+          <button type="button" class="od-menu-item" data-menu-act="word-goal">Set Word Count Goal…</button>
+          <button type="button" class="od-menu-item" data-menu-act="shortcuts">Keyboard Shortcuts…</button>
           <button type="button" class="od-menu-item" data-menu-act="set-lang">Document language…</button>
         </div>
       </div>
@@ -720,7 +801,34 @@
 
     <div class="od-ed-statusbar">
       <span id="odStatusWords">0 words · 0 chars · ~1 page</span>
-      <span>OpenDocs by Open Sign</span>
+      <span id="odGoalWrap" class="od-goal-bar" hidden>
+        <span class="od-goal-track"><span id="odGoalFill" class="od-goal-fill"></span></span>
+        <span id="odGoalLbl">0/500</span>
+      </span>
+      <span>Type <strong>/</strong> for commands &middot; OpenDocs by Open Sign</span>
+    </div>
+
+    <!-- Slash Command Palette (/) -->
+    <div id="odSlashMenu" class="od-slash-menu" role="listbox" aria-label="Slash commands" hidden></div>
+
+    <!-- Mobile Keyboard-Aware Floating Formatting Bar (<= 767px) -->
+    <div id="odMobEdBar" class="od-mob-ed-bar" role="toolbar" aria-label="Mobile document formatting">
+      <button type="button" class="od-mob-ed-btn" data-mob-ed="text"><strong>Aa</strong><span>Text</span></button>
+      <button type="button" class="od-mob-ed-btn" data-mob-ed="paragraph"><strong>¶</strong><span>Para</span></button>
+      <button type="button" class="od-mob-ed-btn" data-mob-ed="insert"><strong>+</strong><span>Insert</span></button>
+      <button type="button" class="od-mob-ed-btn" data-mob-ed="page"><strong>▭</strong><span>Page</span></button>
+      <button type="button" class="od-mob-ed-btn" data-mob-ed="navigate"><strong>≡</strong><span>Nav</span></button>
+    </div>
+
+    <!-- Mobile Contextual Formatting Bottom Sheet -->
+    <div id="odMobSheetBackdrop" class="od-mob-sheet-backdrop" hidden></div>
+    <div id="odMobSheet" class="od-mob-sheet" role="dialog" aria-modal="true" aria-labelledby="odMobSheetTitle" hidden>
+      <div class="od-sheet-handle" aria-hidden="true"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <strong id="odMobSheetTitle" style="font-size:15px">Formatting</strong>
+        <button type="button" id="odMobSheetClose" class="od-btn od-btn-sm">&times;</button>
+      </div>
+      <div id="odMobSheetBody"></div>
     </div>
   </div>
 
@@ -762,8 +870,12 @@
       <h2 id="odFindTitle">Find and Replace</h2>
       <button type="button" id="odFindCloseBtn" class="od-icon-btn" aria-label="Close">&times;</button>
     </div>
-    <div class="od-field"><label for="odFindInp">Find</label><input type="text" id="odFindInp" class="od-input" /></div>
+    <div class="od-field"><label for="odFindInp">Find <span id="odFindMatchCount" style="color:var(--od-accent);font-weight:700;margin-left:6px"></span></label><input type="text" id="odFindInp" class="od-input" /></div>
     <div class="od-field"><label for="odReplaceInp">Replace with</label><input type="text" id="odReplaceInp" class="od-input" /></div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;font-size:12.5px">
+      <label><input type="checkbox" id="odFindCase" /> Case-sensitive</label>
+      <label><input type="checkbox" id="odFindWhole" /> Whole word</label>
+    </div>
     <button type="button" id="odReplaceAllBtn" class="od-btn od-btn-primary">Replace All</button>
   </dialog>
 
@@ -797,6 +909,137 @@
     <button type="button" id="odAuthSubmitBtn" class="od-btn od-btn-primary" style="width:100%">Continue</button>
   </dialog>
 
+
+  <!-- Command Palette (Ctrl/Cmd + K) -->
+  <div id="odCmdModal" class="od-cmd-modal" role="dialog" aria-modal="true" aria-label="Quick search and commands" hidden>
+    <div class="od-cmd-box">
+      <div class="od-cmd-head">
+        <input type="search" id="odCmdInput" class="od-cmd-input" placeholder="Jump to document, template, or command..." autocomplete="off" />
+        <button type="button" id="odCmdClose" class="od-btn od-btn-sm">ESC</button>
+      </div>
+      <div id="odCmdResults" class="od-cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Word-Level Version Comparison Diff Modal -->
+  <dialog id="odDiffDialog" class="od-dialog" style="width:min(680px,calc(100vw - 24px))" aria-labelledby="odDiffTitle">
+    <div class="od-dlg-head">
+      <h2 id="odDiffTitle">Compare Document Versions</h2>
+      <button type="button" class="od-icon-btn" data-od-close-dlg="odDiffDialog" aria-label="Close">&times;</button>
+    </div>
+    <p id="odDiffMeta" style="margin:0 0 12px;font-size:12.5px;color:var(--od-muted)"></p>
+    <div id="odDiffBody" class="od-diff-box"></div>
+  </dialog>
+
+  <!-- Smart Variables Filler Modal -->
+  <dialog id="odVarsDialog" class="od-dialog" aria-labelledby="odVarsTitle">
+    <div class="od-dlg-head">
+      <h2 id="odVarsTitle">Smart Variables &amp; Placeholders</h2>
+      <button type="button" class="od-icon-btn" data-od-close-dlg="odVarsDialog" aria-label="Close">&times;</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--od-muted)">Insert placeholders like <code>{{name}}</code> or fill values to populate across your entire document.</p>
+    <div id="odVarsList"></div>
+    <button type="button" id="odVarsApplyBtn" class="od-btn od-btn-primary" style="width:100%;margin-top:8px">Populate Variables in Document</button>
+  </dialog>
+
+  <!-- Reusable Content Blocks Modal -->
+  <dialog id="odBlocksDialog" class="od-dialog" aria-labelledby="odBlocksTitle">
+    <div class="od-dlg-head">
+      <h2 id="odBlocksTitle">Reusable Content Blocks</h2>
+      <button type="button" class="od-icon-btn" data-od-close-dlg="odBlocksDialog" aria-label="Close">&times;</button>
+    </div>
+    <button type="button" id="odSaveSelectionBlkBtn" class="od-btn od-btn-sm od-btn-primary" style="margin-bottom:12px">+ Save Current Selection as Block</button>
+    <div id="odBlocksList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </dialog>
+
+  <!-- Optional 100% Local Writing Assistant Modal -->
+  <dialog id="odAssistantDialog" class="od-dialog" aria-labelledby="odAssistTitle">
+    <div class="od-dlg-head">
+      <h2 id="odAssistTitle">Local Writing Assistant (On-Device)</h2>
+      <button type="button" class="od-icon-btn" data-od-close-dlg="odAssistantDialog" aria-label="Close">&times;</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:12px;color:var(--od-muted)">Optional on-device helper — never sends private document content to external AI servers. Accept or reject any suggestion.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+      <button type="button" class="od-btn od-btn-sm" data-assist-act="summarise">Summarise</button>
+      <button type="button" class="od-btn od-btn-sm" data-assist-act="keypoints">Key Points</button>
+      <button type="button" class="od-btn od-btn-sm" data-assist-act="actions">Action Items</button>
+      <button type="button" class="od-btn od-btn-sm" data-assist-act="simplify">Simplify</button>
+      <button type="button" class="od-btn od-btn-sm" data-assist-act="headings">Suggest Headings</button>
+      <button type="button" class="od-btn od-btn-sm" data-assist-act="clarity">Clarity Audit</button>
+    </div>
+    <div id="odAssistOutput" style="padding:12px;border-radius:10px;background:var(--od-canvas);border:1px solid var(--od-border);margin-bottom:12px"></div>
+    <button type="button" id="odAssistAcceptBtn" class="od-btn od-btn-primary od-btn-sm" hidden>Insert Suggestion into Document</button>
+  </dialog>
+
+  <!-- Open Sign Send for Signature Workflow Modal -->
+  <dialog id="odSendSignDialog" class="od-dialog" aria-labelledby="odSignDlgTitle">
+    <div class="od-dlg-head">
+      <h2 id="odSignDlgTitle">Send for Signature via Open Sign</h2>
+      <button type="button" class="od-icon-btn" data-od-close-dlg="odSendSignDialog" aria-label="Close">&times;</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--od-muted)">Document: <strong id="odSignDocName"></strong> — OpenDocs prepares a clean PDF and hands it directly to the existing Open Sign e-signature workspace.</p>
+    <div class="od-grid-2">
+      <div class="od-field"><label for="odSignRecipName">Recipient Name</label><input type="text" id="odSignRecipName" class="od-input" placeholder="e.g. Priya Kapoor" /></div>
+      <div class="od-field"><label for="odSignRecipEmail">Recipient Email / WhatsApp</label><input type="text" id="odSignRecipEmail" class="od-input" placeholder="priya@company.com" /></div>
+    </div>
+    <div class="od-field">
+      <label for="odSignStatusSel">Signing Workflow Status</label>
+      <select id="odSignStatusSel" class="od-select">
+        <option value="Draft">Draft</option>
+        <option value="Sent">Sent</option>
+        <option value="Pending">Pending</option>
+        <option value="Partially signed">Partially signed</option>
+        <option value="Completed">Completed</option>
+        <option value="Declined">Declined</option>
+        <option value="Expired">Expired</option>
+      </select>
+    </div>
+    <div class="od-field">
+      <label>Required Open Sign Fields</label>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px">
+        <label><input type="checkbox" data-sign-field="Signature" checked /> Signature</label>
+        <label><input type="checkbox" data-sign-field="Initials" /> Initials</label>
+        <label><input type="checkbox" data-sign-field="Date" checked /> Date</label>
+        <label><input type="checkbox" data-sign-field="Name" /> Name</label>
+        <label><input type="checkbox" data-sign-field="Text" /> Text</label>
+        <label><input type="checkbox" data-sign-field="Checkbox" /> Checkbox</label>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button type="button" id="odSignSaveStatusBtn" class="od-btn od-btn-sm">Save Status Only</button>
+      <button type="button" id="odSignLaunchBtn" class="od-btn od-btn-primary od-btn-sm">Prepare PDF &amp; Open in Open Sign →</button>
+    </div>
+  </dialog>
+
+  <!-- Template Preview Modal -->
+  <dialog id="odTplPrevDialog" class="od-dialog" style="width:min(680px,calc(100vw - 24px))" aria-labelledby="odTplPrevTitle">
+    <div class="od-dlg-head">
+      <h2 id="odTplPrevTitle">Template Preview</h2>
+      <button type="button" class="od-icon-btn" data-od-close-dlg="odTplPrevDialog" aria-label="Close">&times;</button>
+    </div>
+    <div id="odTplPrevBody" class="od-editor-surface" style="max-height:54vh;overflow-y:auto;padding:18px;border:1px solid var(--od-border);border-radius:12px;background:#ffffff;color:#151515;margin-bottom:14px"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button type="button" class="od-btn od-btn-sm" data-od-close-dlg="odTplPrevDialog">Close</button>
+      <button type="button" id="odTplPrevUseBtn" class="od-btn od-btn-primary od-btn-sm">Use This Template →</button>
+    </div>
+  </dialog>
+
+  <!-- Keyboard Shortcuts Reference Modal -->
+  <dialog id="odShortcutsDialog" class="od-dialog" aria-labelledby="odShortTitle">
+    <div class="od-dlg-head">
+      <h2 id="odShortTitle">Keyboard Shortcuts</h2>
+      <button type="button" class="od-icon-btn" data-od-close-dlg="odShortcutsDialog" aria-label="Close">&times;</button>
+    </div>
+    <div style="font-size:13px;line-height:1.9">
+      <strong>/ (Slash)</strong>: Open Slash Command Block Menu<br/>
+      <strong>Ctrl/Cmd + K</strong>: Quick Search &amp; Command Palette<br/>
+      <strong>Ctrl/Cmd + S</strong>: Save document &amp; version snapshot<br/>
+      <strong>Ctrl/Cmd + Z / Y</strong>: Undo / Redo<br/>
+      <strong>Ctrl/Cmd + B / I / U</strong>: Bold / Italic / Underline<br/>
+      <strong>Escape</strong>: Close active menu, palette, or bottom sheet
+    </div>
+  </dialog>
+
   <div class="od-toast" id="odToast" role="status" aria-live="polite"></div>
 
   <script defer src="/open-docs/data/templates.js" onerror="this.src='./data/templates.js'"></script>
@@ -804,6 +1047,8 @@
   <script defer src="/open-docs/services/docx-io.js" onerror="this.src='./services/docx-io.js'"></script>
   <script defer src="/open-docs/services/collab.js" onerror="this.src='./services/collab.js'"></script>
   <script defer src="/open-docs/scripts/opendocs-editor.js" onerror="this.src='./scripts/opendocs-editor.js'"></script>
+  <script defer src="/open-docs/services/smart-features.js" onerror="this.src='./services/smart-features.js'"></script>
+  <script defer src="/open-docs/scripts/opendocs-upgrades.js" onerror="this.src='./scripts/opendocs-upgrades.js'"></script>
   <script defer src="/open-docs/scripts/opendocs-app.js" onerror="this.src='./scripts/opendocs-app.js'"></script>
 </body>
 </html>
