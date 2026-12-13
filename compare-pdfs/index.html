@@ -134,134 +134,60 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="../navigation/navigation.css" />
 </head>
 <body data-view="compare">
   <!-- ============ HEADER ============ -->
-  <header class="site-header">
+  <header class="site-header os-hdr" data-nav-base="../">
     <a class="brand" href="../index.html" data-nav="home" aria-label="Open Sign home">
-      <img class="brand-logo" src="../assets/open sign logo.png" alt="Open Sign" width="164" height="34" />
+      <img class="brand-logo" src="../assets/open%20sign%20logo.png" alt="Open Sign" width="150" height="30" />
     </a>
 
-    <nav class="site-nav" aria-label="Primary">
-      <a class="nav-link" href="../index.html" data-nav="home">Home</a>
-      <a class="nav-link" href="../about.html">About Us</a>
-
-      <div class="nav-dropdown">
-        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
-          <span>E-Signature</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
-        </button>
-        <div class="nav-drop-menu" role="menu">
-          <a class="nav-drop-item" href="../e-sign/index.html" role="menuitem"><span>E-Signature Overview</span></a>
-          <a class="nav-drop-item" href="../index.html" data-nav="home" role="menuitem"><span>Sign PDF Online</span></a>
-          <a class="nav-drop-item" href="../index.html#features" role="menuitem"><span>Smart Sign Auto-Detect</span></a>
-          <a class="nav-drop-item" href="../signature-generator.html" role="menuitem"><span>Signature Generator</span></a>
+    <nav class="site-nav os-nav" aria-label="Primary navigation">
+      <div class="os-nav-item" data-mega="products">
+        <div class="os-nav-pill">
+          <button type="button" class="os-nav-trigger is-solo" aria-expanded="false" aria-haspopup="true" aria-controls="osMega-products"><span>Products</span><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         </div>
       </div>
-
-      <div class="nav-dropdown">
-        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
-          <span>PDF &amp; Document</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
-        </button>
-        <div class="nav-drop-menu" role="menu">
-          <a class="nav-drop-item" href="../tools/pdf-editor/index.html" role="menuitem"><span>PDF Editor</span></a>
-          <a class="nav-drop-item" href="../tools/pdf-merger/index.html" role="menuitem"><span>PDF Merger</span></a>
-          <a class="nav-drop-item" href="../tools/pdf-compressor/index.html" role="menuitem"><span>PDF Compressor</span></a>
-          <a class="nav-drop-item" href="../tools/pdf-splitter/index.html" role="menuitem"><span>PDF Splitter</span></a>
-          <a class="nav-drop-item" href="../tools/pdf-to-jpg/index.html" role="menuitem"><span>PDF to JPG Converter</span></a>
-          <a class="nav-drop-item" href="../compare-pdfs/index.html" aria-current="page" role="menuitem"><span>Compare PDF</span></a>
-          <a class="nav-drop-item" href="/tools/jpg-to-pdf" role="menuitem"><span>JPG to PDF Converter</span></a>
-          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Watermark Generator</span><span class="nav-soon-badge">Soon</span></span>
-          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Page Number Generator</span><span class="nav-soon-badge">Soon</span></span>
-          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>PDF Metadata Editor</span><span class="nav-soon-badge">Soon</span></span>
+      <div class="os-nav-item" data-mega="esignature">
+        <div class="os-nav-pill">
+          <a class="os-nav-label" href="../e-sign/index.html">E-Signature</a>
+          <button type="button" class="os-nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="osMega-esignature" aria-label="Toggle E-Signature menu"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         </div>
       </div>
-
-      <div class="nav-dropdown">
-        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
-          <span>Orbit by Open Sign</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
-        </button>
-        <div class="nav-drop-menu is-hr-mega" role="menu" aria-label="Orbit by Open Sign HR workspace and generators">
-          <div class="hr-mega-head">
-            <span class="hr-mega-title">Orbit by Open Sign — Free HR Workspace &amp; 77 Generators</span>
-            <a class="hr-mega-rec" href="../orbit/index.html" style="text-decoration:none">Open Orbit →</a>
-          </div>
-          <div class="hr-mega-grid">
-            <div class="hr-mega-card">
-              <p class="hr-mega-cat-title"><span>HR Workspace</span></p>
-              <a class="nav-drop-item" href="../orbit/index.html" role="menuitem"><span>Orbit Overview</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?workspace=1" role="menuitem"><span>Open HR Dashboard</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=payslip-generator" role="menuitem"><span>HR Generator Library (77)</span></a>
-            </div>
-            <div class="hr-mega-card">
-              <p class="hr-mega-cat-title"><span>Salary &amp; Payroll</span></p>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=payslip-generator" role="menuitem"><span>Payslip Generator</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=bulk-payslip" role="menuitem"><span>Bulk Payslip Generator</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=ctc-calculator" role="menuitem"><span>CTC &amp; Salary Calculator</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=gratuity-calculator" role="menuitem"><span>Gratuity &amp; F&amp;F Calculator</span></a>
-            </div>
-            <div class="hr-mega-card">
-              <p class="hr-mega-cat-title"><span>Employee Letters</span></p>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=offer-letter" role="menuitem"><span>Offer Letter Generator</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=appointment-letter" role="menuitem"><span>Appointment Letter</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=experience-letter" role="menuitem"><span>Experience Letter</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=relieving-letter" role="menuitem"><span>Relieving &amp; Increment Letters</span></a>
-            </div>
-            <div class="hr-mega-card">
-              <p class="hr-mega-cat-title"><span>Attendance &amp; Leave</span></p>
-              <a class="nav-drop-item" href="../tools/attendance-sheet-generator/index.html" role="menuitem"><span>Attendance Sheet Generator</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=leave-balance-calc" role="menuitem"><span>Leave &amp; Working Days Calc</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=notice-period-calc" role="menuitem"><span>Notice Period Calculator</span></a>
-            </div>
-            <div class="hr-mega-card">
-              <p class="hr-mega-cat-title"><span>Forms &amp; Performance</span></p>
-              <a class="nav-drop-item" href="../tools/kpi-kra-calculator/index.html" role="menuitem"><span>KPI &amp; KRA Calculator</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=jd-generator" role="menuitem"><span>Job Description Generator</span></a>
-              <a class="nav-drop-item" href="../orbit/index.html?gen=emp-id-card" role="menuitem"><span>Employee ID Card &amp; Forms</span></a>
-            </div>
-          </div>
+      <div class="os-nav-item" data-mega="pdf">
+        <div class="os-nav-pill">
+          <button type="button" class="os-nav-trigger is-solo" aria-expanded="false" aria-haspopup="true" aria-controls="osMega-pdf"><span>PDF & Document</span><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         </div>
       </div>
-
-      <div class="nav-dropdown">
-        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
-          <span>Business</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
-        </button>
-        <div class="nav-drop-menu" role="menu">
-          <a class="nav-drop-item" href="../invoice-generator.html" role="menuitem"><span>Invoice Generator</span></a>
-          <a class="nav-drop-item" href="../tools/quotation-generator/index.html" role="menuitem"><span>Quotation Generator</span></a>
-          <a class="nav-drop-item" href="../tools/google-business-profile-qr-code-generator/index.html" role="menuitem"><span>Google Review Generator</span></a>
+      <div class="os-nav-item" data-mega="hr-business">
+        <div class="os-nav-pill">
+          <a class="os-nav-label" href="../orbit/index.html" target="_blank" rel="noopener noreferrer">HR & Business</a>
+          <button type="button" class="os-nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="osMega-hr-business" aria-label="Toggle HR & Business menu"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         </div>
       </div>
-
-      <div class="nav-dropdown is-right">
-        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
-          <span>SEO &amp; Marketing</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
-        </button>
-        <div class="nav-drop-menu" role="menu">
-          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>Sitemap Generator</span><span class="nav-soon-badge">Soon</span></span>
-          <a class="nav-drop-item" href="../tools/robots-txt-generator/index.html" role="menuitem"><span>Robots.txt Generator</span></a>
-          <a class="nav-drop-item" href="../tools/meta-tag-generator/index.html" role="menuitem"><span>Meta Tag Generator</span></a>
-          <a class="nav-drop-item" href="../tools/open-graph-generator/index.html" role="menuitem"><span>Open Graph Generator</span></a>
-          <a class="nav-drop-item" href="../tools/schema-markup-generator/index.html" role="menuitem"><span>Schema Markup Generator</span></a>
-          <span class="nav-drop-item is-disabled" aria-disabled="true" role="menuitem"><span>UTM Link Builder</span><span class="nav-soon-badge">Soon</span></span>
+      <div class="os-nav-item" data-mega="seo">
+        <div class="os-nav-pill">
+          <button type="button" class="os-nav-trigger is-solo" aria-expanded="false" aria-haspopup="true" aria-controls="osMega-seo"><span>SEO & Marketing</span><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         </div>
       </div>
-
-      <div class="nav-dropdown is-right">
-        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
-          <span>Developer &amp; Utility</span><svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
-        </button>
-        <div class="nav-drop-menu" role="menu">
-          <a class="nav-drop-item" href="../tools/json-xml-formatter/index.html" role="menuitem"><span>JSON &amp; XML Formatter</span></a>
-          <a class="nav-drop-item" href="../tools/qr-code-generator/index.html" role="menuitem"><span>QR Code Generator</span></a>
-          <a class="nav-drop-item" href="../tools/ai-metadata-remover/index.html" role="menuitem"><span>AI &amp; Metadata Remover</span></a>
-          <a class="nav-drop-item" href="../tools/wordpress-to-html/index.html" role="menuitem"><span>WordPress to HTML</span></a>
+      <div class="os-nav-item" data-mega="developer">
+        <div class="os-nav-pill">
+          <button type="button" class="os-nav-trigger is-solo" aria-expanded="false" aria-haspopup="true" aria-controls="osMega-developer"><span>Developer & Utility</span><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         </div>
       </div>
-
-      <a class="nav-link" href="/open-docs">OpenDocs</a>
-      <a class="nav-link" href="../articles/index.html">Articles</a>
-      <a class="nav-link" href="../contact.html">Contact</a>
+      <div class="os-nav-item" data-mega="resources">
+        <div class="os-nav-pill">
+          <a class="os-nav-label" href="../articles/index.html">Resources</a>
+          <button type="button" class="os-nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="osMega-resources" aria-label="Toggle Resources menu"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+      </div>
+      <div class="os-nav-item" data-mega="about">
+        <div class="os-nav-pill">
+          <a class="os-nav-label" href="../about.html">About</a>
+          <button type="button" class="os-nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="osMega-about" aria-label="Toggle About menu"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+      </div>
     </nav>
 
     <div class="doc-meta" id="docMeta">
@@ -269,9 +195,14 @@
       <span class="doc-name" id="docName"></span>
       <span class="doc-pages" id="docPages"></span>
     </div>
-
     <div class="header-actions">
-      <a class="btn primary nav-cta" href="/ordinary/index.html">Ordinary</a>
+      <button type="button" class="os-search-btn" id="osSearchBtn" aria-label="Search Open Sign tools and products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="os-search-label">Search</span>
+        <span class="os-search-kbd" aria-hidden="true">⌘K</span>
+      </button>
+
+      <a class="btn primary nav-cta" href="/ordinary/index.html" target="_blank" rel="noopener noreferrer">Ordinary</a>
 
       <button class="menu-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sideNav">
         <span class="menu-bars" aria-hidden="true">
@@ -280,7 +211,6 @@
           <span></span>
         </span>
       </button>
-
       <button class="btn primary" id="downloadBtn" type="button" data-state="idle" disabled>
         <svg class="dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
@@ -292,268 +222,919 @@
       </button>
     </div>
   </header>
+  <!-- ============ INTERACTIVE MEGA MENU PORTAL ============ -->
+  <div class="os-mega-portal">
+    <div class="os-mega-backdrop" id="osMegaBackdrop" aria-hidden="true"></div>
+    <div class="os-mega-panel" id="osMega-products" data-mega-panel="products" data-size="lg" role="region" aria-label="Products menu" aria-hidden="true">
+        <div class="os-mega-grid cols-4">
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">E-Signature</p>
+            <a class="os-mega-link" data-tone="esign" href="../e-sign/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">E-Signature Overview<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Free browser-based electronic signature platform.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="esign" href="../index.html" data-nav="home">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Sign PDF Online<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Upload, place signatures, and download PDFs locally.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="esign" href="../index.html#features">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" fill="currentColor" fill-opacity="0.18"/><circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Smart Sign Auto-Detect<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Detect signature, date & initial fields locally.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="esign" href="../signature-generator.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Signature Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Draw, type, or upload transparent PNG signatures.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="esign" href="../index.html#workflow">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 2 8 12 13 22 8 12 3" fill="currentColor" fill-opacity="0.18"/><polyline points="2 13 12 18 22 13"/><polyline points="2 17.5 12 22 22 17.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">How It Works<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Step-by-step PDF & WhatsApp signing workflow.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Document Tools</p>
+            <a class="os-mega-link" data-tone="pdf" href="../tools/pdf-editor/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M9 15l6-6 2 2-6 6H9v-2Z"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">PDF Editor<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Edit text, AcroForms, checkboxes & annotations.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="../tools/pdf-merger/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="15" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 7v12a2 2 0 0 0 2 2h10"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">PDF Merger<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Combine multiple PDFs in browser memory.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="../tools/pdf-compressor/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M10 11h2M10 14h2M10 17h2"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">PDF Compressor<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Reduce PDF file size cleanly without quality loss.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="../tools/pdf-splitter/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7" r="2.5" fill="currentColor" fill-opacity="0.18"/><circle cx="6.5" cy="17" r="2.5" fill="currentColor" fill-opacity="0.18"/><path d="M8.5 8.5 20 17M8.5 15.5 20 7"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">PDF Splitter<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Extract pages or split PDFs by custom ranges.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="../tools/pdf-to-jpg/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-4.5L7 20"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">PDF to JPG Converter<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Export PDF pages as high-resolution JPGs.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="/tools/jpg-to-pdf">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-4.5L7 20"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">JPG to PDF Converter<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Convert JPG, PNG & WebP images into PDF.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="../compare-pdfs/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="1.8" fill="currentColor" fill-opacity="0.18"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.8" fill="currentColor" fill-opacity="0.08"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Compare PDF<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Visual & word-level diff between two PDFs.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">HR & Business</p>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html" target="_blank" rel="noopener noreferrer">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8.5" r="2.5"/><path d="M21.5 20v-1.2a3.5 3.5 0 0 0-2.8-3.4"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Orbit HR Workspace<span class="os-mega-arrow" aria-hidden="true">↗</span></span>
+                <span class="os-mega-desc">Employees, attendance, leave & 77 HR tools.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=payslip-generator">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3Z" fill="currentColor" fill-opacity="0.14"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Payslip Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Generate clean monthly Indian salary slips.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=bulk-payslip">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="15" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 7v12a2 2 0 0 0 2 2h10"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Bulk Payslip Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Create multiple payslips from spreadsheet data.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../tools/attendance-sheet-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="7" y="13.5" width="4" height="3" rx="0.8" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Attendance Sheet Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Printable monthly attendance tracker sheets.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../tools/kpi-kra-calculator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="currentColor" fill-opacity="0.14"/><rect x="7.5" y="6" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.25" stroke="none"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">KPI & KRA Calculator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Weighted employee KPI & appraisal scoring.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../invoice-generator.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3Z" fill="currentColor" fill-opacity="0.14"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Invoice Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">GST-ready invoices with custom brand logo.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../tools/quotation-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M2.5 12.5h19"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Quotation Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Client commercial estimates & quote PDFs.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Workspace Products</p>
+            <a class="os-mega-link" data-tone="workspace" href="/open-docs">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">OpenDocs by Open Sign<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Online word processor for DOCX, PDF & templates.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="workspace" href="/ordinary/index.html" target="_blank" rel="noopener noreferrer">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.18"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.18"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Ordinary by Open Sign<span class="os-mega-arrow" aria-hidden="true">↗</span></span>
+                <span class="os-mega-desc">Real-time team whiteboard, chat & collaboration.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="workspace" href="../orbit/index.html" target="_blank" rel="noopener noreferrer">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8.5" r="2.5"/><path d="M21.5 20v-1.2a3.5 3.5 0 0 0-2.8-3.4"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Orbit by Open Sign<span class="os-mega-arrow" aria-hidden="true">↗</span></span>
+                <span class="os-mega-desc">All-in-one free HR workspace & generators.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="workspace" href="../index.html" data-nav="home">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" fill="currentColor" fill-opacity="0.16"/><path d="M9.2 12l2 2 4-4.2"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Open Sign Home<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Browser-first PDF signing & business utilities.</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="os-mega-featured">
+          <a class="os-feat-card" data-tone="workspace" href="/open-docs">
+            <div class="os-feat-card-left">
+              <span class="os-feat-badge" aria-hidden="true">OD</span>
+              <div><strong>OpenDocs by Open Sign</strong><span>Write, format, collaborate & export DOCX or PDF online.</span></div>
+            </div>
+            <span class="os-feat-arr" aria-hidden="true">→</span>
+          </a>
+          <a class="os-feat-card" data-tone="resources" href="/ordinary/index.html" target="_blank" rel="noopener noreferrer">
+            <div class="os-feat-card-left">
+              <span class="os-feat-badge" aria-hidden="true">OR</span>
+              <div><strong>Ordinary by Open Sign</strong><span>Zero-login team whiteboard, docs & live chat workspace.</span></div>
+            </div>
+            <span class="os-feat-arr" aria-hidden="true">↗</span>
+          </a>
+          <a class="os-feat-card" data-tone="hr" href="../orbit/index.html" target="_blank" rel="noopener noreferrer">
+            <div class="os-feat-card-left">
+              <span class="os-feat-badge" aria-hidden="true">OB</span>
+              <div><strong>Orbit by Open Sign</strong><span>Free HR workspace + 77 payroll & HR letter generators.</span></div>
+            </div>
+            <span class="os-feat-arr" aria-hidden="true">↗</span>
+          </a>
+        </div>
+    </div>
+    <div class="os-mega-panel" id="osMega-esignature" data-mega-panel="esignature" data-size="md" role="region" aria-label="E-Signature menu" aria-hidden="true">
+        <div class="os-mega-grid cols-2">
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Explore E-Signature</p>
+            <a class="os-mega-link" data-tone="esign" href="../e-sign/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">E-Signature Overview<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Discover Open Sign's free digital signing capabilities.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="esign" href="../index.html" data-nav="home">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Sign PDF Online<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Sign single or multi-page PDFs locally with zero uploads.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="esign" href="../index.html#workflow">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 2 8 12 13 22 8 12 3" fill="currentColor" fill-opacity="0.18"/><polyline points="2 13 12 18 22 13"/><polyline points="2 17.5 12 22 22 17.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">How It Works<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Self-signing and multi-recipient WhatsApp signing flow.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Features & Tools</p>
+            <a class="os-mega-link" data-tone="esign" href="../index.html#features">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" fill="currentColor" fill-opacity="0.18"/><circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Smart Sign Auto-Detect<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Client-side Web Worker detection of signature fields.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="esign" href="../signature-generator.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Signature Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Draw, type, or upload reusable transparent PNG signatures.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="resources" href="../articles/behind-opensign-smart-sign-engineering.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z" fill="currentColor" fill-opacity="0.14"/><path d="M6.5 17H20v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Smart Sign Engineering Guide<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Inside Open Sign's local PDF layout analysis engine.</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="os-mega-featured">
+          <a class="os-feat-card" data-tone="esign" href="../index.html" data-nav="home">
+            <div class="os-feat-card-left">
+              <span class="os-feat-badge" aria-hidden="true">SS</span>
+              <div><strong>Start Signing PDFs Free</strong><span>Upload a PDF, draw or type your signature, and download vector output.</span></div>
+            </div>
+            <span class="os-feat-arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+    </div>
+    <div class="os-mega-panel" id="osMega-pdf" data-mega-panel="pdf" data-size="md" role="region" aria-label="PDF & Document menu" aria-hidden="true">
+        <div class="os-mega-grid cols-3">
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Edit & Manage</p>
+            <a class="os-mega-link" data-tone="pdf" href="../tools/pdf-editor/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M9 15l6-6 2 2-6 6H9v-2Z"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">PDF Editor<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Edit text, AcroForms, signatures & annotations.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="../tools/pdf-merger/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="15" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 7v12a2 2 0 0 0 2 2h10"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">PDF Merger<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Merge multiple PDF documents in seconds.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="../tools/pdf-splitter/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7" r="2.5" fill="currentColor" fill-opacity="0.18"/><circle cx="6.5" cy="17" r="2.5" fill="currentColor" fill-opacity="0.18"/><path d="M8.5 8.5 20 17M8.5 15.5 20 7"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">PDF Splitter<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Extract or split specific PDF page ranges.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="../compare-pdfs/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="1.8" fill="currentColor" fill-opacity="0.18"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.8" fill="currentColor" fill-opacity="0.08"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Compare PDF<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Highlight word-level and visual PDF changes.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Convert & Optimise</p>
+            <a class="os-mega-link" data-tone="pdf" href="/tools/jpg-to-pdf">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-4.5L7 20"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">JPG to PDF Converter<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Convert JPG, PNG & WebP images into a PDF.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="../tools/pdf-to-jpg/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-4.5L7 20"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">PDF to JPG Converter<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Render PDF pages into crisp JPG images.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="pdf" href="../tools/pdf-compressor/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M10 11h2M10 14h2M10 17h2"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">PDF Compressor<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Shrink PDF file sizes directly in your browser.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Create Online</p>
+            <a class="os-mega-link" data-tone="workspace" href="/open-docs">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">OpenDocs by Open Sign<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Create, format, collaborate & export DOCX or PDF.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="esign" href="../index.html" data-nav="home">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Sign PDF Online<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Place electronic signatures & dates on any PDF.</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="os-mega-featured">
+          <a class="os-feat-card" data-tone="workspace" href="/open-docs">
+            <div class="os-feat-card-left">
+              <span class="os-feat-badge" aria-hidden="true">OD</span>
+              <div><strong>OpenDocs Document Editor</strong><span>Full browser word processor with direct Open Sign PDF handoff.</span></div>
+            </div>
+            <span class="os-feat-arr" aria-hidden="true">→</span>
+          </a>
+          <a class="os-feat-card" data-tone="pdf" href="../tools/pdf-editor/index.html">
+            <div class="os-feat-card-left">
+              <span class="os-feat-badge" aria-hidden="true">PE</span>
+              <div><strong>Browser PDF Editor</strong><span>Fill AcroForms, edit text, and insert checkboxes locally.</span></div>
+            </div>
+            <span class="os-feat-arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+    </div>
+    <div class="os-mega-panel" id="osMega-hr-business" data-mega-panel="hr-business" data-size="lg" role="region" aria-label="HR & Business menu" aria-hidden="true">
+        <div class="os-mega-grid cols-4">
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Orbit HR Workspace</p>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html" target="_blank" rel="noopener noreferrer">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8.5" r="2.5"/><path d="M21.5 20v-1.2a3.5 3.5 0 0 0-2.8-3.4"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Orbit Overview<span class="os-mega-arrow" aria-hidden="true">↗</span></span>
+                <span class="os-mega-desc">Free browser-based HR workspace & tools.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?workspace=1" target="_blank" rel="noopener noreferrer">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.18"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.18"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Open HR Dashboard<span class="os-mega-arrow" aria-hidden="true">↗</span></span>
+                <span class="os-mega-desc">Manage employees, attendance, leave & payroll.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=payslip-generator">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 2 8 12 13 22 8 12 3" fill="currentColor" fill-opacity="0.18"/><polyline points="2 13 12 18 22 13"/><polyline points="2 17.5 12 22 22 17.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">HR Generator Library (77)<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Browse all 77 free HR templates & calculators.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../tools/attendance-sheet-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="7" y="13.5" width="4" height="3" rx="0.8" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Attendance Sheet Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Monthly printable staff attendance sheets.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../tools/kpi-kra-calculator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="currentColor" fill-opacity="0.14"/><rect x="7.5" y="6" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.25" stroke="none"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">KPI & KRA Calculator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Measure weighted employee KPI performance.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Salary & Payroll</p>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=payslip-generator">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3Z" fill="currentColor" fill-opacity="0.14"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Payslip Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Generate single monthly salary slips.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=bulk-payslip">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="15" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 7v12a2 2 0 0 0 2 2h10"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Bulk Payslip Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Batch generate payslips for entire teams.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=ctc-calculator">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="currentColor" fill-opacity="0.14"/><rect x="7.5" y="6" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.25" stroke="none"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">CTC & Salary Calculator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Calculate monthly take-home from annual CTC.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=gratuity-calculator">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="currentColor" fill-opacity="0.14"/><rect x="7.5" y="6" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.25" stroke="none"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Gratuity & F&F Calculator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Statutory gratuity & full-and-final payout tool.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=leave-balance-calc">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="7" y="13.5" width="4" height="3" rx="0.8" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Leave & Working Days Calc<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Leave balance and working-day calculations.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=notice-period-calc">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="7" y="13.5" width="4" height="3" rx="0.8" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Notice Period Calculator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Compute exact last working day cleanly.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Employee Letters & Forms</p>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=offer-letter">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Offer Letter Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Create formal candidate employment offers.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=appointment-letter">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Appointment Letter<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Draft structured appointment contracts.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=experience-letter">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Experience Letter<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Generate official employment certificates.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=relieving-letter">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Relieving & Increment Letters<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Relieving confirmations & appraisal letters.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=jd-generator">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M2.5 12.5h19"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Job Description Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Draft clear hiring role descriptions.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../orbit/index.html?gen=emp-id-card">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8.5" r="2.5"/><path d="M21.5 20v-1.2a3.5 3.5 0 0 0-2.8-3.4"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Employee ID Card & Forms<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Generate staff ID cards & onboarding forms.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Business Billing & Growth</p>
+            <a class="os-mega-link" data-tone="hr" href="../invoice-generator.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3Z" fill="currentColor" fill-opacity="0.14"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Invoice Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Create GST-ready invoices and export PDFs.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="hr" href="../tools/quotation-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M2.5 12.5h19"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Quotation Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Prepare commercial client quotes & estimates.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="seo" href="../tools/google-business-profile-qr-code-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="3" y="14" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="14" width="3" height="3" fill="currentColor" stroke="none"/><rect x="18.5" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Google Review Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Generate Google Business Profile review QR codes.</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="os-mega-featured">
+          <a class="os-feat-card" data-tone="hr" href="../orbit/index.html" target="_blank" rel="noopener noreferrer">
+            <div class="os-feat-card-left">
+              <span class="os-feat-badge" aria-hidden="true">OB</span>
+              <div><strong>Launch Orbit HR Workspace</strong><span>Zero-login employee management, payroll calculations & 77 HR generators.</span></div>
+            </div>
+            <span class="os-feat-arr" aria-hidden="true">↗</span>
+          </a>
+        </div>
+    </div>
+    <div class="os-mega-panel" id="osMega-seo" data-mega-panel="seo" data-size="md" role="region" aria-label="SEO & Marketing menu" aria-hidden="true">
+        <div class="os-mega-grid cols-2">
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Technical SEO</p>
+            <a class="os-mega-link" data-tone="seo" href="../tools/robots-txt-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><path d="M3.5 9.5h17M3.5 14.5h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Robots.txt Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Generate search engine crawler & sitemap directives.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="seo" href="../tools/meta-tag-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5V5a1.5 1.5 0 0 1 1.5-1.5h6.5l9 9-7.5 7.5-9.5-8.5Z" fill="currentColor" fill-opacity="0.16"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Meta Tag Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Craft SEO titles, descriptions & canonical tags.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="seo" href="../tools/schema-markup-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor" fill-opacity="0.12"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/><line x1="13" y1="8.5" x2="11" y2="15.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Schema Markup Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Build valid JSON-LD structured data blocks.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Social & Business Visibility</p>
+            <a class="os-mega-link" data-tone="seo" href="../tools/open-graph-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-4.5L7 20"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Open Graph Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Generate & preview social OG and Twitter/X cards.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="seo" href="../tools/google-business-profile-qr-code-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="3" y="14" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="14" width="3" height="3" fill="currentColor" stroke="none"/><rect x="18.5" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Google Review Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Printable QR posters for Google Business reviews.</span>
+              </span>
+            </a>
+          </div>
+        </div>
+    </div>
+    <div class="os-mega-panel" id="osMega-developer" data-mega-panel="developer" data-size="md" role="region" aria-label="Developer & Utility menu" aria-hidden="true">
+        <div class="os-mega-grid cols-3">
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Code & Migration</p>
+            <a class="os-mega-link" data-tone="dev" href="../tools/wordpress-to-html/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor" fill-opacity="0.12"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/><line x1="13" y1="8.5" x2="11" y2="15.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">WordPress to HTML<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Convert WordPress XML, themes & backups to HTML/CSS/JS.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="dev" href="../tools/json-xml-formatter/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor" fill-opacity="0.12"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/><line x1="13" y1="8.5" x2="11" y2="15.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">JSON & XML Formatter<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Format, validate, minify & inspect JSON and XML.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Website Utilities</p>
+            <a class="os-mega-link" data-tone="dev" href="../tools/robots-txt-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><path d="M3.5 9.5h17M3.5 14.5h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Robots.txt Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Create crawler directives for static or dynamic sites.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="dev" href="../tools/meta-tag-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5V5a1.5 1.5 0 0 1 1.5-1.5h6.5l9 9-7.5 7.5-9.5-8.5Z" fill="currentColor" fill-opacity="0.16"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Meta Tag Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Generate clean HTML head SEO metadata.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="dev" href="../tools/schema-markup-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor" fill-opacity="0.12"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/><line x1="13" y1="8.5" x2="11" y2="15.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Schema Markup Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Generate JSON-LD schema for pages and FAQs.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Privacy & QR Utilities</p>
+            <a class="os-mega-link" data-tone="dev" href="../tools/qr-code-generator/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="3" y="14" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="14" width="3" height="3" fill="currentColor" stroke="none"/><rect x="18.5" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">QR Code Generator<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Generate custom static QR codes in PNG & SVG.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="dev" href="../tools/ai-metadata-remover/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" fill="currentColor" fill-opacity="0.16"/><path d="M9.2 12l2 2 4-4.2"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">AI & Metadata Remover<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Strip EXIF, C2PA & hidden file metadata locally.</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="os-mega-featured">
+          <a class="os-feat-card" data-tone="dev" href="../tools/wordpress-to-html/index.html">
+            <div class="os-feat-card-left">
+              <span class="os-feat-badge" aria-hidden="true">WP</span>
+              <div><strong>WordPress to HTML Converter</strong><span>Static AST PHP parser & sandboxed live preview right in your browser.</span></div>
+            </div>
+            <span class="os-feat-arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+    </div>
+    <div class="os-mega-panel" id="osMega-resources" data-mega-panel="resources" data-size="md" role="region" aria-label="Resources menu" aria-hidden="true">
+        <div class="os-mega-grid cols-2">
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Knowledge & Guides</p>
+            <a class="os-mega-link" data-tone="resources" href="../articles/index.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z" fill="currentColor" fill-opacity="0.14"/><path d="M6.5 17H20v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">All Articles<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Browse engineering write-ups, HR guides & tutorials.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="resources" href="../index.html#workflow">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 2 8 12 13 22 8 12 3" fill="currentColor" fill-opacity="0.18"/><polyline points="2 13 12 18 22 13"/><polyline points="2 17.5 12 22 22 17.5"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">How Open Sign Works<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Quick overview of browser-first document signing.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="about" href="../about.html#security">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" fill="currentColor" fill-opacity="0.16"/><path d="M9.2 12l2 2 4-4.2"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Security & Privacy<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Zero-retention local browser processing architecture.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Featured Published Articles</p>
+            <a class="os-mega-link" data-tone="resources" href="../articles/behind-opensign-smart-sign-engineering.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" fill="currentColor" fill-opacity="0.18"/><circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Behind Open Sign Smart Sign Engineering<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">How JavaScript, PDF.js & Web Workers detect signature fields.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="resources" href="../articles/how-to-measure-kpis-for-employees.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="currentColor" fill-opacity="0.14"/><rect x="7.5" y="6" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.25" stroke="none"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">How to Measure KPIs for Employees<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Practical examples, formulas & tracking frameworks for teams.</span>
+              </span>
+            </a>
+          </div>
+        </div>
+    </div>
+    <div class="os-mega-panel" id="osMega-about" data-mega-panel="about" data-size="sm" role="region" aria-label="About menu" aria-hidden="true">
+        <div class="os-mega-grid cols-2">
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Company</p>
+            <a class="os-mega-link" data-tone="about" href="../about.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">About Us<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Learn about Open Sign's mission and local-first tools.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="about" href="../contact.html">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Contact Us<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Questions, feedback, or partnership inquiries.</span>
+              </span>
+            </a>
+          </div>
+          <div class="os-mega-col">
+            <p class="os-mega-col-title">Trust & Ecosystem</p>
+            <a class="os-mega-link" data-tone="about" href="../about.html#security">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" fill="currentColor" fill-opacity="0.16"/><path d="M9.2 12l2 2 4-4.2"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Security & Privacy<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Transparent client-side privacy and remote signing security.</span>
+              </span>
+            </a>
+            <a class="os-mega-link" data-tone="esign" href="../index.html" data-nav="home">
+              <span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="os-mega-text">
+                <span class="os-mega-name">Open Sign Home<span class="os-mega-arrow" aria-hidden="true">→</span></span>
+                <span class="os-mega-desc">Return to the main Open Sign workspace.</span>
+              </span>
+            </a>
+          </div>
+        </div>
+    </div>
+  </div>
 
-  <!-- ============ MOBILE & TABLET SIDE NAVIGATION DRAWER ============ -->
-  <div class="side-nav-backdrop" id="sideNavBackdrop" hidden></div>
-  <aside class="side-nav" id="sideNav" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
-    <div class="side-nav-head">
+  <!-- ============ UNIVERSAL SEARCH OVERLAY (Cmd/Ctrl+K) ============ -->
+  <div class="os-search-modal" id="osSearchModal" role="dialog" aria-modal="true" aria-label="Search Open Sign" hidden>
+    <div class="os-search-box">
+      <div class="os-search-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="osSearchInput" class="os-search-input" placeholder="Search tools, products, e-signature, HR, articles..." aria-label="Search Open Sign tools and products" autocomplete="off" />
+        <button type="button" id="osSearchClose" class="os-search-close" aria-label="Close search">ESC</button>
+      </div>
+      <div class="os-search-results" id="osSearchResults"></div>
+    </div>
+  </div>
+  <!-- ============ MOBILE & TABLET ACCORDION NAVIGATION DRAWER ============ -->
+  <div class="os-mob-backdrop" id="sideNavBackdrop" hidden></div>
+  <aside class="os-mob-drawer" id="sideNav" role="dialog" aria-modal="true" aria-label="Open Sign navigation" hidden>
+    <div class="os-mob-head">
       <a class="brand" href="../index.html" data-nav="home" aria-label="Open Sign home">
-        <img class="brand-logo" src="../assets/open sign logo.png" alt="Open Sign" width="146" height="30" />
+        <img class="brand-logo" src="../assets/open%20sign%20logo.png" alt="Open Sign" width="136" height="28" />
       </a>
-      <button class="side-nav-close" id="sideNavClose" type="button" aria-label="Close navigation menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6 6 18" />
-        </svg>
+      <button class="icon-btn" id="sideNavClose" type="button" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </div>
-
-    <div class="side-nav-body">
-      <div class="side-nav-group">
-        <p class="side-nav-label">E-Signature</p>
-        <nav class="side-nav-list" aria-label="Mobile E-Signature navigation">
-          <a class="side-nav-link" href="../e-sign/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            <span>E-Signature Overview</span>
-          </a>
-          <a class="side-nav-link" href="../tools/pdf-editor/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 20h9" />
-              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
-            </svg>
-            <span>PDF Editor</span>
-          </a>
-          <a class="side-nav-link" href="../index.html" data-nav="home">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 20l4-1 11-11a2 2 0 0 0-3-3L5 16l-1 4Z" />
-              <path d="M14 7l3 3" />
-            </svg>
-            <span>Home / Sign PDF</span>
-          </a>
-          <a class="side-nav-link" href="../signature-generator.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 17c2.5-5 4.2-7 5.5-5.8 1.4 1.3-1.8 6.3.4 6.3 2 0 2.7-4.2 4.4-4.2 1.4 0 1.4 2.5 3.7 1" />
-              <path d="M4 20h16" />
-            </svg>
-            <span>Signature Generator</span>
-          </a>
-        </nav>
+    <div class="os-mob-body">
+      <div class="os-mob-group" data-mob-group="products">
+        <div class="os-mob-group-bar">
+          <button type="button" class="os-mob-parent-btn" aria-expanded="false"><span class="os-mob-cat-ic" data-tone="workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.18"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.18"/></svg></span><span>Products</span></button>
+          <button type="button" class="os-mob-expand-btn" aria-expanded="false" aria-label="Expand Products"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+        <div class="os-mob-sub">
+          <div class="os-mob-sub-title">E-Signature</div>
+          <a href="../e-sign/index.html" data-tone="esign"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>E-Signature Overview</span></span><span aria-hidden="true">→</span></a>
+          <a href="../index.html" data-tone="esign" data-nav="home"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Sign PDF Online</span></span><span aria-hidden="true">→</span></a>
+          <a href="../index.html#features" data-tone="esign"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" fill="currentColor" fill-opacity="0.18"/><circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></svg></span><span>Smart Sign Auto-Detect</span></span><span aria-hidden="true">→</span></a>
+          <a href="../signature-generator.html" data-tone="esign"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Signature Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../index.html#workflow" data-tone="esign"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 2 8 12 13 22 8 12 3" fill="currentColor" fill-opacity="0.18"/><polyline points="2 13 12 18 22 13"/><polyline points="2 17.5 12 22 22 17.5"/></svg></span><span>How It Works</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Document Tools</div>
+          <a href="../tools/pdf-editor/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M9 15l6-6 2 2-6 6H9v-2Z"/></svg></span><span>PDF Editor</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/pdf-merger/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="15" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 7v12a2 2 0 0 0 2 2h10"/></svg></span><span>PDF Merger</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/pdf-compressor/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M10 11h2M10 14h2M10 17h2"/></svg></span><span>PDF Compressor</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/pdf-splitter/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7" r="2.5" fill="currentColor" fill-opacity="0.18"/><circle cx="6.5" cy="17" r="2.5" fill="currentColor" fill-opacity="0.18"/><path d="M8.5 8.5 20 17M8.5 15.5 20 7"/></svg></span><span>PDF Splitter</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/pdf-to-jpg/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-4.5L7 20"/></svg></span><span>PDF to JPG Converter</span></span><span aria-hidden="true">→</span></a>
+          <a href="/tools/jpg-to-pdf" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-4.5L7 20"/></svg></span><span>JPG to PDF Converter</span></span><span aria-hidden="true">→</span></a>
+          <a href="../compare-pdfs/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="1.8" fill="currentColor" fill-opacity="0.18"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.8" fill="currentColor" fill-opacity="0.08"/></svg></span><span>Compare PDF</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">HR & Business</div>
+          <a href="../orbit/index.html" data-tone="hr" target="_blank" rel="noopener noreferrer"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8.5" r="2.5"/><path d="M21.5 20v-1.2a3.5 3.5 0 0 0-2.8-3.4"/></svg></span><span>Orbit HR Workspace</span></span><span aria-hidden="true">↗</span></a>
+          <a href="../orbit/index.html?gen=payslip-generator" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3Z" fill="currentColor" fill-opacity="0.14"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span><span>Payslip Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=bulk-payslip" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="15" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 7v12a2 2 0 0 0 2 2h10"/></svg></span><span>Bulk Payslip Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/attendance-sheet-generator/index.html" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="7" y="13.5" width="4" height="3" rx="0.8" fill="currentColor" stroke="none"/></svg></span><span>Attendance Sheet Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/kpi-kra-calculator/index.html" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="currentColor" fill-opacity="0.14"/><rect x="7.5" y="6" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.25" stroke="none"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>KPI & KRA Calculator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../invoice-generator.html" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3Z" fill="currentColor" fill-opacity="0.14"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span><span>Invoice Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/quotation-generator/index.html" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M2.5 12.5h19"/></svg></span><span>Quotation Generator</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Workspace Products</div>
+          <a href="/open-docs" data-tone="workspace"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>OpenDocs by Open Sign</span></span><span aria-hidden="true">→</span></a>
+          <a href="/ordinary/index.html" data-tone="workspace" target="_blank" rel="noopener noreferrer"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.18"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.18"/></svg></span><span>Ordinary by Open Sign</span></span><span aria-hidden="true">↗</span></a>
+          <a href="../orbit/index.html" data-tone="workspace" target="_blank" rel="noopener noreferrer"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8.5" r="2.5"/><path d="M21.5 20v-1.2a3.5 3.5 0 0 0-2.8-3.4"/></svg></span><span>Orbit by Open Sign</span></span><span aria-hidden="true">↗</span></a>
+          <a href="../index.html" data-tone="workspace" data-nav="home"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" fill="currentColor" fill-opacity="0.16"/><path d="M9.2 12l2 2 4-4.2"/></svg></span><span>Open Sign Home</span></span><span aria-hidden="true">→</span></a>
+        </div>
       </div>
-
-      <div class="side-nav-group">
-        <p class="side-nav-label">PDF &amp; Document</p>
-        <nav class="side-nav-list" aria-label="Mobile PDF tools navigation">
-          <a class="side-nav-link" href="/open-docs">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-            <span>OpenDocs</span>
-          </a>
-          <a class="side-nav-link" href="../tools/pdf-merger/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-              <path d="M14 2v6h6M9 15h6M12 12v6" />
-            </svg>
-            <span>PDF Merger</span>
-          </a>
-          <a class="side-nav-link" href="../tools/pdf-compressor/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
-            </svg>
-            <span>PDF Compressor</span>
-          </a>
-          <a class="side-nav-link" href="../tools/pdf-splitter/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 3h5v5M8 3H3v5M21 3l-7 7v11M3 3l7 7" />
-            </svg>
-            <span>PDF Splitter</span>
-          </a>
-          <a class="side-nav-link" href="../tools/pdf-to-jpg/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <path d="M21 15l-5-5L5 21" />
-            </svg>
-            <span>PDF to JPG Converter</span>
-          </a>
-          <a class="side-nav-link" href="index.html" aria-current="page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="8" height="16" rx="1.5" />
-              <rect x="13" y="4" width="8" height="16" rx="1.5" />
-            </svg>
-            <span>Compare PDF</span>
-          </a>
-          <span class="side-nav-link is-disabled" aria-disabled="true">
-            <span class="side-nav-link-inner"><span>JPG to PDF Converter</span></span>
-            <span class="nav-soon-badge">Soon</span>
-          </span>
-          <span class="side-nav-link is-disabled" aria-disabled="true">
-            <span class="side-nav-link-inner"><span>PDF Watermark Generator</span></span>
-            <span class="nav-soon-badge">Soon</span>
-          </span>
-          <span class="side-nav-link is-disabled" aria-disabled="true">
-            <span class="side-nav-link-inner"><span>PDF Page Number Generator</span></span>
-            <span class="nav-soon-badge">Soon</span>
-          </span>
-          <span class="side-nav-link is-disabled" aria-disabled="true">
-            <span class="side-nav-link-inner"><span>PDF Metadata Editor</span></span>
-            <span class="nav-soon-badge">Soon</span>
-          </span>
-        </nav>
+      <div class="os-mob-group" data-mob-group="esignature">
+        <div class="os-mob-group-bar">
+          <a class="os-mob-parent-link" href="../e-sign/index.html"><span class="os-mob-cat-ic" data-tone="esign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>E-Signature</span></a>
+          <button type="button" class="os-mob-expand-btn" aria-expanded="false" aria-label="Expand E-Signature"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+        <div class="os-mob-sub">
+          <div class="os-mob-sub-title">Explore E-Signature</div>
+          <a href="../e-sign/index.html" data-tone="esign"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>E-Signature Overview</span></span><span aria-hidden="true">→</span></a>
+          <a href="../index.html" data-tone="esign" data-nav="home"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>Sign PDF Online</span></span><span aria-hidden="true">→</span></a>
+          <a href="../index.html#workflow" data-tone="esign"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 2 8 12 13 22 8 12 3" fill="currentColor" fill-opacity="0.18"/><polyline points="2 13 12 18 22 13"/><polyline points="2 17.5 12 22 22 17.5"/></svg></span><span>How It Works</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Features & Tools</div>
+          <a href="../index.html#features" data-tone="esign"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" fill="currentColor" fill-opacity="0.18"/><circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></svg></span><span>Smart Sign Auto-Detect</span></span><span aria-hidden="true">→</span></a>
+          <a href="../signature-generator.html" data-tone="esign"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Signature Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../articles/behind-opensign-smart-sign-engineering.html" data-tone="resources"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z" fill="currentColor" fill-opacity="0.14"/><path d="M6.5 17H20v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg></span><span>Smart Sign Engineering Guide</span></span><span aria-hidden="true">→</span></a>
+        </div>
       </div>
-
-      <div class="side-nav-group">
-        <p class="side-nav-label">Orbit by Open Sign (HR)</p>
-        <nav class="side-nav-list" aria-label="Mobile Orbit HR navigation">
-          <a class="side-nav-link" href="../orbit/index.html"><span>Orbit HR Workspace</span></a>
-          <a class="side-nav-link" href="../orbit/index.html?gen=payslip-generator"><span>Payslip &amp; Bulk Payslips</span></a>
-          <a class="side-nav-link" href="../orbit/index.html?gen=ctc-calculator"><span>CTC &amp; Salary Calculators</span></a>
-          <a class="side-nav-link" href="../orbit/index.html?gen=offer-letter"><span>Offer &amp; HR Letter Generators</span></a>
-          <a class="side-nav-link" href="../tools/attendance-sheet-generator/index.html"><span>Attendance Sheet Generator</span></a>
-          <a class="side-nav-link" href="../tools/kpi-kra-calculator/index.html"><span>KPI &amp; KRA Calculator</span></a>
-        </nav>
+      <div class="os-mob-group" data-mob-group="pdf">
+        <div class="os-mob-group-bar">
+          <button type="button" class="os-mob-parent-btn" aria-expanded="false"><span class="os-mob-cat-ic" data-tone="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>PDF & Document</span></button>
+          <button type="button" class="os-mob-expand-btn" aria-expanded="false" aria-label="Expand PDF & Document"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+        <div class="os-mob-sub">
+          <div class="os-mob-sub-title">Edit & Manage</div>
+          <a href="../tools/pdf-editor/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M9 15l6-6 2 2-6 6H9v-2Z"/></svg></span><span>PDF Editor</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/pdf-merger/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="15" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 7v12a2 2 0 0 0 2 2h10"/></svg></span><span>PDF Merger</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/pdf-splitter/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7" r="2.5" fill="currentColor" fill-opacity="0.18"/><circle cx="6.5" cy="17" r="2.5" fill="currentColor" fill-opacity="0.18"/><path d="M8.5 8.5 20 17M8.5 15.5 20 7"/></svg></span><span>PDF Splitter</span></span><span aria-hidden="true">→</span></a>
+          <a href="../compare-pdfs/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="1.8" fill="currentColor" fill-opacity="0.18"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.8" fill="currentColor" fill-opacity="0.08"/></svg></span><span>Compare PDF</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Convert & Optimise</div>
+          <a href="/tools/jpg-to-pdf" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-4.5L7 20"/></svg></span><span>JPG to PDF Converter</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/pdf-to-jpg/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-4.5L7 20"/></svg></span><span>PDF to JPG Converter</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/pdf-compressor/index.html" data-tone="pdf"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M10 11h2M10 14h2M10 17h2"/></svg></span><span>PDF Compressor</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Create Online</div>
+          <a href="/open-docs" data-tone="workspace"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>OpenDocs by Open Sign</span></span><span aria-hidden="true">→</span></a>
+          <a href="../index.html" data-tone="esign" data-nav="home"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Sign PDF Online</span></span><span aria-hidden="true">→</span></a>
+        </div>
       </div>
-
-      <div class="side-nav-group">
-        <p class="side-nav-label">Business</p>
-        <nav class="side-nav-list" aria-label="Mobile Business navigation">
-          <a class="side-nav-link" href="../invoice-generator.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-              <path d="M14 2v6h6M8 13h8M8 17h5M8 9h2" />
-            </svg>
-            <span>Invoice Generator</span>
-          </a>
-          <a class="side-nav-link" href="../tools/quotation-generator/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-              <path d="M14 2v6h6M8 13h8M8 17h6M8 9h3" />
-            </svg>
-            <span>Quotation Generator</span>
-          </a>
-          <a class="side-nav-link" href="../tools/google-business-profile-qr-code-generator/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-              <path d="M14 15l1.5 1.5L19 13" />
-            </svg>
-            <span>Google Review Generator</span>
-          </a>
-        </nav>
+      <div class="os-mob-group" data-mob-group="hr-business">
+        <div class="os-mob-group-bar">
+          <a class="os-mob-parent-link" href="../orbit/index.html" target="_blank" rel="noopener noreferrer"><span class="os-mob-cat-ic" data-tone="hr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8.5" r="2.5"/><path d="M21.5 20v-1.2a3.5 3.5 0 0 0-2.8-3.4"/></svg></span><span>HR & Business</span></a>
+          <button type="button" class="os-mob-expand-btn" aria-expanded="false" aria-label="Expand HR & Business"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+        <div class="os-mob-sub">
+          <div class="os-mob-sub-title">Orbit HR Workspace</div>
+          <a href="../orbit/index.html" data-tone="hr" target="_blank" rel="noopener noreferrer"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8.5" r="2.5"/><path d="M21.5 20v-1.2a3.5 3.5 0 0 0-2.8-3.4"/></svg></span><span>Orbit Overview</span></span><span aria-hidden="true">↗</span></a>
+          <a href="../orbit/index.html?workspace=1" data-tone="hr" target="_blank" rel="noopener noreferrer"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.18"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8" fill="currentColor" fill-opacity="0.18"/></svg></span><span>Open HR Dashboard</span></span><span aria-hidden="true">↗</span></a>
+          <a href="../orbit/index.html?gen=payslip-generator" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 2 8 12 13 22 8 12 3" fill="currentColor" fill-opacity="0.18"/><polyline points="2 13 12 18 22 13"/><polyline points="2 17.5 12 22 22 17.5"/></svg></span><span>HR Generator Library (77)</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/attendance-sheet-generator/index.html" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="7" y="13.5" width="4" height="3" rx="0.8" fill="currentColor" stroke="none"/></svg></span><span>Attendance Sheet Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/kpi-kra-calculator/index.html" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="currentColor" fill-opacity="0.14"/><rect x="7.5" y="6" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.25" stroke="none"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>KPI & KRA Calculator</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Salary & Payroll</div>
+          <a href="../orbit/index.html?gen=payslip-generator" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3Z" fill="currentColor" fill-opacity="0.14"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span><span>Payslip Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=bulk-payslip" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="12" height="15" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 7v12a2 2 0 0 0 2 2h10"/></svg></span><span>Bulk Payslip Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=ctc-calculator" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="currentColor" fill-opacity="0.14"/><rect x="7.5" y="6" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.25" stroke="none"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>CTC & Salary Calculator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=gratuity-calculator" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="currentColor" fill-opacity="0.14"/><rect x="7.5" y="6" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.25" stroke="none"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Gratuity & F&F Calculator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=leave-balance-calc" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="7" y="13.5" width="4" height="3" rx="0.8" fill="currentColor" stroke="none"/></svg></span><span>Leave & Working Days Calc</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=notice-period-calc" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="7" y="13.5" width="4" height="3" rx="0.8" fill="currentColor" stroke="none"/></svg></span><span>Notice Period Calculator</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Employee Letters & Forms</div>
+          <a href="../orbit/index.html?gen=offer-letter" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>Offer Letter Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=appointment-letter" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>Appointment Letter</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=experience-letter" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>Experience Letter</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=relieving-letter" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" fill="currentColor" fill-opacity="0.14"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span>Relieving & Increment Letters</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=jd-generator" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M2.5 12.5h19"/></svg></span><span>Job Description Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../orbit/index.html?gen=emp-id-card" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" fill="currentColor" fill-opacity="0.18"/><path d="M2.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8.5" r="2.5"/><path d="M21.5 20v-1.2a3.5 3.5 0 0 0-2.8-3.4"/></svg></span><span>Employee ID Card & Forms</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Business Billing & Growth</div>
+          <a href="../invoice-generator.html" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3Z" fill="currentColor" fill-opacity="0.14"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span><span>Invoice Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/quotation-generator/index.html" data-tone="hr"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M2.5 12.5h19"/></svg></span><span>Quotation Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/google-business-profile-qr-code-generator/index.html" data-tone="seo"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="3" y="14" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="14" width="3" height="3" fill="currentColor" stroke="none"/><rect x="18.5" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none"/></svg></span><span>Google Review Generator</span></span><span aria-hidden="true">→</span></a>
+        </div>
       </div>
-
-      <div class="side-nav-group">
-        <p class="side-nav-label">SEO &amp; Marketing</p>
-        <nav class="side-nav-list" aria-label="Mobile SEO &amp; Marketing navigation">
-          <span class="side-nav-link is-disabled" aria-disabled="true">
-            <span class="side-nav-link-inner"><span>Sitemap Generator</span></span>
-            <span class="nav-soon-badge">Soon</span>
-          </span>
-          <a class="side-nav-link" href="../tools/robots-txt-generator/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="4" y="6" width="16" height="12" rx="2" />
-              <path d="M9 11h.01M15 11h.01M9 15h6M12 2v4" />
-            </svg>
-            <span>Robots.txt Generator</span>
-          </a>
-          <a class="side-nav-link" href="../tools/meta-tag-generator/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6" />
-              <polyline points="8 6 2 12 8 18" />
-            </svg>
-            <span>Meta Tag Generator</span>
-          </a>
-          <a class="side-nav-link" href="../tools/open-graph-generator/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3" />
-              <circle cx="6" cy="12" r="3" />
-              <circle cx="18" cy="19" r="3" />
-              <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
-            </svg>
-            <span>Open Graph Generator</span>
-          </a>
-          <a class="side-nav-link" href="../tools/schema-markup-generator/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2L2 7l10 5 10-5-10-5z" />
-              <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
-            </svg>
-            <span>Schema Markup Generator</span>
-          </a>
-          <span class="side-nav-link is-disabled" aria-disabled="true">
-            <span class="side-nav-link-inner"><span>UTM Link Builder</span></span>
-            <span class="nav-soon-badge">Soon</span>
-          </span>
-        </nav>
+      <div class="os-mob-group" data-mob-group="seo">
+        <div class="os-mob-group-bar">
+          <button type="button" class="os-mob-parent-btn" aria-expanded="false"><span class="os-mob-cat-ic" data-tone="seo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5V5a1.5 1.5 0 0 1 1.5-1.5h6.5l9 9-7.5 7.5-9.5-8.5Z" fill="currentColor" fill-opacity="0.16"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg></span><span>SEO & Marketing</span></button>
+          <button type="button" class="os-mob-expand-btn" aria-expanded="false" aria-label="Expand SEO & Marketing"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+        <div class="os-mob-sub">
+          <div class="os-mob-sub-title">Technical SEO</div>
+          <a href="../tools/robots-txt-generator/index.html" data-tone="seo"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><path d="M3.5 9.5h17M3.5 14.5h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span>Robots.txt Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/meta-tag-generator/index.html" data-tone="seo"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5V5a1.5 1.5 0 0 1 1.5-1.5h6.5l9 9-7.5 7.5-9.5-8.5Z" fill="currentColor" fill-opacity="0.16"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg></span><span>Meta Tag Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/schema-markup-generator/index.html" data-tone="seo"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor" fill-opacity="0.12"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/><line x1="13" y1="8.5" x2="11" y2="15.5"/></svg></span><span>Schema Markup Generator</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Social & Business Visibility</div>
+          <a href="../tools/open-graph-generator/index.html" data-tone="seo"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.14"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="m21 16-5-4.5L7 20"/></svg></span><span>Open Graph Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/google-business-profile-qr-code-generator/index.html" data-tone="seo"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="3" y="14" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="14" width="3" height="3" fill="currentColor" stroke="none"/><rect x="18.5" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none"/></svg></span><span>Google Review Generator</span></span><span aria-hidden="true">→</span></a>
+        </div>
       </div>
-
-      <div class="side-nav-group">
-        <p class="side-nav-label">Developer &amp; Utility</p>
-        <nav class="side-nav-list" aria-label="Mobile developer &amp; utility navigation">
-          <a class="side-nav-link" href="../tools/json-xml-formatter/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6" />
-              <polyline points="8 6 2 12 8 18" />
-            </svg>
-            <span>JSON &amp; XML Formatter</span>
-          </a>
-          <a class="side-nav-link" href="../tools/qr-code-generator/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-              <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 20h2" />
-            </svg>
-            <span>QR Code Generator</span>
-          </a>
-          <a class="side-nav-link" href="../tools/ai-metadata-remover/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" />
-              <path d="M9.5 12l1.8 1.8L15 10" />
-            </svg>
-            <span>AI &amp; Metadata Remover</span>
-          </a>
-          <a class="side-nav-link" href="../tools/wordpress-to-html/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13l2 2-2 2M14 13l2 2-2 2"/></svg>
-            <span>WordPress to HTML</span>
-          </a>
-        </nav>
+      <div class="os-mob-group" data-mob-group="developer">
+        <div class="os-mob-group-bar">
+          <button type="button" class="os-mob-parent-btn" aria-expanded="false"><span class="os-mob-cat-ic" data-tone="dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor" fill-opacity="0.12"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/><line x1="13" y1="8.5" x2="11" y2="15.5"/></svg></span><span>Developer & Utility</span></button>
+          <button type="button" class="os-mob-expand-btn" aria-expanded="false" aria-label="Expand Developer & Utility"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+        <div class="os-mob-sub">
+          <div class="os-mob-sub-title">Code & Migration</div>
+          <a href="../tools/wordpress-to-html/index.html" data-tone="dev"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor" fill-opacity="0.12"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/><line x1="13" y1="8.5" x2="11" y2="15.5"/></svg></span><span>WordPress to HTML</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/json-xml-formatter/index.html" data-tone="dev"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor" fill-opacity="0.12"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/><line x1="13" y1="8.5" x2="11" y2="15.5"/></svg></span><span>JSON & XML Formatter</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Website Utilities</div>
+          <a href="../tools/robots-txt-generator/index.html" data-tone="dev"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><path d="M3.5 9.5h17M3.5 14.5h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span>Robots.txt Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/meta-tag-generator/index.html" data-tone="dev"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5V5a1.5 1.5 0 0 1 1.5-1.5h6.5l9 9-7.5 7.5-9.5-8.5Z" fill="currentColor" fill-opacity="0.16"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg></span><span>Meta Tag Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/schema-markup-generator/index.html" data-tone="dev"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="currentColor" fill-opacity="0.12"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/><line x1="13" y1="8.5" x2="11" y2="15.5"/></svg></span><span>Schema Markup Generator</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Privacy & QR Utilities</div>
+          <a href="../tools/qr-code-generator/index.html" data-tone="dev"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="3" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="3" y="14" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="14" width="3" height="3" fill="currentColor" stroke="none"/><rect x="18.5" y="18.5" width="2.5" height="2.5" fill="currentColor" stroke="none"/></svg></span><span>QR Code Generator</span></span><span aria-hidden="true">→</span></a>
+          <a href="../tools/ai-metadata-remover/index.html" data-tone="dev"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" fill="currentColor" fill-opacity="0.16"/><path d="M9.2 12l2 2 4-4.2"/></svg></span><span>AI & Metadata Remover</span></span><span aria-hidden="true">→</span></a>
+        </div>
       </div>
-
-      <div class="side-nav-group">
-        <p class="side-nav-label">Company</p>
-        <nav class="side-nav-list" aria-label="Mobile company navigation">
-          <a class="side-nav-link" href="../about.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 10v6M12 7h.01" />
-            </svg>
-            <span>About Us</span>
-          </a>
-          <a class="side-nav-link" href="../articles/index.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
-            </svg>
-            <span>Articles</span>
-          </a>
-          <a class="side-nav-link" href="../contact.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="M3 7l9 6 9-6" />
-            </svg>
-            <span>Contact Us</span>
-          </a>
-        </nav>
+      <div class="os-mob-group" data-mob-group="resources">
+        <div class="os-mob-group-bar">
+          <a class="os-mob-parent-link" href="../articles/index.html"><span class="os-mob-cat-ic" data-tone="resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z" fill="currentColor" fill-opacity="0.14"/><path d="M6.5 17H20v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg></span><span>Resources</span></a>
+          <button type="button" class="os-mob-expand-btn" aria-expanded="false" aria-label="Expand Resources"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+        <div class="os-mob-sub">
+          <div class="os-mob-sub-title">Knowledge & Guides</div>
+          <a href="../articles/index.html" data-tone="resources"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z" fill="currentColor" fill-opacity="0.14"/><path d="M6.5 17H20v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg></span><span>All Articles</span></span><span aria-hidden="true">→</span></a>
+          <a href="../index.html#workflow" data-tone="resources"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 2 8 12 13 22 8 12 3" fill="currentColor" fill-opacity="0.18"/><polyline points="2 13 12 18 22 13"/><polyline points="2 17.5 12 22 22 17.5"/></svg></span><span>How Open Sign Works</span></span><span aria-hidden="true">→</span></a>
+          <a href="../about.html#security" data-tone="about"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" fill="currentColor" fill-opacity="0.16"/><path d="M9.2 12l2 2 4-4.2"/></svg></span><span>Security & Privacy</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Featured Published Articles</div>
+          <a href="../articles/behind-opensign-smart-sign-engineering.html" data-tone="resources"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" fill="currentColor" fill-opacity="0.18"/><circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></svg></span><span>Behind Open Sign Smart Sign Engineering</span></span><span aria-hidden="true">→</span></a>
+          <a href="../articles/how-to-measure-kpis-for-employees.html" data-tone="resources"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="currentColor" fill-opacity="0.14"/><rect x="7.5" y="6" width="9" height="3" rx="1" fill="currentColor" fill-opacity="0.25" stroke="none"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>How to Measure KPIs for Employees</span></span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="os-mob-group" data-mob-group="about">
+        <div class="os-mob-group-bar">
+          <a class="os-mob-parent-link" href="../about.html"><span class="os-mob-cat-ic" data-tone="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></span><span>About</span></a>
+          <button type="button" class="os-mob-expand-btn" aria-expanded="false" aria-label="Expand About"><svg class="os-nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+        <div class="os-mob-sub">
+          <div class="os-mob-sub-title">Company</div>
+          <a href="../about.html" data-tone="about"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></span><span>About Us</span></span><span aria-hidden="true">→</span></a>
+          <a href="../contact.html" data-tone="about"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="currentColor" fill-opacity="0.14"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span>Contact Us</span></span><span aria-hidden="true">→</span></a>
+          <div class="os-mob-sub-title">Trust & Ecosystem</div>
+          <a href="../about.html#security" data-tone="about"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.6-3 8.1-7 9-4-.9-7-4.4-7-9V6l7-3Z" fill="currentColor" fill-opacity="0.16"/><path d="M9.2 12l2 2 4-4.2"/></svg></span><span>Security & Privacy</span></span><span aria-hidden="true">→</span></a>
+          <a href="../index.html" data-tone="esign" data-nav="home"><span class="os-mob-sub-left"><span class="os-mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.16"/><path d="M12 20h9"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Open Sign Home</span></span><span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
-
-    <div class="side-nav-foot">
-      <a class="btn primary full-w" href="/ordinary/index.html">Ordinary</a>
-      <p class="side-nav-note">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
-          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
-        </svg>
-        Zero-retention local processing
-      </p>
+    <div class="os-mob-foot">
+      <a class="btn primary" href="/ordinary/index.html" target="_blank" rel="noopener noreferrer" style="width:100%">Open Ordinary Workspace ↗</a>
     </div>
   </aside>
 
@@ -1034,37 +1615,44 @@
   </dialog>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <!-- Brand & Social Column -->
-        <div class="footer-brand">
+  <footer class="site-footer os-footer">
+    <div class="os-footer-inner">
+      <div class="os-footer-brand-row">
+        <div class="os-footer-brand-left">
           <a class="footer-logo-link" href="../index.html" data-nav="home" aria-label="Open Sign home">
-            <img class="footer-logo" src="../assets/open sign logo.png" alt="Open Sign logo" width="156" height="42" />
+            <img class="footer-logo" src="../assets/open%20sign%20logo.png" alt="Open Sign logo" width="150" height="32" />
           </a>
-          <p class="footer-tagline">
-            Enterprise-grade eSignature, smart PDF utilities, and business document tools engineered for speed, precision, and zero-retention browser privacy.
-          </p>
-          <div class="footer-socials" aria-label="Open Sign social media">
-            <a class="footer-social-btn" href="https://www.linkedin.com/company/opensignin/" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-            </a>
-            <a class="footer-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on X">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a class="footer-social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on Instagram">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-            </a>
-            <a class="footer-social-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on YouTube">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-          </div>
+          <p>Enterprise-grade eSignature, smart PDF utilities, and business document tools engineered for speed, precision, and zero-retention browser privacy.</p>
         </div>
+        <div class="os-footer-socials footer-socials" aria-label="Open Sign social media">
+          <a class="footer-social-btn" href="https://www.linkedin.com/company/opensignin/" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </a>
+          <a class="footer-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on X">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="footer-social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="footer-social-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open Sign on YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
 
-        <!-- Column 1: E-Signature -->
-        <div class="footer-col">
-          <p class="footer-col-title">E-Signature</p>
-          <nav class="footer-links" aria-label="Footer E-Signature tools">
+      <div class="os-footer-grid">
+        <div class="os-footer-col-group">
+          <p class="os-footer-col-title">Products</p>
+          <nav class="os-footer-links" aria-label="Footer Open Sign Products">
+            <a href="../index.html" data-nav="home">Sign PDF Online</a>
+            <a href="/open-docs">OpenDocs by Open Sign</a>
+            <a href="/ordinary/index.html" target="_blank" rel="noopener noreferrer">Ordinary by Open Sign</a>
+            <a href="../orbit/index.html">Orbit HR Workspace</a>
+          </nav>
+        </div>
+        <div class="os-footer-col-group">
+          <p class="os-footer-col-title">E-Signature</p>
+          <nav class="os-footer-links" aria-label="Footer E-Signature tools">
             <a href="../e-sign/index.html">E-Signature Overview</a>
             <a href="../index.html" data-nav="home">Sign PDF Online</a>
             <a href="../index.html#features">Smart Sign Auto-Detect</a>
@@ -1072,29 +1660,22 @@
             <a href="../index.html#workflow">How It Works</a>
           </nav>
         </div>
-
-        <!-- Column 2: PDF & Document -->
-        <div class="footer-col">
-          <p class="footer-col-title">PDF &amp; Document</p>
-          <nav class="footer-links" aria-label="Footer PDF and Document tools">
+        <div class="os-footer-col-group">
+          <p class="os-footer-col-title">PDF &amp; Document</p>
+          <nav class="os-footer-links" aria-label="Footer PDF and Document tools">
             <a href="/open-docs">OpenDocs by Open Sign</a>
             <a href="../tools/pdf-editor/index.html">PDF Editor</a>
             <a href="../tools/pdf-merger/index.html">PDF Merger</a>
             <a href="../tools/pdf-compressor/index.html">PDF Compressor</a>
             <a href="../tools/pdf-splitter/index.html">PDF Splitter</a>
             <a href="../tools/pdf-to-jpg/index.html">PDF to JPG Converter</a>
-            <a href="index.html" aria-current="page">Compare PDF</a>
+            <a href="../compare-pdfs/index.html" aria-current="page">Compare PDF</a>
             <a href="/tools/jpg-to-pdf">JPG to PDF Converter</a>
-            <span class="footer-soon-item" aria-disabled="true">PDF Watermark Generator <span class="footer-soon-tag">Soon</span></span>
-            <span class="footer-soon-item" aria-disabled="true">PDF Page Number Generator <span class="footer-soon-tag">Soon</span></span>
-            <span class="footer-soon-item" aria-disabled="true">PDF Metadata Editor <span class="footer-soon-tag">Soon</span></span>
           </nav>
         </div>
-
-        <!-- Column 3: Human Resource -->
-        <div class="footer-col">
-          <p class="footer-col-title">Orbit by Open Sign</p>
-          <nav class="footer-links" aria-label="Footer Orbit HR tools">
+        <div class="os-footer-col-group">
+          <p class="os-footer-col-title">HR &amp; Business</p>
+          <nav class="os-footer-links" aria-label="Footer Orbit HR and Business tools">
             <a href="../orbit/index.html">Orbit HR Workspace</a>
             <a href="../orbit/index.html?gen=payslip-generator">Payslip Generator</a>
             <a href="../orbit/index.html?gen=bulk-payslip">Bulk Payslip Generator</a>
@@ -1102,47 +1683,41 @@
             <a href="../orbit/index.html?gen=offer-letter">HR Letter Generators</a>
             <a href="../tools/attendance-sheet-generator/index.html">Attendance Sheet</a>
             <a href="../tools/kpi-kra-calculator/index.html">KPI &amp; KRA Calculator</a>
-          </nav>
-        </div>
-
-        <!-- Column 4: Business -->
-        <div class="footer-col">
-          <p class="footer-col-title">Business</p>
-          <nav class="footer-links" aria-label="Footer Business tools">
             <a href="../invoice-generator.html">Invoice Generator</a>
             <a href="../tools/quotation-generator/index.html">Quotation Generator</a>
             <a href="../tools/google-business-profile-qr-code-generator/index.html">Google Review Generator</a>
           </nav>
         </div>
-
-        <!-- Column 5: SEO & Marketing -->
-        <div class="footer-col">
-          <p class="footer-col-title">SEO &amp; Marketing</p>
-          <nav class="footer-links" aria-label="Footer SEO and Marketing tools">
+        <div class="os-footer-col-group">
+          <p class="os-footer-col-title">SEO &amp; Marketing</p>
+          <nav class="os-footer-links" aria-label="Footer SEO and Marketing tools">
             <a href="../tools/robots-txt-generator/index.html">Robots.txt Generator</a>
             <a href="../tools/meta-tag-generator/index.html">Meta Tag Generator</a>
             <a href="../tools/open-graph-generator/index.html">Open Graph Generator</a>
             <a href="../tools/schema-markup-generator/index.html">Schema Markup Generator</a>
-            <span class="footer-soon-item" aria-disabled="true">Sitemap Generator <span class="footer-soon-tag">Soon</span></span>
-            <span class="footer-soon-item" aria-disabled="true">UTM Link Builder <span class="footer-soon-tag">Soon</span></span>
           </nav>
         </div>
-
-        <!-- Column 6: Developer & Utility -->
-        <div class="footer-col">
-          <p class="footer-col-title">Developer &amp; Utility</p>
-          <nav class="footer-links" aria-label="Footer Developer and Utility tools">
+        <div class="os-footer-col-group">
+          <p class="os-footer-col-title">Developer &amp; Utility</p>
+          <nav class="os-footer-links" aria-label="Footer Developer and Utility tools">
             <a href="../tools/json-xml-formatter/index.html">JSON &amp; XML Formatter</a>
             <a href="../tools/qr-code-generator/index.html">QR Code Generator</a>
             <a href="../tools/ai-metadata-remover/index.html">AI &amp; Metadata Remover</a>
             <a href="../tools/wordpress-to-html/index.html">WordPress to HTML</a>
           </nav>
         </div>
-
-        <!-- Column 7: Company -->
-        <div class="footer-col">
-          <p class="footer-col-title">Company</p>
-          <nav class="footer-links" aria-label="Footer Company navigation">
+        <div class="os-footer-col-group">
+          <p class="os-footer-col-title">Resources</p>
+          <nav class="os-footer-links" aria-label="Footer Resources and Articles">
+            <a href="../articles/index.html">Articles</a>
+            <a href="../articles/behind-opensign-smart-sign-engineering.html">Smart Sign Engineering</a>
+            <a href="../articles/how-to-measure-kpis-for-employees.html">Measure Employee KPIs</a>
+            <a href="../index.html#workflow">How It Works</a>
+          </nav>
+        </div>
+        <div class="os-footer-col-group">
+          <p class="os-footer-col-title">Company</p>
+          <nav class="os-footer-links" aria-label="Footer Company navigation">
             <a href="../index.html" data-nav="home">Home</a>
             <a href="../about.html">About Us</a>
             <a href="../articles/index.html">Articles</a>
@@ -1152,13 +1727,13 @@
         </div>
       </div>
 
-      <div class="footer-bottom">
+      <div class="os-footer-bottom">
         <span>&copy; 2026 Open Sign. All rights reserved.</span>
-        <div class="footer-bottom-links">
+        <div class="os-footer-bottom-links">
           <a href="../about.html">About Us</a>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true">&middot;</span>
           <a href="../about.html#security">Privacy &amp; Security</a>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true">&middot;</span>
           <a href="../contact.html">Contact Us</a>
         </div>
       </div>
@@ -1167,7 +1742,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../nav.js"></script>
+  <script defer src="../navigation/navigationData.js"></script>
+  <script defer src="../navigation/navigation.js"></script>
   <script src="compare-engine.js"></script>
   <script src="compare-app.js"></script>
 </body>
