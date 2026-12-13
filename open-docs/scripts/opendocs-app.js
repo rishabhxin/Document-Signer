@@ -724,7 +724,7 @@
   /* ---------- Bootstrap Application ---------- */
   function init() {
     renderLandingTemplates();
-    root.OpenDocsEditor.initEditor({
+    root.OpenDocsEditor?.initEditor?.({
       toastFn: toast,
       backFn: () => navigate('/open-docs/workspace'),
     });

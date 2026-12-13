@@ -1122,15 +1122,6 @@
       $('odFindDialog').close();
       onToast(`Replaced ${count} match(es).`);
     });
-          if (next !== node.nodeValue) node.nodeValue = next;
-        } else if (node.nodeType === 1) {
-          Array.from(node.childNodes).forEach(walk);
-        }
-      };
-      walk(surf);
-      onEditorInput();
-      onToast(`Replaced ${count} occurrence${count === 1 ? '' : 's'}.`);
-    });
 
     // Drawing Pad Modal
     const dCanvas = $('odDrawCanvas');
