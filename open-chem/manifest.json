@@ -1,0 +1,16 @@
+{
+  "name": "Open Chem by Open Sign",
+  "short_name": "Open Chem",
+  "description": "Free browser-based chemical structure editor, reaction designer, and molecular analysis workspace.",
+  "start_url": "/open-chem/workspace",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#6757D9",
+  "icons": [
+    {
+      "src": "/assets/fav.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

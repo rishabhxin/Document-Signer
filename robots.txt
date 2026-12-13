@@ -5,5 +5,7 @@ User-agent: *
 Allow: /
 Disallow: /open-docs/workspace
 Disallow: /open-docs/document/
+Disallow: /open-chem/workspace
+Disallow: /open-chem/editor
 
 Sitemap: https://www.opensign.in/sitemap.xml

@@ -61,6 +61,7 @@
   const SEARCH_ITEMS = [
     // Workspace Products
     { label: 'Sign PDF Online (Open Sign)', desc: 'Upload, sign, and download PDFs locally in your browser.', path: './', category: 'Products', tone: 'esign', icon: 'pen', keywords: 'esign sign pdf free digital signature' },
+    { label: 'Open Chem by Open Sign', desc: 'Browser-based chemical drawing, reaction editor & molecular analysis.', path: '/open-chem', category: 'Products', tone: 'resources', icon: 'spark', keywords: 'chem chemistry molecule smiles mol sdf nmr' },
     { label: 'OpenDocs by Open Sign', desc: 'Online document editor for DOCX, PDF, templates & collaboration.', path: '/open-docs', category: 'Products', tone: 'workspace', icon: 'doc', keywords: 'word processor docs editor docx' },
     { label: 'Ordinary by Open Sign', desc: 'Browser-first team collaboration, whiteboard & live chat workspace.', path: '/ordinary/index.html', newTab: true, category: 'Products', tone: 'workspace', icon: 'grid', keywords: 'collab workspace whiteboard team chat' },
     { label: 'Orbit by Open Sign', desc: 'Free HR workspace with payroll, attendance, leave & 77 HR generators.', path: 'orbit/index.html', newTab: true, category: 'Products', tone: 'hr', icon: 'users', keywords: 'hr hrms payroll employee records' },

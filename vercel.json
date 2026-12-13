@@ -117,6 +117,38 @@
     {
       "source": "/tools/wordpress-to-html/",
       "destination": "/tools/wordpress-to-html/index.html"
+    },
+    {
+      "source": "/open-chem",
+      "destination": "/open-chem/index.html"
+    },
+    {
+      "source": "/open-chem/",
+      "destination": "/open-chem/index.html"
+    },
+    {
+      "source": "/open-chem/features",
+      "destination": "/open-chem/index.html"
+    },
+    {
+      "source": "/open-chem/templates",
+      "destination": "/open-chem/index.html"
+    },
+    {
+      "source": "/open-chem/about",
+      "destination": "/open-chem/index.html"
+    },
+    {
+      "source": "/open-chem/workspace",
+      "destination": "/open-chem/index.html"
+    },
+    {
+      "source": "/open-chem/editor",
+      "destination": "/open-chem/index.html"
+    },
+    {
+      "source": "/open-chem/editor/:id",
+      "destination": "/open-chem/index.html"
     }
   ],
   "headers": [
@@ -158,6 +190,33 @@
     },
     {
       "source": "/open-docs/document/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/open-chem/workspace",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/open-chem/editor",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/open-chem/editor/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

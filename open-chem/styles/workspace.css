@@ -1,0 +1,468 @@
+/* =========================================================================
+   Open Chem by Open Sign — Workspace Dashboard & Chemical Editor
+   ========================================================================= */
+
+/* ---------- Project Dashboard (/open-chem/workspace) ---------- */
+.oc-ws-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--oc-ws-bg);
+}
+
+.oc-ws-top {
+  height: 62px;
+  padding: 0 18px;
+  background: var(--oc-white);
+  border-bottom: 1px solid var(--oc-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.oc-ws-body {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  flex: 1;
+}
+
+.oc-ws-side {
+  background: var(--oc-white);
+  border-right: 1px solid var(--oc-border);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oc-ws-nav-btn {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--oc-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.oc-ws-nav-btn:hover { background: var(--oc-bg); color: var(--oc-ink); }
+.oc-ws-nav-btn.is-active { background: var(--oc-purple-soft); color: var(--oc-accent); }
+
+.oc-ws-main {
+  padding: clamp(18px, 2.5vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.oc-proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: 14px;
+}
+
+.oc-proj-card {
+  background: var(--oc-white);
+  border: 1px solid var(--oc-border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+
+.oc-proj-card:hover {
+  border-color: var(--oc-accent);
+  box-shadow: var(--oc-shadow-sm);
+}
+
+.oc-proj-preview {
+  height: 112px;
+  border-radius: 10px;
+  background: var(--oc-bg);
+  border: 1px solid var(--oc-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 8px;
+}
+
+/* ---------- Full Chemical Structure & Reaction Editor (/open-chem/editor) ---------- */
+.oc-ed-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--oc-ws-bg);
+  overflow: hidden;
+}
+
+/* Top Application Bar + Contextual Menus */
+.oc-ed-top {
+  background: var(--oc-white);
+  border-bottom: 1px solid var(--oc-border);
+  padding: 6px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.oc-ed-top-left, .oc-ed-top-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.oc-title-inp {
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-family: var(--oc-font-head);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--oc-ink);
+  background: transparent;
+  width: min(210px, 38vw);
+}
+
+.oc-title-inp:hover, .oc-title-inp:focus {
+  border-color: var(--oc-border);
+  background: var(--oc-bg);
+  outline: none;
+}
+
+.oc-menubar {
+  background: var(--oc-white);
+  border-bottom: 1px solid var(--oc-border);
+  padding: 2px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.oc-menu-wrap { position: relative; }
+
+.oc-menu-btn {
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--oc-ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.oc-menu-btn:hover, .oc-menu-btn[aria-expanded="true"] {
+  background: var(--oc-purple-soft);
+  color: var(--oc-accent);
+}
+
+.oc-menu-drop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 210px;
+  background: var(--oc-white);
+  border: 1px solid var(--oc-border);
+  border-radius: 10px;
+  box-shadow: var(--oc-shadow-lg);
+  padding: 5px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.oc-menu-item {
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--oc-ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.oc-menu-item:hover { background: var(--oc-purple-soft); color: var(--oc-accent); }
+.oc-menu-sep { height: 1px; background: var(--oc-border); margin: 4px 2px; }
+
+/* Chemical Drawing Toolbar Strip */
+.oc-toolbar {
+  background: var(--oc-bg);
+  border-bottom: 1px solid var(--oc-border);
+  padding: 6px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.oc-tb-btn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: var(--oc-white);
+  border-color: var(--oc-border);
+  color: var(--oc-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.oc-tb-btn:hover { border-color: var(--oc-accent); color: var(--oc-accent); }
+.oc-tb-btn.is-active { background: var(--oc-accent); border-color: var(--oc-accent); color: #ffffff; }
+.oc-tb-sep { width: 1px; height: 20px; background: var(--oc-border); margin: 0 3px; }
+
+/* 3-Region Workspace Grid: Left Sidebar | Central Molecular Canvas | Right Inspector */
+.oc-ed-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 292px;
+}
+
+.oc-ed-grid.no-left { grid-template-columns: minmax(0, 1fr) 292px; }
+.oc-ed-grid.no-left .oc-left-pane { display: none; }
+.oc-ed-grid.no-right { grid-template-columns: 248px minmax(0, 1fr); }
+.oc-ed-grid.no-right .oc-right-pane { display: none; }
+.oc-ed-grid.no-left.no-right { grid-template-columns: minmax(0, 1fr); }
+
+.oc-left-pane, .oc-right-pane {
+  background: var(--oc-white);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.oc-left-pane { border-right: 1px solid var(--oc-border); }
+.oc-right-pane { border-left: 1px solid var(--oc-border); }
+
+.oc-pane-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--oc-border);
+  padding: 6px;
+  gap: 3px;
+  background: var(--oc-bg);
+  flex-shrink: 0;
+}
+
+.oc-pane-tab {
+  flex: 1;
+  min-height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--oc-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.oc-pane-tab.is-active {
+  background: var(--oc-white);
+  color: var(--oc-accent);
+  box-shadow: 0 1px 4px rgba(23, 26, 34, 0.08);
+}
+
+.oc-pane-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Central Molecular Canvas */
+.oc-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--oc-white);
+  overflow: hidden;
+}
+
+.oc-canvas-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  user-select: none;
+}
+
+.oc-prop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.oc-prop-tile {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--oc-bg);
+  border: 1px solid var(--oc-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.oc-prop-tile span { font-size: 10.5px; color: var(--oc-muted); font-weight: 600; }
+.oc-prop-tile strong { font-size: 13px; color: var(--oc-ink); }
+
+.oc-elem-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.oc-elem-btn {
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--oc-border);
+  background: var(--oc-bg);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oc-elem-btn:hover, .oc-elem-btn.is-active {
+  background: var(--oc-purple-soft);
+  border-color: var(--oc-accent);
+  color: var(--oc-accent);
+}
+
+/* Periodic Table Grid inside Modal */
+.oc-ptable {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(36px, 1fr));
+  gap: 3px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.oc-pt-cell {
+  min-height: 44px;
+  padding: 3px;
+  border-radius: 6px;
+  border: 1px solid var(--oc-border);
+  background: var(--oc-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.oc-pt-cell:hover { border-color: var(--oc-accent); background: var(--oc-purple-soft); }
+.oc-pt-cell small { font-size: 8.5px; color: var(--oc-muted); line-height: 1; }
+.oc-pt-cell strong { font-size: 12px; color: var(--oc-ink); line-height: 1.2; }
+
+/* Bottom Status Bar */
+.oc-statusbar {
+  height: 30px;
+  padding: 0 14px;
+  background: var(--oc-white);
+  border-top: 1px solid var(--oc-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11.5px;
+  color: var(--oc-muted);
+  flex-shrink: 0;
+}
+
+/* Mobile Bottom Toolbar */
+.oc-mob-ed-bar {
+  display: none;
+  height: 50px;
+  background: var(--oc-white);
+  border-top: 1px solid var(--oc-border);
+  padding: 0 8px;
+  align-items: center;
+  justify-content: space-around;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .oc-ed-grid { grid-template-columns: 220px minmax(0, 1fr); }
+  .oc-right-pane { display: none; }
+  .oc-ed-grid.mob-right-open .oc-right-pane {
+    display: flex;
+    position: fixed;
+    top: 56px;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 90vw);
+    z-index: 140;
+    box-shadow: -12px 0 36px -14px rgba(23, 26, 34, 0.28);
+  }
+}
+
+@media (max-width: 767px) {
+  .oc-ws-body { grid-template-columns: minmax(0, 1fr); }
+  .oc-ws-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--oc-border); }
+  .oc-ws-nav-btn { width: auto; white-space: nowrap; }
+
+  .oc-menubar { display: none; }
+  .oc-toolbar { flex-wrap: nowrap; overflow-x: auto; padding: 6px 8px; }
+  .oc-ed-grid { grid-template-columns: minmax(0, 1fr); }
+  .oc-left-pane { display: none; }
+  .oc-ed-grid.mob-left-open .oc-left-pane {
+    display: flex;
+    position: fixed;
+    left: 0; right: 0; bottom: 50px;
+    height: 58vh;
+    z-index: 140;
+    border-top: 1px solid var(--oc-border);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -12px 32px -12px rgba(23, 26, 34, 0.25);
+  }
+  .oc-ed-grid.mob-right-open .oc-right-pane {
+    top: auto; left: 0; right: 0; bottom: 50px; width: 100%; height: 58vh;
+    border-radius: 16px 16px 0 0;
+  }
+  .oc-mob-ed-bar { display: flex; }
+  .oc-statusbar { display: none; }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" role="img" aria-label="Molecular properties and NMR peaks analysis">
+  <rect x="8" y="8" width="224" height="144" rx="16" fill="#FFFFFF" stroke="#E7E9EF" stroke-width="1.5"/>
+  <rect x="26" y="26" width="84" height="22" rx="7" fill="#F0EDFF"/>
+  <text x="36" y="40" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#6757D9">C9H8O4</text>
+  <text x="122" y="40" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#171A22">180.16 g/mol</text>
+  <line x1="26" y1="122" x2="214" y2="122" stroke="#171A22" stroke-width="1.5"/>
+  <path d="M36 122V110M58 122V74M64 122V86M96 122V112M138 122V62M144 122V92M176 122V98M194 122V80" stroke="#168C83" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="138" cy="62" r="3.5" fill="#6757D9"/>
+</svg>
