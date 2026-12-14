@@ -149,6 +149,54 @@
     {
       "source": "/open-chem/editor/:id",
       "destination": "/open-chem/index.html"
+    },
+    {
+      "source": "/open-physics",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/workspace",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/simulations",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/labs",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/calculators",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/solver",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/graphs",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/formulas",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/vectors",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/units",
+      "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-physics/saved",
+      "destination": "/open-physics/index.html"
     }
   ],
   "headers": [
@@ -217,6 +265,15 @@
     },
     {
       "source": "/open-chem/editor/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/open-physics/saved",
       "headers": [
         {
           "key": "X-Robots-Tag",

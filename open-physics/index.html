@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#5557D9" />
+  <title>OpenPhysics – Free Online Physics Simulations, Calculators &amp; Virtual Labs</title>
+  <meta name="description" content="Explore Physics with OpenPhysics by Open Sign. Use interactive Physics simulations, virtual experiments, scientific calculators, graphing tools and step-by-step problem solving." />
+  <link rel="canonical" href="https://www.opensign.in/open-physics" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OpenPhysics by Open Sign" />
+  <meta property="og:title" content="OpenPhysics – Free Online Physics Simulations, Calculators &amp; Virtual Labs" />
+  <meta property="og:description" content="Physics makes more sense when you can see it. Interactive simulations, virtual labs, calculators, Graph Studio &amp; step-by-step solver." />
+  <meta property="og:url" content="https://www.opensign.in/open-physics" />
+  <meta property="og:image" content="https://www.opensign.in/open-physics/assets/og-openphysics.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OpenPhysics by Open Sign – Online Physics Workspace" />
+  <meta name="twitter:description" content="Explore. Experiment. Understand. Free browser-based Physics simulations, virtual labs, calculators &amp; Graph Studio." />
+  <meta name="twitter:image" content="https://www.opensign.in/open-physics/assets/og-openphysics.png" />
+
+  <link rel="shortcut icon" href="/assets/fav.png" type="image/x-icon" />
+  <link rel="manifest" href="/open-physics/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" />
+
+  <link rel="stylesheet" href="/open-physics/styles/tokens.css" onerror="this.href='./styles/tokens.css'" />
+  <link rel="stylesheet" href="/open-physics/styles/landing.css" onerror="this.href='./styles/landing.css'" />
+  <link rel="stylesheet" href="/open-physics/styles/workspace.css" onerror="this.href='./styles/workspace.css'" />
+
+  <script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "znbq9f19tl");
+</script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "OpenPhysics by Open Sign",
+      "url": "https://www.opensign.in/open-physics",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "description": "Explore Physics with OpenPhysics by Open Sign. Use interactive Physics simulations, virtual experiments, scientific calculators, graphing tools and step-by-step problem solving.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Open Sign",
+        "url": "https://www.opensign.in/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.opensign.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "OpenPhysics",
+          "item": "https://www.opensign.in/open-physics"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is OpenPhysics by Open Sign?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenPhysics is a free, browser-based Physics learning, simulation, virtual laboratory, scientific calculator, and graphing workspace integrated directly into the Open Sign platform."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do OpenPhysics simulations use real Physics equations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every simulation uses explicit analytical formulas or RK4 numerical integration (such as nonlinear pendulum dynamics, projectile motion with optional air drag, Kirchhoff circuit topologies, thin-lens ray tracing, ideal gas P\u2013V relations, and photoelectric threshold physics)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is OpenPhysics free and does it require an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. OpenPhysics is 100% free and runs directly in your browser without mandatory account creation or Firebase tracking. Saved experiments and notes store privately in your browser\u2019s IndexedDB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Virtual Physics Lab measurements real physical lab measurements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Virtual Lab trials are clearly labelled as computer-simulated measurements generated from analytical physical models with bounded synthetic measurement noise, designed for learning experimental method, regression plotting, and error analysis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export graphs and experiment reports?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Export crisp vector SVG plots from Graph Studio, structured PDF experiment reports via pdf-lib from the Virtual Lab, and full JSON workspace backups anytime."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does OpenPhysics work on mobile phones and tablets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Tablets use a collapsible sidebar drawer with touch-friendly controls, and mobile phones switch to an app-like 5-tab bottom navigation bar (Home, Explore, Lab, Tools, More) with responsive canvases and numeric inputs."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <input type="file" id="opBackupFileInp" class="sr-only" accept=".json" />
+
+  <!-- =========================================================================
+       PART A — PUBLIC OPENPHYSICS LANDING PAGE (/open-physics)
+       ========================================================================= -->
+  <div id="opLandingView">
+    <header class="op-lp-header">
+      <div class="op-lp-header-in">
+        <a class="op-brand" href="/open-physics" data-op-nav="/open-physics" aria-label="OpenPhysics by Open Sign home">
+          <span class="op-wordmark">openphysics<span class="op-wordmark-dot">.</span></span>
+          <span class="op-by-wrap">
+            <span>by</span>
+            <img class="op-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../assets/open%20sign%20logo.png'" alt="Open Sign" width="70" height="18" />
+          </span>
+        </a>
+
+        <nav class="op-lp-nav" aria-label="OpenPhysics navigation">
+          <a href="/open-physics" data-op-nav="/open-physics" class="is-active">Home</a>
+          <a href="/open-physics/simulations" data-op-nav="/open-physics/simulations">Simulations</a>
+          <a href="/open-physics/labs" data-op-nav="/open-physics/labs">Virtual Lab</a>
+          <a href="/open-physics/calculators" data-op-nav="/open-physics/calculators">Calculators</a>
+          <a href="/open-physics/graphs" data-op-nav="/open-physics/graphs">Graphs</a>
+          <a href="/open-physics/formulas" data-op-nav="/open-physics/formulas">Formulas</a>
+        </nav>
+
+        <div class="op-lp-actions">
+          <a href="/open-physics/workspace" data-op-nav="/open-physics/workspace" class="op-btn op-btn-primary op-lp-cta-desk">Explore OpenPhysics</a>
+          <button type="button" id="opLpMobOpen" class="op-lp-mob-btn" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="opLpDrawerBg" class="op-lp-drawer-bg" hidden></div>
+    <aside id="opLpDrawer" class="op-lp-drawer" role="dialog" aria-modal="true" aria-label="OpenPhysics mobile navigation" hidden>
+      <div class="op-lp-drawer-head">
+        <a class="op-brand" href="/open-physics" data-op-nav="/open-physics"><span class="op-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/></svg></span><span class="op-wordmark">openphysics<span class="op-wordmark-dot">.</span></span></a>
+        <button type="button" id="opLpMobClose" class="op-btn op-btn-sm" aria-label="Close">&times;</button>
+      </div>
+      <nav class="op-lp-drawer-links">
+        <a href="/open-physics/workspace" data-op-nav="/open-physics/workspace">Workspace Dashboard</a>
+        <a href="/open-physics/simulations" data-op-nav="/open-physics/simulations">Physics Simulations</a>
+        <a href="/open-physics/labs" data-op-nav="/open-physics/labs">Virtual Laboratory</a>
+        <a href="/open-physics/calculators" data-op-nav="/open-physics/calculators">Scientific Calculators</a>
+        <a href="/open-physics/solver" data-op-nav="/open-physics/solver">Problem Solver</a>
+        <a href="/open-physics/graphs" data-op-nav="/open-physics/graphs">Graph Studio</a>
+        <a href="/open-physics/formulas" data-op-nav="/open-physics/formulas">Formula Explorer</a>
+      </nav>
+      <div style="padding:14px 16px;border-top:1px solid var(--op-border)">
+        <a href="/open-physics/workspace" data-op-nav="/open-physics/workspace" class="op-btn op-btn-primary" style="width:100%">Explore OpenPhysics</a>
+      </div>
+    </aside>
+
+    <main>
+      <!-- Hero + Live Interactive Simulation -->
+      <section class="op-hero" aria-labelledby="opHeroH1">
+        <div class="op-container">
+          <div class="op-hero-head">
+            <h1 class="op-hero-h1" id="opHeroH1">Physics makes more sense when you can see it.</h1>
+            <p class="op-hero-sub">
+              Explore interactive simulations, perform virtual experiments, solve equations and understand Physics through OpenPhysics.
+            </p>
+            <div class="op-cta-row">
+              <a href="/open-physics/workspace" data-op-nav="/open-physics/workspace" class="op-btn op-btn-primary op-btn-lg">Explore OpenPhysics</a>
+              <a href="/open-physics/simulations" data-op-nav="/open-physics/simulations" class="op-btn op-btn-lg">Explore Simulations</a>
+            </div>
+          </div>
+
+          <div class="op-hero-live">
+            <div class="op-hero-live-bar">
+              <span style="color:var(--op-indigo)">Live Interactive Preview &middot; Projectile Motion (Analytical + RK4 Air Drag)</span>
+              <a href="/open-physics/simulations" data-op-nav="/open-physics/simulations" style="color:var(--op-cyan);text-decoration:none">Open Full Simulation Studio →</a>
+            </div>
+            <div class="op-hero-live-grid">
+              <div class="op-hero-canvas-wrap">
+                <canvas id="opHeroCanvas" class="op-hero-canvas" role="img" aria-label="Live interactive projectile motion simulation canvas"></canvas>
+              </div>
+              <div class="op-hero-controls">
+                <div class="op-field" style="margin:0">
+                  <label for="opHeroV0"><span>Initial Speed v₀</span><strong id="opHeroV0Val">26 m/s</strong></label>
+                  <input type="range" id="opHeroV0" class="op-range" min="10" max="42" step="1" value="26" />
+                </div>
+                <div class="op-field" style="margin:0">
+                  <label for="opHeroAng"><span>Launch Angle θ</span><strong id="opHeroAngVal">45°</strong></label>
+                  <input type="range" id="opHeroAng" class="op-range" min="15" max="80" step="1" value="45" />
+                </div>
+                <div class="op-field" style="margin:0">
+                  <label for="opHeroDrag"><span>Air Drag k</span><strong id="opHeroDragVal">0.000</strong></label>
+                  <input type="range" id="opHeroDrag" class="op-range" min="0" max="0.04" step="0.005" value="0" />
+                </div>
+                <div class="op-hero-metrics" id="opHeroMetrics"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Capabilities -->
+      <section class="op-lp-sec" aria-labelledby="opFeatH2">
+        <div class="op-container">
+          <div class="op-sec-head">
+            <span class="op-pill">UNIFIED PHYSICS WORKSPACE</span>
+            <h2 id="opFeatH2">Learn visually. Experiment freely. Understand deeply.</h2>
+            <p>Move seamlessly from concept to simulation, calculation, graphing, and structured lab documentation in your browser.</p>
+          </div>
+          <div class="op-feat-grid">
+            <article class="op-card"><span class="op-pill">01</span><h3 style="margin:8px 0 4px;font-size:15px">Interactive Simulations</h3><p style="margin:0;font-size:13px;color:var(--op-muted)">12 mathematically grounded simulations across Mechanics, E&amp;M, Optics, Waves, Thermodynamics &amp; Modern Physics.</p></article>
+            <article class="op-card"><span class="op-pill is-cyan">02</span><h3 style="margin:8px 0 4px;font-size:15px">Virtual Physics Lab</h3><p style="margin:0;font-size:13px;color:var(--op-muted)">Guided experiments with simulated observation tables, trendline plots, error analysis &amp; PDF lab reports.</p></article>
+            <article class="op-card"><span class="op-pill is-green">03</span><h3 style="margin:8px 0 4px;font-size:15px">Scientific Calculators</h3><p style="margin:0;font-size:13px;color:var(--op-muted)">Unit-aware calculators with explicit formulas, assumptions, and step-by-step SI derivations.</p></article>
+            <article class="op-card"><span class="op-pill">04</span><h3 style="margin:8px 0 4px;font-size:15px">Step-by-Step Solver</h3><p style="margin:0;font-size:13px;color:var(--op-muted)">Deterministic problem solver showing Given, Required, Concept, Formula, Substitution &amp; Dimensional Checks.</p></article>
+            <article class="op-card"><span class="op-pill is-cyan">05</span><h3 style="margin:8px 0 4px;font-size:15px">Graph Studio</h3><p style="margin:0;font-size:13px;color:var(--op-muted)">Plot functions &amp; CSV experimental datasets with linear regression, slope, integration area &amp; SVG export.</p></article>
+            <article class="op-card"><span class="op-pill is-green">06</span><h3 style="margin:8px 0 4px;font-size:15px">Formula Explorer</h3><p style="margin:0;font-size:13px;color:var(--op-muted)">Searchable reference library across 12 Physics topics with conditions of applicability and worked examples.</p></article>
+            <article class="op-card"><span class="op-pill">07</span><h3 style="margin:8px 0 4px;font-size:15px">Vectors &amp; Dimensions</h3><p style="margin:0;font-size:13px;color:var(--op-muted)">2D/3D vector addition, dot &amp; cross products plus an 18-quantity SI unit converter &amp; dimension table.</p></article>
+            <article class="op-card"><span class="op-pill is-cyan">08</span><h3 style="margin:8px 0 4px;font-size:15px">Private Local Notebook</h3><p style="margin:0;font-size:13px;color:var(--op-muted)">Save simulations, experiments, graphs, and notes locally in IndexedDB with zero account required.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simulation Showcase -->
+      <section class="op-lp-sec is-soft" aria-labelledby="opShowH2">
+        <div class="op-container">
+          <div class="op-sec-head">
+            <span class="op-pill is-cyan">SIMULATION SHOWCASE</span>
+            <h2 id="opShowH2">Jump directly into a working simulation.</h2>
+            <p>Every card opens its live interactive mathematical model inside the OpenPhysics Simulation Studio.</p>
+          </div>
+          <div class="op-sim-showcase" id="opLpShowcase"></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="op-lp-sec" id="faq" aria-labelledby="opFaqH2">
+        <div class="op-container">
+          <div class="op-sec-head">
+            <span class="op-pill">FAQ</span>
+            <h2 id="opFaqH2">Frequently Asked Questions</h2>
+          </div>
+          <div class="op-faq-list">
+            <div class="op-faq-item">
+              <button type="button" class="op-faq-btn" id="opFaqBtn1" aria-expanded="false" aria-controls="opFaqPanel1">
+                <span>What is OpenPhysics by Open Sign?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="op-faq-panel" id="opFaqPanel1" role="region" aria-labelledby="opFaqBtn1">OpenPhysics is a free, browser-based Physics learning, simulation, virtual laboratory, scientific calculator, and graphing workspace integrated directly into the Open Sign platform.</div>
+            </div>
+            <div class="op-faq-item">
+              <button type="button" class="op-faq-btn" id="opFaqBtn2" aria-expanded="false" aria-controls="opFaqPanel2">
+                <span>Do OpenPhysics simulations use real Physics equations?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="op-faq-panel" id="opFaqPanel2" role="region" aria-labelledby="opFaqBtn2">Yes. Every simulation uses explicit analytical formulas or RK4 numerical integration (such as nonlinear pendulum dynamics, projectile motion with optional air drag, Kirchhoff circuit topologies, thin-lens ray tracing, ideal gas P–V relations, and photoelectric threshold physics).</div>
+            </div>
+            <div class="op-faq-item">
+              <button type="button" class="op-faq-btn" id="opFaqBtn3" aria-expanded="false" aria-controls="opFaqPanel3">
+                <span>Is OpenPhysics free and does it require an account?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="op-faq-panel" id="opFaqPanel3" role="region" aria-labelledby="opFaqBtn3">Yes. OpenPhysics is 100% free and runs directly in your browser without mandatory account creation or Firebase tracking. Saved experiments and notes store privately in your browser’s IndexedDB.</div>
+            </div>
+            <div class="op-faq-item">
+              <button type="button" class="op-faq-btn" id="opFaqBtn4" aria-expanded="false" aria-controls="opFaqPanel4">
+                <span>Are Virtual Physics Lab measurements real physical lab measurements?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="op-faq-panel" id="opFaqPanel4" role="region" aria-labelledby="opFaqBtn4">No. Virtual Lab trials are clearly labelled as computer-simulated measurements generated from analytical physical models with bounded synthetic measurement noise, designed for learning experimental method, regression plotting, and error analysis.</div>
+            </div>
+            <div class="op-faq-item">
+              <button type="button" class="op-faq-btn" id="opFaqBtn5" aria-expanded="false" aria-controls="opFaqPanel5">
+                <span>Can I export graphs and experiment reports?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="op-faq-panel" id="opFaqPanel5" role="region" aria-labelledby="opFaqBtn5">Yes. Export crisp vector SVG plots from Graph Studio, structured PDF experiment reports via pdf-lib from the Virtual Lab, and full JSON workspace backups anytime.</div>
+            </div>
+            <div class="op-faq-item">
+              <button type="button" class="op-faq-btn" id="opFaqBtn6" aria-expanded="false" aria-controls="opFaqPanel6">
+                <span>Does OpenPhysics work on mobile phones and tablets?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="op-faq-panel" id="opFaqPanel6" role="region" aria-labelledby="opFaqBtn6">Yes. Tablets use a collapsible sidebar drawer with touch-friendly controls, and mobile phones switch to an app-like 5-tab bottom navigation bar (Home, Explore, Lab, Tools, More) with responsive canvases and numeric inputs.</div>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:30px">
+            <a href="/open-physics/workspace" data-op-nav="/open-physics/workspace" class="op-btn op-btn-primary op-btn-lg">Launch OpenPhysics Workspace →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="op-lp-footer">
+      <div class="op-container op-lp-footer-in">
+        <span>&copy; 2026 OpenPhysics by Open Sign.</span>
+        <nav class="op-lp-footer-links" aria-label="OpenPhysics footer links">
+          <a href="/open-physics" data-op-nav="/open-physics">OpenPhysics</a>
+          <a href="/">Open Sign</a>
+          <a href="/open-physics/simulations" data-op-nav="/open-physics/simulations">Simulations</a>
+          <a href="/open-physics/labs" data-op-nav="/open-physics/labs">Virtual Labs</a>
+          <a href="/open-physics/calculators" data-op-nav="/open-physics/calculators">Calculators</a>
+          <a href="/open-physics/formulas" data-op-nav="/open-physics/formulas">Formulas</a>
+          <a href="/about.html#security">Privacy</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       PART B — RESPONSIVE OPENPHYSICS WORKSPACE (/open-physics/workspace/*)
+       ========================================================================= -->
+  <div id="opWorkspaceView" class="op-ws-shell op-hidden">
+    <header class="op-ws-top">
+      <div class="op-ws-top-left">
+        <button type="button" id="opWsMobToggle" class="op-btn op-btn-sm op-ws-mob-toggle" aria-label="Open workspace navigation">☰</button>
+        <a class="op-brand" href="/open-physics" data-op-nav="/open-physics">
+          <span class="op-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/></svg></span>
+          <span class="op-wordmark" style="font-size:17px">openphysics<span class="op-wordmark-dot">.</span></span>
+          <span class="op-by-wrap op-ws-hide-mob"><span>by Open Sign</span></span>
+        </a>
+      </div>
+      <div class="op-ws-top-right">
+        <a href="/open-physics/simulations" data-op-nav="/open-physics/simulations" class="op-btn op-btn-sm op-ws-hide-mob">Simulations</a>
+        <a href="/open-physics/labs" data-op-nav="/open-physics/labs" class="op-btn op-btn-sm op-ws-hide-mob">Virtual Lab</a>
+        <a href="/" class="op-btn op-btn-sm">Open Sign ↗</a>
+      </div>
+    </header>
+
+    <div id="opWsScrim" class="op-ws-scrim" hidden></div>
+
+    <div class="op-ws-body">
+      <aside id="opWsSide" class="op-ws-side" aria-label="OpenPhysics sections">
+        <div>
+          <div class="op-ws-group-lbl">Overview</div>
+          <div class="op-ws-nav-list">
+            <button type="button" class="op-ws-nav-btn is-active" data-ws-route="workspace">Dashboard</button>
+            <button type="button" class="op-ws-nav-btn" data-ws-route="saved">My Experiments &amp; Notes</button>
+          </div>
+        </div>
+        <div>
+          <div class="op-ws-group-lbl">Explore &amp; Lab</div>
+          <div class="op-ws-nav-list">
+            <button type="button" class="op-ws-nav-btn" data-ws-route="simulations">Physics Simulations (12)</button>
+            <button type="button" class="op-ws-nav-btn" data-ws-route="labs">Virtual Laboratory (5)</button>
+          </div>
+        </div>
+        <div>
+          <div class="op-ws-group-lbl">Tools</div>
+          <div class="op-ws-nav-list">
+            <button type="button" class="op-ws-nav-btn" data-ws-route="calculators">Scientific Calculators</button>
+            <button type="button" class="op-ws-nav-btn" data-ws-route="solver">Problem Solver</button>
+            <button type="button" class="op-ws-nav-btn" data-ws-route="graphs">Graph Studio</button>
+            <button type="button" class="op-ws-nav-btn" data-ws-route="vectors">Vector Visualiser</button>
+            <button type="button" class="op-ws-nav-btn" data-ws-route="units">Units &amp; Dimensions</button>
+          </div>
+        </div>
+        <div>
+          <div class="op-ws-group-lbl">Learn</div>
+          <div class="op-ws-nav-list">
+            <button type="button" class="op-ws-nav-btn" data-ws-route="formulas">Formula Explorer</button>
+          </div>
+        </div>
+      </aside>
+
+      <main id="opWsMain" class="op-ws-main"></main>
+    </div>
+
+    <!-- Mobile App 5-Tab Bottom Navigation Bar (<= 767px) -->
+    <nav class="op-mob-bottom" aria-label="Mobile Physics navigation">
+      <button type="button" class="op-mob-tab is-active" data-mob-route="workspace">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="op-mob-tab" data-mob-route="simulations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/></svg>
+        <span>Explore</span>
+      </button>
+      <button type="button" class="op-mob-tab" data-mob-route="labs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3"/></svg>
+        <span>Lab</span>
+      </button>
+      <button type="button" class="op-mob-tab" data-mob-route="tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
+        <span>Tools</span>
+      </button>
+      <button type="button" class="op-mob-tab" data-mob-route="more">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>More</span>
+      </button>
+    </nav>
+
+    <!-- Mobile More Sheet -->
+    <div id="opMobMoreBg" class="op-ws-scrim" hidden></div>
+    <div id="opMobMoreSheet" class="op-mob-more-sheet" role="dialog" aria-modal="true" aria-label="More Physics tools" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <strong style="font-size:15px">More Physics Tools</strong>
+        <button type="button" id="opMobMoreClose" class="op-btn op-btn-sm">&times;</button>
+      </div>
+      <button type="button" class="op-btn" style="justify-content:flex-start" data-more-go="/open-physics/solver">Step-by-Step Problem Solver</button>
+      <button type="button" class="op-btn" style="justify-content:flex-start" data-more-go="/open-physics/graphs">Graph Studio</button>
+      <button type="button" class="op-btn" style="justify-content:flex-start" data-more-go="/open-physics/vectors">Vector Visualiser (2D/3D)</button>
+      <button type="button" class="op-btn" style="justify-content:flex-start" data-more-go="/open-physics/units">Units &amp; Dimensional Analysis</button>
+      <button type="button" class="op-btn" style="justify-content:flex-start" data-more-go="/open-physics/formulas">Formula Explorer</button>
+      <button type="button" class="op-btn" style="justify-content:flex-start" data-more-go="/open-physics/saved">My Experiments &amp; Notes</button>
+    </div>
+  </div>
+
+  <!-- Scientific Validation Tests Modal -->
+  <dialog id="opTestsDialog" class="op-dialog" aria-labelledby="opTestsTitle">
+    <div class="op-dlg-head">
+      <h2 id="opTestsTitle">Automated Physics Validation Suite</h2>
+      <button type="button" id="opTestsCloseBtn" class="op-btn op-btn-sm">&times;</button>
+    </div>
+    <div id="opTestsBody"></div>
+  </dialog>
+
+  <div id="opToast" class="op-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/open-physics/engine/units.js" onerror="this.src='./engine/units.js'"></script>
+  <script defer src="/open-physics/engine/calculators.js" onerror="this.src='./engine/calculators.js'"></script>
+  <script defer src="/open-physics/engine/solver.js" onerror="this.src='./engine/solver.js'"></script>
+  <script defer src="/open-physics/engine/formulas.js" onerror="this.src='./engine/formulas.js'"></script>
+  <script defer src="/open-physics/engine/simulations.js" onerror="this.src='./engine/simulations.js'"></script>
+  <script defer src="/open-physics/modules/graphs.js" onerror="this.src='./modules/graphs.js'"></script>
+  <script defer src="/open-physics/modules/vectors.js" onerror="this.src='./modules/vectors.js'"></script>
+  <script defer src="/open-physics/modules/labs.js" onerror="this.src='./modules/labs.js'"></script>
+  <script defer src="/open-physics/modules/storage.js" onerror="this.src='./modules/storage.js'"></script>
+  <script defer src="/open-physics/modules/tests.js" onerror="this.src='./modules/tests.js'"></script>
+  <script defer src="/open-physics/scripts/physicsApp.js" onerror="this.src='./scripts/physicsApp.js'"></script>
+</body>
+</html>

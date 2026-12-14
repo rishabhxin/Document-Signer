@@ -1,0 +1,288 @@
+/* =========================================================================
+   OpenPhysics by Open Sign — Responsive Desktop, Tablet & Mobile App Workspace
+   ========================================================================= */
+
+.op-ws-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--op-bg);
+}
+
+.op-ws-top {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  height: 60px;
+  padding: 0 16px;
+  background: var(--op-surface);
+  border-bottom: 1px solid var(--op-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.op-ws-top-left, .op-ws-top-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+.op-ws-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* Left Workspace Sidebar */
+.op-ws-side {
+  background: var(--op-surface);
+  border-right: 1px solid var(--op-border);
+  padding: 12px 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.op-ws-group-lbl {
+  padding: 0 10px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--op-muted);
+}
+
+.op-ws-nav-list { display: flex; flex-direction: column; gap: 2px; }
+
+.op-ws-nav-btn {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--op-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.op-ws-nav-btn:hover { background: var(--op-bg); color: var(--op-indigo); }
+.op-ws-nav-btn.is-active { background: var(--op-indigo-soft); color: var(--op-indigo); }
+
+.op-ws-main {
+  padding: clamp(16px, 2.4vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.op-ws-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.op-ws-head h1 {
+  margin: 0;
+  font-family: var(--op-font-head);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Simulation Studio Layout */
+.op-sim-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 16px;
+  align-items: start;
+}
+
+.op-sim-stage {
+  background: var(--op-surface);
+  border: 1px solid var(--op-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.op-sim-stage.is-dark-canvas .op-sim-canvas-box { background: #141827; }
+
+.op-sim-bar {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--op-border);
+  background: var(--op-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.op-sim-canvas-box {
+  padding: 10px;
+  background: #ffffff;
+}
+
+.op-sim-canvas {
+  width: 100%;
+  height: 400px;
+  display: block;
+  border-radius: 10px;
+  touch-action: none;
+}
+
+.op-sim-telemetry {
+  padding: 12px 14px;
+  border-top: 1px solid var(--op-border);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  background: var(--op-bg);
+}
+
+.op-telem-box {
+  background: var(--op-surface);
+  border: 1px solid var(--op-border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 11px;
+  color: var(--op-muted);
+}
+
+.op-telem-box strong { display: block; font-size: 13.5px; color: var(--op-ink); margin-top: 2px; }
+
+.op-sim-controls {
+  background: var(--op-surface);
+  border: 1px solid var(--op-border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.op-guided-box {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--op-cyan-soft);
+  border: 1px solid rgba(36, 150, 171, 0.25);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--op-ink);
+}
+
+.op-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Solver Step Cards */
+.op-solver-step {
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--op-border);
+  background: var(--op-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.op-solver-step small {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--op-indigo);
+}
+
+/* Lab Observation Table */
+.op-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.op-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.op-table th, .op-table td { padding: 8px 10px; border-bottom: 1px solid var(--op-border); text-align: left; }
+.op-table th { background: var(--op-bg); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--op-muted); }
+
+/* Mobile & Tablet Navigation Controls */
+.op-ws-mob-toggle { display: none; }
+.op-ws-scrim { position: fixed; inset: 0; z-index: 150; background: rgba(32, 36, 58, 0.38); }
+.op-mob-bottom { display: none; }
+.op-mob-more-sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 210;
+  background: var(--op-surface); border-top: 1px solid var(--op-border);
+  border-radius: 20px 20px 0 0; box-shadow: 0 -20px 48px -18px rgba(32, 36, 58, 0.25);
+  padding: 12px 16px max(18px, env(safe-area-inset-bottom, 0px));
+  max-height: 78vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+}
+
+/* Tablet (768px – 1023px): Collapsible Sidebar Drawer + Full-Width Canvas */
+@media (max-width: 1023px) {
+  .op-ws-mob-toggle { display: inline-flex; }
+  .op-ws-body { grid-template-columns: minmax(0, 1fr); }
+  .op-ws-side {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 165;
+    width: min(280px, 84vw);
+    transform: translateX(-100%);
+    transition: transform 0.22s var(--op-ease);
+    box-shadow: 16px 0 40px -16px rgba(32, 36, 58, 0.24);
+  }
+  .op-ws-side.is-open { transform: translateX(0); }
+  .op-sim-layout { grid-template-columns: minmax(0, 1fr); }
+  .op-sim-canvas { height: 340px; }
+}
+
+/* Dedicated Mobile App Workspace (320px – 767px) */
+@media (max-width: 767px) {
+  .op-ws-top { height: 56px; padding: 0 12px; }
+  .op-ws-hide-mob { display: none !important; }
+  .op-ws-main { padding: 14px 12px calc(84px + env(safe-area-inset-bottom, 0px)); gap: 14px; }
+  .op-sim-canvas { height: 265px; }
+  .op-grid-2, .op-grid-3 { grid-template-columns: minmax(0, 1fr); }
+
+  .op-mob-bottom {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 140;
+    min-height: calc(62px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 6px max(8px, env(safe-area-inset-bottom, 0px));
+    background: var(--op-surface);
+    border-top: 1px solid var(--op-border);
+    box-shadow: 0 -8px 24px -14px rgba(32, 36, 58, 0.16);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    gap: 2px;
+  }
+
+  .op-mob-tab {
+    min-height: 46px;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--op-muted);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .op-mob-tab svg { width: 20px; height: 20px; }
+  .op-mob-tab.is-active { color: var(--op-indigo); background: var(--op-indigo-soft); }
+}

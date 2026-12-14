@@ -1,0 +1,16 @@
+{
+  "name": "OpenPhysics by Open Sign",
+  "short_name": "OpenPhysics",
+  "description": "Free online Physics simulations, virtual labs, scientific calculators, graph studio, and step-by-step problem solver.",
+  "start_url": "/open-physics/workspace",
+  "display": "standalone",
+  "background_color": "#F7F8FC",
+  "theme_color": "#5557D9",
+  "icons": [
+    {
+      "src": "/assets/fav.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
