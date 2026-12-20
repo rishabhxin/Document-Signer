@@ -114,6 +114,7 @@
             </button>
             <div class="oc-nav-drop-menu" hidden>
               <a href="/open-chem/editor" data-oc-nav="/open-chem/editor"><strong>Molecular Editor</strong><span>Draw atoms, bonds, rings &amp; reactions</span></a>
+              <a href="/open-chem/name-to-structure"><strong>Name to Structure</strong><span>Convert IUPAC, CAS &amp; SMILES to 2D/3D</span></a>
               <a href="/open-chem/workspace" data-oc-nav="/open-chem/workspace"><strong>Project Workspace</strong><span>Manage local chemistry projects</span></a>
               <a href="#oc-showcase"><strong>Interactive Preview</strong><span>Inspect live molecules &amp; NMR</span></a>
             </div>
@@ -139,6 +140,7 @@
       </div>
       <nav class="oc-mob-links">
         <a href="/open-chem/editor" data-oc-nav="/open-chem/editor">Molecular Editor</a>
+        <a href="/open-chem/name-to-structure">Name to Structure</a>
         <a href="/open-chem/workspace" data-oc-nav="/open-chem/workspace">Project Workspace</a>
         <a href="#oc-lp-features">Features</a>
         <a href="#oc-showcase">Interactive Showcase</a>
@@ -524,6 +526,7 @@
         <div class="oc-footer-col">
           <strong>Product</strong>
           <a href="/open-chem/editor" data-oc-nav="/open-chem/editor">Molecular Editor</a>
+        <a href="/open-chem/name-to-structure">Name to Structure</a>
           <a href="/open-chem/workspace" data-oc-nav="/open-chem/workspace">Workspace Dashboard</a>
           <a href="#oc-lp-features">Features</a>
           <a href="#oc-formats">Supported Formats</a>
@@ -560,7 +563,8 @@
       </a>
       <input type="search" id="ocWsSearch" class="oc-input" style="max-width:360px" placeholder="Search projects or formulas..." aria-label="Search chemistry projects" />
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" id="ocWsNewBtn" class="oc-btn oc-btn-primary oc-btn-sm">+ New Structure</button>
+        <a href="/open-chem/name-to-structure" class="oc-btn oc-btn-teal oc-btn-sm">Name to Structure</a>
+          <button type="button" id="ocWsNewBtn" class="oc-btn oc-btn-primary oc-btn-sm">+ New Structure</button>
         <button type="button" id="ocWsImportBtn" class="oc-btn oc-btn-sm">Import MOL / SDF / SMILES</button>
         <button type="button" id="ocWsBackupBtn" class="oc-btn oc-btn-sm">Export Backup</button>
       </div>

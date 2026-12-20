@@ -197,6 +197,14 @@
     {
       "source": "/open-physics/saved",
       "destination": "/open-physics/index.html"
+    },
+    {
+      "source": "/open-chem/name-to-structure",
+      "destination": "/open-chem/name-to-structure/index.html"
+    },
+    {
+      "source": "/open-chem/name-to-structure/",
+      "destination": "/open-chem/name-to-structure/index.html"
     }
   ],
   "headers": [

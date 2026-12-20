@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#6756D9" />
+  <title>Name to Structure – Convert Chemical Names into Molecular Structures | Open Chem</title>
+  <meta name="description" content="Convert IUPAC names, common chemical names, CAS numbers and chemical identifiers into molecular structures with Open Chem. Explore editable 2D and 3D molecular views." />
+  <link rel="canonical" href="https://www.opensign.in/open-chem/name-to-structure" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Open Chem by Open Sign" />
+  <meta property="og:title" content="Name to Structure – Convert Chemical Names into Molecular Structures | Open Chem" />
+  <meta property="og:description" content="Type a chemical name, CAS number, SMILES or InChI and generate its editable 2D and interactive 3D molecular structure via OPSIN, PubChem &amp; OpenChemLib." />
+  <meta property="og:url" content="https://www.opensign.in/open-chem/name-to-structure" />
+  <meta property="og:image" content="https://www.opensign.in/open-chem/name-to-structure/assets/og-name-to-structure.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Name to Structure – Open Chem by Open Sign" />
+  <meta name="twitter:description" content="Convert IUPAC names, common names, CAS numbers &amp; SMILES into editable 2D and 3D chemical structures." />
+  <meta name="twitter:image" content="https://www.opensign.in/open-chem/name-to-structure/assets/og-name-to-structure.png" />
+
+  <link rel="shortcut icon" href="/assets/fav.png" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" />
+
+  <link rel="stylesheet" href="/open-chem/styles/tokens.css" onerror="this.href='../styles/tokens.css'" />
+  <link rel="stylesheet" href="/open-chem/styles/landing.css" onerror="this.href='../styles/landing.css'" />
+  <link rel="stylesheet" href="/open-chem/name-to-structure/styles/name-to-structure.css" onerror="this.href='./styles/name-to-structure.css'" />
+
+  <!-- OpenChemLib (BSD-3-Clause) for chemistry-grade SMILES parsing, 2D coordinate generation & stereochemistry -->
+  <script defer src="https://cdn.jsdelivr.net/npm/openchemlib@9.6.0/dist/openchemlib.min.js"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Name to Structure \u2013 Open Chem by Open Sign",
+      "url": "https://www.opensign.in/open-chem/name-to-structure",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "description": "Convert IUPAC names, common chemical names, CAS numbers and chemical identifiers into molecular structures with Open Chem. Explore editable 2D and 3D molecular views.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Open Sign",
+        "url": "https://www.opensign.in/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.opensign.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Open Chem",
+          "item": "https://www.opensign.in/open-chem"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Name to Structure",
+          "item": "https://www.opensign.in/open-chem/name-to-structure"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which chemical names and identifiers are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Name to Structure accepts systematic IUPAC names (e.g., 2-methylpropanoic acid, 2,4,6-trinitrotoluene), common chemical names and synonyms (e.g., Aspirin, Caffeine, Paracetamol, Glucose), verified CAS Registry Numbers (e.g., 64-17-5), SMILES strings, InChI, InChIKey, and PubChem CIDs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Open Chem convert a name into a molecular structure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An input detector classifies your query first. Systematic IUPAC names are parsed via the official EBI OPSIN nomenclature parser, common names, synonyms, CAS numbers, InChI and InChIKey are resolved through NCBI PubChem PUG REST, and SMILES strings are parsed directly in your browser using OpenChemLib and Open Chem\u2019s chemistry graph validator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I edit the generated chemical structure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Click Edit Structure to transfer the actual validated molecular graph\u2014preserving atom connectivity, bond orders, formal charges, isotopes and stereochemistry\u2014directly into the Open Chem Molecular Editor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the 3D molecular view an experimental crystal structure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. When a PubChem CID is available, Open Chem requests PubChem\u2019s MMFF94-computed 3D conformer; otherwise it builds an approximate local 3D model from the validated 2D graph. Generated 3D conformers are educational models and not experimental X-ray or lowest-energy proof."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is my privacy handled when converting chemical names?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SMILES parsing, structure validation, 2D/3D rendering, editing and file exports happen locally in your browser. Resolving IUPAC names, common names, CAS numbers or InChIKeys sends only the chemical query string to EBI OPSIN and/or NCBI PubChem\u2014never unrelated workspace data or unconsented query history."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which file formats can I export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can export validated structures as PNG, SVG, MOL (V2000), SDF (single or multi-compound batch), SMILES (.smi), verified InChI (.inchi), CML XML (.cml), and CDXML (.cdxml)."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="n2s-page">
+  <!-- Floating Open Chem Navigation Pill Bar -->
+  <header class="oc-nav-sticky">
+    <div class="oc-nav-pill">
+      <a class="oc-brand" href="/open-chem" aria-label="Open Chem by Open Sign home">
+        <span class="oc-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 19 7 19 15 12 19 5 15 5 7 12 3"/><circle cx="12" cy="11" r="2.5"/></svg></span>
+        <span class="oc-wordmark">OpenChem<span class="oc-wordmark-dot">.</span></span>
+        <span class="oc-by-wrap">
+          <span>by</span>
+          <img class="oc-by-logo" src="/assets/open%20sign%20logo.png" onerror="this.onerror=null;this.src='../../assets/open%20sign%20logo.png'" alt="Open Sign" width="64" height="16" />
+        </span>
+      </a>
+
+      <nav class="oc-nav-links" aria-label="Open Chem navigation">
+        <a class="oc-nav-link" href="/open-chem">Overview</a>
+        <a class="oc-nav-link" href="/open-chem/name-to-structure" style="color:var(--oc-accent);background:var(--oc-purple-soft);font-weight:600">Name to Structure</a>
+        <a class="oc-nav-link" href="/open-chem/editor">Molecular Editor</a>
+        <a class="oc-nav-link" href="/open-chem/workspace">Workspace</a>
+      </nav>
+
+      <div class="oc-nav-actions">
+        <a href="/open-chem/editor" class="oc-btn oc-btn-dark oc-btn-sm oc-nav-cta-desk">Open Editor</a>
+        <button type="button" id="n2sMobOpen" class="oc-mob-btn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Out Drawer -->
+  <div id="n2sMobBackdrop" class="oc-mob-backdrop" hidden></div>
+  <aside id="n2sMobDrawer" class="oc-mob-drawer" role="dialog" aria-modal="true" aria-label="Open Chem mobile navigation" hidden>
+    <div class="oc-mob-head">
+      <a class="oc-brand" href="/open-chem"><span class="oc-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 19 7 19 15 12 19 5 15 5 7 12 3"/><circle cx="12" cy="11" r="2.5"/></svg></span><span class="oc-wordmark">OpenChem<span class="oc-wordmark-dot">.</span></span></a>
+      <button type="button" id="n2sMobClose" class="oc-btn oc-btn-sm" aria-label="Close">&times;</button>
+    </div>
+    <nav class="oc-mob-links">
+      <a href="/open-chem">Open Chem Home</a>
+      <a href="/open-chem/name-to-structure" style="color:var(--oc-accent)">Name to Structure</a>
+      <a href="/open-chem/editor">Molecular Editor</a>
+      <a href="/open-chem/workspace">Project Workspace</a>
+      <a href="/open-physics">OpenPhysics</a>
+      <a href="/">Open Sign Home</a>
+    </nav>
+  </aside>
+
+  <main class="n2s-container">
+    <!-- ==================== 1. CENTRAL NAME TO STRUCTURE INPUT PANEL ==================== -->
+    <section class="n2s-panel" aria-labelledby="n2sHeroH1">
+      <div class="n2s-head">
+        <div>
+          <span class="oc-pill">OPEN CHEM · CHEMINFORMATICS</span>
+          <h1 id="n2sHeroH1">Name to Structure</h1>
+          <p>Turn chemical names into molecular structures.</p>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="n2s-mode-switch" role="tablist" aria-label="Conversion mode">
+            <button type="button" class="n2s-seg-btn is-active" data-input-mode="single">Single</button>
+            <button type="button" class="n2s-seg-btn" data-input-mode="batch">Batch List</button>
+          </div>
+          <button type="button" id="n2sOpenTestsBtn" class="oc-btn oc-btn-sm" title="Run built-in chemistry validation tests">Validation Suite</button>
+        </div>
+      </div>
+
+      <!-- Single Query Input -->
+      <div id="n2sSingleBox">
+        <div class="n2s-search-row">
+          <div class="n2s-input-wrap">
+            <label for="n2sInput" class="sr-only">Chemical name, CAS number or identifier</label>
+            <input
+              type="text"
+              id="n2sInput"
+              class="n2s-main-input"
+              placeholder="Enter a chemical name, CAS number or identifier"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div class="n2s-input-right">
+              <span id="n2sTypeBadge" class="n2s-type-badge" hidden></span>
+              <button type="button" id="n2sClearBtn" class="n2s-clear-btn" aria-label="Clear input" hidden>&times;</button>
+            </div>
+          </div>
+          <button type="button" id="n2sGenerateBtn" class="oc-btn oc-btn-primary oc-btn-lg">Generate Structure</button>
+        </div>
+
+        <div class="n2s-input-meta">
+          <div class="n2s-examples" aria-label="Example chemical inputs">
+            <span class="n2s-ex-lbl">Try:</span>
+            <button type="button" class="n2s-ex-chip" data-n2s-example="Aspirin">Aspirin</button>
+            <button type="button" class="n2s-ex-chip" data-n2s-example="Caffeine">Caffeine</button>
+            <button type="button" class="n2s-ex-chip" data-n2s-example="Glucose">Glucose</button>
+            <button type="button" class="n2s-ex-chip" data-n2s-example="Benzene">Benzene</button>
+            <button type="button" class="n2s-ex-chip" data-n2s-example="Paracetamol">Paracetamol</button>
+            <button type="button" class="n2s-ex-chip" data-n2s-example="2-methylpropanoic acid">2-methylpropanoic acid</button>
+            <button type="button" class="n2s-ex-chip" data-n2s-example="2,4,6-trinitrotoluene">2,4,6-trinitrotoluene</button>
+            <button type="button" class="n2s-ex-chip" data-n2s-example="64-17-5">64-17-5 (Ethanol CAS)</button>
+          </div>
+          <span class="n2s-helper-txt">Supports IUPAC names, common names, CAS numbers and chemical identifiers.</span>
+        </div>
+      </div>
+
+      <!-- Batch Conversion Input -->
+      <div id="n2sBatchBox" class="n2s-batch-area" hidden>
+        <label for="n2sBatchInput" style="font-size:13px;font-weight:700">Paste chemical names, CAS numbers, or SMILES (one per line, up to 25):</label>
+        <textarea id="n2sBatchInput" class="oc-textarea" rows="5" placeholder="Aspirin&#10;Caffeine&#10;2-methylpropanoic acid&#10;64-17-5&#10;c1ccccc1">Aspirin
+Caffeine
+2-methylpropanoic acid
+64-17-5
+CCO</textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="n2sBatchRunBtn" class="oc-btn oc-btn-primary">Convert Batch</button>
+          <button type="button" id="n2sBatchExportSdfBtn" class="oc-btn oc-btn-teal" disabled>Export Successful as SDF</button>
+        </div>
+
+        <div id="n2sBatchResultsWrap" class="n2s-batch-table-wrap" hidden>
+          <table class="n2s-batch-table">
+            <thead><tr><th>Original Input</th><th>Status / Source</th><th>2D Preview</th><th>Resolved Compound</th><th>Actions</th></tr></thead>
+            <tbody id="n2sBatchTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback / Ambiguity / Error Alert -->
+    <div id="n2sFeedbackBox" class="n2s-state-box" role="status" aria-live="polite" hidden></div>
+
+    <!-- Multi-Candidate Selector (Shown when a common name matches multiple records) -->
+    <section id="n2sCandidatesSection" class="n2s-panel" aria-label="Select matching compound" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <strong style="font-size:16px">Select the intended compound</strong>
+        <span class="oc-pill">PubChem Candidates</span>
+      </div>
+      <div id="n2sCandidatesGrid" class="n2s-cand-grid"></div>
+    </section>
+
+    <!-- ==================== 2. VALIDATED 2D/3D RESULT WORKSPACE ==================== -->
+    <section id="n2sResultSection" class="n2s-result-grid" aria-label="Generated molecular structure" hidden>
+      <!-- Main 2D / 3D Molecular Canvas Card -->
+      <div id="n2sViewerCard" class="n2s-viewer-card">
+        <div class="n2s-viewer-bar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <strong id="n2sResTitle" style="font-family:var(--oc-font-head);font-size:16px">Structure</strong>
+            <span id="n2sResSourcePill" class="oc-pill">Source</span>
+          </div>
+
+          <div class="n2s-mode-switch" role="tablist" aria-label="2D or 3D structure view">
+            <button type="button" class="n2s-seg-btn is-active" data-view-dim="2d">2D Structure</button>
+            <button type="button" class="n2s-seg-btn" data-view-dim="3d">3D Structure</button>
+          </div>
+        </div>
+
+        <!-- Contextual Canvas Controls -->
+        <div class="n2s-viewer-bar" style="background:var(--oc-white);padding:8px 16px">
+          <div id="n2s2dControls" class="n2s-bar-group">
+            <button type="button" id="n2sZoomOut" class="oc-btn oc-btn-sm" aria-label="Zoom out">−</button>
+            <button type="button" id="n2sZoomIn" class="oc-btn oc-btn-sm" aria-label="Zoom in">+</button>
+            <button type="button" id="n2sReset2d" class="oc-btn oc-btn-sm">Reset View</button>
+            <button type="button" id="n2sToggleLabels" class="oc-btn oc-btn-sm">Atom Labels</button>
+            <button type="button" id="n2sToggleBg" class="oc-btn oc-btn-sm">BG: White</button>
+          </div>
+
+          <div id="n2s3dControls" class="n2s-bar-group" hidden>
+            <select id="n2s3dStyleSel" class="oc-select" style="width:auto;height:30px;padding:0 8px;font-size:12px" aria-label="3D molecular style">
+              <option value="ball-stick">Ball &amp; Stick</option>
+              <option value="space-fill">Space-Filling (CPK)</option>
+            </select>
+            <label style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="n2s3dBondsChk" checked /> Bonds</label>
+            <button type="button" id="n2s3dZoomOut" class="oc-btn oc-btn-sm" aria-label="Zoom out 3D">−</button>
+            <button type="button" id="n2s3dZoomIn" class="oc-btn oc-btn-sm" aria-label="Zoom in 3D">+</button>
+            <button type="button" id="n2s3dReset" class="oc-btn oc-btn-sm">Reset Camera</button>
+          </div>
+
+          <button type="button" id="n2sFullscreenBtn" class="oc-btn oc-btn-sm n2s-hide-mob">Fullscreen</button>
+        </div>
+
+        <!-- Stage Container -->
+        <div class="n2s-stage-wrap">
+          <div id="n2s2dStage" class="n2s-2d-stage" role="img" aria-label="Interactive 2D chemical structure diagram"></div>
+
+          <div id="n2s3dStage" class="n2s-3d-stage" hidden>
+            <canvas id="n2s3dCanvas" class="n2s-3d-canvas" role="img" aria-label="Interactive 3D molecular model"></canvas>
+            <div class="n2s-3d-disclaimer">
+              <span id="n2s3dMeta">Generated 3D conformer model</span>
+              <span>Drag to rotate · Shift+drag to pan · Scroll to zoom</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Actions Footer -->
+        <div class="n2s-viewer-actions">
+          <div class="n2s-bar-group">
+            <button type="button" id="n2sEditStructBtn" class="oc-btn oc-btn-primary">Edit Structure in Molecular Editor →</button>
+            <button type="button" id="n2sGen3dBtn" class="oc-btn oc-btn-teal">Generate 3D</button>
+          </div>
+
+          <div class="n2s-bar-group">
+            <button type="button" id="n2sCopySmilesBtn" class="oc-btn oc-btn-sm">Copy SMILES</button>
+            <button type="button" id="n2sCopyInchiBtn" class="oc-btn oc-btn-sm">Copy InChI</button>
+
+            <div class="n2s-export-wrap">
+              <button type="button" id="n2sExportToggleBtn" class="oc-btn oc-btn-dark oc-btn-sm">Export Structure ▾</button>
+              <div id="n2sExportMenu" class="n2s-export-menu" hidden>
+                <button type="button" class="n2s-export-item" data-export-fmt="png"><strong>PNG Image</strong><span>.png</span></button>
+                <button type="button" class="n2s-export-item" data-export-fmt="svg"><strong>SVG Vector</strong><span>.svg</span></button>
+                <button type="button" class="n2s-export-item" data-export-fmt="mol"><strong>MOL V2000</strong><span>.mol</span></button>
+                <button type="button" class="n2s-export-item" data-export-fmt="sdf"><strong>SDF Data File</strong><span>.sdf</span></button>
+                <button type="button" class="n2s-export-item" data-export-fmt="smiles"><strong>SMILES</strong><span>.smi</span></button>
+                <button type="button" class="n2s-export-item" id="n2sExpInchiBtn" data-export-fmt="inchi"><strong>InChI</strong><span>.inchi</span></button>
+                <button type="button" class="n2s-export-item" data-export-fmt="cml"><strong>CML XML</strong><span>.cml</span></button>
+                <button type="button" class="n2s-export-item" data-export-fmt="cdxml"><strong>ChemDraw XML</strong><span>.cdxml</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Chemical Information Panel -->
+      <aside aria-label="Chemical properties and identifiers">
+        <details class="n2s-info-card" open>
+          <summary class="n2s-info-summary">
+            <span>Chemical Information</span>
+            <span style="font-size:12px;color:var(--oc-muted)">▾</span>
+          </summary>
+          <div id="n2sInfoBody" class="n2s-info-body"></div>
+        </details>
+      </aside>
+    </section>
+
+    <!-- Explicit Privacy & External Service Transparency Notice -->
+    <div class="n2s-privacy-strip">
+      <span><strong>Privacy &amp; Data Attribution:</strong> SMILES parsing, validation, 2D/3D rendering and exports run locally in your browser. Name, CAS and InChIKey lookups query <a href="https://www.ebi.ac.uk/opsin/" target="_blank" rel="noopener noreferrer" style="color:var(--oc-accent)">EBI OPSIN</a> and <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer" style="color:var(--oc-accent)">NCBI PubChem</a>. Search history is never stored without consent.</span>
+    </div>
+
+    <!-- ==================== 3. CONCISE FAQ & INTERNAL LINKS ==================== -->
+    <section class="n2s-panel" aria-labelledby="n2sFaqH2">
+      <h2 id="n2sFaqH2" style="margin:0;font-family:var(--oc-font-head);font-size:22px;font-weight:800;letter-spacing:-0.02em">Frequently Asked Questions</h2>
+      <div class="n2s-faq-list">
+          <details class="n2s-faq-item" open>
+            <summary><span>1. Which chemical names and identifiers are supported?</span><span aria-hidden="true">+</span></summary>
+            <p>Name to Structure accepts systematic IUPAC names (e.g., 2-methylpropanoic acid, 2,4,6-trinitrotoluene), common chemical names and synonyms (e.g., Aspirin, Caffeine, Paracetamol, Glucose), verified CAS Registry Numbers (e.g., 64-17-5), SMILES strings, InChI, InChIKey, and PubChem CIDs.</p>
+          </details>
+          <details class="n2s-faq-item">
+            <summary><span>2. How does Open Chem convert a name into a molecular structure?</span><span aria-hidden="true">+</span></summary>
+            <p>An input detector classifies your query first. Systematic IUPAC names are parsed via the official EBI OPSIN nomenclature parser, common names, synonyms, CAS numbers, InChI and InChIKey are resolved through NCBI PubChem PUG REST, and SMILES strings are parsed directly in your browser using OpenChemLib and Open Chem’s chemistry graph validator.</p>
+          </details>
+          <details class="n2s-faq-item">
+            <summary><span>3. Can I edit the generated chemical structure?</span><span aria-hidden="true">+</span></summary>
+            <p>Yes. Click Edit Structure to transfer the actual validated molecular graph—preserving atom connectivity, bond orders, formal charges, isotopes and stereochemistry—directly into the Open Chem Molecular Editor.</p>
+          </details>
+          <details class="n2s-faq-item">
+            <summary><span>4. Is the 3D molecular view an experimental crystal structure?</span><span aria-hidden="true">+</span></summary>
+            <p>No. When a PubChem CID is available, Open Chem requests PubChem’s MMFF94-computed 3D conformer; otherwise it builds an approximate local 3D model from the validated 2D graph. Generated 3D conformers are educational models and not experimental X-ray or lowest-energy proof.</p>
+          </details>
+          <details class="n2s-faq-item">
+            <summary><span>5. How is my privacy handled when converting chemical names?</span><span aria-hidden="true">+</span></summary>
+            <p>SMILES parsing, structure validation, 2D/3D rendering, editing and file exports happen locally in your browser. Resolving IUPAC names, common names, CAS numbers or InChIKeys sends only the chemical query string to EBI OPSIN and/or NCBI PubChem—never unrelated workspace data or unconsented query history.</p>
+          </details>
+          <details class="n2s-faq-item">
+            <summary><span>6. Which file formats can I export?</span><span aria-hidden="true">+</span></summary>
+            <p>You can export validated structures as PNG, SVG, MOL (V2000), SDF (single or multi-compound batch), SMILES (.smi), verified InChI (.inchi), CML XML (.cml), and CDXML (.cdxml).</p>
+          </details>
+      </div>
+
+      <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--oc-border);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <a href="/open-chem/editor" class="oc-btn oc-btn-sm">Molecular Editor</a>
+          <a href="/open-chem/workspace" class="oc-btn oc-btn-sm">Open Chem Workspace</a>
+          <a href="/open-physics" class="oc-btn oc-btn-sm">OpenPhysics</a>
+          <a href="/" class="oc-btn oc-btn-sm">Open Sign Home</a>
+        </div>
+        <span style="font-size:12px;color:var(--oc-muted)">&copy; 2026 Open Chem by Open Sign</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Bottom Action Bar (<= 767px) -->
+  <div id="n2sMobActions" class="n2s-mob-actions" hidden>
+    <button type="button" id="n2sMobEditBtn" class="oc-btn oc-btn-primary">Edit Structure</button>
+    <button type="button" id="n2sMobCopyBtn" class="oc-btn">Copy SMILES</button>
+    <button type="button" id="n2sMobExportBtn" class="oc-btn oc-btn-dark">Export PNG</button>
+  </div>
+
+  <!-- Validation Suite Dialog -->
+  <dialog id="n2sTestsDialog" class="oc-dialog" aria-labelledby="n2sTestsTitle">
+    <div class="oc-dlg-head">
+      <h2 id="n2sTestsTitle">Name to Structure — Chemistry Validation Suite</h2>
+      <button type="button" id="n2sTestsCloseBtn" class="oc-btn oc-btn-sm">&times;</button>
+    </div>
+    <div id="n2sTestsBody"></div>
+  </dialog>
+
+  <div id="n2sToast" class="oc-toast" role="status" aria-live="polite"></div>
+
+  <!-- Reuse Open Chem's Existing Chemistry Graph, Analysis, Formats & Storage Engine -->
+  <script defer src="/open-chem/chemistry/elements.js" onerror="this.src='../chemistry/elements.js'"></script>
+  <script defer src="/open-chem/chemistry/molGraph.js" onerror="this.src='../chemistry/molGraph.js'"></script>
+  <script defer src="/open-chem/chemistry/analysis.js" onerror="this.src='../chemistry/analysis.js'"></script>
+  <script defer src="/open-chem/chemistry/formats.js" onerror="this.src='../chemistry/formats.js'"></script>
+  <script defer src="/open-chem/storage/chemStorage.js" onerror="this.src='../storage/chemStorage.js'"></script>
+
+  <!-- Modular Name to Structure Services -->
+  <script defer src="/open-chem/name-to-structure/services/inputDetection.js" onerror="this.src='./services/inputDetection.js'"></script>
+  <script defer src="/open-chem/name-to-structure/services/opsinService.js" onerror="this.src='./services/opsinService.js'"></script>
+  <script defer src="/open-chem/name-to-structure/services/pubchemService.js" onerror="this.src='./services/pubchemService.js'"></script>
+  <script defer src="/open-chem/name-to-structure/services/structureParser.js" onerror="this.src='./services/structureParser.js'"></script>
+  <script defer src="/open-chem/name-to-structure/services/structureValidator.js" onerror="this.src='./services/structureValidator.js'"></script>
+  <script defer src="/open-chem/name-to-structure/services/nameResolver.js" onerror="this.src='./services/nameResolver.js'"></script>
+  <script defer src="/open-chem/name-to-structure/services/structureRenderer2D.js" onerror="this.src='./services/structureRenderer2D.js'"></script>
+  <script defer src="/open-chem/name-to-structure/services/structureRenderer3D.js" onerror="this.src='./services/structureRenderer3D.js'"></script>
+  <script defer src="/open-chem/name-to-structure/services/structureExporter.js" onerror="this.src='./services/structureExporter.js'"></script>
+  <script defer src="/open-chem/name-to-structure/services/n2sTests.js" onerror="this.src='./services/n2sTests.js'"></script>
+  <script defer src="/open-chem/name-to-structure/services/nameToStructureApp.js" onerror="this.src='./services/nameToStructureApp.js'"></script>
+</body>
+</html>
