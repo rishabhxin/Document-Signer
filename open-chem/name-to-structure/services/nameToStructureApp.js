@@ -98,7 +98,10 @@
       const res = await N2S.NameResolver.resolve(query, { forceType, allowMultiCandidate: true });
       handleResolutionOutcome(res);
     } catch (err) {
-      showFeedback(`<div><strong>Service unavailable</strong><p>The chemical resolution service is temporarily unavailable. Try again.</p></div><button type="button" class="oc-btn oc-btn-sm oc-btn-primary" id="n2sRetryBtn">Retry</button>`, 'error');
+      const msg = err?.message && !/fetch/i.test(err.message)
+        ? `Could not process this structure (${esc(err.message)}).`
+        : 'The chemical resolution service is temporarily unavailable. Try again.';
+      showFeedback(`<div><strong>Structure generation error</strong><p>${msg}</p></div><button type="button" class="oc-btn oc-btn-sm oc-btn-primary" id="n2sRetryBtn">Retry</button>`, 'error');
       $('n2sRetryBtn')?.addEventListener('click', () => runConversion(query, { forceType }));
     } finally {
       state.isBusy = false;

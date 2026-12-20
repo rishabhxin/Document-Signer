@@ -35,7 +35,26 @@
   <link rel="stylesheet" href="/open-chem/name-to-structure/styles/name-to-structure.css" onerror="this.href='./styles/name-to-structure.css'" />
 
   <!-- OpenChemLib (BSD-3-Clause) for chemistry-grade SMILES parsing, 2D coordinate generation & stereochemistry -->
-  <script defer src="https://cdn.jsdelivr.net/npm/openchemlib@9.6.0/dist/openchemlib.min.js"></script>
+  <script type="module">
+    import('https://cdn.jsdelivr.net/npm/openchemlib@9.26.0/+esm')
+      .then((m) => { window.OCL = m.default || m; })
+      .catch(() => {});
+  </script>
+
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "znbq9f19tl");
+</script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWPQ9PMD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 
   <script type="application/ld+json">
 {
@@ -144,7 +163,6 @@
   <header class="oc-nav-sticky">
     <div class="oc-nav-pill">
       <a class="oc-brand" href="/open-chem" aria-label="Open Chem by Open Sign home">
-        <span class="oc-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 19 7 19 15 12 19 5 15 5 7 12 3"/><circle cx="12" cy="11" r="2.5"/></svg></span>
         <span class="oc-wordmark">OpenChem<span class="oc-wordmark-dot">.</span></span>
         <span class="oc-by-wrap">
           <span>by</span>
@@ -188,7 +206,6 @@
     <section class="n2s-panel" aria-labelledby="n2sHeroH1">
       <div class="n2s-head">
         <div>
-          <span class="oc-pill">OPEN CHEM · CHEMINFORMATICS</span>
           <h1 id="n2sHeroH1">Name to Structure</h1>
           <p>Turn chemical names into molecular structures.</p>
         </div>
@@ -221,21 +238,6 @@
             </div>
           </div>
           <button type="button" id="n2sGenerateBtn" class="oc-btn oc-btn-primary oc-btn-lg">Generate Structure</button>
-        </div>
-
-        <div class="n2s-input-meta">
-          <div class="n2s-examples" aria-label="Example chemical inputs">
-            <span class="n2s-ex-lbl">Try:</span>
-            <button type="button" class="n2s-ex-chip" data-n2s-example="Aspirin">Aspirin</button>
-            <button type="button" class="n2s-ex-chip" data-n2s-example="Caffeine">Caffeine</button>
-            <button type="button" class="n2s-ex-chip" data-n2s-example="Glucose">Glucose</button>
-            <button type="button" class="n2s-ex-chip" data-n2s-example="Benzene">Benzene</button>
-            <button type="button" class="n2s-ex-chip" data-n2s-example="Paracetamol">Paracetamol</button>
-            <button type="button" class="n2s-ex-chip" data-n2s-example="2-methylpropanoic acid">2-methylpropanoic acid</button>
-            <button type="button" class="n2s-ex-chip" data-n2s-example="2,4,6-trinitrotoluene">2,4,6-trinitrotoluene</button>
-            <button type="button" class="n2s-ex-chip" data-n2s-example="64-17-5">64-17-5 (Ethanol CAS)</button>
-          </div>
-          <span class="n2s-helper-txt">Supports IUPAC names, common names, CAS numbers and chemical identifiers.</span>
         </div>
       </div>
 
@@ -385,7 +387,7 @@ CCO</textarea>
           </details>
           <details class="n2s-faq-item">
             <summary><span>3. Can I edit the generated chemical structure?</span><span aria-hidden="true">+</span></summary>
-            <p>Yes. Click Edit Structure to transfer the actual validated molecular graph—preserving atom connectivity, bond orders, formal charges, isotopes and stereochemistry—directly into the Open Chem Molecular Editor.</p>
+            <p>Yes. Click Edit Structure to transfer the actual validated molecular graph, preserving atom connectivity, bond orders, formal charges, isotopes and stereochemistry, directly into the Open Chem Molecular Editor.</p>
           </details>
           <details class="n2s-faq-item">
             <summary><span>4. Is the 3D molecular view an experimental crystal structure?</span><span aria-hidden="true">+</span></summary>
@@ -393,7 +395,7 @@ CCO</textarea>
           </details>
           <details class="n2s-faq-item">
             <summary><span>5. How is my privacy handled when converting chemical names?</span><span aria-hidden="true">+</span></summary>
-            <p>SMILES parsing, structure validation, 2D/3D rendering, editing and file exports happen locally in your browser. Resolving IUPAC names, common names, CAS numbers or InChIKeys sends only the chemical query string to EBI OPSIN and/or NCBI PubChem—never unrelated workspace data or unconsented query history.</p>
+            <p>SMILES parsing, structure validation, 2D/3D rendering, editing and file exports happen locally in your browser. Resolving IUPAC names, common names, CAS numbers or InChIKeys sends only the chemical query string to EBI OPSIN and/or NCBI PubChem, never unrelated workspace data or unconsented query history.</p>
           </details>
           <details class="n2s-faq-item">
             <summary><span>6. Which file formats can I export?</span><span aria-hidden="true">+</span></summary>
@@ -423,7 +425,7 @@ CCO</textarea>
   <!-- Validation Suite Dialog -->
   <dialog id="n2sTestsDialog" class="oc-dialog" aria-labelledby="n2sTestsTitle">
     <div class="oc-dlg-head">
-      <h2 id="n2sTestsTitle">Name to Structure — Chemistry Validation Suite</h2>
+      <h2 id="n2sTestsTitle">Name to Structure: Chemistry Validation Suite</h2>
       <button type="button" id="n2sTestsCloseBtn" class="oc-btn oc-btn-sm">&times;</button>
     </div>
     <div id="n2sTestsBody"></div>

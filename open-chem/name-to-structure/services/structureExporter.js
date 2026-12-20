@@ -81,7 +81,7 @@
 
     if (format === 'png') {
       const svg = N2S.Renderer2D.buildSvgString(record.scene, { showAllLabels, bgMode, width: 1200, height: 800 });
-      const dataUrl = await OC.Formats.svgToPngDataUrl(svg, 1200, 800);
+      const dataUrl = await OC.Formats.svgToPngDataUrl(svg, { width: 1200, height: 800, scale: 1, transparent: bgMode === 'transparent', bgColor: '#FFFFFF' });
       const bin = atob(dataUrl.split(',')[1]);
       const arr = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);

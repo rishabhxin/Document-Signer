@@ -90,9 +90,9 @@
       warnings.push(`Disconnected structure with ${components.length} separate fragments (e.g., salt or counterion).`);
     }
 
-    const rings = OC.MolGraph.perceiveRings(scene);
+    const ringInfo = OC.MolGraph.perceiveRings(scene.atoms, scene.bonds);
     const analysis = OC.Analysis.analyzeMolecule(scene.atoms, scene.bonds);
-    const stereoInfo = OC.MolGraph.analyzeStereochemistry ? OC.MolGraph.analyzeStereochemistry(scene) : null;
+    const stereoInfo = OC.MolGraph.analyzeStereochemistry ? OC.MolGraph.analyzeStereochemistry(scene.atoms, scene.bonds) : null;
 
     return {
       valid: errors.length === 0,
@@ -103,10 +103,10 @@
         atomCount: scene.atoms.length,
         heavyAtoms: scene.atoms.length - explicitH,
         bondCount: (scene.bonds || []).length,
-        ringCount: rings.length,
+        ringCount: Number(ringInfo?.ringCount) || 0,
         components: components.length,
         stereoBonds,
-        chiralCenters: stereoInfo?.chiralCenters?.length || 0,
+        chiralCenters: stereoInfo?.tetrahedralCenters?.length || 0,
         aromaticBonds,
         chargedAtoms,
         isotopeAtoms,
