@@ -197,14 +197,6 @@
     {
       "source": "/open-physics/saved",
       "destination": "/open-physics/index.html"
-    },
-    {
-      "source": "/tools/image-background-remover",
-      "destination": "/tools/image-background-remover/index.html"
-    },
-    {
-      "source": "/tools/image-background-remover/",
-      "destination": "/tools/image-background-remover/index.html"
     }
   ],
   "headers": [
