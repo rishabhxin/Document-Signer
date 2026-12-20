@@ -112,7 +112,7 @@
     { label: 'WordPress to HTML Converter', desc: 'Convert WordPress XML, themes, backups & SQL into static HTML/CSS/JS.', path: 'tools/wordpress-to-html/index.html', category: 'Developer & Utility', tone: 'dev', icon: 'code', keywords: 'wordpress wp to html static converter' },
     { label: 'JSON & XML Formatter', desc: 'Beautify, minify, validate and convert JSON & XML payloads.', path: 'tools/json-xml-formatter/index.html', category: 'Developer & Utility', tone: 'dev', icon: 'code', keywords: 'json xml format validate' },
     { label: 'QR Code Generator', desc: 'Generate crisp custom QR codes for links, Wi-Fi & vCards.', path: 'tools/qr-code-generator/index.html', category: 'Developer & Utility', tone: 'dev', icon: 'qr-code', keywords: 'qr code png svg' },
-    { label: 'Image Background Remover', desc: 'Remove image backgrounds locally, refine cutouts and export PNG, WebP or JPG.', path: '/tools/image-background-remover', category: 'Developer & Utility', tone: 'dev', icon: 'image', keywords: 'background remover transparent png cutout bg remove ai image' },
+    { label: 'Image Background Remover', desc: 'Remove image backgrounds locally in your browser & export transparent PNG.', path: '/tools/image-background-remover/', category: 'Developer & Utility', tone: 'dev', icon: 'image', keywords: 'background remover transparent png cutout bg remove ai image' },
     { label: 'AI & Metadata Remover', desc: 'Strip EXIF, C2PA, and hidden metadata from images & PDFs locally.', path: 'tools/ai-metadata-remover/index.html', category: 'Developer & Utility', tone: 'dev', icon: 'shield', keywords: 'strip exif metadata privacy' },
 
     // Resources & Articles
