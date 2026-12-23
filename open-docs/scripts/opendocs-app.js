@@ -4,9 +4,9 @@
   const $ = (id) => document.getElementById(id);
 
   const wsState = {
-    tab: 'recent', // recent | my-documents | shared | starred | templates | trash | settings | folder
+    tab: 'recent', // recent | my-documents | shared | starred | templates | archive | trash | settings | folder
     activeFolder: null,
-    viewMode: 'grid', // grid | list
+    viewMode: 'list', // list (Mintday rows default) | grid
     query: '',
     activityQuery: '',
     sort: 'modified',
@@ -15,6 +15,7 @@
     activeTag: null,
     selectedIds: new Set(),
     docs: [],
+    lastFocusedEl: null,
   };
 
   let toastTimer = null;
@@ -67,6 +68,118 @@
     return parts.map((p) => p[0]).join('').toUpperCase().slice(0, 2) || 'OD';
   }
 
+  /* ---------- Layered SVG Helpers (File Tiles, Empty Folder & Template Miniatures) ---------- */
+  function renderFileTileSvg(tone) {
+    const fillMap = {
+      green: { back: '#BEE69D', accent: '#123F35', fold: '#E5F3D7' },
+      blue: { back: '#C4E2FE', accent: '#1958B0', fold: '#E8F3FE' },
+      peach: { back: '#FFCEAF', accent: '#B8542C', fold: '#FFF0E6' },
+    };
+    const c = fillMap[tone] || fillMap.green;
+    return `<svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <path d="M7 3h9l6 6v14a2.5 2.5 0 0 1-2.5 2.5h-12A2.5 2.5 0 0 1 5 23V5.5A2.5 2.5 0 0 1 7.5 3Z" fill="#FFFFFF" stroke="${c.accent}" stroke-opacity="0.22" stroke-width="1.2"/>
+      <path d="M16 3v4.5A1.5 1.5 0 0 0 17.5 9H22L16 3Z" fill="${c.fold}"/>
+      <rect x="8.5" y="11" width="7.5" height="2.2" rx="1.1" fill="${c.accent}"/>
+      <rect x="8.5" y="15.2" width="10.5" height="1.8" rx="0.9" fill="${c.back}"/>
+      <rect x="8.5" y="18.8" width="8.2" height="1.8" rx="0.9" fill="${c.back}"/>
+    </svg>`;
+  }
+
+  function renderEmptyFolderSvg() {
+    return `<svg viewBox="0 0 96 76" width="82" height="64" fill="none" aria-hidden="true">
+      <ellipse cx="48" cy="70" rx="34" ry="5" fill="#123F35" fill-opacity="0.1"/>
+      <path d="M14 20a8 8 0 0 1 8-8h16a6 6 0 0 1 5 2.5L47 20h27a8 8 0 0 1 8 8v32a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V20Z" fill="#123F35"/>
+      <rect x="26" y="16" width="44" height="34" rx="7" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="1.5"/>
+      <rect x="33" y="24" width="22" height="3.5" rx="1.7" fill="#123F35"/>
+      <rect x="33" y="31" width="28" height="3" rx="1.5" fill="#D5DFD9"/>
+      <path d="M10 36a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8l-5 24a10 10 0 0 1-10 8H25a10 10 0 0 1-10-8l-5-24Z" fill="#BEE69D"/>
+    </svg>`;
+  }
+
+  function renderTemplateMiniature(t) {
+    const id = String(t.id || '').toLowerCase();
+    const cat = String(t.category || '');
+    const titleLow = String(t.title || '').toLowerCase();
+
+    if (id.includes('meeting-minutes') || titleLow.includes('meeting notes')) {
+      return `<div class="od-tpl-mini-sheet">
+        <div class="od-tpl-mini-head"><span class="od-tpl-mini-title">Meeting Notes</span><span class="od-tpl-mini-badge is-blue">Decisions</span></div>
+        <span class="od-tpl-mini-line is-strong" style="width:52%"></span>
+        <span class="od-tpl-mini-line" style="width:88%"></span>
+        <div class="od-tpl-mini-table">
+          <span class="is-th"></span><span class="is-th"></span><span class="is-th"></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+      </div>`;
+    }
+
+    if (id.includes('business-proposal') || titleLow.includes('business proposal')) {
+      return `<div class="od-tpl-mini-sheet">
+        <div class="od-tpl-mini-head"><span class="od-tpl-mini-title">Executive Summary</span><span class="od-tpl-mini-badge">Proposal</span></div>
+        <span class="od-tpl-mini-line" style="width:94%"></span>
+        <span class="od-tpl-mini-line" style="width:76%"></span>
+        <span class="od-tpl-mini-line is-strong" style="width:38%;margin-top:3px"></span>
+        <div class="od-tpl-mini-timeline"><i></i><i></i><i></i></div>
+        <span class="od-tpl-mini-line" style="width:82%"></span>
+      </div>`;
+    }
+
+    if (cat === 'Legal' || titleLow.includes('agreement') || titleLow.includes('nda')) {
+      return `<div class="od-tpl-mini-sheet">
+        <div class="od-tpl-mini-head"><span class="od-tpl-mini-title">${esc(t.title)}</span><span class="od-tpl-mini-badge is-peach">Clauses</span></div>
+        <span class="od-tpl-mini-line is-strong" style="width:44%"></span>
+        <span class="od-tpl-mini-line" style="width:95%"></span>
+        <span class="od-tpl-mini-line" style="width:90%"></span>
+        <span class="od-tpl-mini-line is-strong" style="width:36%;margin-top:2px"></span>
+        <div style="display:flex;justify-content:space-between;margin-top:auto;padding-top:4px;border-top:1px dashed #d5dfd9">
+          <span class="od-tpl-mini-line" style="width:38%"></span>
+          <span class="od-tpl-mini-line is-accent" style="width:32%"></span>
+        </div>
+      </div>`;
+    }
+
+    if (cat === 'HR' || titleLow.includes('letter')) {
+      return `<div class="od-tpl-mini-sheet">
+        <div class="od-tpl-mini-head"><span class="od-tpl-mini-title">${esc(t.title)}</span><span class="od-tpl-mini-badge">HR</span></div>
+        <span class="od-tpl-mini-line" style="width:34%"></span>
+        <span class="od-tpl-mini-line" style="width:92%;margin-top:2px"></span>
+        <span class="od-tpl-mini-line" style="width:88%"></span>
+        <span class="od-tpl-mini-line" style="width:70%"></span>
+        <span class="od-tpl-mini-line is-strong" style="width:28%;margin-top:auto"></span>
+      </div>`;
+    }
+
+    if (id.includes('resume') || id.includes('planner') || cat === 'Education') {
+      return `<div class="od-tpl-mini-sheet">
+        <div class="od-tpl-mini-head"><span class="od-tpl-mini-title">${esc(t.title)}</span><span class="od-tpl-mini-badge is-blue">${esc(cat)}</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;flex:1;margin-top:2px">
+          <div style="background:#f6f7f4;border-radius:6px;padding:5px;display:flex;flex-direction:column;gap:4px">
+            <span class="od-tpl-mini-line is-strong" style="width:76%"></span>
+            <span class="od-tpl-mini-line" style="width:90%"></span>
+            <span class="od-tpl-mini-line is-accent" style="width:66%"></span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;padding-top:2px">
+            <span class="od-tpl-mini-line is-strong" style="width:62%"></span>
+            <span class="od-tpl-mini-line" style="width:96%"></span>
+            <span class="od-tpl-mini-line" style="width:84%"></span>
+            <span class="od-tpl-mini-line" style="width:74%"></span>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    return `<div class="od-tpl-mini-sheet">
+      <div class="od-tpl-mini-head"><span class="od-tpl-mini-title">${esc(t.title)}</span><span class="od-tpl-mini-badge">${esc(cat)}</span></div>
+      <span class="od-tpl-mini-line" style="width:94%"></span>
+      <span class="od-tpl-mini-line" style="width:82%"></span>
+      <div class="od-tpl-mini-table">
+        <span class="is-th"></span><span class="is-th"></span><span class="is-th"></span>
+        <span></span><span></span><span></span>
+      </div>
+    </div>`;
+  }
+
   /* ---------- Client-Side SPA Router ---------- */
   function parseRoute(pathname, search) {
     const clean = String(pathname || '/open-docs').replace(/\/+$/, '') || '/open-docs';
@@ -117,7 +230,6 @@
       lp.classList.add('od-hidden');
       ws.classList.add('od-hidden');
       ed.classList.remove('od-hidden');
-      // Keep side panels collapsed by default so the document sheet stays focused
       $('odEdBody')?.classList.add('no-side');
       let doc = await root.OpenDocsStorage.getDocument(route.docId, route.shareToken);
       if (doc?.accessDenied) {
@@ -152,12 +264,12 @@
     }
   }
 
-  /* ---------- Render Sidebar Folders & Real Recent Activity Panel ---------- */
+  /* ---------- Sidebar Folders & Real Activity Panel ---------- */
   function renderSidebarFolders() {
     const box = $('odWsFoldersList');
     if (!box) return;
     const folders = root.OpenDocsStorage.getFolders();
-    const recentDocs = wsState.docs.filter((d) => !d.trashed).slice(0, 3);
+    const recentDocs = wsState.docs.filter((d) => !d.trashed && !d.archived).slice(0, 3);
 
     let html = folders.map((f) => `
       <button type="button" class="od-ws-nav-btn${wsState.tab === 'folder' && wsState.activeFolder === f ? ' is-active' : ''}" data-open-folder="${esc(f)}">
@@ -197,7 +309,6 @@
     const list = $('odActivityList');
     if (!list) return;
 
-    // Build genuine activity stream strictly from real user documents, comments & sharing
     const events = [];
     for (const d of wsState.docs) {
       if (d.trashed) continue;
@@ -227,7 +338,7 @@
       : events;
 
     if (!filtered.length) {
-      list.innerHTML = `<div style="padding:20px 12px;text-align:center;font-size:12.5px;color:var(--od-muted);border:1px dashed var(--od-border);border-radius:12px">No recent activity yet. Create or edit a document to see updates here.</div>`;
+      list.innerHTML = `<div style="padding:20px 12px;text-align:center;font-size:13px;color:var(--od-muted);border:1px dashed var(--od-border);border-radius:16px">No recent activity yet. Create or edit a document to see updates here.</div>`;
       return;
     }
 
@@ -252,9 +363,142 @@
     });
   }
 
+  /* ---------- Overflow Menu Helpers ---------- */
+  function closeAllOverflowMenus(restoreFocus = false) {
+    document.querySelectorAll('.od-overflow-menu').forEach((m) => { m.hidden = true; });
+    document.querySelectorAll('.od-overflow-btn[aria-expanded="true"]').forEach((b) => {
+      b.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) b.focus();
+    });
+  }
+
+  /* ---------- Templates View (Preserves Search Input Focus While Filtering!) ---------- */
+  async function renderTemplatesGallery(mainArea) {
+    const customTpls = await root.OpenDocsStorage.listCustomTemplates();
+    const allTpls = [...customTpls, ...root.OpenDocsTemplates.TEMPLATES];
+    const totalCount = allTpls.length;
+
+    // Update dynamic count on quick card too
+    if ($('odQuickTplCount')) $('odQuickTplCount').textContent = `${totalCount} layouts ready`;
+
+    // Build shell once if not already mounted so typing in #odTplSearchInp NEVER loses focus!
+    if (!$('odTplShell')) {
+      mainArea.innerHTML = `
+        <div id="odTplShell">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px">
+            <div id="odTplCatRow" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+            <input type="search" id="odTplSearchInp" class="od-input" style="max-width:250px;height:38px;border-radius:999px" placeholder="Search ${totalCount} templates..." value="${esc(wsState.tplQuery)}" aria-label="Search templates" />
+          </div>
+          <div id="odTplGridWrap"></div>
+        </div>
+      `;
+      $('odTplSearchInp')?.addEventListener('input', (e) => {
+        wsState.tplQuery = e.target.value;
+        updateTemplatesGrid(allTpls);
+      });
+    } else if ($('odTplSearchInp')) {
+      $('odTplSearchInp').placeholder = `Search ${totalCount} templates...`;
+    }
+
+    const catRow = $('odTplCatRow');
+    if (catRow) {
+      catRow.innerHTML = root.OpenDocsTemplates.CATEGORIES.map((cat) =>
+        `<button type="button" class="od-btn od-btn-sm ${wsState.tplCat === cat ? 'od-btn-primary' : ''}" data-tpl-cat="${esc(cat)}">${esc(cat)}</button>`
+      ).join('');
+      catRow.querySelectorAll('[data-tpl-cat]').forEach((b) => {
+        b.addEventListener('click', () => {
+          wsState.tplCat = b.dataset.tplCat;
+          renderTemplatesGallery(mainArea);
+        });
+      });
+    }
+
+    updateTemplatesGrid(allTpls);
+  }
+
+  function updateTemplatesGrid(allTpls) {
+    const wrap = $('odTplGridWrap');
+    if (!wrap) return;
+    const tq = (wsState.tplQuery || '').trim().toLowerCase();
+    const filtered = allTpls.filter((t) =>
+      (wsState.tplCat === 'All' || t.category === wsState.tplCat) &&
+      (!tq || `${t.title} ${t.category} ${t.desc || ''}`.toLowerCase().includes(tq))
+    );
+
+    if (!filtered.length) {
+      wrap.innerHTML = `
+        <div class="od-empty-state">
+          ${renderEmptyFolderSvg()}
+          <p>No templates match your search.</p>
+          <button type="button" class="od-btn od-btn-primary od-btn-sm" id="odTplClearFiltersBtn">Clear filters</button>
+        </div>
+      `;
+      $('odTplClearFiltersBtn')?.addEventListener('click', () => {
+        wsState.tplCat = 'All';
+        wsState.tplQuery = '';
+        if ($('odTplSearchInp')) { $('odTplSearchInp').value = ''; $('odTplSearchInp').focus(); }
+        renderTemplatesGallery($('odWsContentArea'));
+      });
+      return;
+    }
+
+    wrap.innerHTML = `
+      <div class="od-tpl-grid">
+        ${filtered.map((t) => `
+          <article class="od-tpl-card">
+            <button type="button" class="od-tpl-thumb" data-preview-tpl="${esc(t.id)}" aria-label="Preview ${esc(t.title)} template" style="cursor:pointer;width:100%">
+              ${renderTemplateMiniature(t)}
+            </button>
+            <div class="od-tpl-foot">
+              <div>
+                <span class="od-tpl-cat">${esc(t.category)}${t.custom ? ' · Custom' : ''}</span>
+                <h3>${esc(t.title)}</h3>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="od-btn od-btn-sm" data-preview-tpl="${esc(t.id)}">Preview</button>
+                <button type="button" class="od-btn od-btn-sm od-btn-primary" data-use-tpl="${esc(t.id)}">Use</button>
+              </div>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    `;
+
+    wrap.querySelectorAll('[data-preview-tpl]').forEach((b) => {
+      b.addEventListener('click', () => {
+        wsState.lastFocusedEl = b;
+        const tpl = allTpls.find((t) => t.id === b.dataset.previewTpl);
+        if (!tpl) return;
+        if ($('odTplPrevTitle')) $('odTplPrevTitle').textContent = `${tpl.title} (${tpl.category})`;
+        if ($('odTplPrevBody')) $('odTplPrevBody').innerHTML = root.OpenDocsIO.sanitizeHtml(tpl.html || '<p></p>');
+        const useBtn = $('odTplPrevUseBtn');
+        if (useBtn) {
+          useBtn.onclick = async () => {
+            $('odTplPrevDialog').close();
+            const doc = await root.OpenDocsStorage.createDocument({ title: tpl.title, html: tpl.html, templateId: tpl.id });
+            navigate(`/open-docs/document/${doc.id}`);
+          };
+        }
+        $('odTplPrevDialog')?.showModal();
+      });
+    });
+
+    wrap.querySelectorAll('[data-use-tpl]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const tpl = allTpls.find((t) => t.id === b.dataset.useTpl);
+        if (!tpl) return;
+        const doc = await root.OpenDocsStorage.createDocument({ title: tpl.title, html: tpl.html, templateId: tpl.id });
+        navigate(`/open-docs/document/${doc.id}`);
+      });
+    });
+  }
+
   /* ---------- Render Central Workspace Dashboard ---------- */
   async function renderWorkspace() {
     wsState.docs = await root.OpenDocsStorage.listDocuments();
+    const customTpls = await root.OpenDocsStorage.listCustomTemplates();
+    const totalTemplates = (root.OpenDocsTemplates?.TEMPLATES?.length || 0) + customTpls.length;
+
     updateAccountUI();
     renderSidebarFolders();
     renderActivityPanel();
@@ -263,16 +507,44 @@
       b.classList.toggle('is-active', b.dataset.wsTab === wsState.tab);
     });
 
+    // Greeting inside green Blank Document card + Dynamic template total
     const user = root.OpenDocsStorage.getAuthSession()?.user;
-    const firstName = user?.name ? user.name.split(/\s+/)[0] : 'there';
-    if ($('odWsGreetingTitle')) $('odWsGreetingTitle').textContent = `${getGreetingPrefix()}, ${firstName}.`;
+    const firstName = user?.name ? user.name.split(/\s+/)[0] : '';
+    if ($('odWsGreetingTitle')) {
+      $('odWsGreetingTitle').textContent = firstName ? `${getGreetingPrefix()}, ${firstName}` : getGreetingPrefix();
+    }
+    if ($('odQuickTplCount')) {
+      $('odQuickTplCount').textContent = `${totalTemplates} layouts ready`;
+    }
 
-    const showGreeting = wsState.tab === 'recent';
-    if ($('odWsGreetingWrap')) $('odWsGreetingWrap').hidden = !showGreeting;
-    if ($('odWsQuickGrid')) $('odWsQuickGrid').hidden = !showGreeting;
+    // Read-only Starred & Shared counts using EXACT workspace filter rules; hide strip for empty workspace
+    const sessEmail = user?.email || null;
+    const activeDocs = wsState.docs.filter((d) => !d.trashed && !d.archived);
+    const starredCount = activeDocs.filter((d) => Boolean(d.starred)).length;
+    const sharedCount = activeDocs.filter((d) => Boolean(d.shared || (sessEmail && d.ownerEmail && d.ownerEmail !== sessEmail))).length;
+    if ($('odStatStarred')) $('odStatStarred').textContent = String(starredCount);
+    if ($('odStatShared')) $('odStatShared').textContent = String(sharedCount);
+    if ($('odQuickStatsStrip')) $('odQuickStatsStrip').hidden = activeDocs.length === 0;
+
+    // Show the 3 pastel cards ONLY on Home when search is clear
+    const showQuickCards = wsState.tab === 'recent' && !wsState.query.trim();
+    if ($('odWsQuickGrid')) $('odWsQuickGrid').hidden = !showQuickCards;
+
+    // Sync view mode buttons
+    $('odWsListBtn')?.classList.toggle('is-active', wsState.viewMode === 'list');
+    $('odWsGridBtn')?.classList.toggle('is-active', wsState.viewMode === 'grid');
+
+    // Sync Mobile Bottom Bar active tab state
+    document.querySelectorAll('[data-mob-tab]').forEach((b) => {
+      const mTab = b.dataset.mobTab;
+      const isAct = (mTab === 'recent' && wsState.tab === 'recent') ||
+        (mTab === 'my-documents' && (wsState.tab === 'my-documents' || wsState.tab === 'folder')) ||
+        (mTab === 'templates' && wsState.tab === 'templates');
+      b.classList.toggle('is-active', isAct);
+    });
 
     const headingMap = {
-      recent: 'Recent documents',
+      recent: wsState.query.trim() ? 'Search results' : 'Recent documents',
       'my-documents': 'My Documents',
       shared: 'Shared With Me',
       starred: 'Starred',
@@ -292,99 +564,35 @@
       if (filterBar) filterBar.hidden = true;
       if ($('odBulkBar')) $('odBulkBar').hidden = true;
       if ($('odTagFilterBar')) $('odTagFilterBar').hidden = true;
-      const customTpls = await root.OpenDocsStorage.listCustomTemplates();
-      const allTpls = [...customTpls, ...root.OpenDocsTemplates.TEMPLATES];
-      const tq = (wsState.tplQuery || '').trim().toLowerCase();
-      const filtered = allTpls.filter((t) =>
-        (wsState.tplCat === 'All' || t.category === wsState.tplCat) &&
-        (!tq || `${t.title} ${t.category} ${t.desc || ''}`.toLowerCase().includes(tq))
-      );
-
-      mainArea.innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-          <div style="display:flex;flex-wrap:wrap;gap:6px">
-            ${root.OpenDocsTemplates.CATEGORIES.map((cat) => `<button type="button" class="od-btn od-btn-sm ${wsState.tplCat === cat ? 'od-btn-primary' : ''}" data-tpl-cat="${cat}">${cat}</button>`).join('')}
-          </div>
-          <input type="search" id="odTplSearchInp" class="od-input" style="max-width:240px;height:34px;border-radius:999px" placeholder="Search 28 templates..." value="${esc(wsState.tplQuery)}" />
-        </div>
-        <div class="od-tpl-grid">
-          ${filtered.map((t) => `
-            <article class="od-tpl-card">
-              <div class="od-tpl-thumb" data-preview-tpl="${esc(t.id)}" style="cursor:pointer" title="Preview template">
-                <i class="is-title"></i>
-                <i style="width:92%"></i>
-                <i style="width:84%"></i>
-                <i style="width:72%"></i>
-              </div>
-              <div class="od-tpl-foot">
-                <div>
-                  <span class="od-tpl-cat">${esc(t.category)}${t.custom ? ' · Custom' : ''}</span>
-                  <h3>${esc(t.title)}</h3>
-                </div>
-                <div style="display:flex;gap:5px">
-                  <button type="button" class="od-btn od-btn-sm" data-preview-tpl="${esc(t.id)}">Preview</button>
-                  <button type="button" class="od-btn od-btn-sm od-btn-primary" data-use-tpl="${esc(t.id)}">Use</button>
-                </div>
-              </div>
-            </article>
-          `).join('')}
-        </div>
-      `;
-      $('odTplSearchInp')?.addEventListener('input', (e) => { wsState.tplQuery = e.target.value; renderWorkspace(); });
-      mainArea.querySelectorAll('[data-preview-tpl]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const tpl = allTpls.find((t) => t.id === b.dataset.previewTpl);
-          if (!tpl) return;
-          if ($('odTplPrevTitle')) $('odTplPrevTitle').textContent = `${tpl.title} (${tpl.category})`;
-          if ($('odTplPrevBody')) $('odTplPrevBody').innerHTML = root.OpenDocsIO.sanitizeHtml(tpl.html || '<p></p>');
-          const useBtn = $('odTplPrevUseBtn');
-          if (useBtn) {
-            useBtn.onclick = async () => {
-              $('odTplPrevDialog').close();
-              const doc = await root.OpenDocsStorage.createDocument({ title: tpl.title, html: tpl.html, templateId: tpl.id });
-              navigate(`/open-docs/document/${doc.id}`);
-            };
-          }
-          $('odTplPrevDialog')?.showModal();
-        });
-      });
-      mainArea.querySelectorAll('[data-tpl-cat]').forEach((b) => {
-        b.addEventListener('click', () => { wsState.tplCat = b.dataset.tplCat; renderWorkspace(); });
-      });
-      mainArea.querySelectorAll('[data-use-tpl]').forEach((b) => {
-        b.addEventListener('click', async () => {
-          const tpl = allTpls.find((t) => t.id === b.dataset.useTpl);
-          if (!tpl) return;
-          const doc = await root.OpenDocsStorage.createDocument({ title: tpl.title, html: tpl.html, templateId: tpl.id });
-          navigate(`/open-docs/document/${doc.id}`);
-        });
-      });
+      await renderTemplatesGallery(mainArea);
       return;
     }
 
     if (wsState.tab === 'settings') {
       if (filterBar) filterBar.hidden = true;
+      if ($('odBulkBar')) $('odBulkBar').hidden = true;
+      if ($('odTagFilterBar')) $('odTagFilterBar').hidden = true;
       const cfg = root.OpenDocsStorage.getWorkspaceSettings();
       const sess = root.OpenDocsStorage.getAuthSession();
       mainArea.innerHTML = `
-        <div style="max-width:620px;background:#ffffff;border:1px solid var(--od-border);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px">
-          <h3 style="margin:0;font-size:16px">Editor Preferences</h3>
+        <div style="max-width:620px;background:var(--od-panel);border:1px solid var(--od-border);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px">
+          <h3 style="margin:0;font-family:var(--od-font-head);font-size:18px">Editor Preferences</h3>
           <div class="od-grid-2">
-            <div class="od-field"><label>Default Font</label>
+            <div class="od-field"><label for="wsSetFont">Default Font</label>
               <select id="wsSetFont" class="od-select">
                 ${['Inter', 'Arial', 'Calibri', 'Times New Roman', 'Georgia', 'Roboto', 'Open Sans', 'Lato'].map((f) => `<option value="${f}"${cfg.defaultFont === f ? ' selected' : ''}>${f}</option>`).join('')}
               </select>
             </div>
-            <div class="od-field"><label>Default Page Size</label>
+            <div class="od-field"><label for="wsSetPage">Default Page Size</label>
               <select id="wsSetPage" class="od-select">
                 ${['a4', 'letter', 'legal', 'a3', 'a5'].map((p) => `<option value="${p}"${cfg.defaultPageSize === p ? ' selected' : ''}>${p.toUpperCase()}</option>`).join('')}
               </select>
             </div>
           </div>
-          <label style="font-size:13px;display:flex;align-items:center;gap:8px"><input type="checkbox" id="wsSetSpell" ${cfg.spellCheck ? 'checked' : ''} /> Enable browser spell check by default</label>
+          <label style="font-size:14px;display:flex;align-items:center;gap:8px"><input type="checkbox" id="wsSetSpell" ${cfg.spellCheck ? 'checked' : ''} /> Enable browser spell check by default</label>
           <div class="od-ws-divider"></div>
-          <h3 style="margin:0;font-size:16px">Account &amp; Data Controls</h3>
-          <p style="margin:0;font-size:13px;color:var(--od-muted)">
+          <h3 style="margin:0;font-family:var(--od-font-head);font-size:18px">Account &amp; Data Controls</h3>
+          <p style="margin:0;font-size:14px;color:var(--od-muted)">
             ${sess?.user ? `Signed in as <strong>${esc(sess.user.name)}</strong> (${esc(sess.user.email)}). Documents persist in IndexedDB and sync to OpenDocs.` : 'Using local IndexedDB persistence. Sign in or create an account anytime for cloud sync and shared permissions.'}
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -404,7 +612,7 @@
       $('wsSetFont')?.addEventListener('change', saveCfg);
       $('wsSetPage')?.addEventListener('change', saveCfg);
       $('wsSetSpell')?.addEventListener('change', saveCfg);
-      $('wsOpenAuthBtn')?.addEventListener('click', () => $('odAuthDialog')?.showModal());
+      $('wsOpenAuthBtn')?.addEventListener('click', () => { wsState.lastFocusedEl = $('wsOpenAuthBtn'); $('odAuthDialog')?.showModal(); });
       $('wsExportDataBtn')?.addEventListener('click', async () => {
         const dump = await root.OpenDocsStorage.exportAllLocalData();
         root.OpenDocsIO.triggerDownload(new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' }), 'opendocs-export.json');
@@ -429,16 +637,7 @@
 
     if (filterBar) filterBar.hidden = false;
 
-    // Sync Mobile Bottom Bar active tab state
-    document.querySelectorAll('[data-mob-tab]').forEach((b) => {
-      const mTab = b.dataset.mobTab;
-      const isAct = (mTab === 'recent' && wsState.tab === 'recent') ||
-        (mTab === 'my-documents' && (wsState.tab === 'my-documents' || wsState.tab === 'folder')) ||
-        (mTab === 'templates' && wsState.tab === 'templates');
-      b.classList.toggle('is-active', isAct);
-    });
-
-    // Collect all user tags for quick tag-pill filtering
+    // Collect user tags for tag-pill filtering
     const allTags = Array.from(new Set(wsState.docs.filter((d) => !d.trashed).flatMap((d) => d.tags || []))).sort();
     const tagBar = $('odTagFilterBar');
     if (tagBar) {
@@ -453,7 +652,6 @@
       }
     }
 
-    const sessEmail = root.OpenDocsStorage.getAuthSession()?.user?.email || null;
     let items = wsState.docs.filter((d) => {
       if (wsState.tab === 'trash') return Boolean(d.trashed);
       if (d.trashed) return false;
@@ -492,60 +690,150 @@
     });
 
     if (!items.length) {
+      const isSearchEmpty = Boolean(wsState.query.trim() || wsState.activeTag);
+      const emptyMsg = wsState.tab === 'trash'
+        ? 'Trash is empty.'
+        : isSearchEmpty
+          ? 'No documents match your filter.'
+          : 'Your first document will appear here.';
       mainArea.innerHTML = `
-        <div style="padding:44px 20px;text-align:center;background:#ffffff;border:1px dashed var(--od-grey-soft);border-radius:16px">
-          <p style="margin:0 0 12px;font-size:14.5px;font-weight:600;color:var(--od-ink)">${wsState.tab === 'trash' ? 'Trash is empty.' : 'No documents here yet.'}</p>
-          ${wsState.tab !== 'trash' ? '<button type="button" class="od-btn od-btn-primary od-btn-sm" id="odEmptyCreateBtn">+ Blank Document</button>' : ''}
+        <div class="od-empty-state">
+          ${renderEmptyFolderSvg()}
+          <p>${emptyMsg}</p>
+          ${isSearchEmpty
+            ? '<button type="button" class="od-btn od-btn-sm" id="odClearSearchBtn">Clear filters</button>'
+            : wsState.tab !== 'trash'
+              ? '<button type="button" class="od-btn od-btn-primary od-btn-sm" id="odEmptyCreateBtn">Blank Document</button>'
+              : ''}
         </div>
       `;
       $('odEmptyCreateBtn')?.addEventListener('click', () => navigate('/open-docs/workspace/new'));
+      $('odClearSearchBtn')?.addEventListener('click', () => {
+        wsState.query = '';
+        wsState.activeTag = null;
+        if ($('odWsSearch')) $('odWsSearch').value = '';
+        renderWorkspace();
+      });
       return;
     }
 
-    mainArea.innerHTML = `
-      <div class="od-doc-grid${wsState.viewMode === 'list' ? ' is-list' : ''}">
-        ${items.map((d) => {
-          const isSel = wsState.selectedIds.has(d.id);
-          const signSt = d.signing?.status && d.signing.status !== 'Draft' ? d.signing.status : '';
-          return `
-          <article class="od-doc-card${isSel ? ' is-selected' : ''}">
-            <div class="od-doc-thumb" data-open-doc="${esc(d.id)}">${esc(d.previewText || 'Blank page — click to write.')}</div>
-            <div class="od-doc-meta">
-              <div class="od-doc-select-row">
-                <div class="od-doc-title" data-open-doc="${esc(d.id)}" title="${esc(d.title)}">${esc(d.title || 'Untitled document')}</div>
-                <input type="checkbox" data-sel-doc="${esc(d.id)}" ${isSel ? 'checked' : ''} aria-label="Select ${esc(d.title)}" />
-              </div>
-              <div class="od-doc-sub">
-                <span>${fmtDate(d.updatedAt)}</span>
-                <span>${esc(d.ownerName || 'You')}</span>
-                ${d.folder && d.folder !== 'My Documents' ? `<span>${esc(d.folder)}</span>` : ''}
-                ${d.shared ? '<span class="od-chip">Shared</span>' : ''}
-                ${signSt ? `<span class="od-sign-chip" data-sign="${esc(signSt)}">${esc(signSt)}</span>` : ''}
-                ${(d.tags || []).map((tg) => `<span class="od-sign-chip">#${esc(tg)}</span>`).join('')}
-              </div>
-            </div>
-            <div class="od-doc-actions">
-              ${wsState.tab === 'trash'
-                ? `<button type="button" class="od-btn od-btn-sm od-btn-primary" data-act-restore="${esc(d.id)}">Restore</button>
-                   <button type="button" class="od-btn od-btn-sm od-btn-danger" data-act-purge="${esc(d.id)}">Delete</button>`
-                : wsState.tab === 'archive'
-                  ? `<button type="button" class="od-btn od-btn-sm od-btn-primary" data-act-unarchive="${esc(d.id)}">Unarchive</button>
-                     <button type="button" class="od-btn od-btn-sm" data-open-doc="${esc(d.id)}">Open</button>
-                     <button type="button" class="od-btn od-btn-sm od-btn-danger" data-act-trash="${esc(d.id)}">Trash</button>`
-                  : `<button type="button" class="od-btn od-btn-sm" data-open-doc="${esc(d.id)}">Open</button>
-                     <button type="button" class="od-btn od-btn-sm" data-act-star="${esc(d.id)}" title="Star">${d.starred ? '★' : '☆'}</button>
-                     <button type="button" class="od-btn od-btn-sm" data-act-tag="${esc(d.id)}">Tag</button>
-                     <button type="button" class="od-btn od-btn-sm" data-act-archive="${esc(d.id)}">Archive</button>
-                     <button type="button" class="od-btn od-btn-sm" data-act-rename="${esc(d.id)}">Rename</button>
-                     <button type="button" class="od-btn od-btn-sm" data-act-move="${esc(d.id)}">Move</button>
-                     <button type="button" class="od-btn od-btn-sm" data-act-dup="${esc(d.id)}">Copy</button>
-                     <button type="button" class="od-btn od-btn-sm" data-act-dl="${esc(d.id)}">DOCX</button>
-                     <button type="button" class="od-btn od-btn-sm od-btn-danger" data-act-trash="${esc(d.id)}">Trash</button>`}
-            </div>
-          </article>`;
-        }).join('')}
-      </div>
-    `;
+    const tones = ['green', 'blue', 'peach'];
+
+    const buildMenuHtml = (d) => {
+      if (wsState.tab === 'trash') {
+        return `
+          <button type="button" class="od-overflow-item" role="menuitem" data-act-restore="${esc(d.id)}">Restore</button>
+          <button type="button" class="od-overflow-item is-danger" role="menuitem" data-act-purge="${esc(d.id)}">Delete permanently</button>
+        `;
+      }
+      if (wsState.tab === 'archive') {
+        return `
+          <button type="button" class="od-overflow-item" role="menuitem" data-act-unarchive="${esc(d.id)}">Restore from archive</button>
+          <button type="button" class="od-overflow-item" role="menuitem" data-open-doc="${esc(d.id)}">Open</button>
+          <button type="button" class="od-overflow-item is-danger" role="menuitem" data-act-trash="${esc(d.id)}">Move to trash</button>
+        `;
+      }
+      return `
+        <button type="button" class="od-overflow-item" role="menuitem" data-act-rename="${esc(d.id)}">Rename</button>
+        <button type="button" class="od-overflow-item" role="menuitem" data-act-move="${esc(d.id)}">Move to folder</button>
+        <button type="button" class="od-overflow-item" role="menuitem" data-act-dup="${esc(d.id)}">Make a copy</button>
+        <button type="button" class="od-overflow-item" role="menuitem" data-act-tag="${esc(d.id)}">Edit tags</button>
+        <button type="button" class="od-overflow-item" role="menuitem" data-act-star="${esc(d.id)}">${d.starred ? 'Remove star' : 'Star document'}</button>
+        <button type="button" class="od-overflow-item" role="menuitem" data-act-archive="${esc(d.id)}">Archive</button>
+        <button type="button" class="od-overflow-item" role="menuitem" data-act-dl="${esc(d.id)}">Download DOCX</button>
+        <button type="button" class="od-overflow-item is-danger" role="menuitem" data-act-trash="${esc(d.id)}">Move to trash</button>
+      `;
+    };
+
+    if (wsState.viewMode === 'list') {
+      mainArea.innerHTML = `
+        <div class="od-doc-list" role="list">
+          ${items.map((d, idx) => {
+            const isSel = wsState.selectedIds.has(d.id);
+            const tone = tones[idx % tones.length];
+            const signSt = d.signing?.status && d.signing.status !== 'Draft' ? d.signing.status : '';
+            const contextLabel = d.folder && d.folder !== 'My Documents' ? d.folder : (d.ownerName || 'You');
+            return `
+              <article class="od-doc-row${isSel ? ' is-selected' : ''}" role="listitem">
+                <input type="checkbox" class="od-doc-check" data-sel-doc="${esc(d.id)}" ${isSel ? 'checked' : ''} aria-label="Select ${esc(d.title || 'Untitled document')}" />
+                <button type="button" class="od-doc-row-main" data-open-doc="${esc(d.id)}" title="${esc(d.title || 'Untitled document')}">
+                  <span class="od-doc-tile t-${tone}">${renderFileTileSvg(tone)}</span>
+                  <span class="od-doc-row-copy">
+                    <span class="od-doc-row-title">${esc(d.title || 'Untitled document')}</span>
+                    <span class="od-doc-row-sub">
+                      <span>${esc(contextLabel)}</span>
+                      <span>&middot;</span>
+                      <span>${fmtRelative(d.updatedAt)}</span>
+                      ${d.shared ? '<span class="od-chip">Shared</span>' : ''}
+                      ${signSt ? `<span class="od-sign-chip" data-sign="${esc(signSt)}">${esc(signSt)}</span>` : ''}
+                      ${(d.tags || []).map((tg) => `<span class="od-sign-chip">#${esc(tg)}</span>`).join('')}
+                    </span>
+                  </span>
+                </button>
+                <div class="od-doc-row-end">
+                  ${d.starred ? '<span class="od-row-star-mark" aria-label="Starred" title="Starred">★</span>' : ''}
+                  <div class="od-overflow-wrap">
+                    <button type="button" class="od-overflow-btn" data-menu-toggle="${esc(d.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for ${esc(d.title || 'Untitled document')}">⋯</button>
+                    <div class="od-overflow-menu" role="menu" data-menu-panel="${esc(d.id)}" hidden>
+                      ${buildMenuHtml(d)}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    } else {
+      mainArea.innerHTML = `
+        <div class="od-doc-grid">
+          ${items.map((d) => {
+            const isSel = wsState.selectedIds.has(d.id);
+            const signSt = d.signing?.status && d.signing.status !== 'Draft' ? d.signing.status : '';
+            const contextLabel = d.folder && d.folder !== 'My Documents' ? d.folder : (d.ownerName || 'You');
+            return `
+              <article class="od-doc-card${isSel ? ' is-selected' : ''}">
+                <button type="button" class="od-doc-thumb" data-open-doc="${esc(d.id)}" aria-label="Open ${esc(d.title || 'Untitled document')}">${esc(d.previewText || 'Blank page — click to write.')}</button>
+                <div class="od-doc-card-head">
+                  <input type="checkbox" class="od-doc-check" data-sel-doc="${esc(d.id)}" ${isSel ? 'checked' : ''} aria-label="Select ${esc(d.title || 'Untitled document')}" />
+                  <button type="button" class="od-doc-card-title" data-open-doc="${esc(d.id)}" title="${esc(d.title || 'Untitled document')}">${esc(d.title || 'Untitled document')}</button>
+                  <div class="od-overflow-wrap">
+                    <button type="button" class="od-overflow-btn" data-menu-toggle="${esc(d.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for ${esc(d.title || 'Untitled document')}">⋯</button>
+                    <div class="od-overflow-menu" role="menu" data-menu-panel="${esc(d.id)}" hidden>
+                      ${buildMenuHtml(d)}
+                    </div>
+                  </div>
+                </div>
+                <div class="od-doc-row-sub">
+                  <span>${esc(contextLabel)}</span>
+                  <span>&middot;</span>
+                  <span>${fmtRelative(d.updatedAt)}</span>
+                  ${d.starred ? '<span class="od-row-star-mark" aria-label="Starred">★</span>' : ''}
+                  ${d.shared ? '<span class="od-chip">Shared</span>' : ''}
+                  ${signSt ? `<span class="od-sign-chip" data-sign="${esc(signSt)}">${esc(signSt)}</span>` : ''}
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // Bind overflow menus cleanly
+    mainArea.querySelectorAll('[data-menu-toggle]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.menuToggle;
+        const panel = mainArea.querySelector(`[data-menu-panel="${CSS.escape(id)}"]`);
+        const willOpen = panel?.hidden;
+        closeAllOverflowMenus(false);
+        if (panel && willOpen) {
+          panel.hidden = false;
+          btn.setAttribute('aria-expanded', 'true');
+          panel.querySelector('button')?.focus();
+        }
+      });
+    });
 
     mainArea.querySelectorAll('[data-sel-doc]').forEach((cb) => {
       cb.addEventListener('change', () => {
@@ -554,8 +842,13 @@
         renderWorkspace();
       });
     });
+
+    mainArea.querySelectorAll('[data-open-doc]').forEach((el) => {
+      el.addEventListener('click', () => navigate(`/open-docs/document/${el.dataset.openDoc}`));
+    });
     mainArea.querySelectorAll('[data-act-tag]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         const d = await root.OpenDocsStorage.getDocument(b.dataset.actTag);
         if (!d) return;
         const raw = window.prompt('Enter comma-separated tags (e.g. legal, q4, client):', (d.tags || []).join(', '));
@@ -568,6 +861,7 @@
     });
     mainArea.querySelectorAll('[data-act-archive]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         const d = await root.OpenDocsStorage.getDocument(b.dataset.actArchive);
         if (!d) return;
         d.archived = true;
@@ -578,6 +872,7 @@
     });
     mainArea.querySelectorAll('[data-act-unarchive]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         const d = await root.OpenDocsStorage.getDocument(b.dataset.actUnarchive);
         if (!d) return;
         d.archived = false;
@@ -586,12 +881,9 @@
         renderWorkspace();
       });
     });
-
-    mainArea.querySelectorAll('[data-open-doc]').forEach((el) => {
-      el.addEventListener('click', () => navigate(`/open-docs/document/${el.dataset.openDoc}`));
-    });
     mainArea.querySelectorAll('[data-act-star]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         const d = await root.OpenDocsStorage.getDocument(b.dataset.actStar);
         if (!d) return;
         d.starred = !d.starred;
@@ -601,6 +893,7 @@
     });
     mainArea.querySelectorAll('[data-act-rename]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         const d = await root.OpenDocsStorage.getDocument(b.dataset.actRename);
         if (!d) return;
         const nm = window.prompt('Rename document:', d.title);
@@ -612,6 +905,7 @@
     });
     mainArea.querySelectorAll('[data-act-move]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         const d = await root.OpenDocsStorage.getDocument(b.dataset.actMove);
         if (!d) return;
         const folders = root.OpenDocsStorage.getFolders();
@@ -628,6 +922,7 @@
     });
     mainArea.querySelectorAll('[data-act-dup]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         const d = await root.OpenDocsStorage.getDocument(b.dataset.actDup);
         if (!d) return;
         await root.OpenDocsStorage.createDocument({ title: `Copy of ${d.title}`, html: d.html, folder: d.folder || 'My Documents' });
@@ -637,6 +932,7 @@
     });
     mainArea.querySelectorAll('[data-act-dl]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         const d = await root.OpenDocsStorage.getDocument(b.dataset.actDl);
         if (!d) return;
         const { blob, filename } = await root.OpenDocsIO.exportDocx(d);
@@ -646,6 +942,7 @@
     });
     mainArea.querySelectorAll('[data-act-trash]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         const d = await root.OpenDocsStorage.getDocument(b.dataset.actTrash);
         if (!d) return;
         d.trashed = true;
@@ -656,6 +953,7 @@
     });
     mainArea.querySelectorAll('[data-act-restore]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         const d = await root.OpenDocsStorage.getDocument(b.dataset.actRestore);
         if (!d) return;
         d.trashed = false;
@@ -666,6 +964,7 @@
     });
     mainArea.querySelectorAll('[data-act-purge]').forEach((b) => {
       b.addEventListener('click', async () => {
+        closeAllOverflowMenus(false);
         if (!window.confirm('Permanently delete this document?')) return;
         await root.OpenDocsStorage.deleteDocumentPermanently(b.dataset.actPurge);
         toast('Deleted permanently.');
@@ -678,7 +977,9 @@
     const sess = root.OpenDocsStorage.getAuthSession();
     const name = sess?.user?.name || 'Guest Writer';
     const sub = sess?.user?.email || 'Sign in to sync';
-    if ($('odProfileAv')) $('odProfileAv').textContent = getInitials(name);
+    const initials = getInitials(name);
+    if ($('odProfileAv')) $('odProfileAv').textContent = initials;
+    if ($('odMobProfileAv')) $('odMobProfileAv').textContent = initials;
     if ($('odProfileName')) $('odProfileName').textContent = name;
     if ($('odProfileSub')) $('odProfileSub').textContent = sub;
   }
@@ -689,28 +990,52 @@
     if ($('odWsDrawerScrim')) $('odWsDrawerScrim').hidden = true;
   }
 
-  /* ---------- Render Monochrome Templates on Landing Page ---------- */
+  /* ---------- Render Recognisable Templates on Landing Page ---------- */
   function renderLandingTemplates() {
     const grid = $('odLpTplGrid');
     if (!grid) return;
-    const featured = root.OpenDocsTemplates.TEMPLATES.filter((t) => t.featured);
+    const allBuiltIn = root.OpenDocsTemplates.TEMPLATES;
+    if ($('odLpBrowseTplsLink')) {
+      $('odLpBrowseTplsLink').textContent = `Browse All ${allBuiltIn.length} Templates →`;
+    }
+    const featured = allBuiltIn.filter((t) => t.featured);
     grid.innerHTML = featured.map((t) => `
       <article class="od-tpl-card">
-        <div class="od-tpl-thumb" aria-hidden="true">
-          <i class="is-title"></i>
-          <i style="width:94%"></i>
-          <i style="width:82%"></i>
-          <i style="width:68%"></i>
-        </div>
+        <button type="button" class="od-tpl-thumb" data-lp-preview="${esc(t.id)}" aria-label="Preview ${esc(t.title)} template" style="cursor:pointer;width:100%">
+          ${renderTemplateMiniature(t)}
+        </button>
         <div class="od-tpl-foot">
           <div>
             <span class="od-tpl-cat">${esc(t.category)}</span>
             <h3>${esc(t.title)}</h3>
           </div>
-          <button type="button" class="od-btn od-btn-sm od-btn-primary" data-lp-tpl="${esc(t.id)}">Use Template</button>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="od-btn od-btn-sm" data-lp-preview="${esc(t.id)}">Preview</button>
+            <button type="button" class="od-btn od-btn-sm od-btn-primary" data-lp-tpl="${esc(t.id)}">Use</button>
+          </div>
         </div>
       </article>
     `).join('');
+
+    grid.querySelectorAll('[data-lp-preview]').forEach((b) => {
+      b.addEventListener('click', () => {
+        wsState.lastFocusedEl = b;
+        const tpl = root.OpenDocsTemplates.getById(b.dataset.lpPreview);
+        if (!tpl) return;
+        if ($('odTplPrevTitle')) $('odTplPrevTitle').textContent = `${tpl.title} (${tpl.category})`;
+        if ($('odTplPrevBody')) $('odTplPrevBody').innerHTML = root.OpenDocsIO.sanitizeHtml(tpl.html || '<p></p>');
+        const useBtn = $('odTplPrevUseBtn');
+        if (useBtn) {
+          useBtn.onclick = async () => {
+            $('odTplPrevDialog').close();
+            const doc = await root.OpenDocsStorage.createDocument({ title: tpl.title, html: tpl.html, templateId: tpl.id });
+            navigate(`/open-docs/document/${doc.id}`);
+          };
+        }
+        $('odTplPrevDialog')?.showModal();
+      });
+    });
+
     grid.querySelectorAll('[data-lp-tpl]').forEach((b) => {
       b.addEventListener('click', async () => {
         const tpl = root.OpenDocsTemplates.getById(b.dataset.lpTpl);
@@ -721,12 +1046,22 @@
     });
   }
 
-  /* ---------- Bootstrap Application ---------- */
+  /* ---------- Bootstrap & Event Wiring ---------- */
   function init() {
     renderLandingTemplates();
     root.OpenDocsEditor?.initEditor?.({
       toastFn: toast,
       backFn: () => navigate('/open-docs/workspace'),
+    });
+
+    // Restore focus cleanly whenever any modal <dialog> closes
+    document.querySelectorAll('dialog.od-dialog').forEach((dlg) => {
+      dlg.addEventListener('close', () => {
+        if (wsState.lastFocusedEl && typeof wsState.lastFocusedEl.focus === 'function') {
+          try { wsState.lastFocusedEl.focus(); } catch (_) {}
+          wsState.lastFocusedEl = null;
+        }
+      });
     });
 
     document.querySelectorAll('[data-od-nav]').forEach((el) => {
@@ -736,7 +1071,6 @@
       });
     });
 
-    // Workspace Sidebar Navigation & Collapse
     document.querySelectorAll('[data-ws-tab]').forEach((b) => {
       b.addEventListener('click', () => {
         closeWsDrawers();
@@ -755,22 +1089,25 @@
       renderSidebarFolders();
     });
 
-    // Tablet / Mobile Workspace Side & Activity Drawers
-    $('odWsMobNavBtn')?.addEventListener('click', () => {
-      $('odWsSide')?.classList.add('is-drawer-open');
-      if ($('odWsDrawerScrim')) $('odWsDrawerScrim').hidden = false;
-    });
-    $('odWsActToggleBtn')?.addEventListener('click', () => {
+    const toggleActivityPanel = () => {
       if (window.innerWidth <= 1180) {
         $('odWsActivity')?.classList.toggle('is-drawer-open');
         if ($('odWsDrawerScrim')) $('odWsDrawerScrim').hidden = !$('odWsActivity')?.classList.contains('is-drawer-open');
       } else {
         $('odWsFrame')?.classList.toggle('is-activity-collapsed');
       }
+    };
+
+    $('odWsMobNavBtn')?.addEventListener('click', () => {
+      $('odWsSide')?.classList.add('is-drawer-open');
+      if ($('odWsDrawerScrim')) $('odWsDrawerScrim').hidden = false;
     });
+    $('odWsActToggleBtn')?.addEventListener('click', toggleActivityPanel);
+    $('odWsMobActBtn')?.addEventListener('click', toggleActivityPanel);
+    $('odActCloseMobBtn')?.addEventListener('click', closeWsDrawers);
     $('odWsDrawerScrim')?.addEventListener('click', closeWsDrawers);
 
-    // Quick Actions, Search, Sort & Activity Filter
+    // Quick Actions, Search, Sort & View Toggle
     $('odWsSearch')?.addEventListener('input', (e) => { wsState.query = e.target.value; renderWorkspace(); });
     $('odActivitySearch')?.addEventListener('input', (e) => { wsState.activityQuery = e.target.value; renderActivityPanel(); });
     $('odWsSort')?.addEventListener('change', (e) => { wsState.sort = e.target.value; renderWorkspace(); });
@@ -781,14 +1118,16 @@
     $('odQuickImportBtn')?.addEventListener('click', () => $('odImportDocInput')?.click());
     $('odActNewDocBtn')?.addEventListener('click', () => navigate('/open-docs/workspace/new'));
 
-    // Profile Card -> Account or Settings
-    $('odWsProfileBtn')?.addEventListener('click', () => {
+    const openProfileAction = (triggerEl) => {
       closeWsDrawers();
+      wsState.lastFocusedEl = triggerEl;
       if (root.OpenDocsStorage.getAuthSession()?.user) navigate('/open-docs/workspace/settings');
       else $('odAuthDialog')?.showModal();
-    });
+    };
+    $('odWsProfileBtn')?.addEventListener('click', () => openProfileAction($('odWsProfileBtn')));
+    $('odWsMobProfileBtn')?.addEventListener('click', () => openProfileAction($('odWsMobProfileBtn')));
 
-    // Import DOCX/TXT/HTML/RTF
+    // Import DOCX/ODT/MD/TXT/HTML/RTF
     $('odImportDocInput')?.addEventListener('change', async (e) => {
       const f = e.target.files?.[0];
       e.target.value = '';
@@ -815,7 +1154,7 @@
       if (res?.offline) {
         root.OpenDocsStorage.setAuthSession({ token: 'local', user: { id: 'local', email: email || 'local@opensign.in', name: name || 'Local Writer' } });
         $('odAuthDialog').close();
-        toast('Profile saved.');
+        toast('Profile saved locally.');
         renderWorkspace();
         return;
       }
@@ -854,8 +1193,13 @@
     mobClose?.addEventListener('click', () => closeMobMenu(true));
     mobBackdrop?.addEventListener('click', () => closeMobMenu(false));
     mobDrawer?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeMobMenu(false)));
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.od-overflow-wrap')) closeAllOverflowMenus(false);
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closeAllOverflowMenus(true);
         if (mobDrawer && !mobDrawer.hidden) closeMobMenu(true);
         closeWsDrawers();
       }
@@ -907,7 +1251,7 @@
     });
     $('odMobMoreActivityBtn')?.addEventListener('click', () => {
       closeMoreSheet();
-      $('odWsActToggleBtn')?.click();
+      toggleActivityPanel();
     });
 
     window.addEventListener('popstate', () => handleRoute());

@@ -1,46 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" fill="none" role="img" aria-label="Monochrome illustration of typography controls, structured table, and image block inside a document">
-  <rect x="24" y="20" width="412" height="280" rx="20" fill="#F7F7F5" stroke="#E5E5E3" stroke-width="1.5"/>
-  <!-- Main Sheet -->
-  <rect x="64" y="46" width="248" height="228" rx="14" fill="#FFFFFF" stroke="#151515" stroke-width="1.6"/>
-  <!-- Title -->
-  <rect x="86" y="70" width="136" height="10" rx="5" fill="#151515"/>
-  <rect x="86" y="88" width="194" height="6" rx="3" fill="#DADAD7"/>
-  <!-- Structured Table -->
-  <rect x="86" y="108" width="204" height="78" rx="8" fill="#FFFFFF" stroke="#151515" stroke-width="1.5"/>
-  <rect x="86" y="108" width="204" height="24" rx="7" fill="#F3F3F1"/>
-  <line x1="86" y1="132" x2="290" y2="132" stroke="#151515" stroke-width="1.4"/>
-  <line x1="86" y1="159" x2="290" y2="159" stroke="#E5E5E3" stroke-width="1.3"/>
-  <line x1="154" y1="108" x2="154" y2="186" stroke="#E5E5E3" stroke-width="1.3"/>
-  <line x1="222" y1="108" x2="222" y2="186" stroke="#E5E5E3" stroke-width="1.3"/>
-  <rect x="96" y="117" width="42" height="6" rx="3" fill="#151515"/>
-  <rect x="164" y="117" width="42" height="6" rx="3" fill="#151515"/>
-  <rect x="232" y="117" width="42" height="6" rx="3" fill="#151515"/>
-  <rect x="96" y="143" width="38" height="5" rx="2.5" fill="#777777"/>
-  <rect x="164" y="143" width="44" height="5" rx="2.5" fill="#777777"/>
-  <rect x="232" y="141" width="36" height="9" rx="4.5" fill="#F0EEFF"/>
-
-  <!-- Embedded Image Card Inside Page -->
-  <rect x="86" y="200" width="96" height="54" rx="8" fill="#F3F3F1" stroke="#151515" stroke-width="1.4"/>
-  <circle cx="110" cy="218" r="6" fill="#FFFFFF" stroke="#151515" stroke-width="1.4"/>
-  <path d="M94 246l24-22 18 15 14-12 24 19" stroke="#151515" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Caption Lines Next to Image -->
-  <rect x="196" y="206" width="90" height="7" rx="3.5" fill="#151515"/>
-  <rect x="196" y="221" width="82" height="6" rx="3" fill="#DADAD7"/>
-  <rect x="196" y="234" width="68" height="6" rx="3" fill="#DADAD7"/>
-
-  <!-- Floating Right Inspector Card -->
-  <rect x="286" y="64" width="122" height="176" rx="14" fill="#FFFFFF" stroke="#151515" stroke-width="1.6"/>
-  <text x="302" y="88" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#777777">TYPOGRAPHY</text>
-  <rect x="302" y="98" width="90" height="24" rx="6" fill="#F3F3F1" stroke="#E5E5E3" stroke-width="1.2"/>
-  <text x="312" y="114" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#151515">Inter · 11pt</text>
-  <rect x="302" y="132" width="26" height="24" rx="6" fill="#101010"/>
-  <text x="311" y="148" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">B</text>
-  <rect x="334" y="132" width="26" height="24" rx="6" fill="#F3F3F1"/>
-  <text x="344" y="148" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#151515">I</text>
-  <rect x="366" y="132" width="26" height="24" rx="6" fill="#F0EEFF" stroke="#8C83FF" stroke-width="1.2"/>
-  <text x="375" y="148" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-decoration="underline" fill="#8C83FF">U</text>
-  <line x1="302" y1="170" x2="392" y2="170" stroke="#E5E5E3" stroke-width="1.2"/>
-  <text x="302" y="188" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#777777">PAGE SIZE</text>
-  <rect x="302" y="198" width="90" height="24" rx="6" fill="#F3F3F1" stroke="#E5E5E3" stroke-width="1.2"/>
-  <text x="312" y="214" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#151515">A4 Portrait</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" fill="none">
+  <rect width="460" height="320" rx="28" fill="#F6F7F4"/>
+  <ellipse cx="230" cy="272" rx="138" ry="14" fill="#123F35" fill-opacity="0.09"/>
+  <!-- Offset powder-blue backing layer -->
+  <rect x="92" y="64" width="256" height="186" rx="24" transform="rotate(-2.5 92 64)" fill="#C4E2FE"/>
+  <!-- White document sheet -->
+  <path d="M116 54h196l42 42v144a22 22 0 0 1-22 22H116a22 22 0 0 1-22-22V76a22 22 0 0 1 22-22Z" fill="#FFFFFF" stroke="#DCE5DF" stroke-width="2"/>
+  <path d="M312 54v30a12 12 0 0 0 12 12h30L312 54Z" fill="#E4F0FC" stroke="#DCE5DF" stroke-width="1.5"/>
+  <!-- Highlighted line of type -->
+  <rect x="122" y="96" width="154" height="36" rx="10" fill="#BEE69D"/>
+  <text x="136" y="120" font-family="Manrope, Inter, sans-serif" font-size="18" font-weight="800" fill="#123F35">Clear hierarchy</text>
+  <rect x="122" y="148" width="196" height="9" rx="4.5" fill="#D5DFD9"/>
+  <rect x="122" y="168" width="172" height="9" rx="4.5" fill="#D5DFD9"/>
+  <!-- Structured mini table -->
+  <rect x="122" y="192" width="196" height="44" rx="10" fill="#F6F7F4" stroke="#E6EBE7" stroke-width="1.5"/>
+  <line x1="122" y1="214" x2="318" y2="214" stroke="#E6EBE7" stroke-width="1.5"/>
+  <line x1="216" y1="192" x2="216" y2="236" stroke="#E6EBE7" stroke-width="1.5"/>
+  <rect x="134" y="200" width="54" height="6" rx="3" fill="#51645D"/>
+  <rect x="228" y="200" width="60" height="6" rx="3" fill="#1958B0"/>
+  <rect x="134" y="222" width="66" height="6" rx="3" fill="#B5C4BC"/>
+  <rect x="228" y="222" width="44" height="6" rx="3" fill="#B5C4BC"/>
+  <!-- Floating compact formatting pill -->
+  <rect x="242" y="72" width="136" height="40" rx="20" fill="#123F35"/>
+  <text x="264" y="97" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">B</text>
+  <text x="292" y="97" font-family="Georgia, serif" font-size="15" font-style="italic" font-weight="700" fill="#BEE69D">I</text>
+  <text x="318" y="97" font-family="Manrope, Inter, sans-serif" font-size="13" font-weight="700" fill="#C4E2FE">H1</text>
+  <circle cx="356" cy="92" r="7" fill="#FFCEAF"/>
 </svg>

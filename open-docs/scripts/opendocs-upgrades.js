@@ -263,6 +263,7 @@
   }
 
   function closeMobSheet() {
+    const wasOpen = Boolean($('odMobSheet') && !$('odMobSheet').hidden);
     activeMobSheet = null;
     if ($('odMobSheet')) $('odMobSheet').hidden = true;
     if ($('odMobSheetBackdrop')) $('odMobSheetBackdrop').hidden = true;
@@ -290,9 +291,9 @@
           <button type="button" class="od-mob-sheet-btn" data-ms-cmd="strikeThrough"><s>S</s> Strike</button>
           <button type="button" class="od-mob-sheet-btn" data-ms-cmd="superscript">x² Super</button>
           <button type="button" class="od-mob-sheet-btn" data-ms-cmd="subscript">x₂ Sub</button>
-          <button type="button" class="od-mob-sheet-btn" data-ms-color="#151515">Ink Black</button>
-          <button type="button" class="od-mob-sheet-btn" data-ms-color="#6757D9" style="color:#6757D9">Accent</button>
-          <button type="button" class="od-mob-sheet-btn" data-ms-hilite="#FEF08A" style="background:#FEF08A;color:#151515">Highlight</button>
+          <button type="button" class="od-mob-sheet-btn" data-ms-color="#1B2522">Ink Black</button>
+          <button type="button" class="od-mob-sheet-btn" data-ms-color="#123F35" style="color:#123F35">Accent</button>
+          <button type="button" class="od-mob-sheet-btn" data-ms-hilite="#FEF08A" style="background:#FEF08A;color:#1B2522">Highlight</button>
         </div>`;
     } else if (kind === 'paragraph') {
       title.textContent = 'Paragraph & Lists';

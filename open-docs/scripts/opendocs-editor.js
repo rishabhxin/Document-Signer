@@ -11,7 +11,8 @@
   let suggestionMode = false;
   let selectedImgEl = null;
   let activeTableCell = null;
-  let activeSideTab = 'comments'; // 'comments' | 'versions' | 'setup' | 'stats'
+  let activeSideTab = 'comments';
+  let selectedVersionIdx = 0; // 'comments' | 'versions' | 'setup' | 'stats'
   let onToast = (m) => {};
   let onBackToWorkspace = () => {};
 
@@ -182,7 +183,7 @@
         setSaveStatus('error', 'Save failed · Retrying');
         onToast(res.error || 'Could not sync changes.');
       }
-      if (createVersion) renderSidePanel();
+      if (createVersion) { selectedVersionIdx = 0; renderSidePanel(); }
     } catch (_) {
       setSaveStatus('error', 'Save failed');
     } finally {
@@ -375,7 +376,7 @@
         });
       }
     } else if (act === 'shade') {
-      td.style.backgroundColor = td.style.backgroundColor ? '' : '#f0fdfa';
+      td.style.backgroundColor = td.style.backgroundColor ? '' : '#e5f3d7';
     } else if (act === 'calc-sum') {
       let sum = 0; let nums = 0;
       tbl.querySelectorAll('tr').forEach((row) => {
@@ -431,7 +432,7 @@
           ` : '<p style="font-size:12px;color:var(--od-subtle)">Viewer mode: commenting disabled.</p>'}
           <div style="display:flex;flex-direction:column;gap:8px" id="odCommentsList">
             ${comments.length ? comments.map((c, idx) => `
-              <div style="padding:10px;border:1px solid var(--od-line);border-radius:10px;background:${c.resolved ? '#f8fafc' : '#ffffff'};opacity:${c.resolved ? '0.68' : '1'}">
+              <div style="padding:10px;border:1px solid var(--od-line);border-radius:10px;background:${c.resolved ? 'var(--od-canvas)' : 'var(--od-panel)'};opacity:${c.resolved ? '0.68' : '1'}">
                 <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
                   <strong>${esc(c.author || 'You')}</strong>
                   <span style="color:var(--od-subtle)">${new Date(c.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
@@ -517,30 +518,186 @@
 
     if (activeSideTab === 'versions') {
       if (title) title.textContent = 'Version History';
-      const vers = currentDoc.versions || [];
-      box.innerHTML = `
-        <div style="display:flex;flex-direction:column;gap:10px;padding:12px">
-          <div style="display:flex;gap:6px">
-            <input type="text" id="odVerNameInp" class="od-input" placeholder="Name current version..." />
-            <button type="button" class="od-btn od-btn-sm od-btn-primary" id="odSaveNamedVerBtn">Save</button>
-          </div>
-          ${vers.length ? vers.map((v, idx) => `
-            <div style="padding:10px;border:1px solid var(--od-line);border-radius:10px;background:#ffffff;display:flex;flex-direction:column;gap:5px">
-              <strong style="font-size:13px">${esc(v.name || `Snapshot #${vers.length - idx}`)}</strong>
-              <span style="font-size:11.5px;color:var(--od-subtle)">${new Date(v.savedAt).toLocaleString()} · ${esc(v.author || 'You')} · ${v.wordCount || 0} words</span>
-              <div style="display:flex;gap:6px;margin-top:4px">
-                <button type="button" class="od-btn od-btn-sm" data-v-compare="${idx}">Compare</button>
-                <button type="button" class="od-btn od-btn-sm od-btn-primary" data-v-restore="${idx}">Restore</button>
+      const allVers = Array.isArray(currentDoc.versions) ? currentDoc.versions : [];
+      const validVers = allVers
+        .map((v, origIdx) => ({ v, origIdx }))
+        .filter(({ v }) => v && Number.isFinite(Number(v.savedAt)));
+
+      if (selectedVersionIdx < 0 || selectedVersionIdx >= validVers.length) {
+        selectedVersionIdx = 0;
+      }
+
+      const fmtDayKey = (ts) => {
+        const dt = new Date(ts);
+        return `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`;
+      };
+      const fmtFullDate = (ts, includeTime) => {
+        const dt = new Date(ts);
+        const dStr = dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+        if (!includeTime) return dStr;
+        const tStr = dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+        return `${dStr}, ${tStr}`;
+      };
+      const fmtShortTime = (ts) => new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+
+      const histArtSvg = `<svg viewBox="0 0 72 72" fill="none" aria-hidden="true">
+        <rect x="8" y="14" width="38" height="46" rx="10" transform="rotate(-7 8 14)" fill="#FFFFFF" fill-opacity="0.72"/>
+        <path d="M22 10h24l10 10v32a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8Z" fill="#FFFFFF" stroke="#9AC3EE" stroke-width="1.5"/>
+        <path d="M46 10v7a3 3 0 0 0 3 3h7L46 10Z" fill="#DCECFB"/>
+        <rect x="21" y="23" width="18" height="3.5" rx="1.75" fill="#1958B0"/>
+        <rect x="21" y="31" width="24" height="3" rx="1.5" fill="#C4E2FE"/>
+        <rect x="21" y="38" width="19" height="3" rx="1.5" fill="#C4E2FE"/>
+        <circle cx="51" cy="49" r="15" fill="#123F35"/>
+        <circle cx="51" cy="49" r="11" fill="#BEE69D"/>
+        <path d="M51 43.5v6l4 2.5" stroke="#123F35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+
+      // Latest 7 snapshots plotted oldest -> newest
+      const plotted = validVers.slice(0, 7).reverse();
+      const dateFreq = {};
+      plotted.forEach(({ v }) => {
+        const k = fmtDayKey(v.savedAt);
+        dateFreq[k] = (dateFreq[k] || 0) + 1;
+      });
+      const hasSharedDate = Object.values(dateFreq).some((cnt) => cnt > 1);
+
+      const selItem = validVers[selectedVersionIdx] || null;
+      const selVer = selItem?.v || null;
+      const selWords = selVer ? (Number(selVer.wordCount) || 0) : 0;
+
+      let blueCardHtml = '';
+      if (validVers.length < 2) {
+        const singleSummary = validVers.length === 1
+          ? `${selWords.toLocaleString()} word${selWords === 1 ? '' : 's'} · ${fmtFullDate(selVer.savedAt, true)}`
+          : 'No snapshots saved yet';
+        blueCardHtml = `
+          <div class="od-hist-card">
+            <div class="od-hist-card-top">
+              <div>
+                <span class="od-hist-kicker">Words by version</span>
+                <div class="od-hist-big">${validVers.length === 1 ? `${selWords.toLocaleString()} words` : '0 snapshots'}</div>
+                <div class="od-hist-submeta">${esc(singleSummary)}</div>
+                <p style="margin:8px 0 0;font-size:12.5px;color:#29466a;line-height:1.45">Save at least two version snapshots to plot word progress over time.</p>
               </div>
+              <span class="od-hist-art">${histArtSvg}</span>
             </div>
-          `).join('') : '<p style="font-size:12.5px;color:var(--od-subtle)">No version snapshots yet. Save a named version above.</p>'}
+          </div>
+        `;
+      } else {
+        const maxWords = Math.max(1, ...plotted.map(({ v }) => Math.max(0, Number(v.wordCount) || 0)));
+        const selSharesDate = dateFreq[fmtDayKey(selVer.savedAt)] > 1 || hasSharedDate;
+        const barsHtml = plotted.map(({ v, origIdx }) => {
+          const isSel = origIdx === selItem.origIdx;
+          const wCount = Math.max(0, Number(v.wordCount) || 0);
+          const pct = wCount === 0 ? 0 : Math.max(12, Math.round((wCount / maxWords) * 100));
+          const dt = new Date(v.savedAt);
+          const shares = dateFreq[fmtDayKey(v.savedAt)] > 1;
+          const dayShort = shares ? fmtShortTime(v.savedAt).replace(/\s/g, '') : dt.toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 1);
+          const dayNum = dt.getDate();
+          const srDate = fmtFullDate(v.savedAt, true);
+          const srLabel = `${srDate}, ${wCount} word${wCount === 1 ? '' : 's'}${isSel ? ', selected' : ''}`;
+          return `
+            <button type="button" class="od-hist-bar-btn${isSel ? ' is-selected' : ''}" data-v-bar="${origIdx}" aria-pressed="${isSel}" aria-label="${esc(srLabel)}" title="${esc(srLabel)}">
+              <span class="od-hist-bar-track">
+                <span class="od-hist-bar-fill${wCount === 0 ? ' is-zero' : ''}" style="height:${wCount === 0 ? 5 : pct}%"></span>
+              </span>
+              <span class="od-hist-bar-day">${esc(dayShort)}</span>
+              <span class="od-hist-bar-num">${dayNum}</span>
+            </button>
+          `;
+        }).join('');
+
+        blueCardHtml = `
+          <div class="od-hist-card">
+            <div class="od-hist-card-top">
+              <div>
+                <span class="od-hist-kicker">Words by version</span>
+                <span class="od-hist-date">${esc(fmtFullDate(selVer.savedAt, selSharesDate))}</span>
+                <div class="od-hist-big">${selWords.toLocaleString()} <span style="font-size:17px;font-weight:700">words</span></div>
+                <div class="od-hist-submeta">${esc(selVer.name || `Snapshot #${validVers.length - selectedVersionIdx}`)} &middot; ${esc(selVer.author || 'You')}</div>
+              </div>
+              <span class="od-hist-art">${histArtSvg}</span>
+            </div>
+            <div class="od-hist-chart" role="group" aria-label="Word count across latest ${plotted.length} saved versions">
+              ${barsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      // Separate Current Draft Word Goal (rendered ONLY when a goal exists)
+      const draftGoal = Number(currentDoc.wordGoal) || 0;
+      const curText = ($('odEditorSurface')?.innerText || '').trim();
+      const curWords = curText ? curText.split(/\s+/).length : 0;
+      const goalPct = draftGoal > 0 ? Math.min(100, Math.round((curWords / draftGoal) * 100)) : 0;
+      const goalHtml = draftGoal > 0 ? `
+        <div class="od-hist-goal-card" aria-label="Current draft word goal progress">
+          <div class="od-hist-goal-top">
+            <small>Current draft goal</small>
+            <strong>${curWords.toLocaleString()} / ${draftGoal.toLocaleString()} words</strong>
+          </div>
+          <div class="od-hist-goal-track"><div class="od-hist-goal-fill" style="width:${goalPct}%"></div></div>
+          <span style="font-size:12px;color:var(--od-muted)">${curWords >= draftGoal ? 'Word goal reached' : `${(draftGoal - curWords).toLocaleString()} words remaining (${goalPct}%)`}</span>
+        </div>
+      ` : '';
+
+      box.innerHTML = `
+        <div class="od-hist-wrap">
+          ${blueCardHtml}
+          ${goalHtml}
+          <div class="od-hist-save-row">
+            <input type="text" id="odVerNameInp" class="od-input" placeholder="Name current version..." aria-label="Name current version" />
+            <button type="button" class="od-btn od-btn-sm od-btn-primary" id="odSaveNamedVerBtn">Save version</button>
+          </div>
+          <div class="od-hist-list" role="list">
+            ${validVers.length ? validVers.map(({ v, origIdx }, listPos) => {
+              const isSel = selItem && origIdx === selItem.origIdx;
+              const wCount = Math.max(0, Number(v.wordCount) || 0);
+              return `
+                <article class="od-hist-row${isSel ? ' is-selected' : ''}" data-v-row="${origIdx}" role="listitem">
+                  <div class="od-hist-row-head">
+                    <strong>${esc(v.name || `Snapshot #${validVers.length - listPos}`)}</strong>
+                    <span class="od-hist-row-words">${wCount.toLocaleString()} words</span>
+                  </div>
+                  <span class="od-hist-row-meta">${esc(fmtFullDate(v.savedAt, true))} &middot; ${esc(v.author || 'You')}</span>
+                  <div class="od-hist-row-acts">
+                    <button type="button" class="od-btn od-btn-sm" data-v-compare="${origIdx}">Compare</button>
+                    <button type="button" class="od-btn od-btn-sm od-btn-primary" data-v-restore="${origIdx}">Restore</button>
+                  </div>
+                </article>
+              `;
+            }).join('') : '<p style="margin:0;font-size:13px;color:var(--od-muted)">Save your first snapshot above to track changes safely.</p>'}
+          </div>
         </div>
       `;
+
+      // Selecting a bar by tap or keyboard updates summary & highlights row (NEVER mutates draft!)
+      const barBtns = Array.from(box.querySelectorAll('[data-v-bar]'));
+      barBtns.forEach((b, barPos) => {
+        b.addEventListener('click', () => {
+          const origIdx = Number(b.dataset.vBar);
+          const foundPos = validVers.findIndex((x) => x.origIdx === origIdx);
+          if (foundPos !== -1) {
+            selectedVersionIdx = foundPos;
+            renderSidePanel();
+            box.querySelector(`[data-v-bar="${origIdx}"]`)?.focus();
+          }
+        });
+        b.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            const nextPos = e.key === 'ArrowLeft' ? Math.max(0, barPos - 1) : Math.min(barBtns.length - 1, barPos + 1);
+            barBtns[nextPos]?.click();
+          }
+        });
+      });
+
       $('odSaveNamedVerBtn')?.addEventListener('click', async () => {
         const nm = ($('odVerNameInp')?.value || '').trim() || `Version ${(currentDoc.versions?.length || 0) + 1}`;
         await persistNow({ createVersion: true, versionName: nm });
         onToast(`Saved version "${nm}".`);
       });
+
       box.querySelectorAll('[data-v-compare]').forEach((b) => {
         b.addEventListener('click', () => {
           const v = currentDoc.versions[Number(b.dataset.vCompare)];
@@ -548,6 +705,7 @@
           root.OpenDocsUpgrades?.openDiffModal?.(v, $('odEditorSurface').innerHTML);
         });
       });
+
       box.querySelectorAll('[data-v-restore]').forEach((b) => {
         b.addEventListener('click', async () => {
           const v = currentDoc.versions[Number(b.dataset.vRestore)];
@@ -712,6 +870,7 @@
   /* ---------- Mount Document into Editor ---------- */
   async function openDocument(doc, { shareToken = null } = {}) {
     currentDoc = doc;
+    selectedVersionIdx = 0;
     currentShareToken = shareToken;
     selectedImgEl = null;
     activeTableCell = null;
@@ -859,6 +1018,53 @@
     $('odCloseSideBtn')?.addEventListener('click', () => {
       $('odEdBody')?.classList.add('no-side');
       $('odEdBody')?.classList.remove('mob-side-open');
+    });
+
+    // Accessible Mobile Editor Overflow Menu
+    const edMoreBtn = $('odEdMobMoreBtn');
+    const edMoreMenu = $('odEdMobMoreMenu');
+    const closeEdMore = (restoreFocus = false) => {
+      if (!edMoreMenu || edMoreMenu.hidden) return;
+      edMoreMenu.hidden = true;
+      edMoreBtn?.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) edMoreBtn?.focus();
+    };
+    edMoreBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = edMoreMenu?.hidden;
+      if (edMoreMenu) edMoreMenu.hidden = !willOpen;
+      edMoreBtn.setAttribute('aria-expanded', String(Boolean(willOpen)));
+      if (willOpen) edMoreMenu?.querySelector('button')?.focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.od-ed-mob-more-wrap')) closeEdMore(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && edMoreMenu && !edMoreMenu.hidden) closeEdMore(true);
+    });
+    edMoreMenu?.querySelectorAll('[data-ed-more]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const act = b.dataset.edMore;
+        closeEdMore(false);
+        if (act === 'history') openSideTab('versions');
+        else if (act === 'comments') openSideTab('comments');
+        else if (act === 'sign') $('odSendSignBtn')?.click();
+        else if (act === 'star') $('odStarDocBtn')?.click();
+        else if (act === 'undo') exec('undo');
+        else if (act === 'redo') exec('redo');
+        else if (act === 'print') window.print();
+        else if (act === 'dl-pdf' && currentDoc) {
+          await persistNow();
+          const { blob, filename } = await root.OpenDocsIO.exportPdf(currentDoc);
+          root.OpenDocsIO.triggerDownload(blob, filename);
+          onToast(`Downloaded ${filename}`);
+        } else if (act === 'dl-docx' && currentDoc) {
+          await persistNow();
+          const { blob, filename } = await root.OpenDocsIO.exportDocx(currentDoc);
+          root.OpenDocsIO.triggerDownload(blob, filename);
+          onToast(`Downloaded ${filename}`);
+        }
+      });
     });
 
     // Open Sign E-Signature Workflow Modal
@@ -1127,7 +1333,7 @@
     const dCanvas = $('odDrawCanvas');
     if (dCanvas) {
       const dCtx = dCanvas.getContext('2d');
-      dCtx.strokeStyle = '#0f172a';
+      dCtx.strokeStyle = '#1b2522';
       dCtx.lineWidth = 2.5;
       dCtx.lineCap = 'round';
       let drawing = false;

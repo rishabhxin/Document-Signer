@@ -90,15 +90,16 @@
 </head>
 <body>
   <input type="file" id="odImportDocInput" class="sr-only" accept=".docx,.odt,.md,.markdown,.txt,.html,.htm,.rtf" />
-  <input type="file" id="odImgFileInput" class="sr-only" accept="image/png,image/jpeg,image/webp,image/gif" />
+  <input type="file" id="odInsertImgInput" class="sr-only" accept="image/*" />
 
   <!-- =========================================================================
-       PART A — FUTURISTIC MINIMAL LANDING PAGE (/open-docs)
+       PART A — PUBLIC LANDING PAGE (/open-docs)
        ========================================================================= -->
   <div id="odLandingView" class="od-lp-shell">
     <header class="od-lp-header" id="odLpHeader">
       <div class="od-lp-header-in">
         <a class="od-brand" href="/open-docs" data-od-nav="/open-docs" aria-label="OpenDocs by Open Sign home">
+          <span class="od-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
           <span class="od-wordmark">opendocs<span class="od-wordmark-dot">.</span></span>
           <span class="od-by-wrap">
             <span>by</span>
@@ -127,7 +128,10 @@
     <div id="odLpMobBackdrop" class="od-lp-mob-backdrop" hidden></div>
     <aside id="odLpMobDrawer" class="od-lp-mob-drawer" role="dialog" aria-modal="true" aria-label="OpenDocs mobile menu" hidden>
       <div class="od-lp-mob-head">
-        <a class="od-brand" href="/open-docs" data-od-nav="/open-docs"><span class="od-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span class="od-wordmark">opendocs<span class="od-wordmark-dot">.</span></span></a>
+        <a class="od-brand" href="/open-docs" data-od-nav="/open-docs">
+          <span class="od-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+          <span class="od-wordmark">opendocs<span class="od-wordmark-dot">.</span></span>
+        </a>
         <button type="button" id="odLpMobClose" class="od-lp-mob-close" aria-label="Close navigation menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
@@ -145,72 +149,46 @@
     </aside>
 
     <main>
-      <!-- 4.2 Hero Section + Floating SETO-Style OpenDocs Window -->
+      <!-- Hero: Left Copy + Live HTML/CSS Product Strategy Brief Preview on Leaf Green -->
       <section class="od-lp-hero" aria-labelledby="odLpH1">
         <div class="od-container">
-          <div class="od-lp-hero-head">
-            <h1 class="od-lp-h1" id="odLpH1">Ideas, meet documents.</h1>
-            <p class="od-lp-sub">Create, edit and collaborate in one beautifully simple workspace.</p>
-            <div class="od-lp-cta-row">
-              <a href="/open-docs/workspace" data-od-nav="/open-docs/workspace" class="od-btn od-btn-primary od-btn-lg">Open Workspace</a>
-              <a href="/open-docs/features" data-od-nav="/open-docs/features" class="od-btn od-btn-lg">Explore Features</a>
-            </div>
-          </div>
-
-          <!-- Realistic Floating OpenDocs Application Window -->
-          <div class="od-hero-window" role="img" aria-label="Preview of OpenDocs workspace showing left sidebar, clean document editor with formatting toolbar and table, and right activity panel">
-            <div class="od-hw-side" aria-hidden="true">
-              <div class="od-hw-brand">opendocs<span style="color:var(--od-accent)">.</span></div>
-              <div class="od-hw-nav is-active">Home</div>
-              <div class="od-hw-nav">My Documents</div>
-              <div class="od-hw-nav">Recent</div>
-              <div class="od-hw-nav">Shared With Me</div>
-              <div class="od-hw-nav">Templates</div>
-              <div class="od-hw-nav">Trash</div>
-            </div>
-
-            <div class="od-hw-center">
-              <div class="od-hw-toolbar">
-                <div class="od-hw-tools">
-                  <span>H1</span><span>Inter</span><span>B</span><span>I</span><span>Table</span><span class="is-accent">Saved</span>
-                </div>
-                <span style="color:var(--od-muted);font-weight:600">A4 · 100%</span>
+          <div class="od-lp-hero-grid">
+            <div class="od-lp-hero-head">
+              <h1 class="od-lp-h1" id="odLpH1">Ideas, meet documents.</h1>
+              <p class="od-lp-sub">Create, edit and collaborate in one beautifully simple workspace.</p>
+              <div class="od-lp-cta-row">
+                <a href="/open-docs/workspace" data-od-nav="/open-docs/workspace" class="od-btn od-btn-primary od-btn-lg">Open Workspace</a>
+                <a href="/open-docs/features" data-od-nav="/open-docs/features" class="od-btn od-btn-lg">Explore Features</a>
               </div>
+            </div>
 
+            <div class="od-hero-stage" aria-label="Live preview of Product Strategy Brief inside OpenDocs">
+              <div class="od-hero-stage-bar">
+                <span class="od-hero-stage-title">Product Strategy Brief</span>
+                <span class="od-hero-saved-pill"><span class="od-hero-saved-dot" aria-hidden="true"></span>Saved</span>
+              </div>
               <div class="od-hw-paper">
-                <h3>Product Strategy Brief</h3>
+                <div class="od-hw-paper-head">
+                  <h3>Product Strategy Brief</h3>
+                  <span style="font-size:12px;font-weight:600;color:#51645d">A4 &middot; Draft</span>
+                </div>
                 <p>Write structured notes, build clean tables, invite teammates to comment, and export print-ready DOCX or PDF documents in seconds.</p>
                 <table class="od-hw-table">
-                  <thead><tr><th>Section</th><th>Format</th><th>Status</th></tr></thead>
+                  <thead>
+                    <tr><th>Section</th><th>Format</th><th>Status</th></tr>
+                  </thead>
                   <tbody>
-                    <tr><td>Executive Summary</td><td>Rich Text</td><td>Ready</td></tr>
-                    <tr><td>Sign-off Block</td><td>Open Sign PDF</td><td style="color:#4f46e5;font-weight:600">Prepared</td></tr>
+                    <tr><td>Executive Summary</td><td>Rich Text</td><td><span class="od-hw-status-tag">Ready</span></td></tr>
+                    <tr><td>Sign-off Block</td><td>Open Sign PDF</td><td><span class="od-hw-status-tag is-blue">Prepared</span></td></tr>
                   </tbody>
                 </table>
               </div>
-            </div>
-
-            <div class="od-hw-right" aria-hidden="true">
-              <div class="od-hw-rhead">Recent activity</div>
-              <div class="od-hw-card">
-                <strong>Product Strategy Brief</strong>
-                <span>Edited formatting &amp; table</span>
-              </div>
-              <div class="od-hw-card">
-                <strong>Offer Letter Template</strong>
-                <span>Exported to PDF · Open Sign</span>
-              </div>
-              <div class="od-hw-card">
-                <strong>Meeting Notes</strong>
-                <span>Version snapshot saved</span>
-              </div>
-              <a class="od-hw-pill-dark" href="/open-docs/workspace/new" data-od-nav="/open-docs/workspace/new">New document</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 5.1 Write Without Limits -->
+      <!-- 5 Feature Sections with Cohesive Layered SVG Illustrations -->
       <section class="od-lp-sec" id="od-lp-features" aria-labelledby="odSecWrite">
         <div class="od-container">
           <div class="od-editorial-row">
@@ -220,13 +198,12 @@
               <p>A focused editor for ideas, notes and professional documents.</p>
             </div>
             <div class="od-ed-visual">
-              <img src="/open-docs/assets/illustrations/illus-write.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-write.svg'" alt="Monochrome editorial illustration of a blank document page with typography and active cursor" width="460" height="320" loading="lazy" />
+              <img src="/open-docs/assets/illustrations/illus-write.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-write.svg'" alt="Layered illustration of a folded document page and a green pencil with an amber tip" width="460" height="320" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 5.2 Make It Yours -->
       <section class="od-lp-sec is-soft" aria-labelledby="odSecFormat">
         <div class="od-container">
           <div class="od-editorial-row is-reverse">
@@ -236,13 +213,12 @@
               <p>Format text, build tables and bring images into your documents.</p>
             </div>
             <div class="od-ed-visual">
-              <img src="/open-docs/assets/illustrations/illus-format.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-format.svg'" alt="Monochrome illustration of typography controls, structured table, and image block" width="460" height="320" loading="lazy" />
+              <img src="/open-docs/assets/illustrations/illus-format.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-format.svg'" alt="Layered illustration of a highlighted line of type and structured table formatting" width="460" height="320" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 5.3 Work Together -->
       <section class="od-lp-sec" aria-labelledby="odSecCollab">
         <div class="od-container">
           <div class="od-editorial-row">
@@ -252,13 +228,12 @@
               <p>Share documents, add comments and collaborate.</p>
             </div>
             <div class="od-ed-visual">
-              <img src="/open-docs/assets/illustrations/illus-collaborate.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-collaborate.svg'" alt="Monochrome illustration of people collaborating around a document with comment bubbles and cursors" width="460" height="320" loading="lazy" />
+              <img src="/open-docs/assets/illustrations/illus-collaborate.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-collaborate.svg'" alt="Layered illustration of a comment pinned to a shared draft document" width="460" height="320" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 5.4 Keep Everything Organised -->
       <section class="od-lp-sec is-soft" aria-labelledby="odSecOrg">
         <div class="od-container">
           <div class="od-editorial-row is-reverse">
@@ -268,13 +243,12 @@
               <p>Find your documents, templates and recent work in one space.</p>
             </div>
             <div class="od-ed-visual">
-              <img src="/open-docs/assets/illustrations/illus-organise.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-organise.svg'" alt="Monochrome illustration of neatly arranged folders and document sheets" width="460" height="320" loading="lazy" />
+              <img src="/open-docs/assets/illustrations/illus-organise.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-organise.svg'" alt="Layered illustration of a tabbed folder holding neatly arranged document sheets" width="460" height="320" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 5.5 Export and Share -->
       <section class="od-lp-sec" id="od-lp-about" aria-labelledby="odSecExport">
         <div class="od-container">
           <div class="od-editorial-row">
@@ -284,13 +258,13 @@
               <p>Download your work or send it for an Open Sign signature.</p>
             </div>
             <div class="od-ed-visual">
-              <img src="/open-docs/assets/illustrations/illus-export.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-export.svg'" alt="Monochrome illustration showing a document exporting into DOCX, PDF, and Open Sign signature" width="460" height="320" loading="lazy" />
+              <img src="/open-docs/assets/illustrations/illus-export.svg" onerror="this.onerror=null;this.src='./assets/illustrations/illus-export.svg'" alt="Layered illustration of a signed PDF sheet with a verified seal" width="460" height="320" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 13. Monochrome Templates Preview -->
+      <!-- Templates Preview -->
       <section class="od-lp-sec is-soft" id="od-lp-templates" aria-labelledby="odTplTitle">
         <div class="od-container">
           <div class="od-sec-head">
@@ -299,13 +273,13 @@
             <p>Business, HR, Legal, Education and Personal templates ready to edit.</p>
           </div>
           <div class="od-tpl-grid" id="odLpTplGrid"></div>
-          <div style="text-align:center;margin-top:24px">
-            <a href="/open-docs/workspace/templates" data-od-nav="/open-docs/workspace/templates" class="od-btn">Browse All Templates →</a>
+          <div style="text-align:center;margin-top:28px">
+            <a href="/open-docs/workspace/templates" data-od-nav="/open-docs/workspace/templates" class="od-btn" id="odLpBrowseTplsLink">Browse All 28 Templates →</a>
           </div>
         </div>
       </section>
 
-      <!-- 5.6 Final CTA -->
+      <!-- Final CTA -->
       <section class="od-lp-sec">
         <div class="od-container">
           <div class="od-lp-final">
@@ -333,12 +307,12 @@
   </div>
 
   <!-- =========================================================================
-       PART B — SETO-INSPIRED 3-PANEL ROUNDED WORKSPACE (/open-docs/workspace/*)
+       PART B — MINTDAY-GUIDED OPENDOCS WORKSPACE (/open-docs/workspace/*)
        ========================================================================= -->
   <div id="odWorkspaceView" class="od-ws-backdrop od-hidden">
     <div id="odWsDrawerScrim" class="od-ws-drawer-scrim" hidden></div>
     <div id="odWsFrame" class="od-ws-frame">
-      <!-- 8. Left Collapsible Sidebar -->
+      <!-- Left Collapsible 220px Sidebar -->
       <aside id="odWsSide" class="od-ws-side" aria-label="OpenDocs workspace navigation">
         <div class="od-ws-side-top">
           <a class="od-brand" href="/open-docs" data-od-nav="/open-docs" aria-label="OpenDocs landing page">
@@ -358,10 +332,6 @@
           <button type="button" class="od-ws-nav-btn" data-ws-tab="my-documents">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
             <span class="od-ws-side-label">My Documents</span>
-          </button>
-          <button type="button" class="od-ws-nav-btn" data-ws-tab="recent">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span class="od-ws-side-label">Recent</span>
           </button>
           <button type="button" class="od-ws-nav-btn" data-ws-tab="shared">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -386,7 +356,7 @@
         </nav>
 
         <div class="od-ws-divider"></div>
-        <p class="od-ws-sec-title">Workspace</p>
+        <p class="od-ws-sec-title">Folders</p>
         <div class="od-ws-folder-list">
           <button type="button" id="odWsCreateFolderBtn" class="od-ws-nav-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
@@ -404,7 +374,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
             <span class="od-ws-side-label">Help</span>
           </a>
-          <button type="button" id="odWsProfileBtn" class="od-ws-profile-card" title="Account & workspace settings">
+          <button type="button" id="odWsProfileBtn" class="od-ws-profile-card" title="Account &amp; workspace settings">
             <span class="od-ws-avatar" id="odProfileAv">GW</span>
             <span class="od-ws-profile-meta">
               <strong id="odProfileName">Guest Writer</strong>
@@ -414,66 +384,154 @@
         </div>
       </aside>
 
-      <!-- 9. Central Document Dashboard -->
+      <!-- Central Workspace Column -->
       <main class="od-ws-center">
+        <!-- Mobile Top Bar: opendocs. wordmark left, circular Activity + Profile initials right -->
+        <div class="od-ws-mob-header">
+          <a class="od-brand" href="/open-docs" data-od-nav="/open-docs" aria-label="OpenDocs home">
+            <span class="od-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+            <span class="od-wordmark">opendocs<span class="od-wordmark-dot">.</span></span>
+          </a>
+          <div class="od-ws-mob-hdr-actions">
+            <button type="button" id="odWsMobActBtn" class="od-icon-btn" aria-label="Open recent activity">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+            <button type="button" id="odWsMobProfileBtn" class="od-ws-avatar-btn" aria-label="Account and workspace settings">
+              <span id="odMobProfileAv">GW</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Pill + Desktop Controls -->
         <div class="od-ws-top-controls">
           <button type="button" id="odWsMobNavBtn" class="od-icon-btn od-ws-mob-only" aria-label="Open workspace sidebar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
 
           <div class="od-ws-search-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input type="search" id="odWsSearch" placeholder="Search your documents..." aria-label="Search your documents" />
           </div>
 
-          <div style="display:flex;align-items:center;gap:6px">
+          <div class="od-ws-top-right">
             <button type="button" id="odCmdBtn" class="od-btn od-btn-sm od-ed-hide-mob" title="Quick Search &amp; Commands (Ctrl/Cmd+K)">⌘K</button>
-            <button type="button" id="odDarkToggleBtn" class="od-btn od-btn-sm" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">◐</button>
+            <button type="button" id="odDarkToggleBtn" class="od-icon-btn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+            </button>
             <button type="button" id="odWsActToggleBtn" class="od-btn od-btn-sm" title="Toggle Recent Activity panel">Activity</button>
           </div>
         </div>
 
-        <div class="od-ws-greeting" id="odWsGreetingWrap">
-          <h1 id="odWsGreetingTitle">Good morning, there.</h1>
-          <p>What would you like to create?</p>
+        <!-- 3 Mintday-Guided Pastel Creation Cards (Shown only on Home when search is clear) -->
+        <div class="od-quick-grid" id="odWsQuickGrid" aria-label="Create or import a document">
+          <!-- Leaf Green Blank Document (#BEE69D) -->
+          <button type="button" class="od-quick-card od-qc-blank" id="odQuickBlankBtn">
+            <div class="od-qc-blank-top">
+              <div class="od-qc-blank-copy">
+                <span class="od-qc-greeting" id="odWsGreetingTitle">Good morning</span>
+                <span class="od-qc-blank-title">Blank Document</span>
+                <span class="od-qc-pill">Start writing</span>
+              </div>
+              <span class="od-qc-blank-art" aria-hidden="true">
+                <svg viewBox="0 0 120 100" fill="none">
+                  <ellipse cx="58" cy="92" rx="42" ry="6" fill="#123F35" fill-opacity="0.14"/>
+                  <path d="M24 10h42l20 20v52a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V20a10 10 0 0 1 10-10Z" fill="#FFFFFF"/>
+                  <path d="M66 10v14a6 6 0 0 0 6 6h14L66 10Z" fill="#E5F3D7"/>
+                  <rect x="26" y="34" width="32" height="5" rx="2.5" fill="#123F35"/>
+                  <rect x="26" y="46" width="44" height="4" rx="2" fill="#D5DFD9"/>
+                  <rect x="26" y="56" width="38" height="4" rx="2" fill="#D5DFD9"/>
+                  <rect x="26" y="66" width="28" height="4" rx="2" fill="#BEE69D"/>
+                  <g transform="translate(82 32) rotate(30)">
+                    <rect x="0" y="6" width="16" height="44" rx="5" fill="#123F35"/>
+                    <rect x="3" y="10" width="4" height="34" rx="2" fill="#327864"/>
+                    <rect x="0" y="0" width="16" height="9" rx="4" fill="#FFCEAF"/>
+                    <path d="M0 46h16l-8 16-8-16Z" fill="#F2B84B"/>
+                    <path d="M5.5 56h5L8 62l-2.5-6Z" fill="#1B2522"/>
+                  </g>
+                </svg>
+              </span>
+            </div>
+
+            <div class="od-qc-strip" id="odQuickStatsStrip" hidden>
+              <span class="od-qc-stat">
+                <span class="od-qc-stat-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </span>
+                <span class="od-qc-stat-txt">
+                  <small>Starred</small>
+                  <strong id="odStatStarred">0</strong>
+                </span>
+              </span>
+              <span class="od-qc-stat">
+                <span class="od-qc-stat-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                </span>
+                <span class="od-qc-stat-txt">
+                  <small>Shared</small>
+                  <strong id="odStatShared">0</strong>
+                </span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Powder Blue From Template (#C4E2FE) -->
+          <button type="button" class="od-quick-card od-qc-small od-qc-tpl" id="odQuickTplBtn">
+            <span class="od-qc-small-head">
+              <span class="od-qc-small-title">From Template</span>
+              <span class="od-qc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </span>
+            <span class="od-qc-small-foot">
+              <span class="od-qc-small-sub" id="odQuickTplCount">28 layouts ready</span>
+              <span class="od-qc-small-art" aria-hidden="true">
+                <svg viewBox="0 0 76 64" fill="none">
+                  <ellipse cx="40" cy="59" rx="28" ry="4" fill="#1958B0" fill-opacity="0.14"/>
+                  <rect x="10" y="14" width="32" height="40" rx="7" transform="rotate(-12 10 14)" fill="#FFFFFF" stroke="#B7D4F2" stroke-width="1.5"/>
+                  <rect x="28" y="10" width="34" height="42" rx="7" transform="rotate(9 28 10)" fill="#E8F3FE" stroke="#9AC3EE" stroke-width="1.5"/>
+                  <rect x="20" y="14" width="36" height="44" rx="8" fill="#FFFFFF" stroke="#9AC3EE" stroke-width="1.5"/>
+                  <rect x="27" y="24" width="18" height="4" rx="2" fill="#1958B0"/>
+                  <rect x="27" y="33" width="22" height="3" rx="1.5" fill="#C4E2FE"/>
+                  <rect x="27" y="40" width="16" height="3" rx="1.5" fill="#C4E2FE"/>
+                </svg>
+              </span>
+            </span>
+          </button>
+
+          <!-- Peach Import File (#FFCEAF) -->
+          <button type="button" class="od-quick-card od-qc-small od-qc-import" id="odQuickImportBtn">
+            <span class="od-qc-small-head">
+              <span class="od-qc-small-title">Import File</span>
+              <span class="od-qc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </span>
+            <span class="od-qc-small-foot">
+              <span class="od-qc-small-sub">DOCX, ODT, MD, TXT, HTML, RTF</span>
+              <span class="od-qc-small-art" aria-hidden="true">
+                <svg viewBox="0 0 76 64" fill="none">
+                  <ellipse cx="38" cy="59" rx="28" ry="4" fill="#9A4920" fill-opacity="0.14"/>
+                  <path d="M22 6h22l12 12v24H22V6Z" fill="#FFFFFF" stroke="#F0B995" stroke-width="1.5"/>
+                  <path d="M44 6v8a4 4 0 0 0 4 4h8L44 6Z" fill="#FFE6D4"/>
+                  <rect x="28" y="20" width="16" height="3.5" rx="1.7" fill="#D96B43"/>
+                  <rect x="28" y="27" width="20" height="3" rx="1.5" fill="#F2C8AD"/>
+                  <path d="M10 34h16l4 7h16l4-7h16v18a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V34Z" fill="#E87A52"/>
+                  <path d="M12 36h13" stroke="#FFA480" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </span>
+          </button>
         </div>
 
-        <!-- 3 Minimal Quick Action Cards -->
-        <div class="od-quick-grid" id="odWsQuickGrid">
-          <button type="button" class="od-quick-card" id="odQuickBlankBtn">
-            <span class="od-quick-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span>
-            <div><strong>Blank Document</strong><br/><span>Start writing on a clean page</span></div>
-          </button>
-          <button type="button" class="od-quick-card" id="odQuickTplBtn">
-            <span class="od-quick-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-            <div><strong>From Template</strong><br/><span>Choose from 23 ready layouts</span></div>
-          </button>
-          <button type="button" class="od-quick-card" id="odQuickImportBtn">
-            <span class="od-quick-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
-            <div><strong>Import DOCX</strong><br/><span>Open Word, TXT, HTML or RTF</span></div>
-          </button>
-        </div>
-
+        <!-- Recent Documents Heading + Sort & View Controls -->
         <div class="od-ws-sec-bar">
           <h2 id="odWsHeading">Recent documents</h2>
           <div class="od-ws-filters" id="odWsFilterBar">
-            <select id="odWsSort" class="od-select" style="width:auto;min-width:160px;height:32px;padding:0 10px;border-radius:999px" aria-label="Sort documents">
+            <select id="odWsSort" class="od-select" style="width:auto;min-width:152px;height:36px;padding:0 12px;border-radius:999px" aria-label="Sort documents">
               <option value="modified">Recently modified</option>
               <option value="created">Recently created</option>
               <option value="alpha">Alphabetical</option>
               <option value="owner">Owner</option>
             </select>
-            <button type="button" id="odWsGridBtn" class="od-btn od-btn-sm">Grid</button>
-            <button type="button" id="odWsListBtn" class="od-btn od-btn-sm">List</button>
+            <button type="button" id="odWsListBtn" class="od-btn od-btn-sm is-active" aria-label="List view">List</button>
+            <button type="button" id="odWsGridBtn" class="od-btn od-btn-sm" aria-label="Grid view">Grid</button>
           </div>
-        </div>
-
-        <div class="od-mob-ws-cats" aria-label="Quick categories">
-          <button type="button" class="od-btn od-btn-sm" data-ws-tab="recent">Recent</button>
-          <button type="button" class="od-btn od-btn-sm" data-ws-tab="starred">★ Starred</button>
-          <button type="button" class="od-btn od-btn-sm" data-ws-tab="shared">Shared</button>
-          <button type="button" class="od-btn od-btn-sm" data-ws-tab="archive">Archive</button>
-          <button type="button" class="od-btn od-btn-sm" data-ws-tab="trash">Trash</button>
         </div>
 
         <div id="odTagFilterBar" class="od-tag-pills" hidden></div>
@@ -481,7 +539,7 @@
         <div id="odBulkBar" class="od-bulk-bar" hidden>
           <span id="odBulkCount">0 selected</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" id="odBulkStarBtn" class="od-btn od-btn-sm">★ Star</button>
+            <button type="button" id="odBulkStarBtn" class="od-btn od-btn-sm">Star</button>
             <button type="button" id="odBulkArchiveBtn" class="od-btn od-btn-sm">Archive</button>
             <button type="button" id="odBulkTrashBtn" class="od-btn od-btn-sm od-btn-danger">Trash</button>
             <button type="button" id="odBulkClearBtn" class="od-btn od-btn-sm">Clear</button>
@@ -491,20 +549,21 @@
         <div id="odWsContentArea"></div>
       </main>
 
-      <!-- 10. Right Floating Activity Panel -->
+      <!-- Right 292px Activity Panel -->
       <aside id="odWsActivity" class="od-ws-activity" aria-label="Recent document activity">
         <div class="od-act-card-shell">
           <div class="od-act-head">
             <h2>Recent activity</h2>
+            <button type="button" id="odActCloseMobBtn" class="od-icon-btn od-ws-mob-only" aria-label="Close activity panel">&times;</button>
           </div>
-          <input type="search" id="odActivitySearch" class="od-input" style="border-radius:999px;background:var(--od-canvas)" placeholder="Filter activity..." aria-label="Filter recent activity" />
+          <input type="search" id="odActivitySearch" class="od-input" style="border-radius:999px" placeholder="Filter activity..." aria-label="Filter recent activity" />
           <div id="odActivityList" class="od-act-list"></div>
           <button type="button" id="odActNewDocBtn" class="od-btn od-btn-primary" style="width:100%">New document</button>
         </div>
       </aside>
     </div>
 
-    <!-- Mobile App 5-Tab Bottom Navigation Bar (<= 767px) -->
+    <!-- Mobile 5-Tab Bottom Navigation Bar (<= 767px) -->
     <nav class="od-mob-bottom-nav" aria-label="Mobile workspace navigation">
       <button type="button" class="od-mob-tab is-active" data-mob-tab="recent">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg>
@@ -532,11 +591,11 @@
     <div id="odMobMoreSheet" class="od-mob-more-sheet" role="dialog" aria-modal="true" aria-label="More workspace options" hidden>
       <div class="od-sheet-handle" aria-hidden="true"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-        <strong style="font-size:15px">More Workspace Options</strong>
-        <button type="button" id="odMobMoreClose" class="od-btn od-btn-sm">&times;</button>
+        <strong style="font-family:var(--od-font-head);font-size:16px">More Workspace Options</strong>
+        <button type="button" id="odMobMoreClose" class="od-icon-btn" aria-label="Close options">&times;</button>
       </div>
       <button type="button" class="od-btn" style="justify-content:flex-start" data-more-tab="shared">Shared With Me</button>
-      <button type="button" class="od-btn" style="justify-content:flex-start" data-more-tab="starred">★ Starred Documents</button>
+      <button type="button" class="od-btn" style="justify-content:flex-start" data-more-tab="starred">Starred Documents</button>
       <button type="button" class="od-btn" style="justify-content:flex-start" data-more-tab="archive">Archive</button>
       <button type="button" class="od-btn" style="justify-content:flex-start" data-more-tab="trash">Trash</button>
       <button type="button" class="od-btn" style="justify-content:flex-start" id="odMobMoreActivityBtn">Recent Activity</button>
@@ -546,25 +605,41 @@
   </div>
 
   <!-- =========================================================================
-       PART C — FUTURISTIC DOCUMENT EDITOR (/open-docs/document/:id)
+       PART C — QUIET DOCUMENT EDITOR & VERSION HISTORY (/open-docs/document/:id)
        ========================================================================= -->
   <div id="odEditorView" class="od-ed-shell od-hidden">
     <div class="od-ed-topbar">
       <div class="od-ed-top-left">
-        <button type="button" id="odBackWsBtn" class="od-btn od-btn-sm" title="Back to OpenDocs workspace">← Workspace</button>
+        <button type="button" id="odBackWsBtn" class="od-btn od-btn-sm" title="Back to OpenDocs workspace" aria-label="Back to workspace">← <span class="od-ed-hide-mob">Back</span></button>
         <input type="text" id="odDocTitleInput" class="od-doc-title-input" value="Untitled document" aria-label="Document title" />
-        <button type="button" id="odStarDocBtn" class="od-tb-btn" title="Star document" aria-label="Star document">☆</button>
-        <span class="od-save-pill" id="odSaveStatus" data-state="saved">Saved</span>
+        <button type="button" id="odStarDocBtn" class="od-tb-btn od-ed-hide-mob" title="Star document" aria-label="Star document">☆</button>
+        <span class="od-save-pill" id="odSaveStatus" data-state="saved" role="status" aria-live="polite">Saved</span>
       </div>
 
       <div class="od-ed-top-right">
-        <div class="od-presence-row" id="odPresenceRow" aria-label="Active collaborators"></div>
-        <button type="button" id="odUndoBtn" class="od-tb-btn" title="Undo (Ctrl+Z)">↶</button>
-        <button type="button" id="odRedoBtn" class="od-tb-btn" title="Redo (Ctrl+Y)">↷</button>
+        <div class="od-presence-row od-ed-hide-mob" id="odPresenceRow" aria-label="Active collaborators"></div>
+        <button type="button" id="odUndoBtn" class="od-tb-btn od-ed-hide-mob" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+        <button type="button" id="odRedoBtn" class="od-tb-btn od-ed-hide-mob" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
         <button type="button" id="odHistoryBtn" class="od-btn od-btn-sm od-ed-hide-mob" title="Version history">History</button>
         <button type="button" id="odCommentsBtn" class="od-btn od-btn-sm od-ed-hide-mob" title="Comments and suggestions">Comments</button>
         <button type="button" id="odSendSignBtn" class="od-btn od-btn-accent od-btn-sm od-ed-hide-mob" title="Prepare PDF and send via Open Sign">Send for Signature</button>
         <button type="button" id="odShareBtn" class="od-btn od-btn-primary od-btn-sm">Share</button>
+
+        <!-- Accessible Mobile Editor Overflow Menu -->
+        <div class="od-ed-mob-more-wrap">
+          <button type="button" id="odEdMobMoreBtn" class="od-icon-btn" aria-label="More document actions" aria-expanded="false" aria-controls="odEdMobMoreMenu">⋯</button>
+          <div id="odEdMobMoreMenu" class="od-overflow-menu" role="menu" hidden>
+            <button type="button" class="od-overflow-item" role="menuitem" data-ed-more="history">Version History</button>
+            <button type="button" class="od-overflow-item" role="menuitem" data-ed-more="comments">Comments</button>
+            <button type="button" class="od-overflow-item" role="menuitem" data-ed-more="sign">Send for Signature</button>
+            <button type="button" class="od-overflow-item" role="menuitem" data-ed-more="star">Toggle Star</button>
+            <button type="button" class="od-overflow-item" role="menuitem" data-ed-more="undo">Undo</button>
+            <button type="button" class="od-overflow-item" role="menuitem" data-ed-more="redo">Redo</button>
+            <button type="button" class="od-overflow-item" role="menuitem" data-ed-more="dl-pdf">Download PDF</button>
+            <button type="button" class="od-overflow-item" role="menuitem" data-ed-more="dl-docx">Download DOCX</button>
+            <button type="button" class="od-overflow-item" role="menuitem" data-ed-more="print">Print</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -579,7 +654,7 @@
           <button type="button" class="od-menu-item" data-menu-act="copy-doc">Make a copy</button>
           <button type="button" class="od-menu-item" data-menu-act="save-template">Save as Template</button>
           <div class="od-menu-sep"></div>
-          <button type="button" class="od-menu-item" data-menu-act="import">Import (DOCX, TXT, HTML, RTF)</button>
+          <button type="button" class="od-menu-item" data-menu-act="import">Import (DOCX, ODT, MD, TXT, HTML, RTF)</button>
           <button type="button" class="od-menu-item" data-menu-act="dl-docx">Download as Word (.docx)</button>
           <button type="button" class="od-menu-item" data-menu-act="dl-pdf">Download as PDF (.pdf)</button>
           <button type="button" class="od-menu-item" data-menu-act="dl-txt">Download as Plain Text (.txt)</button>
@@ -726,7 +801,7 @@
       <button type="button" class="od-tb-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
       <button type="button" class="od-tb-btn" data-cmd="superscript" title="Superscript">x²</button>
       <button type="button" class="od-tb-btn" data-cmd="subscript" title="Subscript">x₂</button>
-      <input type="color" id="odTextColor" class="od-tb-color" value="#151515" title="Text colour" aria-label="Text colour" />
+      <input type="color" id="odTextColor" class="od-tb-color" value="#1B2522" title="Text colour" aria-label="Text colour" />
       <input type="color" id="odHiliteColor" class="od-tb-color" value="#f0eeff" title="Highlight colour" aria-label="Highlight colour" />
 
       <span class="od-tb-sep"></span>
