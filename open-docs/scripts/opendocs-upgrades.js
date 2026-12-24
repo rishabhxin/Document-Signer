@@ -375,64 +375,163 @@
     if ($('odMobSheetBackdrop')) $('odMobSheetBackdrop').hidden = false;
   }
 
-  /* ---------- Command Search Palette (Ctrl/Cmd + K) ---------- */
+  /* ---------- Minimal Command Search Palette (Ctrl/Cmd + K) ---------- */
+  let cmdScope = 'all'; // all | action | doc | template
+  let cmdFlatItems = [];
+  let cmdActiveIdx = 0;
+  let cmdPrevFocus = null;
+
+  function highlightMatch(text, query) {
+    const safe = esc(text);
+    if (!query) return safe;
+    const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return safe.replace(new RegExp(`(${escapedQ})`, 'ig'), '<mark>$1</mark>');
+  }
+
+  function getCmdIconSvg(iconKey) {
+    const icons = {
+      plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+      upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+      theme: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>',
+      grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+      archive: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg>',
+      doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>',
+    };
+    return icons[iconKey] || icons.doc;
+  }
+
   async function openCommandPalette() {
     const modal = $('odCmdModal');
     const inp = $('odCmdInput');
     if (!modal || !inp) return;
+    cmdPrevFocus = document.activeElement;
+    cmdScope = 'all';
+    cmdActiveIdx = 0;
     modal.hidden = false;
     inp.value = '';
+    if ($('odCmdClear')) $('odCmdClear').hidden = true;
+    syncCmdScopes();
     await renderCommandResults('');
     setTimeout(() => inp.focus(), 20);
   }
 
   function closeCommandPalette() {
-    if ($('odCmdModal')) $('odCmdModal').hidden = true;
+    const modal = $('odCmdModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    if (cmdPrevFocus && typeof cmdPrevFocus.focus === 'function') {
+      try { cmdPrevFocus.focus(); } catch (_) {}
+      cmdPrevFocus = null;
+    }
+  }
+
+  function syncCmdScopes() {
+    document.querySelectorAll('[data-cmd-scope]').forEach((btn) => {
+      const act = btn.dataset.cmdScope === cmdScope;
+      btn.classList.toggle('is-active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+  }
+
+  function setCmdActiveIndex(nextIdx) {
+    const rows = Array.from($('odCmdResults')?.querySelectorAll('[data-cmd-idx]') || []);
+    if (!rows.length) return;
+    cmdActiveIdx = ((nextIdx % rows.length) + rows.length) % rows.length;
+    rows.forEach((r, i) => {
+      const isAct = i === cmdActiveIdx;
+      r.classList.toggle('is-active', isAct);
+      r.setAttribute('aria-selected', String(isAct));
+      if (isAct) r.scrollIntoView({ block: 'nearest' });
+    });
   }
 
   async function renderCommandResults(query = '') {
     const box = $('odCmdResults');
     if (!box) return;
-    const q = query.trim().toLowerCase();
+    const rawQ = String(query || '').trim();
+    const q = rawQ.toLowerCase();
+    if ($('odCmdClear')) $('odCmdClear').hidden = !rawQ.length;
+
     const docs = (await root.OpenDocsStorage.listDocuments()).filter((d) => !d.trashed);
-    const tpls = root.OpenDocsTemplates.TEMPLATES;
+    const customTpls = await root.OpenDocsStorage.listCustomTemplates();
+    const tpls = [...customTpls, ...(root.OpenDocsTemplates?.TEMPLATES || [])];
+    const isDark = document.body.classList.contains('od-dark');
 
     const actions = [
-      { label: '+ Create Blank Document', kind: 'Action', fn: () => root.OpenDocsApp.navigate('/open-docs/workspace/new') },
-      { label: 'Toggle Dark / Light Mode', kind: 'Preference', fn: toggleDarkMode },
-      { label: 'Open Templates Gallery', kind: 'Workspace', fn: () => root.OpenDocsApp.navigate('/open-docs/workspace/templates') },
-      { label: 'View Archive', kind: 'Workspace', fn: () => root.OpenDocsApp.navigate('/open-docs/workspace/archive') },
+      { icon: 'plus', label: 'New document', meta: '', keywords: 'create blank page', fn: () => root.OpenDocsApp.navigate('/open-docs/workspace/new') },
+      { icon: 'upload', label: 'Import file', meta: 'DOCX, ODT, MD', keywords: 'upload word txt html rtf', fn: () => $('odImportDocInput')?.click() },
+      { icon: 'theme', label: isDark ? 'Light mode' : 'Dark mode', meta: '', keywords: 'theme appearance toggle', fn: toggleDarkMode },
+      { icon: 'grid', label: 'Templates', meta: `${tpls.length}`, keywords: 'gallery layouts', fn: () => root.OpenDocsApp.navigate('/open-docs/workspace/templates') },
+      { icon: 'archive', label: 'Archive', meta: '', keywords: 'archived', fn: () => root.OpenDocsApp.navigate('/open-docs/workspace/archive') },
     ];
 
-    const items = [
-      ...actions,
-      ...docs.map((d) => ({ label: d.title || 'Untitled', kind: `Doc · ${d.folder || 'My Documents'}`, fn: () => root.OpenDocsApp.navigate(`/open-docs/document/${d.id}`) })),
-      ...tpls.map((t) => ({
-        label: t.title,
-        kind: `Template · ${t.category}`,
-        fn: async () => {
-          const doc = await root.OpenDocsStorage.createDocument({ title: t.title, html: t.html, templateId: t.id });
-          root.OpenDocsApp.navigate(`/open-docs/document/${doc.id}`);
-        },
-      })),
-    ].filter((x) => !q || `${x.label} ${x.kind}`.toLowerCase().includes(q)).slice(0, 14);
+    const docItems = docs.map((d) => ({
+      icon: 'doc',
+      label: d.title || 'Untitled',
+      meta: d.folder && d.folder !== 'My Documents' ? d.folder : '',
+      keywords: `${d.folder || ''} ${(d.tags || []).join(' ')}`,
+      fn: () => root.OpenDocsApp.navigate(`/open-docs/document/${d.id}`),
+    }));
 
-    if (!items.length) {
-      box.innerHTML = '<div style="padding:20px;text-align:center;font-size:13px;color:var(--od-muted)">No matching documents, templates, or commands.</div>';
+    const tplItems = tpls.map((t) => ({
+      icon: 'grid',
+      label: t.title,
+      meta: t.custom ? 'Custom' : t.category,
+      keywords: `${t.category} ${t.desc || ''}`,
+      fn: async () => {
+        const doc = await root.OpenDocsStorage.createDocument({ title: t.title, html: t.html, templateId: t.id });
+        root.OpenDocsApp.navigate(`/open-docs/document/${doc.id}`);
+      },
+    }));
+
+    const matches = (it) => !q || `${it.label} ${it.meta} ${it.keywords}`.toLowerCase().includes(q);
+    const fActions = (cmdScope === 'all' || cmdScope === 'action') ? actions.filter(matches) : [];
+    const fDocs = (cmdScope === 'all' || cmdScope === 'doc') ? docItems.filter(matches).slice(0, cmdScope === 'doc' ? 16 : 5) : [];
+    const fTpls = (cmdScope === 'all' || cmdScope === 'template') ? tplItems.filter(matches).slice(0, cmdScope === 'template' ? 18 : 6) : [];
+
+    const groups = [
+      { title: 'Actions', items: fActions },
+      { title: 'Documents', items: fDocs },
+      { title: 'Templates', items: fTpls },
+    ].filter((g) => g.items.length > 0);
+
+    cmdFlatItems = [];
+    if (!groups.length) {
+      box.innerHTML = `<div class="od-cmd-empty">No results for "${esc(rawQ)}"</div>`;
       return;
     }
 
-    box.innerHTML = items.map((it, i) => `
-      <button type="button" class="od-cmd-row" data-cmd-idx="${i}">
-        <strong>${esc(it.label)}</strong>
-        <span style="font-size:11.5px;color:var(--od-muted)">${esc(it.kind)}</span>
-      </button>
-    `).join('');
+    let htmlOut = '';
+    for (const grp of groups) {
+      htmlOut += `<div class="od-cmd-group-lbl">${esc(grp.title)}</div>`;
+      for (const it of grp.items) {
+        const idx = cmdFlatItems.length;
+        cmdFlatItems.push(it);
+        const isAct = idx === 0;
+        htmlOut += `
+          <button type="button" class="od-cmd-row${isAct ? ' is-active' : ''}" role="option" aria-selected="${isAct}" data-cmd-idx="${idx}">
+            <span class="od-cmd-row-left">
+              <span class="od-cmd-row-ic" aria-hidden="true">${getCmdIconSvg(it.icon)}</span>
+              <span class="od-cmd-row-title">${highlightMatch(it.label, rawQ)}</span>
+            </span>
+            <span class="od-cmd-row-right">
+              ${it.meta ? `<span class="od-cmd-row-meta">${esc(it.meta)}</span>` : ''}
+              <span class="od-cmd-enter" aria-hidden="true">↵</span>
+            </span>
+          </button>
+        `;
+      }
+    }
+
+    cmdActiveIdx = 0;
+    box.innerHTML = htmlOut;
 
     box.querySelectorAll('[data-cmd-idx]').forEach((b) => {
+      b.addEventListener('mouseenter', () => setCmdActiveIndex(Number(b.dataset.cmdIdx)));
       b.addEventListener('click', () => {
+        const item = cmdFlatItems[Number(b.dataset.cmdIdx)];
         closeCommandPalette();
-        items[Number(b.dataset.cmdIdx)]?.fn();
+        item?.fn();
       });
     });
   }
@@ -576,9 +675,38 @@
     });
 
     $('odCmdBtn')?.addEventListener('click', openCommandPalette);
+    $('odWsSearchCmdTrigger')?.addEventListener('click', openCommandPalette);
     $('odCmdClose')?.addEventListener('click', closeCommandPalette);
+    $('odCmdClear')?.addEventListener('click', () => {
+      if ($('odCmdInput')) { $('odCmdInput').value = ''; $('odCmdInput').focus(); }
+      renderCommandResults('');
+    });
     $('odCmdModal')?.addEventListener('click', (e) => { if (e.target === $('odCmdModal')) closeCommandPalette(); });
     $('odCmdInput')?.addEventListener('input', (e) => renderCommandResults(e.target.value));
+    $('odCmdInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setCmdActiveIndex(cmdActiveIdx + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setCmdActiveIndex(cmdActiveIdx - 1); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        const item = cmdFlatItems[cmdActiveIdx];
+        if (item) { closeCommandPalette(); item.fn(); }
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const order = ['all', 'action', 'doc', 'template'];
+        const cur = order.indexOf(cmdScope);
+        cmdScope = order[(cur + (e.shiftKey ? order.length - 1 : 1)) % order.length];
+        syncCmdScopes();
+        renderCommandResults($('odCmdInput')?.value || '');
+      }
+    });
+    document.querySelectorAll('[data-cmd-scope]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cmdScope = btn.dataset.cmdScope || 'all';
+        syncCmdScopes();
+        renderCommandResults($('odCmdInput')?.value || '');
+        $('odCmdInput')?.focus();
+      });
+    });
     $('odDarkToggleBtn')?.addEventListener('click', toggleDarkMode);
 
     document.addEventListener('keydown', (e) => {

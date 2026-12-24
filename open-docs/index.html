@@ -409,8 +409,12 @@
           </button>
 
           <div class="od-ws-search-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="odWsSearch" placeholder="Search your documents..." aria-label="Search your documents" />
+            <span class="od-ws-search-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <input type="search" id="odWsSearch" placeholder="Search..." aria-label="Search your documents" />
+            <button type="button" id="odWsSearchClear" class="od-ws-search-clear" aria-label="Clear search" hidden>&times;</button>
+            <button type="button" id="odWsSearchCmdTrigger" class="od-ws-kbd-pill" title="Open Quick Command Search (Ctrl/Cmd+K)" aria-label="Open quick command search">⌘K</button>
           </div>
 
           <div class="od-ws-top-right">
@@ -984,13 +988,30 @@
 
 
   <!-- Command Palette (Ctrl/Cmd + K) -->
-  <div id="odCmdModal" class="od-cmd-modal" role="dialog" aria-modal="true" aria-label="Quick search and commands" hidden>
+  <div id="odCmdModal" class="od-cmd-modal" role="dialog" aria-modal="true" aria-label="Search" hidden>
     <div class="od-cmd-box">
       <div class="od-cmd-head">
-        <input type="search" id="odCmdInput" class="od-cmd-input" placeholder="Jump to document, template, or command..." autocomplete="off" />
-        <button type="button" id="odCmdClose" class="od-btn od-btn-sm">ESC</button>
+        <span class="od-cmd-search-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <input type="search" id="odCmdInput" class="od-cmd-input" placeholder="Search..." autocomplete="off" spellcheck="false" />
+        <button type="button" id="odCmdClear" class="od-cmd-clear" aria-label="Clear" hidden>&times;</button>
+        <button type="button" id="odCmdClose" class="od-cmd-esc" aria-label="Close">Esc</button>
       </div>
-      <div id="odCmdResults" class="od-cmd-results"></div>
+      <div class="od-cmd-scopes" id="odCmdScopes" role="tablist" aria-label="Filter">
+        <button type="button" class="od-cmd-scope is-active" role="tab" aria-selected="true" data-cmd-scope="all">All</button>
+        <button type="button" class="od-cmd-scope" role="tab" aria-selected="false" data-cmd-scope="action">Actions</button>
+        <button type="button" class="od-cmd-scope" role="tab" aria-selected="false" data-cmd-scope="doc">Documents</button>
+        <button type="button" class="od-cmd-scope" role="tab" aria-selected="false" data-cmd-scope="template">Templates</button>
+      </div>
+      <div id="odCmdResults" class="od-cmd-results" role="listbox" aria-label="Results"></div>
+      <div class="od-cmd-foot" aria-hidden="true">
+        <div class="od-cmd-hints">
+          <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+          <span><kbd>↵</kbd> Open</span>
+          <span><kbd>Tab</kbd> Switch</span>
+        </div>
+      </div>
     </div>
   </div>
 

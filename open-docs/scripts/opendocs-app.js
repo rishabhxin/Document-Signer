@@ -712,6 +712,7 @@
         wsState.query = '';
         wsState.activeTag = null;
         if ($('odWsSearch')) $('odWsSearch').value = '';
+        if ($('odWsSearchClear')) $('odWsSearchClear').hidden = true;
         renderWorkspace();
       });
       return;
@@ -1108,7 +1109,17 @@
     $('odWsDrawerScrim')?.addEventListener('click', closeWsDrawers);
 
     // Quick Actions, Search, Sort & View Toggle
-    $('odWsSearch')?.addEventListener('input', (e) => { wsState.query = e.target.value; renderWorkspace(); });
+    $('odWsSearch')?.addEventListener('input', (e) => {
+      wsState.query = e.target.value;
+      if ($('odWsSearchClear')) $('odWsSearchClear').hidden = !wsState.query.length;
+      renderWorkspace();
+    });
+    $('odWsSearchClear')?.addEventListener('click', () => {
+      wsState.query = '';
+      if ($('odWsSearch')) { $('odWsSearch').value = ''; $('odWsSearch').focus(); }
+      if ($('odWsSearchClear')) $('odWsSearchClear').hidden = true;
+      renderWorkspace();
+    });
     $('odActivitySearch')?.addEventListener('input', (e) => { wsState.activityQuery = e.target.value; renderActivityPanel(); });
     $('odWsSort')?.addEventListener('change', (e) => { wsState.sort = e.target.value; renderWorkspace(); });
     $('odWsGridBtn')?.addEventListener('click', () => { wsState.viewMode = 'grid'; renderWorkspace(); });
